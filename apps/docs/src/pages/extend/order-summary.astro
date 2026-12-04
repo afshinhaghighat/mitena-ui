@@ -1,0 +1,83 @@
+---
+import { Code } from "astro:components";
+import Docs from "../../layouts/Docs.astro";
+import OrderSummaryDemo from "../../components/extension/OrderSummaryDemo.tsx";
+import { registry as upstream, validateRegistry, type Registry } from "@motifspan/registry";
+import fork from "../../../../../examples/acme-extension/registry.json";
+import source from "../../../../../examples/acme-extension/examples/order-summary/react.tsx?raw";
+import { FRAMEWORKS, REPO, url } from "../../lib/site.ts";
+
+const registry = fork as unknown as Registry;
+const entry = registry.components[0]!;
+const diagnostics = validateRegistry(registry, { upstream });
+const byId = new Map(upstream.components.map((c) => [c.id, c]));
+const base = `${REPO}/tree/main/examples/acme-extension`;
+---
+<Docs title="Order Summary (extension example)" description="A fork-owned component registered as acme/order-summary and built from public Motifspan exports. It shows how an extension appears in the docs and the framework switch.">
+  <article class="prose" style="max-inline-size: 64rem">
+    <p class="ms-eyebrow page-eyebrow">Extension example · {registry.name}</p>
+    <h1>{entry.name}</h1>
+    <p class="lead">{entry.description} It lives in its own package with its own registry, tests and releases. Read the full walkthrough in <a href={url("/extend/")}>Extend and fork</a>.</p>
+
+    <div class="ext-meta">
+      <div><span>ID</span><code>{entry.id}</code></div>
+      <div><span>Status</span><span class="ms-badge" data-tone="warning">{entry.status}</span></div>
+      <div><span>Package</span><code>{entry.adapters.react?.package}</code></div>
+      <div><span>Upstream range</span><code>{registry.extends?.registry}@{registry.extends?.range}</code></div>
+      <div><span>Registry check</span><span class="ms-badge" data-tone={diagnostics.length ? "danger" : "success"}>{diagnostics.length ? `${diagnostics.length} issue(s)` : `Valid against ${upstream.version}`}</span></div>
+    </div>
+
+    <h2>Framework support</h2>
+    <p>The extension only implements React, so the switch shows the other adapters as unavailable with the extension's own notes.</p>
+    <ul class="ext-frameworks">
+      {FRAMEWORKS.map((f) => {
+        const a = entry.adapters[f.id];
+        const ok = a && a.status !== "unavailable";
+        return <li data-ok={ok ? "" : undefined}><strong>{f.label}</strong><span>{ok ? "Supported · live below" : a?.note ?? "Unavailable"}</span></li>;
+      })}
+    </ul>
+
+  </article>
+
+  <section class="ext-live" aria-labelledby="live-example">
+    <h2 id="live-example">Live example</h2>
+    <div class="example">
+      <div class="example-preview"><OrderSummaryDemo client:visible /></div>
+      <div class="example-bar"><span>React · <code>{entry.adapters.react?.example}</code></span><a class="ms-link" href={`${base}/${entry.adapters.react?.example}`}>View on GitHub</a></div>
+      <Code code={source.trimEnd()} lang="tsx" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
+    </div>
+  </section>
+
+  <article class="prose" style="max-inline-size: 64rem">
+    <h2>Built from</h2>
+    <ul>
+      {entry.dependencies?.map((id) => {
+        const dep = byId.get(id);
+        return <li><a href={url(`/components/${id.split("/")[1]}/`)}>{dep?.name ?? id}</a> <code>{id}</code></li>;
+      })}
+    </ul>
+
+    <h2>Behavior</h2>
+    <ul>{entry.figma?.behaviorNotes?.map((n) => <li>{n}</li>)}</ul>
+
+    <h2>Install</h2>
+    <Code code={`pnpm add @acme/motifspan-extension @motifspan/react @motifspan/styles`} lang="sh" themes={{ light: "github-light", dark: "github-dark" }} />
+    <Code code={`import "@motifspan/styles";\nimport "@acme/motifspan-extension/styles.css";\nimport { OrderSummary } from "@acme/motifspan-extension";\n\n<OrderSummary status="ready" order={order} onRetry={reload} />`} lang="tsx" themes={{ light: "github-light", dark: "github-dark" }} />
+    <p><code>@acme/motifspan-extension</code> is an example scope and is not published. Copy <a href={base}>examples/acme-extension</a> as the starting point for your own.</p>
+  </article>
+</Docs>
+
+<style>
+  .ext-meta { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--ms-space-3); }
+  .ext-meta > div { display: grid; gap: var(--ms-space-1); padding: var(--ms-space-3) var(--ms-space-4); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-lg); background: var(--ms-surface-raised); }
+  .ext-meta > div > span:first-child { color: var(--ms-text-muted); font-size: var(--ms-font-size-xs); text-transform: uppercase; letter-spacing: 0.08em; }
+  .ext-meta .ms-badge { justify-self: start; align-self: start; }
+  .ext-meta code { overflow-wrap: anywhere; }
+  .ext-live { max-inline-size: 64rem; margin-block-start: var(--ms-space-10); }
+  .ext-live h2 { font-family: var(--ms-font-heading); font-weight: var(--ms-heading-weight); font-size: var(--ms-font-size-2xl); margin: 0 0 var(--ms-space-4); }
+  .ext-live + .prose > h2:first-child { margin-block-start: var(--ms-space-10); }
+  .ext-frameworks { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--ms-space-2); }
+  .ext-frameworks li { margin: 0; display: grid; gap: var(--ms-space-1); padding: var(--ms-space-3) var(--ms-space-4); border: 1px dashed var(--ms-border); border-radius: var(--ms-radius-lg); color: var(--ms-text-muted); font-size: var(--ms-font-size-sm); }
+  .ext-frameworks li[data-ok] { border-style: solid; border-color: var(--ms-success-subtle-text); background: var(--ms-success-subtle); }
+  .ext-frameworks strong { color: var(--ms-text); }
+</style>

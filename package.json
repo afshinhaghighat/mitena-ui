@@ -25,12 +25,14 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish",
-    "build:site": "scripts/build-site.sh"
+    "build:site": "scripts/build-site.sh",
+    "registry": "node packages/registry/dist/cli.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.1.0",
+    "@motifspan/registry": "workspace:*",
     "@playwright/test": "1.63.0",
     "typescript": "^6.0.3"
   }

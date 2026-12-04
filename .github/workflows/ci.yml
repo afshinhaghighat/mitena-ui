@@ -32,6 +32,27 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
 
+  extension:
+    name: Extension example and clean-consumer upgrade
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm registry validate --root .
+      - working-directory: examples/acme-extension
+        run: |
+          pnpm build
+          pnpm typecheck
+          pnpm test
+          pnpm validate
+          pnpm test:consumer
+
   browser:
     name: Browser behavior and accessibility (${{ matrix.browser }})
     runs-on: ubuntu-latest

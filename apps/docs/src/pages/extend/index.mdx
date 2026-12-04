@@ -1,5 +1,5 @@
 ---
-layout: ../layouts/Prose.astro
+layout: ../../layouts/Prose.astro
 title: Extend and fork
 description: Build your own components on top of Motifspan, register them with stable IDs, and release them independently of upstream.
 eyebrow: Design to code
@@ -18,7 +18,7 @@ Start with an add-on. Move to a fork only when you need to change something an o
 
 ## The worked example: Order Summary
 
-The repository ships a complete add-on in [`examples/acme-extension`](https://github.com/afshinhaghighat/motifspan-ui/tree/main/examples/acme-extension). A designer composed an *Order Summary* in Figma from Motifspan Card, Badge, Button and Skeleton instances, with Ready, Loading and Error variants. The developer then registered it, built it with Motifspan's React exports and released it on its own.
+The repository ships a complete add-on, [running live here](./order-summary/), in [`examples/acme-extension`](https://github.com/afshinhaghighat/motifspan-ui/tree/main/examples/acme-extension). A designer composed an *Order Summary* in Figma from Motifspan Card, Badge, Button and Skeleton instances, with Ready, Loading and Error variants. The developer then registered it, built it with Motifspan's React exports and released it on its own.
 
 ### 1. Start from the kit
 
@@ -46,7 +46,7 @@ Give it an ID in your own namespace and declare what it builds on:
           "State": { "type": "variant", "prop": "status", "values": { "Ready": "ready", "Loading": "loading", "Error": "error" } }
         }
       },
-      "dependencies": ["motifspan/card", "motifspan/badge", "motifspan/button", "motifspan/skeleton"],
+      "dependencies": ["motifspan/card", "motifspan/badge", "motifspan/button", "motifspan/skeleton", "motifspan/callout"],
       "states": ["ready", "loading", "error"],
       "adapters": {
         "react": { "status": "supported", "package": "@acme/motifspan-extension", "export": "OrderSummary", "example": "examples/order-summary/react.tsx" },
@@ -114,7 +114,7 @@ If you build something every product needs, such as a new primitive, open a pull
 
 ## With the Figma MCP server
 
-Once the fork registry is installed, pass it to the resolver. The agent then gets your imports for `acme/*` and Motifspan's for everything else, and a list of anything that still needs a decision. See [Figma kit and MCP](../figma/).
+Once the fork registry is installed, pass it to the resolver. The agent then gets your imports for `acme/*` and Motifspan's for everything else, and a list of anything that still needs a decision. See [Figma kit and MCP](../../figma/).
 
 ```sh
 pnpm motifspan-registry resolve frame.json --framework react \
