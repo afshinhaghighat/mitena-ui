@@ -1,0 +1,10 @@
+---
+import ComponentPage from "../../../components/ComponentPage.astro";
+import { components, defaultFramework, slugOf } from "../../../lib/site.ts";
+
+export function getStaticPaths() {
+  return components.map((entry) => ({ params: { slug: slugOf(entry) }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<ComponentPage entry={entry} framework={defaultFramework(entry)} />

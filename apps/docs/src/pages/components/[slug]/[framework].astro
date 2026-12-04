@@ -1,0 +1,10 @@
+---
+import ComponentPage from "../../../components/ComponentPage.astro";
+import { FRAMEWORKS, components, slugOf } from "../../../lib/site.ts";
+
+export function getStaticPaths() {
+  return components.flatMap((entry) => FRAMEWORKS.map((f) => ({ params: { slug: slugOf(entry), framework: f.id }, props: { entry, framework: f.id } })));
+}
+const { entry, framework } = Astro.props;
+---
+<ComponentPage entry={entry} framework={framework} />

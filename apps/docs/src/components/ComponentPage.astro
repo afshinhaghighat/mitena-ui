@@ -1,0 +1,85 @@
+---
+import { getEntry, render } from "astro:content";
+import { contracts } from "@motifspan/core";
+import type { ComponentEntry } from "@motifspan/registry";
+import Docs from "../layouts/Docs.astro";
+import Example from "./Example.astro";
+import { FRAMEWORKS, components, slugOf, url, type FrameworkId } from "../lib/site.ts";
+
+interface Props { entry: ComponentEntry; framework: FrameworkId }
+const { entry, framework } = Astro.props;
+const slug = slugOf(entry);
+const doc = await getEntry("components", slug);
+const { Content } = doc ? await render(doc) : { Content: null };
+const contract = entry.contract ? (contracts as Record<string, { id: string; variants: Record<string, readonly string[]>; defaults: Record<string, string>; parts?: readonly string[]; states?: readonly string[] }>)[entry.contract] : undefined;
+const adapter = entry.adapters[framework];
+const isOn = (f: FrameworkId) => {
+  const a = entry.adapters[f];
+  return !!a && a.status !== "unavailable";
+};
+const install = { react: "pnpm add @motifspan/react @motifspan/styles", astro: "pnpm add @motifspan/astro @motifspan/styles", alpine: "pnpm add @motifspan/alpine @motifspan/styles alpinejs", html: "pnpm add @motifspan/styles @motifspan/dom" } as Record<string, string>;
+const importLine = adapter && adapter.status !== "unavailable"
+  ? framework === "react" ? `import { ${adapter.export} } from "${adapter.package}";`
+  : framework === "astro" ? `import { ${adapter.export} } from "@motifspan/astro";`
+  : framework === "alpine" ? `import motifspan from "@motifspan/alpine"; // registers ${adapter.export}`
+  : `import "@motifspan/styles"; // ${adapter.export}`
+  : null;
+const deps = (entry.dependencies ?? []).map((id) => components.find((c) => c.id === id)).filter(Boolean) as ComponentEntry[];
+---
+<Docs title={`${entry.name}${framework !== "react" ? ` (${FRAMEWORKS.find((f) => f.id === framework)!.label})` : ""}`} description={entry.description}>
+  <article class="prose" style="max-inline-size: 60rem">
+    <p class="ms-eyebrow page-eyebrow">{entry.category}</p>
+    <h1>{entry.name}</h1>
+    <p class="lead">{entry.description}</p>
+    {doc && <p><strong>Use it for:</strong> {doc.data.use}{doc.data.avoid && <> <span class="ms-text-muted">{doc.data.avoid}</span></>}</p>}
+
+    <nav class="fw-switch" aria-label="Framework">
+      {FRAMEWORKS.map((f) => (
+        <a href={url(`/components/${slug}/${f.id}/`)} aria-current={f.id === framework ? "page" : undefined} data-unavailable={isOn(f.id) ? undefined : ""} title={isOn(f.id) ? undefined : `${f.label}: not available`}>{f.label}</a>
+      ))}
+    </nav>
+
+    <Example entry={entry} framework={framework} />
+
+    {importLine && (
+      <>
+        <h2>Install and import</h2>
+        <pre><code>{install[framework]}{"\n\n"}{importLine}</code></pre>
+      </>
+    )}
+
+    {Content && <Content />}
+
+    {contract && (
+      <>
+        <h2>Variants</h2>
+        <p>From the <code>{contract.id}</code> contract in <code>@motifspan/core</code>. Every adapter, the CSS tests and the Figma mapping validate against it, and unknown values fall back to the default.</p>
+        <table class="variant-table">
+          <thead><tr><th>Prop</th><th>Values</th></tr></thead>
+          <tbody>
+            {Object.entries(contract.variants).map(([prop, values]) => (
+              <tr><td>{prop}</td><td><span class="chip-row">{values.map((v) => <span class="chip" data-default={contract.defaults[prop] === v ? "" : undefined}>{v}</span>)}</span></td></tr>
+            ))}
+          </tbody>
+        </table>
+        {contract.parts?.length ? <p>Parts (styling hooks): {contract.parts.map((p) => <code>[data-part="{p}"]</code>).reduce((a: any, b: any) => [a, " ", b])}</p> : null}
+      </>
+    )}
+
+    <h2>Registry</h2>
+    <dl class="meta-grid">
+      <div><dt>ID</dt><dd><code>{entry.id}</code></dd></div>
+      <div><dt>Status</dt><dd>{entry.status}</dd></div>
+      <div><dt>Since</dt><dd>{(entry as { since?: string }).since ?? "0.1.0"}</dd></div>
+      {entry.figma && <div><dt>Figma component</dt><dd>{entry.figma.component}</dd></div>}
+      {entry.states && <div><dt>States</dt><dd>{entry.states.join(", ")}</dd></div>}
+      {deps.length > 0 && <div><dt>Uses</dt><dd>{deps.map((d, i) => <>{i > 0 && ", "}<a href={url(`/components/${slugOf(d)}/`)}>{d.name}</a></>)}</dd></div>}
+    </dl>
+    {entry.figma?.behaviorNotes && (
+      <>
+        <h3>Behavior a mockup can't show</h3>
+        <ul>{entry.figma.behaviorNotes.map((n) => <li>{n}</li>)}</ul>
+      </>
+    )}
+  </article>
+</Docs>

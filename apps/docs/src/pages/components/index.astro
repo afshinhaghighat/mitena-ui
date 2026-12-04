@@ -1,0 +1,27 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import { byCategory, components, slugOf, url } from "../../lib/site.ts";
+---
+<Docs title="Components" description="Every Motifspan component, with live examples for React, Astro, Alpine and plain HTML.">
+  <div class="prose" style="max-inline-size: none">
+    <p class="ms-eyebrow page-eyebrow">Catalog</p>
+    <h1>Components</h1>
+    <p class="lead">{components.length} components from one registry. Each page shows the same component live in every framework that supports it, and says plainly when one doesn't.</p>
+    {byCategory().map((group) => (
+      <section>
+        <h2>{group.category}</h2>
+        <ul class="component-grid">
+          {group.items.map((e) => (
+            <li>
+              <a class="component-tile" href={url(`/components/${slugOf(e)}/`)}>
+                <strong>{e.name}</strong>
+                <p>{e.description}</p>
+                <span class="adapters">{Object.entries(e.adapters).filter(([, a]) => a?.status !== "unavailable").map(([k]) => <span>{k}</span>)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Docs>
