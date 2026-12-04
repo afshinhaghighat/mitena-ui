@@ -1,0 +1,49 @@
+{
+  "name": "@motifspan/astro",
+  "version": "0.1.0",
+  "description": "Native Astro components for Motifspan UI. Static components ship zero JavaScript; dialogs, tabs and menus hydrate with a tiny DOM controller instead of a framework runtime.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Afshin Haghighatnia",
+    "email": "afshin.hagigat@gmail.com",
+    "url": "https://afshin.dev"
+  },
+  "homepage": "https://afshinhaghighat.github.io/motifspan-ui/guides/astro/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afshinhaghighat/motifspan-ui.git",
+    "directory": "packages/astro"
+  },
+  "bugs": "https://github.com/afshinhaghighat/motifspan-ui/issues",
+  "keywords": ["astro", "astro-component", "withastro", "components", "design-system", "zero-js", "motifspan"],
+  "sideEffects": ["*.astro"],
+  "exports": {
+    ".": "./index.ts",
+    "./*.astro": "./src/*.astro",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.ts", "src", "README.md"],
+  "scripts": {
+    "build": "node -e \"\"",
+    "test": "vitest run",
+    "typecheck": "astro check --root . --minimumFailingSeverity warning"
+  },
+  "dependencies": {
+    "@motifspan/core": "workspace:^",
+    "@motifspan/dom": "workspace:^",
+    "@motifspan/styles": "workspace:^"
+  },
+  "peerDependencies": {
+    "astro": "^5.0.0 || ^6.0.0 || ^7.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.4.14",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
