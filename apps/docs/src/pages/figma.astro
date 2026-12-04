@@ -52,7 +52,7 @@ const diagnostics = [
     <p class="lead">The registry is the contract between design and code. Every component has a stable ID such as <code>motifspan/button</code> that survives file copies, so an agent reading Figma through MCP gets real imports instead of look-alike markup.</p>
 
     <div class="ms-callout" data-tone="info" role="note">
-      <div data-part="body"><p data-part="title">Status</p>The registry, resolver, Code Connect generator and the recorded fixtures below ship today and run fully offline. The published Figma community kit and live Code Connect publishing are on the way: they need the maintainer's Figma account, and <code>figma-links.json</code> stays <code>null</code> until then.</div>
+      <div data-part="body"><p data-part="title">Status</p>The registry, resolver, Code Connect generator, the recorded fixtures below and a Figma plugin that builds the variables plus the Button and Dialog component sets ship today, and all of them are tested offline. The published Figma community kit and live Code Connect publishing are on the way: they need the maintainer's Figma account, and <code>figma-links.json</code> stays <code>null</code> until then.</div>
     </div>
 
     <h2>How the pieces fit</h2>
@@ -94,6 +94,8 @@ const diagnostics = [
     <Code code={buttonCC} lang="tsx" themes={{ light: "github-light", dark: "github-dark" }} />
     <p>Node URLs are read from <code>figma-links.json</code>. If you duplicate the kit, the IDs still match but the node IDs change: regenerate the links file for your copy, then publish with <code>npx figma connect publish</code>.</p>
 
+    <h2>Build the kit with the plugin</h2>
+    <p>The plugin in <a href={`${REPO}/tree/main/design-kit/plugin`}>design-kit/plugin</a> runs on any Figma plan. Import <code>manifest.json</code> under <strong>Plugins → Development</strong> and run <strong>Motifspan kit</strong> in an empty file. It creates all four variable collections, then a Components page with a Button set (Intent × Size, plus Label, Loading and Disabled properties) and a Dialog set (Size × Placement, plus Title and Description). Variant options come from the registry, every style is bound to an <code>ms/*</code> variable, and each set's description holds its <code>msid</code>, so the resolver and Code Connect recognize them right away. CI runs the generated plugin against a fake Figma API to keep it working.</p>
     <h2>Variables and tokens</h2>
     <p>Figma variables mirror semantic roles one to one: <code>ms/text-muted</code> is <code>--ms-text-muted</code>. Light and dark are variable modes, and brands are collections. The resolver checks every bound variable against the token list, so a renamed variable is reported as <code>MSR105</code> instead of silently becoming a hard-coded hex value.</p>
 
