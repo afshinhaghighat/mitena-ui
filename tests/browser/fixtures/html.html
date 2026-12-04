@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-ms-theme="light" data-ms-brand="motif">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motifspan plain HTML fixture</title>
+  <link rel="stylesheet" href="/packages/styles/dist/motifspan.css">
+  <script src="/packages/dom/dist/motifspan-dom.iife.js" defer></script>
+</head>
+<body class="ms-root">
+  <main class="ms-container ms-stack" style="padding-block: 2rem">
+    <h1 class="ms-heading" data-level="1">Fixture</h1>
+
+    <button id="open-invite" class="ms-button" data-intent="primary" data-size="md" data-ms-open="invite">Invite</button>
+    <dialog id="invite" class="ms-dialog" data-ms-dialog aria-labelledby="invite-title">
+      <div data-part="header">
+        <h2 data-part="title" id="invite-title">Invite a teammate</h2>
+        <button type="button" class="ms-icon-button" data-part="close" data-intent="ghost" data-size="md" aria-label="Close" data-ms-close>×</button>
+      </div>
+      <div data-part="body">
+        <div class="ms-field"><label for="email" data-part="label">Email</label><input id="email" class="ms-input" type="email"></div>
+      </div>
+      <div data-part="footer"><button id="cancel" class="ms-button" data-intent="secondary" data-size="md" data-ms-close>Cancel</button></div>
+    </dialog>
+
+    <section id="dark-rtl" data-ms-theme="dark" data-ms-brand="pomegranate" dir="rtl" lang="fa" class="ms-root" style="padding: 1rem">
+      <button id="open-nested" class="ms-button" data-intent="primary" data-size="md" data-ms-open="nested">باز کردن</button>
+      <dialog id="nested" class="ms-dialog" data-ms-dialog aria-labelledby="nested-title">
+        <div data-part="header"><h2 data-part="title" id="nested-title">گفتگو</h2></div>
+        <div data-part="body"><p>متن</p><button class="ms-button" data-intent="secondary" data-size="md" data-ms-close>بستن</button></div>
+      </dialog>
+
+      <div class="ms-tabs" data-ms-tabs>
+        <div role="tablist" aria-label="حساب">
+          <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">نمایه</button>
+          <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" disabled>تیم</button>
+          <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false">صورتحساب</button>
+        </div>
+        <div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">۱</div>
+        <div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>۲</div>
+        <div role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>۳</div>
+      </div>
+    </section>
+
+    <div class="ms-menu" data-ms-menu>
+      <button id="menu-button" type="button" class="ms-button" data-intent="secondary" data-size="md" aria-haspopup="menu" aria-expanded="false" aria-controls="m1">Actions</button>
+      <div role="menu" id="m1" aria-label="Actions" hidden>
+        <button type="button" role="menuitem" data-value="edit">Edit</button>
+        <button type="button" role="menuitem" data-value="archive">Archive</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
