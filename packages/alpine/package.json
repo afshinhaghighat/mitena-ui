@@ -1,0 +1,53 @@
+{
+  "name": "@motifspan/alpine",
+  "version": "0.1.0",
+  "description": "Alpine.js plugin for Motifspan UI: accessible dialog, tabs, disclosure and menu components that share Motifspan's DOM behavior and styles.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Afshin Haghighatnia",
+    "email": "afshin.hagigat@gmail.com",
+    "url": "https://afshin.dev"
+  },
+  "homepage": "https://afshinhaghighat.github.io/motifspan-ui/guides/alpine/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afshinhaghighat/motifspan-ui.git",
+    "directory": "packages/alpine"
+  },
+  "bugs": "https://github.com/afshinhaghighat/motifspan-ui/issues",
+  "keywords": ["alpinejs", "alpine-plugin", "components", "design-system", "accessibility", "motifspan"],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@motifspan/core": "workspace:^",
+    "@motifspan/dom": "workspace:^",
+    "@motifspan/styles": "workspace:^"
+  },
+  "peerDependencies": {
+    "alpinejs": "^3.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/alpinejs": "^3.17.0",
+    "alpinejs": "^3.17.6",
+    "jsdom": "^27.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
