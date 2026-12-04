@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+storybook-static/
+coverage/
+test-results/
+playwright-report/
+.tmp/
+*.tgz
+.DS_Store
+*.log
