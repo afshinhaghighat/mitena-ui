@@ -35,7 +35,7 @@ export function Overview({ t, locale, orders }: { t: Strings; locale: AppLocale;
         <Button intent="secondary" iconEnd={<IconArrow className="dash-flip" />} onClick={() => (location.hash = "#/orders")}>{t.viewAll}</Button>
       </header>
 
-      <Grid min="13rem" gap={4}>
+      <Grid min="13rem" gap={4} className="dash-stats">
         <Card padding="md" className="dash-stat-card">
           <Stat label={t.revenue} value={money(revenue, locale)} trend={{ value: pct(0.124), direction: "up", label: t.vsLastWeek }} />
           <Sparkline values={weeklyRevenue} label={t.revenue} />

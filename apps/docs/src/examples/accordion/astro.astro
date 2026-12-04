@@ -1,0 +1,10 @@
+---
+import { Accordion } from "@motifspan/astro";
+---
+<Accordion exclusive name="astro-faq" items={[
+  { value: "ship", title: "Where do you ship?", open: true },
+  { value: "returns", title: "Can I return an order?" },
+]}>
+  <p slot="ship">Across the EU, the UK and Switzerland.</p>
+  <p slot="returns">Yes, within 30 days in original packaging.</p>
+</Accordion>

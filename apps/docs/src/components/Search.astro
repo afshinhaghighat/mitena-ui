@@ -1,0 +1,84 @@
+---
+import { url } from "../lib/site.ts";
+---
+<button type="button" class="search-trigger" data-ms-open="site-search" aria-keyshortcuts="Control+K Meta+K">
+  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6" /><path d="M14 14l4 4" stroke-linecap="round" /></svg>
+  <span>Search</span>
+  <kbd>⌘K</kbd>
+</button>
+<dialog id="site-search" class="ms-dialog search-dialog" data-ms-dialog aria-label="Search the docs" data-index={url("/search.json")}>
+  <div data-part="body">
+    <div class="ms-search">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6" /><path d="M14 14l4 4" stroke-linecap="round" /></svg>
+      <input class="ms-input" type="search" placeholder="Search components, guides and tokens" aria-label="Search" aria-controls="search-results" autocomplete="off" />
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Results"></ul>
+    <p class="search-empty ms-text-muted" hidden>No results. Try “dialog”, “tokens” or “rtl”.</p>
+  </div>
+</dialog>
+
+<script>
+  import { openDialog } from "@motifspan/dom";
+
+  interface Entry { title: string; url: string; section: string; text: string }
+  const dialog = document.getElementById("site-search") as HTMLDialogElement;
+  const input = dialog.querySelector("input")!;
+  const list = dialog.querySelector<HTMLUListElement>("#search-results")!;
+  const empty = dialog.querySelector<HTMLElement>(".search-empty")!;
+  let index: Entry[] | null = null;
+  let active = 0;
+
+  async function load() {
+    index ??= await fetch(dialog.dataset.index!).then((r) => r.json());
+    return index!;
+  }
+  function score(e: Entry, q: string) {
+    const t = e.title.toLowerCase();
+    if (t === q) return 100;
+    if (t.startsWith(q)) return 60;
+    if (t.includes(q)) return 40;
+    return e.text.toLowerCase().includes(q) ? 10 : 0;
+  }
+  function render(results: Entry[]) {
+    list.replaceChildren(
+      ...results.map((r, i) => {
+        const li = document.createElement("li");
+        li.setAttribute("role", "option");
+        li.setAttribute("aria-selected", String(i === active));
+        li.innerHTML = `<a href="${r.url}"><strong></strong><span></span></a>`;
+        li.querySelector("strong")!.textContent = r.title;
+        li.querySelector("span")!.textContent = r.section;
+        return li;
+      }),
+    );
+    empty.hidden = results.length > 0 || !input.value.trim();
+  }
+  async function update() {
+    const q = input.value.trim().toLowerCase();
+    const all = await load();
+    active = 0;
+    render(q ? all.map((e) => [e, score(e, q)] as const).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([e]) => e) : all.filter((e) => e.section === "Guide").slice(0, 6));
+  }
+  input.addEventListener("input", update);
+  input.addEventListener("keydown", (e) => {
+    const items = list.querySelectorAll("li");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      active = (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % Math.max(items.length, 1);
+      items.forEach((li, i) => li.setAttribute("aria-selected", String(i === active)));
+    } else if (e.key === "Enter") {
+      items[active]?.querySelector("a")?.click();
+    }
+  });
+  dialog.addEventListener("ms:open", () => {
+    input.value = "";
+    update();
+    input.focus();
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      openDialog(dialog);
+    }
+  });
+</script>

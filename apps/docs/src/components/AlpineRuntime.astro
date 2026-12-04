@@ -1,0 +1,13 @@
+---
+/** Starts Alpine with the Motifspan plugin on pages that show Alpine examples. */
+---
+<script>
+  import Alpine from "alpinejs";
+  import motifspan from "@motifspan/alpine";
+  const w = window as unknown as { Alpine?: typeof Alpine };
+  if (!w.Alpine) {
+    w.Alpine = Alpine;
+    Alpine.plugin(motifspan);
+    Alpine.start();
+  }
+</script>

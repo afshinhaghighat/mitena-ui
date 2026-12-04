@@ -1,0 +1,9 @@
+<div x-data="msMenu()" @ms-select="console.log($event.detail.value)">
+  <button class="ms-button" data-intent="secondary" data-size="md" x-bind="button">Actions</button>
+  <div x-bind="menu">
+    <button x-bind="item('rename')">Rename</button>
+    <button x-bind="item('duplicate')">Duplicate</button>
+    <div role="separator"></div>
+    <button x-bind="item('archive')" data-tone="danger">Archive</button>
+  </div>
+</div>

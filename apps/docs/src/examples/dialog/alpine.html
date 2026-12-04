@@ -1,0 +1,16 @@
+<div x-data="msDialog()">
+  <button class="ms-button" data-intent="primary" data-size="md" @click="show()">Invite teammate</button>
+  <dialog x-ref="dialog" aria-labelledby="alpine-invite-title">
+    <div data-part="header"><h2 data-part="title" id="alpine-invite-title">Invite a teammate</h2></div>
+    <div data-part="body">
+      <div class="ms-field">
+        <label for="alpine-invite-email" data-part="label">Email</label>
+        <input id="alpine-invite-email" class="ms-input" type="email">
+      </div>
+    </div>
+    <div data-part="footer">
+      <button class="ms-button" data-intent="secondary" data-size="md" @click="hide()">Cancel</button>
+      <button class="ms-button" data-intent="primary" data-size="md" @click="hide()">Send invite</button>
+    </div>
+  </dialog>
+</div>

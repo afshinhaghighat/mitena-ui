@@ -1,0 +1,14 @@
+---
+id: motifspan/alert-dialog
+use: "Confirm destructive or irreversible actions."
+avoid: "Use a regular Dialog for anything that is not a yes/no confirmation."
+---
+
+## How it works
+
+- Uses `role="alertdialog"`; backdrop clicks never dismiss it, so people must choose.
+- `onConfirm` can return a promise: the confirm button shows a loading state until it settles.
+
+## Accessibility
+
+- Name the action in the confirm label ("Delete project"), not "OK".

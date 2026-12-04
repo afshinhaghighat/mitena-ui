@@ -1,0 +1,76 @@
+import { registry, type ComponentEntry } from "@motifspan/registry";
+
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+/** Prefixes an internal path with the deploy base. */
+export const url = (path: string) => `${BASE}${path.startsWith("/") ? path : `/${path}`}`;
+
+export const REPO = "https://github.com/afshinhaghighat/motifspan-ui";
+
+export const FRAMEWORKS = [
+  { id: "react", label: "React" },
+  { id: "astro", label: "Astro" },
+  { id: "alpine", label: "Alpine" },
+  { id: "html", label: "HTML" },
+  { id: "vue", label: "Vue" },
+  { id: "angular", label: "Angular" },
+] as const;
+export type FrameworkId = (typeof FRAMEWORKS)[number]["id"];
+
+export const components: ComponentEntry[] = [...registry.components].sort((a, b) => a.name.localeCompare(b.name));
+export const slugOf = (entry: ComponentEntry) => entry.id.split("/")[1]!;
+
+export const CATEGORIES = ["Actions and forms", "Overlays", "Navigation", "Feedback and display", "Data and rich interactions", "Foundations and layout"];
+
+export function byCategory() {
+  return CATEGORIES.map((c) => ({ category: c, items: components.filter((e) => e.category === c) })).filter((g) => g.items.length);
+}
+
+/** The framework a component page opens with: React when available, else the first supported adapter. */
+export function defaultFramework(entry: ComponentEntry): FrameworkId {
+  const order: FrameworkId[] = ["react", "astro", "html", "alpine"];
+  return order.find((f) => entry.adapters[f]?.status === "supported" || entry.adapters[f]?.status === "experimental") ?? "html";
+}
+
+export const nav = [
+  {
+    title: "Start",
+    items: [
+      { label: "Introduction", href: "/" },
+      { label: "Getting started", href: "/getting-started/" },
+      { label: "React", href: "/guides/react/" },
+      { label: "Astro", href: "/guides/astro/" },
+      { label: "Alpine", href: "/guides/alpine/" },
+      { label: "Plain HTML", href: "/guides/html/" },
+    ],
+  },
+  {
+    title: "Foundations",
+    items: [
+      { label: "Theming and tokens", href: "/theming/" },
+      { label: "Theme editor", href: "/theme-editor/" },
+      { label: "Accessibility", href: "/accessibility/" },
+    ],
+  },
+  {
+    title: "Design to code",
+    items: [
+      { label: "Figma kit and MCP", href: "/figma/" },
+      { label: "Extend and fork", href: "/extend/" },
+    ],
+  },
+  {
+    title: "Demos",
+    items: [
+      { label: "Dashboard (React)", href: "/apps/dashboard/", external: true },
+      { label: "Storefront (Astro)", href: "/apps/storefront/", external: true },
+      { label: "Storybook", href: "/storybook/", external: true },
+    ],
+  },
+  {
+    title: "Project",
+    items: [
+      { label: "Contributing", href: "/contributing/" },
+      { label: "Releases", href: "/releases/" },
+    ],
+  },
+];

@@ -1,0 +1,32 @@
+---
+layout: ../layouts/Prose.astro
+title: Accessibility
+description: What Motifspan does for you, what it tests, and what stays your job.
+eyebrow: Foundations
+---
+
+Motifspan targets **WCAG 2.2 AA**. Accessibility is built into the shared layers rather than repeated per adapter, so React, Astro, Alpine and HTML all get the same behavior.
+
+## Built in
+
+- **Native elements first.** Buttons are `<button>`, dialogs are `<dialog>`, accordions are `<details>` and form controls are native. Keyboard handling, form submission and screen-reader semantics come for free.
+- **Focus management.** Dialogs move focus inside on open and restore it on close. Menus return focus to their button. Every interactive part has a visible `:focus-visible` ring with at least 3:1 contrast.
+- **Keyboard models.** Tabs, menus and segmented controls share one roving-focus helper (`rovingIndex` in `@motifspan/core`). It supports Home and End, wraps around, skips disabled items and follows the text direction.
+- **Contrast in tokens.** The token build fails when text, action and status pairs drop below 4.5:1, or UI boundaries below 3:1, in any theme or brand.
+- **Forms.** Field wires labels, hints and errors with `for`, `aria-describedby` and `aria-invalid`, and ErrorSummary takes focus after a failed submit.
+- **Announcements.** Sorting a data table announces the new order. Toasts use a polite live region, and callouts can opt in to `status` or `alert`.
+- **Motion.** Animations shorten or stop under `prefers-reduced-motion`.
+- **Direction and language.** Logical CSS properties throughout, built-in strings in English, German and Persian, and `ThemeScope` sets `dir` and `lang`.
+
+## Tested
+
+- Unit tests check ARIA wiring in every adapter.
+- Playwright tests in Chromium, Firefox and WebKit check focus, dismissal, theme inheritance in the top layer and right-to-left keyboard handling.
+- axe-core scans run with the page closed and with a dialog open, and any violation fails CI.
+
+## Still your job
+
+- Give every page a sensible heading order and landmark structure.
+- Write meaningful labels, link text and alt text.
+- When you override themes, check the contrast warnings in the [theme editor](../theme-editor/).
+- Test your real flows with a keyboard and a screen reader. A component library cannot do that for you.

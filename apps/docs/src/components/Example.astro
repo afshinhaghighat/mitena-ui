@@ -1,0 +1,40 @@
+---
+import { Code } from "astro:components";
+import type { ComponentEntry } from "@motifspan/registry";
+import ReactExample from "./ReactExample.tsx";
+import AlpineRuntime from "./AlpineRuntime.astro";
+import { astroExamples, languageOf, sources } from "../lib/examples.ts";
+import { FRAMEWORKS, REPO, slugOf, type FrameworkId } from "../lib/site.ts";
+
+interface Props { entry: ComponentEntry; framework: FrameworkId }
+const { entry, framework } = Astro.props;
+const slug = slugOf(entry);
+const adapter = entry.adapters[framework];
+const label = FRAMEWORKS.find((f) => f.id === framework)!.label;
+const available = adapter && adapter.status !== "unavailable" && framework !== "vue" && framework !== "angular";
+const key = `${slug}/${framework}`;
+const source = available ? sources[key] : undefined;
+const AstroExample = framework === "astro" ? (astroExamples[key] as any) : null;
+const file = adapter && "example" in adapter && adapter.example ? adapter.example : null;
+---
+{available && source ? (
+  <section class="example" aria-label={`${entry.name} example in ${label}`}>
+    <div class="example-preview" data-framework={framework}>
+      {framework === "react" && <ReactExample slug={slug} client:visible />}
+      {framework === "astro" && AstroExample && <AstroExample />}
+      {framework === "html" && <Fragment set:html={source.replace(/^<!--[^]*?-->\n/, "")} />}
+      {framework === "alpine" && <><Fragment set:html={source} /><AlpineRuntime /></>}
+    </div>
+    <div class="example-bar">
+      <span>{label} · <code>{file}</code></span>
+      {file && <a class="ms-link" href={`${REPO}/blob/main/${file}`}>View on GitHub</a>}
+    </div>
+    <Code code={source.trimEnd()} lang={languageOf[framework as keyof typeof languageOf]} themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
+  </section>
+) : (
+  <section class="example unavailable" aria-label={`${entry.name} in ${label}`}>
+    <p class="ms-eyebrow">Not available in {label}</p>
+    <p>{adapter && "note" in adapter && adapter.note ? adapter.note : `${entry.name} has no ${label} adapter yet.`}</p>
+    <p class="ms-text-muted">Every component still works as plain HTML with <code>@motifspan/styles</code>{entry.adapters.html?.status === "supported" ? "; switch to the HTML tab for the markup." : "."}</p>
+  </section>
+)}

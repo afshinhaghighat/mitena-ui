@@ -1,0 +1,37 @@
+{
+  "name": "@motifspan-apps/docs",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Motifspan UI documentation, theme editor and live demo.",
+  "scripts": {
+    "dev": "astro dev",
+    "examples:html": "node scripts/gen-html-examples.mjs",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/react": "^7.1.9",
+    "@motifspan/alpine": "workspace:^",
+    "@motifspan/astro": "workspace:^",
+    "@motifspan/core": "workspace:^",
+    "@motifspan/dom": "workspace:^",
+    "@motifspan/react": "workspace:^",
+    "@motifspan/registry": "workspace:^",
+    "@motifspan/styles": "workspace:^",
+    "@motifspan/tokens": "workspace:^",
+    "alpinejs": "^3.17.6",
+    "astro": "^7.4.14",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/alpinejs": "^3.17.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1"
+  }
+}
