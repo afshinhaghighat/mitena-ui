@@ -1,0 +1,54 @@
+{
+  "name": "@motifspan/registry",
+  "version": "0.1.0",
+  "description": "Versioned Motifspan component registry: stable IDs, imports, Figma mappings, examples and adapter support, with offline validation, Figma fixture resolution and Code Connect generation.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Afshin Haghighatnia",
+    "email": "afshin.hagigat@gmail.com",
+    "url": "https://afshin.dev"
+  },
+  "homepage": "https://afshinhaghighat.github.io/motifspan-ui/figma/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afshinhaghighat/motifspan-ui.git",
+    "directory": "packages/registry"
+  },
+  "bugs": "https://github.com/afshinhaghighat/motifspan-ui/issues",
+  "keywords": ["design-system", "figma", "code-connect", "mcp", "registry", "motifspan"],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./registry.json": "./dist/data/registry.json",
+    "./figma-links.json": "./dist/data/figma-links.json",
+    "./schema.json": "./schema/registry.schema.json",
+    "./fixtures/*": "./fixtures/*",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "motifspan-registry": "./dist/cli.js"
+  },
+  "files": ["dist", "schema", "fixtures", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "validate": "node src/cli.ts validate"
+  },
+  "dependencies": {
+    "@motifspan/core": "workspace:^",
+    "@motifspan/tokens": "workspace:^"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
