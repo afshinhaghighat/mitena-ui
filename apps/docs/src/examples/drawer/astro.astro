@@ -1,0 +1,12 @@
+---
+import { Button, Dialog } from "@motifspan/astro";
+---
+<Button intent="secondary" data-ms-open="filters-astro">Open filters</Button>
+
+<Dialog id="filters-astro" title="Filters" placement="end" size="sm">
+  <ul class="ms-nav-list">
+    <li><a href="#" aria-current="page">All products</a></li>
+    <li><a href="#">Cups</a></li>
+    <li><a href="#">Bowls</a></li>
+  </ul>
+</Dialog>

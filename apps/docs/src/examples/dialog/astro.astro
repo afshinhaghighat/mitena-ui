@@ -1,0 +1,12 @@
+---
+import { Button, Dialog, Input } from "@motifspan/astro";
+---
+<Button data-ms-open="invite-astro">Invite teammate</Button>
+
+<Dialog id="invite-astro" title="Invite a teammate" description="They will get an email with a link to join.">
+  <Input label="Email" type="email" hint="Use their work address" />
+  <Fragment slot="footer">
+    <Button intent="secondary" data-ms-close>Cancel</Button>
+    <Button data-ms-close>Send invite</Button>
+  </Fragment>
+</Dialog>

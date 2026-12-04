@@ -1,0 +1,12 @@
+---
+import { Tabs } from "@motifspan/astro";
+---
+<Tabs label="Account settings" idPrefix="astro-tabs" items={[
+  { value: "profile", label: "Profile" },
+  { value: "team", label: "Team", disabled: true },
+  { value: "billing", label: "Billing" },
+]}>
+  <p slot="profile">Name, avatar and public links.</p>
+  <p slot="team">Invite people and manage roles.</p>
+  <p slot="billing">Plan, invoices and payment method.</p>
+</Tabs>

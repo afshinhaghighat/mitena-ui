@@ -1,0 +1,10 @@
+---
+import { Skeleton, Stack } from "@motifspan/astro";
+---
+<div aria-busy="true" aria-label="Loading profile" class="ms-inline" data-gap="4">
+  <Skeleton shape="circle" width="48px" height="48px" />
+  <Stack gap={2} style="flex: 1">
+    <Skeleton width="40%" />
+    <Skeleton width="70%" />
+  </Stack>
+</div>
