@@ -40,6 +40,7 @@ export const nav = [
       { label: "React", href: "/guides/react/" },
       { label: "Astro", href: "/guides/astro/" },
       { label: "Vue", href: "/guides/vue/" },
+      { label: "Angular", href: "/guides/angular/" },
       { label: "Alpine", href: "/guides/alpine/" },
       { label: "Plain HTML", href: "/guides/html/" },
       { label: "Tailwind CSS", href: "/tailwind/" },
