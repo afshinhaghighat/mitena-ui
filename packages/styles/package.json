@@ -1,7 +1,7 @@
 {
   "name": "@motifspan/styles",
   "version": "0.1.0",
-  "description": "Compiled, namespaced component CSS and themes for Motifspan UI. Works without Tailwind; optional Tailwind CSS v4 theme entry and opt-in reset.",
+  "description": "Compiled, namespaced component CSS and themes for Motifspan UI. Works with or without Tailwind CSS v4: one-line Tailwind entry with theme utilities and custom variants, plus an opt-in reset.",
   "type": "module",
   "license": "MIT",
   "author": {
@@ -51,6 +51,14 @@
     "./tailwind.css": {
       "types": "./css.d.ts",
       "default": "./dist/tailwind.css"
+    },
+    "./tailwind-theme.css": {
+      "types": "./css.d.ts",
+      "default": "./dist/tailwind-theme.css"
+    },
+    "./variants.css": {
+      "types": "./css.d.ts",
+      "default": "./dist/variants.css"
     },
     "./components/*": {
       "types": "./css.d.ts",
