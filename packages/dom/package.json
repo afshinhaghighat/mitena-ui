@@ -1,0 +1,50 @@
+{
+  "name": "@motifspan/dom",
+  "version": "0.1.0",
+  "description": "Opt-in browser controllers for Motifspan UI in plain HTML and Astro: dialog, disclosure, tabs and menu, with safe re-initialization and teardown.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Afshin Haghighatnia",
+    "email": "afshin.hagigat@gmail.com",
+    "url": "https://afshin.dev"
+  },
+  "homepage": "https://afshinhaghighat.github.io/motifspan-ui/guides/html/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afshinhaghighat/motifspan-ui.git",
+    "directory": "packages/dom"
+  },
+  "bugs": "https://github.com/afshinhaghighat/motifspan-ui/issues",
+  "keywords": ["design-system", "dialog", "tabs", "menu", "vanilla-js", "astro", "motifspan"],
+  "sideEffects": ["./dist/motifspan-dom.iife.js"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./iife": "./dist/motifspan-dom.iife.js",
+    "./package.json": "./package.json"
+  },
+  "unpkg": "./dist/motifspan-dom.iife.js",
+  "jsdelivr": "./dist/motifspan-dom.iife.js",
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && vite build",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@motifspan/core": "workspace:^"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "jsdom": "^27.0.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
