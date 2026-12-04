@@ -6,7 +6,7 @@
 
 <p align="center">
   A free, open-source alternative to Tailwind Plus.<br />
-  Accessible components, UI blocks and templates for <strong>Tailwind CSS v4</strong>, <strong>React</strong>, <strong>Vue</strong>, <strong>Astro</strong>, <strong>Alpine.js</strong> and <strong>plain HTML</strong>,<br />
+  Accessible components, UI blocks and templates for <strong>Tailwind CSS v4</strong>, <strong>React</strong>, <strong>Vue</strong>, <strong>Angular</strong>, <strong>Astro</strong>, <strong>Alpine.js</strong> and <strong>plain HTML</strong>,<br />
   driven by layered design tokens and mirrored in a Figma kit.
 </p>
 
@@ -49,15 +49,15 @@ Motifspan is a free, open-source Tailwind CSS component library and design syste
                                    ▼
                          @motifspan/styles    one CSS file in cascade layers, data-* variant hooks
                                    │
-         ┌────────────────┬────────┴───────┬─────────────────┬─────────────────┐
-         ▼                ▼                ▼                 ▼                 ▼
- @motifspan/react  @motifspan/vue  @motifspan/astro  @motifspan/alpine  @motifspan/dom (plain HTML)
-         └─── share contracts, ids and keyboard logic from @motifspan/core ────┘
+     ┌──────────┬───────────┬──────┴─────┬────────────┬──────────┐
+     ▼          ▼           ▼            ▼            ▼          ▼
+   react       vue       angular       astro       alpine       dom (plain HTML)    (all @motifspan/*)
+     └───── shared contracts, ids and keyboard logic (core) ─────┘
 
  @motifspan/registry  stable IDs ▸ imports per framework ▸ Figma mappings ▸ examples ▸ diagnostics
 ```
 
-Every adapter renders the same markup contract: a stable class such as `.ms-button`, variants as `data-intent` and `data-size`, and named parts as `data-part`. Styling lives in `@motifspan/styles` and reads only CSS variables, so a theme override restyles React, Vue, Astro, Alpine and HTML at once.
+Every adapter renders the same markup contract: a stable class such as `.ms-button`, variants as `data-intent` and `data-size`, and named parts as `data-part`. Styling lives in `@motifspan/styles` and reads only CSS variables, so a theme override restyles React, Vue, Angular, Astro, Alpine and HTML at once.
 
 ## Install
 
@@ -92,6 +92,9 @@ pnpm add @motifspan/react @motifspan/styles
 
 # Vue 3 (forms, navigation and overlays; everything else as HTML classes)
 pnpm add @motifspan/vue @motifspan/styles
+
+# Angular (standalone, signal-based; same slice as Vue)
+pnpm add @motifspan/angular @motifspan/styles
 
 # Astro (add @motifspan/react too if you use React islands)
 pnpm add @motifspan/astro @motifspan/styles
@@ -143,6 +146,29 @@ const email = ref("");
     <Field label="Email"><Input v-model="email" type="email" /></Field>
   </Dialog>
 </template>
+```
+
+**Angular**
+
+```ts
+import { Component, signal } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { MsButton, MsDialog, MsField, MsInput } from "@motifspan/angular";
+
+@Component({
+  selector: "app-invite",
+  imports: [FormsModule, MsButton, MsDialog, MsField, MsInput],
+  template: `
+    <button msButton (click)="invite.show()">Invite</button>
+    <ms-dialog #invite title="Invite a teammate" [(open)]="open">
+      <ms-field label="Email"><input msInput type="email" [(ngModel)]="email" /></ms-field>
+    </ms-dialog>
+  `,
+})
+export class Invite {
+  open = signal(false);
+  email = "";
+}
 ```
 
 **Astro** (static components render HTML only)
@@ -247,6 +273,7 @@ The resolver never guesses: unmapped components, invalid variants and unknown va
 | [`@motifspan/dom`](packages/dom) | Dialog, tabs, menu and disclosure controllers for plain HTML and Astro |
 | [`@motifspan/react`](packages/react) | React 18 and 19 components |
 | [`@motifspan/vue`](packages/vue) | Vue 3 components for forms, navigation and overlays, with `v-model` and SSR |
+| [`@motifspan/angular`](packages/angular) | Standalone, signal-based Angular components for forms, navigation and overlays |
 | [`@motifspan/astro`](packages/astro) | Native Astro components |
 | [`@motifspan/alpine`](packages/alpine) | Alpine.js plugin with `msDialog`, `msTabs`, `msMenu` and `msDisclosure` |
 | [`@motifspan/registry`](packages/registry) | Component registry, validation, Figma resolution and Code Connect generation |
@@ -258,10 +285,11 @@ packages/          the libraries above
 apps/docs          documentation site, UI blocks and theme editor (Astro)
 apps/dashboard     React reference app
 apps/storefront    Astro reference app
+apps/reference     the same screen built natively in Vue and Angular
 examples/          acme-extension: a fork-owned component with its own registry
 design-kit/        generated Figma variables, plugin, kit manifest, Code Connect
 tests/browser      Playwright behavior and accessibility tests
-tests/consumers    clean installs into React, Tailwind, Vue, Astro, Alpine, HTML and Node apps
+tests/consumers    clean installs into React, Tailwind, Vue, Angular, Astro, Alpine, HTML and Node apps
 ```
 
 ```sh
