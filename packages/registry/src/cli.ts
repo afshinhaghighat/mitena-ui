@@ -41,7 +41,7 @@ if (command === "validate") {
   console.log(`\n${target.name}@${target.version}: ${target.components.length} components, ${errors} error(s), ${diagnostics.length - errors} warning(s).`);
   process.exit(errors ? 1 : 0);
 } else if (command === "resolve") {
-  const file = positional[0] ?? fail("Usage: motifspan-registry resolve <fixture.json> --framework <react|astro|alpine|html>");
+  const file = positional[0] ?? fail("Usage: motifspan-registry resolve <fixture.json> --framework <react|astro|alpine|html|vue>");
   const framework = (value("--framework") ?? "react") as AdapterName;
   if (!(ADAPTERS as readonly string[]).includes(framework)) fail(`Unknown framework "${framework}". Use one of: ${ADAPTERS.join(", ")}.`);
   const forks = values("--registry").map((p) => readJson<Registry>(p));
