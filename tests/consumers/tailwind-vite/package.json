@@ -1,0 +1,11 @@
+{
+  "name": "consumer-tailwind-vite",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "vite build && node check.mjs" },
+  "dependencies": {
+    "@motifspan/dom": "*",
+    "@motifspan/styles": "*"
+  },
+  "devDependencies": { "vite": "^8.0.0", "tailwindcss": "^4.3.0", "@tailwindcss/vite": "^4.3.0" }
+}

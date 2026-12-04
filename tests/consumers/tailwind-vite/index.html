@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-ms-theme="light" data-ms-brand="motif">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tailwind consumer</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body class="bg-ms-surface text-ms-text font-ms-body">
+    <section class="mx-auto max-w-3xl p-8 ms-dark:bg-ms-surface-sunken ms-rtl:text-right">
+      <h1 class="font-ms-heading text-4xl text-ms-brand-700">Hello</h1>
+      <button class="ms-button mt-6 rounded-full" data-intent="primary" data-ms-open="hello" aria-expanded="false">Open</button>
+      <p class="text-ms-text-muted ms-open:font-semibold">Tailwind and Motifspan together.</p>
+      <dialog id="hello" class="ms-dialog" data-ms-dialog aria-labelledby="hello-title">
+        <h2 id="hello-title" data-part="title">Hi</h2>
+        <button class="ms-button" data-ms-close>Close</button>
+      </dialog>
+    </section>
+  </body>
+</html>

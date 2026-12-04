@@ -101,7 +101,7 @@ const example = `{
     <p>Then load <code>acme.css</code> after <code>@motifspan/styles</code> and set <code>data-ms-brand="acme"</code>. Pass <code>selector: ":root"</code> to <code>buildOverrideCss()</code> to rebrand a whole page without an attribute.</p>
 
     <h2>Tailwind CSS 4</h2>
-    <p>Import <code>@motifspan/styles/tailwind.css</code> to map tokens into your Tailwind theme, so utilities such as <code>bg-ms-surface</code> and <code>text-ms-action</code> follow themes and brands, along with an <code>ms-dark:</code> variant.</p>
+    <p>Add <code>@import "@motifspan/styles/tailwind.css";</code> after <code>@import "tailwindcss";</code>. Tokens become utilities such as <code>bg-ms-surface</code>, <code>bg-ms-brand-600</code> and <code>text-ms-action</code> that follow themes and brands, components land in Tailwind's components layer, and variants such as <code>ms-dark:</code>, <code>ms-open:</code> and <code>ms-rtl:</code> are ready to use. See the <a href={url("/tailwind/")}>Tailwind CSS guide</a>.</p>
   </article>
 </Docs>
 
