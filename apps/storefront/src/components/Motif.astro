@@ -1,0 +1,32 @@
+---
+/** Decorative glaze art for product cards: pure SVG, colored by theme tokens. */
+interface Props { motif: "arch" | "star" | "wave" | "dots"; tone: "brand" | "accent" | "neutral" }
+const { motif, tone } = Astro.props;
+const fg = tone === "accent" ? "var(--ms-accent)" : tone === "neutral" ? "var(--ms-text)" : "var(--ms-action)";
+const bg = tone === "accent" ? "var(--ms-accent-subtle)" : tone === "neutral" ? "var(--ms-surface-sunken)" : "var(--ms-action-subtle)";
+---
+<svg class="site-motif" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style={`--fg:${fg};--bg:${bg}`}>
+  <rect width="160" height="90" fill="var(--bg)" />
+  {motif === "arch" && (
+    <g fill="none" stroke="var(--fg)" stroke-width="3">
+      <path d="M50 90V52a30 30 0 0 1 60 0v38" /><path d="M62 90V54a18 18 0 0 1 36 0v36" opacity=".55" />
+      <circle cx="80" cy="30" r="4" fill="var(--fg)" />
+    </g>
+  )}
+  {motif === "star" && (
+    <g transform="translate(80 45)" fill="none" stroke="var(--fg)" stroke-width="2.5">
+      <rect x="-24" y="-24" width="48" height="48" /><rect x="-24" y="-24" width="48" height="48" transform="rotate(45)" />
+      <circle r="9" fill="var(--fg)" opacity=".8" />
+    </g>
+  )}
+  {motif === "wave" && (
+    <g fill="none" stroke="var(--fg)" stroke-width="2.5" stroke-linecap="round">
+      {[24, 40, 56, 72].map((y, i) => <path d={`M-10 ${y} q20 -14 40 0 t40 0 t40 0 t40 0 t40 0`} opacity={1 - i * 0.2} />)}
+    </g>
+  )}
+  {motif === "dots" && (
+    <g fill="var(--fg)">
+      {Array.from({ length: 7 }, (_, x) => Array.from({ length: 4 }, (_, y) => <circle cx={20 + x * 20 + (y % 2) * 10} cy={15 + y * 20} r={4 + ((x + y) % 3)} opacity={0.45 + ((x * y) % 4) * 0.15} />))}
+    </g>
+  )}
+</svg>
