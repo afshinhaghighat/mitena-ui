@@ -1,7 +1,7 @@
 ---
 import { Code } from "astro:components";
 import Docs from "../../layouts/Docs.astro";
-import { components, url } from "../../lib/site.ts";
+import { components, REPO, url } from "../../lib/site.ts";
 
 const guides = {
   react: {
@@ -133,10 +133,50 @@ const email = ref("");
     ],
     adapter: "vue",
   },
+  angular: {
+    title: "Angular",
+    lead: "Standalone, signal-based Angular components for the forms, navigation and overlays slice. They work with ngModel and reactive forms, render on the server and share their behavior with every other adapter.",
+    install: "pnpm add @motifspan/angular @motifspan/styles",
+    code: `import { Component, signal } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { MsButton, MsDialog, MsDialogFooter, MsField, MsInput, MsThemeScope } from "@motifspan/angular";
+
+@Component({
+  selector: "app-invite",
+  imports: [FormsModule, MsButton, MsDialog, MsDialogFooter, MsField, MsInput, MsThemeScope],
+  template: \`
+    <section msThemeScope theme="auto" brand="motif" root>
+      <button msButton (click)="invite.show()" [attr.aria-expanded]="invite.open()">Invite</button>
+      <ms-dialog #invite title="Invite a teammate" [(open)]="inviting">
+        <ms-field label="Email" required>
+          <input msInput type="email" [(ngModel)]="email" />
+        </ms-field>
+        <div msDialogFooter><button msButton (click)="invite.close()">Send invite</button></div>
+      </ms-dialog>
+    </section>
+  \`,
+})
+export class Invite {
+  inviting = signal(false);
+  email = "";
+}
+
+// main.ts: bootstrapApplication(App, { providers: [provideMotifspan({ locale: "de" })] });
+// styles.css: @import "@motifspan/styles";`,
+    lang: "ts",
+    notes: [
+      "Components are standalone and signal-based (input, model, output), so they work zoneless or with zone.js. Classes carry an Ms prefix (MsButton, MsInput) so they never clash with Angular's own names.",
+      "Native elements stay native: msButton, msInput, msTextarea and msSelect are attribute selectors on real button, input, textarea and select elements, so ngModel, reactive forms and your own attributes work as usual. MsCheckbox and MsSwitch are form controls with [(checked)] and a ControlValueAccessor.",
+      "MsDialog and MsDrawer use the native <dialog> through @motifspan/dom. Bind [(open)], call show() and close() on a template ref, and listen to (dismissed) to learn whether Escape, the backdrop or the close button closed it.",
+      "provideMotifspan({ locale }) sets built-in strings app-wide, and msThemeScope with a locale switches them for one subtree, along with theme, brand and direction.",
+      "The package ships partial-compiled (Angular Package Format style) code, so the Angular CLI links it at build time. The live previews on this page link it in the browser with the JIT compiler instead.",
+    ],
+    adapter: "angular",
+  },
 } as const;
 
 export function getStaticPaths() {
-  return (["react", "astro", "vue", "alpine", "html"] as const).map((framework) => ({ params: { framework } }));
+  return (["react", "astro", "vue", "angular", "alpine", "html"] as const).map((framework) => ({ params: { framework } }));
 }
 const { framework } = Astro.params as { framework: keyof typeof guides };
 const g = guides[framework];
@@ -153,6 +193,12 @@ const supported = components.filter((c) => c.adapters[g.adapter]?.status === "su
     <Code code={g.code} lang={g.lang} themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
     <h2>Good to know</h2>
     <ul>{g.notes.map((n) => <li>{n}</li>)}</ul>
+    {(framework === "vue" || framework === "angular") && (
+      <>
+        <h2>Reference screen</h2>
+        <p>The same team settings screen is built natively in <a href={url("/apps/reference/vue/")}>Vue</a> and <a href={url("/apps/reference/angular/")}>Angular</a>: tabs, validated fields, switches and an invite dialog. One shared Playwright spec checks both in Chromium, Firefox and WebKit, including keyboard behavior, focus return and axe. The source is in <a href={`${REPO}/tree/main/apps/reference`}>apps/reference</a>.</p>
+      </>
+    )}
     <h2>{supported.length} components available</h2>
     <p class="chip-row">{supported.map((c) => <a class="chip" href={url(`/components/${c.id.split("/")[1]}/${framework}/`)}>{c.name}</a>)}</p>
   </article>

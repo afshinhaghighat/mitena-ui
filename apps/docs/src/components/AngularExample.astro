@@ -1,0 +1,34 @@
+---
+/**
+ * Mounts one Angular example on the client. The examples use the published,
+ * partial-compiled @motifspan/angular build; the JIT compiler links it in the
+ * browser, so it loads only when an Angular preview scrolls into view.
+ */
+interface Props { slug: string }
+const { slug } = Astro.props;
+---
+<ms-angular-example data-slug={slug}>
+  <p class="ms-text-muted angular-loading">Loading the Angular example…</p>
+</ms-angular-example>
+
+<script>
+  class AngularExampleElement extends HTMLElement {
+    #observer?: IntersectionObserver;
+    connectedCallback() {
+      this.#observer = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        this.#observer?.disconnect();
+        import("../lib/angular-runtime.ts").then(({ mountAngularExample }) => mountAngularExample(this, this.dataset.slug!));
+      });
+      this.#observer.observe(this);
+    }
+    disconnectedCallback() {
+      this.#observer?.disconnect();
+    }
+  }
+  if (!customElements.get("ms-angular-example")) customElements.define("ms-angular-example", AngularExampleElement);
+</script>
+
+<style>
+  ms-angular-example { display: block; }
+</style>

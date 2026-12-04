@@ -1,0 +1,17 @@
+{
+  "name": "consumer-angular-ssr",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "node check.mjs" },
+  "dependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/compiler": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0",
+    "@angular/platform-browser": "^22.0.0",
+    "@angular/platform-server": "^22.0.0",
+    "@motifspan/angular": "*",
+    "@motifspan/styles": "*",
+    "rxjs": "^7.8.0"
+  }
+}

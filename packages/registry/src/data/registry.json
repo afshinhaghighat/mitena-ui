@@ -82,8 +82,10 @@
           "example": "apps/docs/src/examples/button/vue.vue"
         },
         "angular": {
-          "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "status": "supported",
+          "package": "@motifspan/angular",
+          "export": "MsButton",
+          "example": "apps/docs/src/examples/button/angular.ts"
         }
       },
       "states": [
@@ -160,8 +162,10 @@
           "example": "apps/docs/src/examples/icon-button/vue.vue"
         },
         "angular": {
-          "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "status": "supported",
+          "package": "@motifspan/angular",
+          "export": "MsIconButton",
+          "example": "apps/docs/src/examples/icon-button/angular.ts"
         }
       },
       "docs": "apps/docs/src/content/components/icon-button.mdx",
@@ -201,7 +205,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "dependencies": [
@@ -288,8 +292,10 @@
           "example": "apps/docs/src/examples/dialog/vue.vue"
         },
         "angular": {
-          "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "status": "supported",
+          "package": "@motifspan/angular",
+          "export": "MsDialog",
+          "example": "apps/docs/src/examples/dialog/angular.ts"
         }
       },
       "dependencies": [
@@ -334,7 +340,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "dependencies": [
@@ -381,8 +387,10 @@
           "example": "apps/docs/src/examples/drawer/vue.vue"
         },
         "angular": {
-          "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "status": "supported",
+          "package": "@motifspan/angular",
+          "export": "MsDrawer",
+          "example": "apps/docs/src/examples/drawer/angular.ts"
         }
       },
       "dependencies": [
@@ -431,7 +439,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/menu.mdx",
@@ -471,7 +479,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/tooltip.mdx",
@@ -508,7 +516,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "states": [
@@ -583,8 +591,10 @@
           "example": "apps/docs/src/examples/card/vue.vue"
         },
         "angular": {
-          "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "status": "supported",
+          "package": "@motifspan/angular",
+          "export": "MsCard",
+          "example": "apps/docs/src/examples/card/angular.ts"
         }
       },
       "docs": "apps/docs/src/content/components/card.mdx",
@@ -651,8 +661,10 @@
           "example": "apps/docs/src/examples/badge/vue.vue"
         },
         "angular": {
-          "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "status": "supported",
+          "package": "@motifspan/angular",
+          "export": "MsBadge",
+          "example": "apps/docs/src/examples/badge/angular.ts"
         }
       },
       "docs": "apps/docs/src/content/components/badge.mdx",
@@ -717,8 +729,10 @@
           "example": "apps/docs/src/examples/callout/vue.vue"
         },
         "angular": {
-          "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "status": "supported",
+          "package": "@motifspan/angular",
+          "export": "MsCallout",
+          "example": "apps/docs/src/examples/callout/angular.ts"
         }
       },
       "docs": "apps/docs/src/content/components/callout.mdx",
@@ -779,7 +793,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/skeleton.mdx",
@@ -819,7 +833,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/spinner.mdx",
@@ -859,7 +873,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/progress.mdx",
@@ -902,7 +916,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/avatar.mdx",
@@ -945,7 +959,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "states": [
@@ -989,7 +1003,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/stat.mdx",
@@ -1033,8 +1047,10 @@
           "example": "apps/docs/src/examples/field/vue.vue"
         },
         "angular": {
-          "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "status": "supported",
+          "package": "@motifspan/angular",
+          "export": "MsField",
+          "example": "apps/docs/src/examples/field/angular.ts"
         }
       },
       "states": [
@@ -1083,8 +1099,10 @@
           "example": "apps/docs/src/examples/input/vue.vue"
         },
         "angular": {
-          "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "status": "supported",
+          "package": "@motifspan/angular",
+          "export": "MsInput",
+          "example": "apps/docs/src/examples/input/angular.ts"
         }
       },
       "dependencies": [
@@ -1131,8 +1149,10 @@
           "example": "apps/docs/src/examples/textarea/vue.vue"
         },
         "angular": {
-          "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "status": "supported",
+          "package": "@motifspan/angular",
+          "export": "MsTextarea",
+          "example": "apps/docs/src/examples/textarea/angular.ts"
         }
       },
       "dependencies": [
@@ -1179,8 +1199,10 @@
           "example": "apps/docs/src/examples/select/vue.vue"
         },
         "angular": {
-          "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "status": "supported",
+          "package": "@motifspan/angular",
+          "export": "MsSelect",
+          "example": "apps/docs/src/examples/select/angular.ts"
         }
       },
       "dependencies": [
@@ -1227,8 +1249,10 @@
           "example": "apps/docs/src/examples/checkbox/vue.vue"
         },
         "angular": {
-          "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "status": "supported",
+          "package": "@motifspan/angular",
+          "export": "MsCheckbox",
+          "example": "apps/docs/src/examples/checkbox/angular.ts"
         }
       },
       "docs": "apps/docs/src/content/components/checkbox.mdx",
@@ -1268,7 +1292,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/radio-group.mdx",
@@ -1309,8 +1333,10 @@
           "example": "apps/docs/src/examples/switch/vue.vue"
         },
         "angular": {
-          "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "status": "supported",
+          "package": "@motifspan/angular",
+          "export": "MsSwitch",
+          "example": "apps/docs/src/examples/switch/angular.ts"
         }
       },
       "docs": "apps/docs/src/content/components/switch.mdx",
@@ -1350,7 +1376,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/segmented-control.mdx",
@@ -1390,7 +1416,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/error-summary.mdx",
@@ -1437,8 +1463,10 @@
           "example": "apps/docs/src/examples/tabs/vue.vue"
         },
         "angular": {
-          "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "status": "supported",
+          "package": "@motifspan/angular",
+          "export": "MsTabs",
+          "example": "apps/docs/src/examples/tabs/angular.ts"
         }
       },
       "docs": "apps/docs/src/content/components/tabs.mdx",
@@ -1484,7 +1512,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/accordion.mdx",
@@ -1528,8 +1556,10 @@
           "example": "apps/docs/src/examples/breadcrumb/vue.vue"
         },
         "angular": {
-          "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "status": "supported",
+          "package": "@motifspan/angular",
+          "export": "MsBreadcrumb",
+          "example": "apps/docs/src/examples/breadcrumb/angular.ts"
         }
       },
       "docs": "apps/docs/src/content/components/breadcrumb.mdx",
@@ -1569,7 +1599,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/pagination.mdx",
@@ -1610,7 +1640,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "dependencies": [
@@ -1654,7 +1684,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/footer.mdx",
@@ -1694,7 +1724,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "dependencies": [
@@ -1737,7 +1767,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/nav-list.mdx",
@@ -1777,7 +1807,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "dependencies": [
@@ -1829,7 +1859,7 @@
         },
         "angular": {
           "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/layout.mdx",
@@ -1873,8 +1903,10 @@
           "example": "apps/docs/src/examples/theme-scope/vue.vue"
         },
         "angular": {
-          "status": "unavailable",
-          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+          "status": "supported",
+          "package": "@motifspan/angular",
+          "export": "MsThemeScope",
+          "example": "apps/docs/src/examples/theme-scope/angular.ts"
         }
       },
       "docs": "apps/docs/src/content/components/theme-scope.mdx",

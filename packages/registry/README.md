@@ -23,7 +23,8 @@ npx motifspan-registry info button
   },
   "adapters": {
     "react": { "status": "supported", "package": "@motifspan/react", "export": "Button", "example": "apps/docs/src/examples/button/react.tsx" },
-    "vue": { "status": "unavailable", "note": "Planned" }
+    "vue": { "status": "supported", "package": "@motifspan/vue", "export": "Button", "example": "apps/docs/src/examples/button/vue.vue" },
+    "angular": { "status": "supported", "package": "@motifspan/angular", "export": "MsButton", "example": "apps/docs/src/examples/button/angular.ts" }
   },
   "dependencies": [],
   "since": "0.1.0"

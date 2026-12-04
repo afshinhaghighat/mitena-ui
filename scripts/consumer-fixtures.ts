@@ -9,6 +9,7 @@
  *   astro-alpine  The Alpine plugin through Astro's Alpine integration
  *   plain-html    @motifspan/dom + styles bundled, plus the no-build CDN files
  *   vue-vite      Vue SFC app bundled with Vite, plus Vue server rendering
+ *   angular-ssr   The partial-compiled Angular build, linked and server-rendered
  *   node-ssr      Every package imports without a DOM; React renders to a string
  *
  * Usage: node scripts/consumer-fixtures.ts [fixture...] [--keep]
@@ -23,7 +24,7 @@ import { fileURLToPath } from "node:url";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const fixturesDir = join(repo, "tests/consumers");
-const PACKAGES = ["tokens", "styles", "core", "dom", "react", "astro", "alpine", "vue", "registry"];
+const PACKAGES = ["tokens", "styles", "core", "dom", "react", "astro", "alpine", "vue", "angular", "registry"];
 const args = process.argv.slice(2);
 const keep = args.includes("--keep");
 const all = readdirSync(fixturesDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);

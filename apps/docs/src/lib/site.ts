@@ -40,6 +40,7 @@ export const nav = [
       { label: "React", href: "/guides/react/" },
       { label: "Astro", href: "/guides/astro/" },
       { label: "Vue", href: "/guides/vue/" },
+      { label: "Angular", href: "/guides/angular/" },
       { label: "Alpine", href: "/guides/alpine/" },
       { label: "Plain HTML", href: "/guides/html/" },
       { label: "Tailwind CSS", href: "/tailwind/" },
@@ -67,6 +68,8 @@ export const nav = [
     items: [
       { label: "Dashboard (React)", href: "/apps/dashboard/", external: true },
       { label: "Storefront (Astro)", href: "/apps/storefront/", external: true },
+      { label: "Team settings (Vue)", href: "/apps/reference/vue/", external: true },
+      { label: "Team settings (Angular)", href: "/apps/reference/angular/", external: true },
       { label: "Storybook", href: "/storybook/", external: true },
     ],
   },
