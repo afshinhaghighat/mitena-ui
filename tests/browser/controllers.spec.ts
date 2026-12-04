@@ -70,6 +70,8 @@ test("has no detectable accessibility violations, closed and with a dialog open"
   const closed = await new AxeBuilder({ page }).analyze();
   expect(closed.violations).toEqual([]);
   await page.locator("#open-invite").click();
+  // Let the open transition finish; mid-fade colors are not what users read.
+  await page.locator("#invite").evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
   const open = await new AxeBuilder({ page }).include("#invite").analyze();
   expect(open.violations).toEqual([]);
 });
