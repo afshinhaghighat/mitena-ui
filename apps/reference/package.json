@@ -1,0 +1,29 @@
+{
+  "name": "@motifspan-apps/reference",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Native reference screens for the Vue and Angular adapters: the same team settings screen, built in each framework and checked by one shared browser test.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.2",
+    "@angular/compiler": "^22.3.2",
+    "@angular/core": "^22.3.2",
+    "@angular/forms": "^22.3.2",
+    "@angular/platform-browser": "^22.3.2",
+    "@motifspan/angular": "workspace:^",
+    "@motifspan/styles": "workspace:^",
+    "@motifspan/vue": "workspace:^",
+    "rxjs": "^7.8.2",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1"
+  }
+}

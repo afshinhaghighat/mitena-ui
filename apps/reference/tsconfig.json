@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "experimentalDecorators": true,
+    "noEmit": true,
+    "types": ["vite/client", "node"]
+  },
+  "include": ["vue", "angular", "shared", "vite.config.ts"]
+}
