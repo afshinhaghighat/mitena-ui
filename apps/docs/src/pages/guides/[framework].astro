@@ -1,0 +1,123 @@
+---
+import { Code } from "astro:components";
+import Docs from "../../layouts/Docs.astro";
+import { components, url } from "../../lib/site.ts";
+
+const guides = {
+  react: {
+    title: "React",
+    lead: "Typed components for React 18 and 19, server-render safe, with controlled and uncontrolled modes.",
+    install: "pnpm add @motifspan/react @motifspan/styles",
+    code: `import "@motifspan/styles";
+import { MotifspanProvider, ThemeScope, ToastProvider, Button, DataTable } from "@motifspan/react";
+
+export function App() {
+  return (
+    <MotifspanProvider locale="de">
+      <ThemeScope theme="auto" brand="motif" root>
+        <ToastProvider>
+          <Button>Speichern</Button>
+        </ToastProvider>
+      </ThemeScope>
+    </MotifspanProvider>
+  );
+}`,
+    lang: "tsx",
+    notes: [
+      "MotifspanProvider sets the locale for built-in strings (close, loading, sort announcements) and number and date formatting. English, German and Persian ship in the box, and you can override any string.",
+      "ThemeScope applies theme, brand, dir and lang to a subtree. Toasts portal into the nearest scope, and dialogs render in place on the top layer.",
+      "Interactive components carry \"use client\", so they work in the Next.js App Router. Static ones also render in server components.",
+      "Every component forwards native props and refs, and variants come from the shared contracts in @motifspan/core.",
+    ],
+    adapter: "react",
+  },
+  astro: {
+    title: "Astro",
+    lead: "Native .astro components. Static ones render plain HTML with no client JavaScript. Dialog, tabs, menu and the header drawer hoist one small DOM controller.",
+    install: "pnpm add @motifspan/astro @motifspan/styles",
+    code: `---
+import "@motifspan/styles";
+import { Header, Section, Card, Button, Dialog, Input } from "@motifspan/astro";
+---
+<Header brand="Anar Studio" links={[{ label: "Shop", href: "/shop/" }]} />
+<Section>
+  <Card title="Workshops">
+    Two-hour sessions for up to six people.
+    <Button slot="footer" data-ms-open="book">Book a seat</Button>
+  </Card>
+</Section>
+<Dialog id="book" title="Book a workshop">
+  <Input label="Email" type="email" required />
+</Dialog>`,
+    lang: "astro",
+    notes: [
+      "Static pages built only from static components ship zero bytes of Motifspan JavaScript. The consumer fixtures in CI assert this.",
+      "Controllers re-bind on astro:page-load and skip elements that are already bound, so components keep working with the ClientRouter.",
+      "Need app state? Drop @motifspan/react islands into the same page. They read the same tokens and classes.",
+      "Prefer Alpine? Install @astrojs/alpinejs and call Alpine.plugin(motifspan) in its entrypoint.",
+    ],
+    adapter: "astro",
+  },
+  alpine: {
+    title: "Alpine",
+    lead: "An Alpine.js plugin that registers msDialog, msTabs, msDisclosure and msMenu. Behavior matches the other adapters because it uses the same core helpers.",
+    install: "pnpm add @motifspan/alpine @motifspan/styles alpinejs",
+    code: `import Alpine from "alpinejs";
+import motifspan from "@motifspan/alpine";
+import "@motifspan/styles";
+
+Alpine.plugin(motifspan);
+Alpine.start();`,
+    lang: "ts",
+    notes: [
+      "Components return x-bind objects, so markup stays short (x-bind=\"tab('profile')\") and ids and ARIA attributes are wired for you.",
+      "State is reactive: open, value and so on. Events are dispatched as ms-open, ms-close, ms-change, ms-toggle and ms-select.",
+      "Static components need no Alpine at all. Use the HTML markup from any component page.",
+    ],
+    adapter: "alpine",
+  },
+  html: {
+    title: "Plain HTML",
+    lead: "No framework required: the stylesheet plus a 3 kB controller script that binds data-ms-* attributes.",
+    install: "pnpm add @motifspan/styles @motifspan/dom",
+    code: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@motifspan/styles/dist/motifspan.css">
+<script src="https://cdn.jsdelivr.net/npm/@motifspan/dom/dist/motifspan-dom.iife.js" defer></script>
+
+<button class="ms-button" data-intent="primary" data-size="md" data-ms-open="hello">Open</button>
+<dialog id="hello" class="ms-dialog" data-ms-dialog aria-labelledby="hello-title">
+  <div data-part="header"><h2 data-part="title" id="hello-title">Hello</h2></div>
+  <div data-part="body"><p>Plain HTML, real focus management.</p></div>
+  <div data-part="footer"><button class="ms-button" data-intent="secondary" data-size="md" data-ms-close>Close</button></div>
+</dialog>`,
+    lang: "html",
+    notes: [
+      "The script exposes window.Motifspan and initializes once the DOM is ready. Add data-manual to the script tag to call Motifspan.init(root) yourself.",
+      "Supported controllers: dialogs ([data-ms-open], dialog[data-ms-dialog], [data-ms-close]), disclosures ([data-ms-disclosure]), tabs ([data-ms-tabs]) and menus ([data-ms-menu]).",
+      "init() returns a teardown function, and calling it again is safe because elements that are already bound are skipped.",
+    ],
+    adapter: "html",
+  },
+} as const;
+
+export function getStaticPaths() {
+  return (["react", "astro", "alpine", "html"] as const).map((framework) => ({ params: { framework } }));
+}
+const { framework } = Astro.params as { framework: keyof typeof guides };
+const g = guides[framework];
+const supported = components.filter((c) => c.adapters[g.adapter]?.status === "supported");
+---
+<Docs title={`${g.title} guide`} description={g.lead}>
+  <article class="prose">
+    <p class="ms-eyebrow page-eyebrow">Guide</p>
+    <h1>{g.title}</h1>
+    <p class="lead">{g.lead}</p>
+    <h2>Install</h2>
+    <pre><code>{g.install}</code></pre>
+    <h2>Set up</h2>
+    <Code code={g.code} lang={g.lang} themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
+    <h2>Good to know</h2>
+    <ul>{g.notes.map((n) => <li>{n}</li>)}</ul>
+    <h2>{supported.length} components available</h2>
+    <p class="chip-row">{supported.map((c) => <a class="chip" href={url(`/components/${c.id.split("/")[1]}/${framework}/`)}>{c.name}</a>)}</p>
+  </article>
+</Docs>
