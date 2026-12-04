@@ -1,0 +1,49 @@
+{
+  "name": "@motifspan/tokens",
+  "version": "0.1.0",
+  "description": "Validated design tokens for Motifspan UI: primitives, semantic roles, component aliases and brand overrides, with generated CSS and JSON.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Afshin Haghighatnia",
+    "email": "afshin.hagigat@gmail.com",
+    "url": "https://afshin.dev"
+  },
+  "homepage": "https://afshinhaghighat.github.io/motifspan-ui/theming/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afshinhaghighat/motifspan-ui.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": "https://github.com/afshinhaghighat/motifspan-ui/issues",
+  "keywords": ["design-tokens", "design-system", "css-variables", "theming", "motifspan"],
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./sources/*": "./src/sources/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "src/sources", "README.md"],
+  "bin": {
+    "motifspan-tokens": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/build.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "validate": "node scripts/build.ts --check"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
