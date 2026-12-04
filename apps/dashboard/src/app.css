@@ -1,0 +1,68 @@
+/* App-specific layout for the Saffron Row reference dashboard. Everything
+   visual comes from Motifspan tokens, so theme overrides apply here too. */
+@layer motifspan.utilities {
+  body { margin: 0; background: var(--ms-surface-sunken); color: var(--ms-text); font-family: var(--ms-font-body); }
+  .ms-app-shell { min-block-size: 100dvh; }
+  .ms-app-shell > [data-part="sidebar"] { background: var(--ms-surface); }
+
+  .dash-sidebar { display: flex; flex-direction: column; gap: var(--ms-space-6); block-size: 100%; }
+  .dash-brand { display: flex; align-items: center; gap: var(--ms-space-3); color: var(--ms-text); text-decoration: none; padding: var(--ms-space-1) var(--ms-space-2); }
+  .dash-brand strong { display: block; font-family: var(--ms-font-heading); font-size: var(--ms-font-size-lg); line-height: 1.1; }
+  .dash-brand small { color: var(--ms-text-muted); font-size: var(--ms-font-size-xs); letter-spacing: 0.08em; text-transform: uppercase; }
+  .dash-sidebar-card {
+    position: relative; overflow: hidden; margin-block-start: auto;
+    padding: var(--ms-space-4); border-radius: var(--ms-radius-surface);
+    background: var(--ms-action-subtle); color: var(--ms-action-subtle-text); font-size: var(--ms-font-size-sm);
+  }
+  .dash-sidebar-card p { margin: 0 0 var(--ms-space-2); position: relative; }
+  .dash-sidebar-card a { color: inherit; font-weight: var(--ms-font-weight-semibold); position: relative; }
+  .dash-motif {
+    position: absolute; inset-block-start: -30px; inset-inline-end: -30px; inline-size: 110px; block-size: 110px; opacity: 0.18;
+    background: repeating-conic-gradient(from 0deg, var(--ms-action) 0 15deg, transparent 15deg 30deg);
+    border-radius: 50%;
+  }
+
+  .dash-header { display: flex; align-items: center; gap: var(--ms-space-3); flex: 1; min-inline-size: 0; }
+  .dash-search { flex: 1; max-inline-size: 26rem; }
+  .dash-header-actions { display: flex; align-items: center; gap: var(--ms-space-2); margin-inline-start: auto; }
+  .dash-header-actions .ms-select { inline-size: auto; }
+
+  .dash-hero, .dash-page-head { display: flex; align-items: end; justify-content: space-between; gap: var(--ms-space-4); flex-wrap: wrap; }
+  .dash-hero h1, .dash-page-head h1 { margin: 0; }
+  .dash-hero p, .dash-page-head p { margin: var(--ms-space-1) 0 0; }
+  .dash-hero {
+    padding: var(--ms-space-6); border-radius: var(--ms-radius-xl); background:
+      radial-gradient(circle at 100% 0, color-mix(in oklab, var(--ms-accent) 22%, transparent), transparent 55%),
+      linear-gradient(135deg, var(--ms-surface), var(--ms-surface-raised));
+    border: 1px solid var(--ms-border);
+  }
+  .dash-flip:dir(rtl) { transform: scaleX(-1); }
+
+  .dash-stat-card { position: relative; overflow: hidden; }
+  .dash-spark { position: absolute; inset-inline: 0; inset-block-end: 0; inline-size: 100%; block-size: 40px; opacity: 0.9; }
+  .dash-stat-card .ms-stat { position: relative; padding-block-end: var(--ms-space-6); }
+
+  .dash-two-col { display: grid; gap: var(--ms-space-4); grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; }
+  @media (max-width: 64em) { .dash-two-col { grid-template-columns: minmax(0, 1fr); } }
+  .dash-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ms-space-3); }
+  .dash-recent { list-style: none; margin: 0; padding: 0; }
+  .dash-recent li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto auto; align-items: center; gap: var(--ms-space-3); padding-block: var(--ms-space-3); border-block-start: 1px solid var(--ms-border); }
+  .dash-recent li:first-child { border-block-start: 0; }
+  .dash-recent strong, .dash-recent small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dash-recent-id { font-family: var(--ms-font-mono); font-size: var(--ms-font-size-sm); color: var(--ms-text-muted); }
+  .dash-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dash-chips { display: flex; flex-wrap: wrap; gap: var(--ms-space-2); }
+
+  .dash-cell-stack strong, .dash-cell-stack small { display: block; }
+  .dash-link-button { background: none; border: 0; padding: 0; font: inherit; font-family: var(--ms-font-mono); cursor: pointer; }
+  .dash-form { max-inline-size: 36rem; }
+  .dash-danger { border-color: color-mix(in oklab, var(--ms-danger) 45%, var(--ms-border)); }
+  .dash-danger h3 { margin: 0; }
+  .dash-danger p { margin: 0; }
+
+  @media (max-width: 40em) {
+    .dash-search { display: none; }
+    .dash-recent li { grid-template-columns: minmax(0, 1fr) auto; }
+    .dash-recent-id, .dash-recent .ms-badge { display: none; }
+  }
+}
