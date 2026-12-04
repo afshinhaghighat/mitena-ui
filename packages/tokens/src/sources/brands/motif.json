@@ -1,40 +1,40 @@
 {
-  "$description": "Default Motifspan brand: ink indigo with a saffron accent on warm sand neutrals.",
+  "$description": "Default Motifspan brand: bright azure blue with a saffron accent on cool steel neutrals.",
   "name": "motif",
   "ramps": {
     "brand": {
       "50": {
-        "$value": "{color.ink.50}"
+        "$value": "{color.azure.50}"
       },
       "100": {
-        "$value": "{color.ink.100}"
+        "$value": "{color.azure.100}"
       },
       "200": {
-        "$value": "{color.ink.200}"
+        "$value": "{color.azure.200}"
       },
       "300": {
-        "$value": "{color.ink.300}"
+        "$value": "{color.azure.300}"
       },
       "400": {
-        "$value": "{color.ink.400}"
+        "$value": "{color.azure.400}"
       },
       "500": {
-        "$value": "{color.ink.500}"
+        "$value": "{color.azure.500}"
       },
       "600": {
-        "$value": "{color.ink.600}"
+        "$value": "{color.azure.600}"
       },
       "700": {
-        "$value": "{color.ink.700}"
+        "$value": "{color.azure.700}"
       },
       "800": {
-        "$value": "{color.ink.800}"
+        "$value": "{color.azure.800}"
       },
       "900": {
-        "$value": "{color.ink.900}"
+        "$value": "{color.azure.900}"
       },
       "950": {
-        "$value": "{color.ink.950}"
+        "$value": "{color.azure.950}"
       }
     },
     "accent": {
@@ -74,46 +74,46 @@
     },
     "neutral": {
       "0": {
-        "$value": "{color.sand.0}"
+        "$value": "{color.steel.0}"
       },
       "25": {
-        "$value": "{color.sand.25}"
+        "$value": "{color.steel.25}"
       },
       "50": {
-        "$value": "{color.sand.50}"
+        "$value": "{color.steel.50}"
       },
       "100": {
-        "$value": "{color.sand.100}"
+        "$value": "{color.steel.100}"
       },
       "200": {
-        "$value": "{color.sand.200}"
+        "$value": "{color.steel.200}"
       },
       "300": {
-        "$value": "{color.sand.300}"
+        "$value": "{color.steel.300}"
       },
       "400": {
-        "$value": "{color.sand.400}"
+        "$value": "{color.steel.400}"
       },
       "500": {
-        "$value": "{color.sand.500}"
+        "$value": "{color.steel.500}"
       },
       "600": {
-        "$value": "{color.sand.600}"
+        "$value": "{color.steel.600}"
       },
       "700": {
-        "$value": "{color.sand.700}"
+        "$value": "{color.steel.700}"
       },
       "800": {
-        "$value": "{color.sand.800}"
+        "$value": "{color.steel.800}"
       },
       "850": {
-        "$value": "{color.sand.850}"
+        "$value": "{color.steel.850}"
       },
       "900": {
-        "$value": "{color.sand.900}"
+        "$value": "{color.steel.900}"
       },
       "950": {
-        "$value": "{color.sand.950}"
+        "$value": "{color.steel.950}"
       }
     }
   },

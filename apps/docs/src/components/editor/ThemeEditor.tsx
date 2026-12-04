@@ -25,7 +25,8 @@ interface State {
 }
 
 const PRESETS: Record<string, State> = {
-  Saffron: { name: "saffron", brand: "#3f35a8", accent: "#e8a33d", neutral: "#6f6a62", bodyFont: "DM Sans", headingFont: "Playfair Display", radiusControl: 8, radiusSurface: 16, buttonRadius: null, buttonHeight: 40, cardRadius: null, cardPadding: 20, inputRadius: null, dialogRadius: null, badgeRadius: null },
+  Motif: { name: "motif-blue", brand: "#155dfc", accent: "#f9a21f", neutral: "#6a7282", bodyFont: "DM Sans", headingFont: "Playfair Display", radiusControl: 8, radiusSurface: 16, buttonRadius: null, buttonHeight: 40, cardRadius: null, cardPadding: 20, inputRadius: null, dialogRadius: null, badgeRadius: null },
+  "Ink & saffron": { name: "saffron", brand: "#3f35a8", accent: "#e8a33d", neutral: "#6f6a62", bodyFont: "DM Sans", headingFont: "Playfair Display", radiusControl: 8, radiusSurface: 16, buttonRadius: null, buttonHeight: 40, cardRadius: null, cardPadding: 20, inputRadius: null, dialogRadius: null, badgeRadius: null },
   Pomegranate: { name: "anar", brand: "#c2334d", accent: "#2f9e7a", neutral: "#5d6470", bodyFont: "Poppins", headingFont: "Montserrat", radiusControl: 4, radiusSurface: 8, buttonRadius: null, buttonHeight: 40, cardRadius: null, cardPadding: 20, inputRadius: null, dialogRadius: null, badgeRadius: null },
   "Caspian night": { name: "caspian", brand: "#0f7c8c", accent: "#d9534f", neutral: "#56606b", bodyFont: "Inter", headingFont: "Inter", radiusControl: 12, radiusSurface: 20, buttonRadius: 999, buttonHeight: 44, cardRadius: 24, cardPadding: 24, inputRadius: null, dialogRadius: 28, badgeRadius: null },
   "Paper ledger": { name: "ledger", brand: "#2e5a3a", accent: "#b5651d", neutral: "#6b6559", bodyFont: "Lato", headingFont: "Playfair Display", radiusControl: 2, radiusSurface: 4, buttonRadius: 0, buttonHeight: 38, cardRadius: 0, cardPadding: 18, inputRadius: 0, dialogRadius: 2, badgeRadius: 2 },
@@ -192,7 +193,7 @@ function SamplePreview() {
 
 function Editor() {
   const toast = useToast();
-  const [s, setS] = useState<State>(PRESETS.Saffron!);
+  const [s, setS] = useState<State>(PRESETS.Motif!);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [view, setView] = useState<"components" | "dashboard" | "storefront">("components");
   const [importText, setImportText] = useState("");
