@@ -1,0 +1,74 @@
+@layer motifspan.components {
+  .ms-container {
+    inline-size: 100%;
+    max-inline-size: var(--ms-container-max, 72rem);
+    margin-inline: auto;
+    padding-inline: var(--ms-container-gutter, var(--ms-space-4));
+  }
+  .ms-container[data-size="sm"] { --ms-container-max: 42rem; }
+  .ms-container[data-size="lg"] { --ms-container-max: 84rem; }
+
+  .ms-stack { display: flex; flex-direction: column; gap: var(--ms-gap, var(--ms-space-4)); }
+  .ms-inline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ms-gap, var(--ms-space-3)); }
+  .ms-inline[data-justify="between"] { justify-content: space-between; }
+  .ms-inline[data-justify="end"] { justify-content: flex-end; }
+  .ms-inline[data-nowrap] { flex-wrap: nowrap; }
+  .ms-grid {
+    display: grid;
+    gap: var(--ms-gap, var(--ms-space-5));
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--ms-grid-min, 16rem), 100%), 1fr));
+  }
+  :is(.ms-stack, .ms-inline, .ms-grid)[data-gap="1"] { --ms-gap: var(--ms-space-1); }
+  :is(.ms-stack, .ms-inline, .ms-grid)[data-gap="2"] { --ms-gap: var(--ms-space-2); }
+  :is(.ms-stack, .ms-inline, .ms-grid)[data-gap="3"] { --ms-gap: var(--ms-space-3); }
+  :is(.ms-stack, .ms-inline, .ms-grid)[data-gap="6"] { --ms-gap: var(--ms-space-6); }
+  :is(.ms-stack, .ms-inline, .ms-grid)[data-gap="8"] { --ms-gap: var(--ms-space-8); }
+
+  .ms-section { padding-block: var(--ms-section-space, clamp(var(--ms-space-10), 8vw, var(--ms-space-16))); }
+  .ms-section[data-surface="sunken"] { background: var(--ms-surface-sunken); }
+  .ms-section[data-surface="brand"] { background: var(--ms-action-subtle); }
+
+  .ms-divider { border: 0; border-block-start: 1px solid var(--ms-border); margin-block: var(--ms-space-4); }
+
+  .ms-visually-hidden,
+  .ms-sr-only {
+    position: absolute !important;
+    inline-size: 1px; block-size: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%);
+    white-space: nowrap; border: 0;
+  }
+
+  .ms-link {
+    color: var(--ms-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    border-radius: 2px;
+  }
+  .ms-link:hover { text-decoration-thickness: 2px; }
+
+  .ms-icon { inline-size: 1.25em; block-size: 1.25em; flex: none; }
+
+  .ms-heading { font-family: var(--ms-font-heading); font-weight: var(--ms-heading-weight); line-height: 1.15; margin: 0; }
+  .ms-heading[data-level="1"] { font-size: clamp(var(--ms-font-size-3xl), 5vw, var(--ms-font-size-4xl)); }
+  .ms-heading[data-level="2"] { font-size: var(--ms-font-size-2xl); }
+  .ms-heading[data-level="3"] { font-size: var(--ms-font-size-xl); }
+  .ms-text-muted { color: var(--ms-text-muted); }
+  .ms-eyebrow {
+    font-size: var(--ms-font-size-xs); font-weight: var(--ms-font-weight-semibold);
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--ms-action-subtle-text);
+  }
+
+  /* Signature motif: a soft geometric tile drawn with gradients, theme-aware. */
+  .ms-motif {
+    --ms-motif-color: color-mix(in oklab, var(--ms-action) 14%, transparent);
+    --ms-motif-size: 28px;
+    background-color: var(--ms-surface);
+    background-image:
+      conic-gradient(from 45deg at 50% 50%, var(--ms-motif-color) 0 25%, transparent 0 50%, var(--ms-motif-color) 0 75%, transparent 0),
+      radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--ms-accent) 22%, transparent) 0 12%, transparent 13%);
+    background-size: var(--ms-motif-size) var(--ms-motif-size), var(--ms-motif-size) var(--ms-motif-size);
+    background-position: 0 0, calc(var(--ms-motif-size) / 2) calc(var(--ms-motif-size) / 2);
+  }
+}

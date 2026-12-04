@@ -1,0 +1,48 @@
+{
+  "name": "@motifspan/styles",
+  "version": "0.1.0",
+  "description": "Compiled, namespaced component CSS and themes for Motifspan UI. Works without Tailwind; optional Tailwind CSS v4 theme entry and opt-in reset.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Afshin Haghighatnia",
+    "email": "afshin.hagigat@gmail.com",
+    "url": "https://afshin.dev"
+  },
+  "homepage": "https://afshinhaghighat.github.io/motifspan-ui/theming/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afshinhaghighat/motifspan-ui.git",
+    "directory": "packages/styles"
+  },
+  "bugs": "https://github.com/afshinhaghighat/motifspan-ui/issues",
+  "keywords": ["css", "design-system", "components", "tailwindcss", "theming", "motifspan"],
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": "./dist/motifspan.css",
+    "./motifspan.css": "./dist/motifspan.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./base.css": "./dist/base.css",
+    "./reset.css": "./dist/reset.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./components/*": "./dist/components/*",
+    "./package.json": "./package.json"
+  },
+  "style": "./dist/motifspan.css",
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@motifspan/core": "workspace:^",
+    "@motifspan/tokens": "workspace:^",
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
