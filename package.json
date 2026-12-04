@@ -26,7 +26,8 @@
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish",
     "build:site": "scripts/build-site.sh",
-    "registry": "node packages/registry/dist/cli.js"
+    "registry": "node packages/registry/dist/cli.js",
+    "test:consumers": "node scripts/consumer-fixtures.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
