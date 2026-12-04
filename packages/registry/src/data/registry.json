@@ -1,0 +1,1852 @@
+{
+  "$schema": "../../schema/registry.schema.json",
+  "name": "@motifspan/registry",
+  "version": "0.1.0",
+  "components": [
+    {
+      "id": "motifspan/button",
+      "name": "Button",
+      "status": "stable",
+      "category": "Actions and forms",
+      "description": "Triggers an action. Intents, sizes, loading and disabled states.",
+      "contract": "button",
+      "figma": {
+        "component": "Button",
+        "properties": {
+          "Intent": {
+            "type": "variant",
+            "prop": "intent",
+            "values": {
+              "Primary": "primary",
+              "Secondary": "secondary",
+              "Ghost": "ghost",
+              "Danger": "danger"
+            }
+          },
+          "Size": {
+            "type": "variant",
+            "prop": "size",
+            "values": {
+              "Small": "sm",
+              "Medium": "md",
+              "Large": "lg"
+            }
+          },
+          "Label": {
+            "type": "text",
+            "prop": "children"
+          },
+          "Loading": {
+            "type": "boolean",
+            "prop": "loading"
+          },
+          "Disabled": {
+            "type": "boolean",
+            "prop": "disabled"
+          }
+        },
+        "behaviorNotes": [
+          "Icon-only buttons need an accessible name.",
+          "Loading keeps the button focusable, sets aria-busy and announces the loading label."
+        ]
+      },
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Button",
+          "example": "apps/docs/src/examples/button/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Button",
+          "importPath": "@motifspan/astro/Button.astro",
+          "example": "apps/docs/src/examples/button/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-button",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/button/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "states": [
+        "default",
+        "loading",
+        "disabled"
+      ],
+      "docs": "apps/docs/src/content/components/button.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/icon-button",
+      "name": "Icon button",
+      "status": "stable",
+      "category": "Actions and forms",
+      "description": "Compact icon-only action with a required accessible name.",
+      "contract": "icon-button",
+      "figma": {
+        "component": "Icon Button",
+        "properties": {
+          "Intent": {
+            "type": "variant",
+            "prop": "intent",
+            "values": {
+              "Primary": "primary",
+              "Secondary": "secondary",
+              "Ghost": "ghost",
+              "Danger": "danger"
+            }
+          },
+          "Size": {
+            "type": "variant",
+            "prop": "size",
+            "values": {
+              "Small": "sm",
+              "Medium": "md",
+              "Large": "lg"
+            }
+          }
+        },
+        "behaviorNotes": [
+          "Requires an accessible name (label prop)."
+        ]
+      },
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "IconButton",
+          "example": "apps/docs/src/examples/icon-button/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "IconButton",
+          "importPath": "@motifspan/astro/IconButton.astro",
+          "example": "apps/docs/src/examples/icon-button/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-icon-button",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/icon-button/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/icon-button.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/button-group",
+      "name": "Button group",
+      "status": "stable",
+      "category": "Actions and forms",
+      "description": "Joins related buttons into one control.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "ButtonGroup",
+          "example": "apps/docs/src/examples/button-group/react.tsx"
+        },
+        "astro": {
+          "status": "unavailable",
+          "note": "No native Astro component yet. Use the plain HTML markup or a React island."
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-button-group",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/button-group/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "dependencies": [
+        "motifspan/button"
+      ],
+      "docs": "apps/docs/src/content/components/button-group.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/dialog",
+      "name": "Dialog",
+      "status": "stable",
+      "category": "Overlays",
+      "description": "Modal dialog on the native dialog element with focus management, dismissal rules and theme inheritance.",
+      "contract": "dialog",
+      "figma": {
+        "component": "Dialog",
+        "properties": {
+          "Size": {
+            "type": "variant",
+            "prop": "size",
+            "values": {
+              "Small": "sm",
+              "Medium": "md",
+              "Large": "lg"
+            }
+          },
+          "Placement": {
+            "type": "variant",
+            "prop": "placement",
+            "values": {
+              "Center": "center",
+              "End": "end",
+              "Start": "start"
+            }
+          },
+          "Title": {
+            "type": "text",
+            "prop": "title"
+          },
+          "Description": {
+            "type": "text",
+            "prop": "description"
+          }
+        },
+        "behaviorNotes": [
+          "Focus moves to the first field on open and returns to the trigger on close.",
+          "Escape and backdrop click close unless disabled.",
+          "Opened from a themed or RTL section, it keeps that palette and direction."
+        ]
+      },
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Dialog",
+          "example": "apps/docs/src/examples/dialog/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Dialog",
+          "importPath": "@motifspan/astro/Dialog.astro",
+          "example": "apps/docs/src/examples/dialog/astro.astro"
+        },
+        "alpine": {
+          "status": "supported",
+          "package": "@motifspan/alpine",
+          "export": "msDialog",
+          "importPath": "@motifspan/alpine",
+          "example": "apps/docs/src/examples/dialog/alpine.html"
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": "dialog.ms-dialog + @motifspan/dom",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/dialog/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "dependencies": [
+        "motifspan/button",
+        "motifspan/icon-button"
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "docs": "apps/docs/src/content/components/dialog.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/alert-dialog",
+      "name": "Alert dialog",
+      "status": "stable",
+      "category": "Overlays",
+      "description": "Confirmation dialog that requires an explicit choice.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "AlertDialog",
+          "example": "apps/docs/src/examples/alert-dialog/react.tsx"
+        },
+        "astro": {
+          "status": "unavailable",
+          "note": "No native Astro component yet. Use the plain HTML markup or a React island."
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "unavailable",
+          "note": "Needs framework state; no plain HTML version."
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "dependencies": [
+        "motifspan/dialog"
+      ],
+      "docs": "apps/docs/src/content/components/alert-dialog.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/drawer",
+      "name": "Drawer",
+      "status": "stable",
+      "category": "Overlays",
+      "description": "Dialog that slides from the inline start or end edge; used for mobile navigation.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Drawer",
+          "example": "apps/docs/src/examples/drawer/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Dialog",
+          "importPath": "@motifspan/astro/Dialog.astro",
+          "example": "apps/docs/src/examples/drawer/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": "dialog.ms-dialog[data-placement]",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/drawer/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "dependencies": [
+        "motifspan/dialog"
+      ],
+      "docs": "apps/docs/src/content/components/drawer.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/menu",
+      "name": "Menu",
+      "status": "stable",
+      "category": "Navigation",
+      "description": "Menu button with roving focus, Escape and outside-click dismissal.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Menu",
+          "example": "apps/docs/src/examples/menu/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Menu",
+          "importPath": "@motifspan/astro/Menu.astro",
+          "example": "apps/docs/src/examples/menu/astro.astro"
+        },
+        "alpine": {
+          "status": "supported",
+          "package": "@motifspan/alpine",
+          "export": "msMenu",
+          "importPath": "@motifspan/alpine",
+          "example": "apps/docs/src/examples/menu/alpine.html"
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": "[data-ms-menu] + @motifspan/dom",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/menu/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/menu.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/tooltip",
+      "name": "Tooltip",
+      "status": "stable",
+      "category": "Overlays",
+      "description": "Short supplementary label on hover and focus.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Tooltip",
+          "example": "apps/docs/src/examples/tooltip/react.tsx"
+        },
+        "astro": {
+          "status": "unavailable",
+          "note": "No native Astro component yet. Use the plain HTML markup or a React island."
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-tooltip",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/tooltip/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/tooltip.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/toast",
+      "name": "Toast region",
+      "status": "stable",
+      "category": "Overlays",
+      "description": "Polite live region for transient status messages.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "ToastProvider",
+          "example": "apps/docs/src/examples/toast/react.tsx"
+        },
+        "astro": {
+          "status": "unavailable",
+          "note": "No native Astro component yet. Use the plain HTML markup or a React island."
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "unavailable",
+          "note": "Needs framework state; no plain HTML version."
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "docs": "apps/docs/src/content/components/toast.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/card",
+      "name": "Card",
+      "status": "stable",
+      "category": "Feedback and display",
+      "description": "Surface for grouped content with header, body, footer and media parts.",
+      "contract": "card",
+      "figma": {
+        "component": "Card",
+        "properties": {
+          "Variant": {
+            "type": "variant",
+            "prop": "variant",
+            "values": {
+              "Raised": "raised",
+              "Outlined": "outlined",
+              "Sunken": "sunken"
+            }
+          },
+          "Padding": {
+            "type": "variant",
+            "prop": "padding",
+            "values": {
+              "None": "none",
+              "Small": "sm",
+              "Medium": "md",
+              "Large": "lg"
+            }
+          }
+        }
+      },
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Card",
+          "example": "apps/docs/src/examples/card/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Card",
+          "importPath": "@motifspan/astro/Card.astro",
+          "example": "apps/docs/src/examples/card/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-card",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/card/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/card.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/badge",
+      "name": "Badge",
+      "status": "stable",
+      "category": "Feedback and display",
+      "description": "Short status or category label.",
+      "contract": "badge",
+      "figma": {
+        "component": "Badge",
+        "properties": {
+          "Tone": {
+            "type": "variant",
+            "prop": "tone",
+            "values": {
+              "Neutral": "neutral",
+              "Brand": "brand",
+              "Accent": "accent",
+              "Success": "success",
+              "Warning": "warning",
+              "Danger": "danger",
+              "Info": "info"
+            }
+          },
+          "Label": {
+            "type": "text",
+            "prop": "children"
+          }
+        }
+      },
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Badge",
+          "example": "apps/docs/src/examples/badge/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Badge",
+          "importPath": "@motifspan/astro/Badge.astro",
+          "example": "apps/docs/src/examples/badge/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-badge",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/badge/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/badge.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/callout",
+      "name": "Callout",
+      "status": "stable",
+      "category": "Feedback and display",
+      "description": "Inline message for information, success, warnings and errors.",
+      "contract": "callout",
+      "figma": {
+        "component": "Callout",
+        "properties": {
+          "Tone": {
+            "type": "variant",
+            "prop": "tone",
+            "values": {
+              "Info": "info",
+              "Success": "success",
+              "Warning": "warning",
+              "Danger": "danger",
+              "Neutral": "neutral"
+            }
+          },
+          "Title": {
+            "type": "text",
+            "prop": "title"
+          }
+        }
+      },
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Callout",
+          "example": "apps/docs/src/examples/callout/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Callout",
+          "importPath": "@motifspan/astro/Callout.astro",
+          "example": "apps/docs/src/examples/callout/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-callout",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/callout/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/callout.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/skeleton",
+      "name": "Skeleton",
+      "status": "stable",
+      "category": "Feedback and display",
+      "description": "Placeholder shapes for loading content.",
+      "contract": "skeleton",
+      "figma": {
+        "component": "Skeleton",
+        "properties": {
+          "Shape": {
+            "type": "variant",
+            "prop": "shape",
+            "values": {
+              "Text": "text",
+              "Rect": "rect",
+              "Circle": "circle"
+            }
+          }
+        },
+        "behaviorNotes": [
+          "Mark the loading region aria-busy; skeletons themselves are hidden from assistive technology."
+        ]
+      },
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Skeleton",
+          "example": "apps/docs/src/examples/skeleton/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Skeleton",
+          "importPath": "@motifspan/astro/Skeleton.astro",
+          "example": "apps/docs/src/examples/skeleton/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-skeleton",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/skeleton/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/skeleton.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/spinner",
+      "name": "Spinner",
+      "status": "stable",
+      "category": "Feedback and display",
+      "description": "Indeterminate loading indicator with an accessible label.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Spinner",
+          "example": "apps/docs/src/examples/spinner/react.tsx"
+        },
+        "astro": {
+          "status": "unavailable",
+          "note": "No native Astro component yet. Use the plain HTML markup or a React island."
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-spinner",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/spinner/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/spinner.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/progress",
+      "name": "Progress",
+      "status": "stable",
+      "category": "Feedback and display",
+      "description": "Determinate progress bar.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Progress",
+          "example": "apps/docs/src/examples/progress/react.tsx"
+        },
+        "astro": {
+          "status": "unavailable",
+          "note": "No native Astro component yet. Use the plain HTML markup or a React island."
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-progress",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/progress/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/progress.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/avatar",
+      "name": "Avatar",
+      "status": "stable",
+      "category": "Feedback and display",
+      "description": "Image or initials for a person or organization.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Avatar",
+          "example": "apps/docs/src/examples/avatar/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Avatar",
+          "importPath": "@motifspan/astro/Avatar.astro",
+          "example": "apps/docs/src/examples/avatar/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-avatar",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/avatar/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/avatar.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/empty-state",
+      "name": "Empty state",
+      "status": "stable",
+      "category": "Feedback and display",
+      "description": "Explains an empty or failed view and offers the next action.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "EmptyState",
+          "example": "apps/docs/src/examples/empty-state/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "EmptyState",
+          "importPath": "@motifspan/astro/EmptyState.astro",
+          "example": "apps/docs/src/examples/empty-state/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-empty-state",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/empty-state/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "states": [
+        "empty",
+        "error"
+      ],
+      "docs": "apps/docs/src/content/components/empty-state.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/stat",
+      "name": "Stat",
+      "status": "stable",
+      "category": "Feedback and display",
+      "description": "Labeled metric with an optional trend.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Stat",
+          "example": "apps/docs/src/examples/stat/react.tsx"
+        },
+        "astro": {
+          "status": "unavailable",
+          "note": "No native Astro component yet. Use the plain HTML markup or a React island."
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-stat",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/stat/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/stat.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/field",
+      "name": "Form field",
+      "status": "stable",
+      "category": "Actions and forms",
+      "description": "Label, hint, required marker and error message wired to one control.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Field",
+          "example": "apps/docs/src/examples/field/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Field",
+          "importPath": "@motifspan/astro/Field.astro",
+          "example": "apps/docs/src/examples/field/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-field",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/field/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "states": [
+        "default",
+        "invalid",
+        "disabled"
+      ],
+      "docs": "apps/docs/src/content/components/field.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/input",
+      "name": "Input",
+      "status": "stable",
+      "category": "Actions and forms",
+      "description": "Text input, including search and password variants.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Input",
+          "example": "apps/docs/src/examples/input/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Input",
+          "importPath": "@motifspan/astro/Input.astro",
+          "example": "apps/docs/src/examples/input/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-input",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/input/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "dependencies": [
+        "motifspan/field"
+      ],
+      "docs": "apps/docs/src/content/components/input.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/textarea",
+      "name": "Textarea",
+      "status": "stable",
+      "category": "Actions and forms",
+      "description": "Multi-line text input.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Textarea",
+          "example": "apps/docs/src/examples/textarea/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Textarea",
+          "importPath": "@motifspan/astro/Textarea.astro",
+          "example": "apps/docs/src/examples/textarea/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-textarea",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/textarea/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "dependencies": [
+        "motifspan/field"
+      ],
+      "docs": "apps/docs/src/content/components/textarea.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/select",
+      "name": "Native select",
+      "status": "stable",
+      "category": "Actions and forms",
+      "description": "Styled native select.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Select",
+          "example": "apps/docs/src/examples/select/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Select",
+          "importPath": "@motifspan/astro/Select.astro",
+          "example": "apps/docs/src/examples/select/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-select",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/select/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "dependencies": [
+        "motifspan/field"
+      ],
+      "docs": "apps/docs/src/content/components/select.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/checkbox",
+      "name": "Checkbox",
+      "status": "stable",
+      "category": "Actions and forms",
+      "description": "Checkbox with label, description and indeterminate state.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Checkbox",
+          "example": "apps/docs/src/examples/checkbox/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Checkbox",
+          "importPath": "@motifspan/astro/Checkbox.astro",
+          "example": "apps/docs/src/examples/checkbox/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-checkbox",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/checkbox/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/checkbox.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/radio-group",
+      "name": "Radio group",
+      "status": "stable",
+      "category": "Actions and forms",
+      "description": "Fieldset of radio buttons with a legend.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "RadioGroup",
+          "example": "apps/docs/src/examples/radio-group/react.tsx"
+        },
+        "astro": {
+          "status": "unavailable",
+          "note": "No native Astro component yet. Use the plain HTML markup or a React island."
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-radio-group",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/radio-group/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/radio-group.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/switch",
+      "name": "Switch",
+      "status": "stable",
+      "category": "Actions and forms",
+      "description": "On/off toggle on a native checkbox with role switch.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Switch",
+          "example": "apps/docs/src/examples/switch/react.tsx"
+        },
+        "astro": {
+          "status": "unavailable",
+          "note": "No native Astro component yet. Use the plain HTML markup or a React island."
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-switch",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/switch/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/switch.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/segmented-control",
+      "name": "Segmented control",
+      "status": "stable",
+      "category": "Actions and forms",
+      "description": "Single choice among a few options, on native radios.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "SegmentedControl",
+          "example": "apps/docs/src/examples/segmented-control/react.tsx"
+        },
+        "astro": {
+          "status": "unavailable",
+          "note": "No native Astro component yet. Use the plain HTML markup or a React island."
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-segmented",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/segmented-control/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/segmented-control.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/error-summary",
+      "name": "Error summary",
+      "status": "stable",
+      "category": "Actions and forms",
+      "description": "Focusable list of form errors linking to each field.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "ErrorSummary",
+          "example": "apps/docs/src/examples/error-summary/react.tsx"
+        },
+        "astro": {
+          "status": "unavailable",
+          "note": "No native Astro component yet. Use the plain HTML markup or a React island."
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-error-summary",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/error-summary/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/error-summary.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/tabs",
+      "name": "Tabs",
+      "status": "stable",
+      "category": "Navigation",
+      "description": "Tabbed panels with automatic activation and RTL-aware arrows.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Tabs",
+          "example": "apps/docs/src/examples/tabs/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Tabs",
+          "importPath": "@motifspan/astro/Tabs.astro",
+          "example": "apps/docs/src/examples/tabs/astro.astro"
+        },
+        "alpine": {
+          "status": "supported",
+          "package": "@motifspan/alpine",
+          "export": "msTabs",
+          "importPath": "@motifspan/alpine",
+          "example": "apps/docs/src/examples/tabs/alpine.html"
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": "[data-ms-tabs] + @motifspan/dom",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/tabs/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/tabs.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/accordion",
+      "name": "Accordion",
+      "status": "stable",
+      "category": "Navigation",
+      "description": "Expandable sections on native details/summary: no JavaScript needed.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Accordion",
+          "example": "apps/docs/src/examples/accordion/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Accordion",
+          "importPath": "@motifspan/astro/Accordion.astro",
+          "example": "apps/docs/src/examples/accordion/astro.astro"
+        },
+        "alpine": {
+          "status": "supported",
+          "package": "@motifspan/alpine",
+          "export": "msDisclosure",
+          "importPath": "@motifspan/alpine",
+          "example": "apps/docs/src/examples/accordion/alpine.html"
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-accordion",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/accordion/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/accordion.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/breadcrumb",
+      "name": "Breadcrumb",
+      "status": "stable",
+      "category": "Navigation",
+      "description": "Hierarchy trail with the current page marked.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Breadcrumb",
+          "example": "apps/docs/src/examples/breadcrumb/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Breadcrumb",
+          "importPath": "@motifspan/astro/Breadcrumb.astro",
+          "example": "apps/docs/src/examples/breadcrumb/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-breadcrumb",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/breadcrumb/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/breadcrumb.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/pagination",
+      "name": "Pagination",
+      "status": "stable",
+      "category": "Navigation",
+      "description": "Page navigation with previous/next and current page.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Pagination",
+          "example": "apps/docs/src/examples/pagination/react.tsx"
+        },
+        "astro": {
+          "status": "unavailable",
+          "note": "No native Astro component yet. Use the plain HTML markup or a React island."
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-pagination",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/pagination/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/pagination.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/header",
+      "name": "Header",
+      "status": "stable",
+      "category": "Navigation",
+      "description": "Sticky site header with navigation and a mobile menu toggle.",
+      "adapters": {
+        "react": {
+          "status": "unavailable",
+          "note": "Not needed in React: use the HTML markup or a React layout of your own."
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Header",
+          "importPath": "@motifspan/astro/Header.astro",
+          "example": "apps/docs/src/examples/header/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-header",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/header/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "dependencies": [
+        "motifspan/drawer"
+      ],
+      "docs": "apps/docs/src/content/components/header.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/footer",
+      "name": "Footer",
+      "status": "stable",
+      "category": "Navigation",
+      "description": "Site footer.",
+      "adapters": {
+        "react": {
+          "status": "unavailable",
+          "note": "Not needed in React: use the HTML markup or a React layout of your own."
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Footer",
+          "importPath": "@motifspan/astro/Footer.astro",
+          "example": "apps/docs/src/examples/footer/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-footer",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/footer/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/footer.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/app-shell",
+      "name": "App shell",
+      "status": "stable",
+      "category": "Foundations and layout",
+      "description": "Responsive sidebar + header + main layout for dashboards.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "AppShell",
+          "example": "apps/docs/src/examples/app-shell/react.tsx"
+        },
+        "astro": {
+          "status": "unavailable",
+          "note": "No native Astro component yet. Use the plain HTML markup or a React island."
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-app-shell",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/app-shell/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "dependencies": [
+        "motifspan/drawer"
+      ],
+      "docs": "apps/docs/src/content/components/app-shell.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/nav-list",
+      "name": "Navigation list",
+      "status": "stable",
+      "category": "Navigation",
+      "description": "Vertical navigation for sidebars and drawers.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "NavList",
+          "example": "apps/docs/src/examples/nav-list/react.tsx"
+        },
+        "astro": {
+          "status": "unavailable",
+          "note": "No native Astro component yet. Use the plain HTML markup or a React island."
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-nav-list",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/nav-list/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/nav-list.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/data-table",
+      "name": "Data table",
+      "status": "stable",
+      "category": "Data and rich interactions",
+      "description": "Semantic table with sortable headers, filtering, row selection and bulk actions.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "DataTable",
+          "example": "apps/docs/src/examples/data-table/react.tsx"
+        },
+        "astro": {
+          "status": "unavailable",
+          "note": "No native Astro component yet. Use the plain HTML markup or a React island."
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-table",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/data-table/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "dependencies": [
+        "motifspan/checkbox",
+        "motifspan/button"
+      ],
+      "states": [
+        "ready",
+        "empty",
+        "loading"
+      ],
+      "docs": "apps/docs/src/content/components/data-table.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/layout",
+      "name": "Layout primitives",
+      "status": "stable",
+      "category": "Foundations and layout",
+      "description": "Container, Stack, Inline, Grid and Section.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "Stack",
+          "example": "apps/docs/src/examples/layout/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "Stack",
+          "importPath": "@motifspan/astro/Stack.astro",
+          "example": "apps/docs/src/examples/layout/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": ".ms-stack",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/layout/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/layout.mdx",
+      "since": "0.1.0"
+    },
+    {
+      "id": "motifspan/theme-scope",
+      "name": "Theme scope",
+      "status": "stable",
+      "category": "Foundations and layout",
+      "description": "Applies a theme, brand and direction to a subtree; portals inside follow it.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@motifspan/react",
+          "export": "ThemeScope",
+          "example": "apps/docs/src/examples/theme-scope/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@motifspan/astro",
+          "export": "ThemeScope",
+          "importPath": "@motifspan/astro/ThemeScope.astro",
+          "example": "apps/docs/src/examples/theme-scope/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@motifspan/styles",
+          "export": "[data-ms-theme]",
+          "importPath": "@motifspan/styles/motifspan.css",
+          "example": "apps/docs/src/examples/theme-scope/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Planned: forms, navigation and overlays ship first in the Vue and Angular adapters."
+        }
+      },
+      "docs": "apps/docs/src/content/components/theme-scope.mdx",
+      "since": "0.1.0"
+    }
+  ]
+}
