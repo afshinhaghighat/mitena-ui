@@ -41,6 +41,7 @@ export const nav = [
       { label: "Astro", href: "/guides/astro/" },
       { label: "Alpine", href: "/guides/alpine/" },
       { label: "Plain HTML", href: "/guides/html/" },
+      { label: "Tailwind CSS", href: "/tailwind/" },
     ],
   },
   {
