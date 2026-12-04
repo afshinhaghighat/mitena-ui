@@ -1,0 +1,59 @@
+---
+import "@motifspan/styles";
+import "../styles/site.css";
+import { Footer, Header, Inline } from "@motifspan/astro";
+import { copy, type Lang } from "../content.ts";
+
+interface Props { lang: Lang; title: string; description: string }
+const { lang, title, description } = Astro.props;
+const t = copy[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const other = lang === "en" ? `${base}/fa/` : `${base}/`;
+---
+<!doctype html>
+<html lang={lang} dir={t.dir} data-ms-theme="auto" data-ms-brand="pomegranate">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={`data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='18' r='12' fill='%23c2334d'/><path d='M12 7l4-4 4 4' stroke='%23c2334d' stroke-width='3' fill='none'/></svg>`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+    <script is:inline>
+      // Linkable previews and live updates from the docs theme editor (no bundle needed).
+      (function () {
+        var p = new URLSearchParams(location.search), h = document.documentElement;
+        if (/^(light|dark|auto)$/.test(p.get("theme") || "")) h.dataset.msTheme = p.get("theme");
+        if (/^[a-z0-9-]+$/i.test(p.get("brand") || "")) h.dataset.msBrand = p.get("brand");
+        addEventListener("message", function (e) {
+          if (e.origin !== location.origin || !e.data || e.data.type !== "motifspan:theme") return;
+          var d = e.data, s = document.getElementById("ms-theme-preview");
+          if (typeof d.css === "string") {
+            if (!s) { s = document.createElement("style"); s.id = "ms-theme-preview"; document.head.append(s); }
+            s.textContent = d.css;
+          }
+          if (d.theme) h.dataset.msTheme = d.theme;
+          if (d.brand) h.dataset.msBrand = d.brand;
+        });
+      })();
+    </script>
+  </head>
+  <body class="ms-root">
+    <a class="ms-skip-link" href="#main">{lang === "en" ? "Skip to content" : "رفتن به محتوا"}</a>
+    <Header brand={t.brand} brandHref={lang === "en" ? `${base}/` : `${base}/fa/`} links={t.nav.map((l) => ({ ...l }))} menuLabel={t.menuLabel} navLabel={lang === "en" ? "Main" : "اصلی"}>
+      <span slot="brand" class="site-brand"><span class="site-mark" aria-hidden="true"></span>{t.brand}</span>
+      <Fragment slot="actions">
+        <a class="ms-button site-lang" data-intent="ghost" data-size="sm" href={other} hreflang={lang === "en" ? "fa" : "en"} lang={lang === "en" ? "fa" : "en"}>{t.switchLang}</a>
+      </Fragment>
+    </Header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer>
+      <Inline justify="between" gap={4}>
+        <span class="site-brand"><span class="site-mark" aria-hidden="true"></span>{t.brand}</span>
+        <span>{t.footer} <a href="https://github.com/afshinhaghighat/motifspan-ui">Motifspan UI</a> · <a href="https://afshin.dev">Afshin Haghighatnia</a></span>
+      </Inline>
+    </Footer>
+  </body>
+</html>

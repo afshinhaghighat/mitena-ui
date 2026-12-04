@@ -1,0 +1,27 @@
+{
+  "name": "@motifspan-apps/dashboard",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Reference React operations dashboard built with Motifspan UI.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@motifspan/core": "workspace:^",
+    "@motifspan/dom": "workspace:^",
+    "@motifspan/react": "workspace:^",
+    "@motifspan/styles": "workspace:^",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1"
+  }
+}

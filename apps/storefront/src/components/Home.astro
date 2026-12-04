@@ -1,0 +1,121 @@
+---
+import { Accordion, Badge, Breadcrumb, Button, Callout, Card, Checkbox, Dialog, Grid, Heading, Inline, Input, Section, Select, Stack, Tabs, Textarea } from "@motifspan/astro";
+import { formatCurrency } from "@motifspan/core";
+import Motif from "./Motif.astro";
+import { copy, type Lang } from "../content.ts";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const price = (n: number) => formatCurrency(n, { locale: lang === "fa" ? "fa-IR" : "en-DE", currency: "EUR" });
+const crumbs = t.crumbs.map((c) => ("href" in c ? { label: c.label, href: import.meta.env.BASE_URL.replace(/\/$/, "") + c.href } : { label: c.label }));
+---
+<Section class="site-hero">
+  <div class="site-hero-grid">
+    <Stack gap={4}>
+      <Breadcrumb items={crumbs} label={lang === "en" ? "Breadcrumb" : "مسیر"} />
+      <p class="ms-eyebrow">{t.eyebrow}</p>
+      <Heading level={1} class="site-title">{t.title}</Heading>
+      <p class="site-lead">{t.lead}{t.leadExtra && <> <span lang="en" dir="ltr">{t.leadExtra}</span></>}</p>
+      <Inline gap={3}>
+        <Button href="#shop" size="lg">{t.shopCta}</Button>
+        <Button href="#workshops" size="lg" intent="secondary">{t.visitCta}</Button>
+      </Inline>
+    </Stack>
+    <div class="site-hero-art" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</Section>
+
+<Section id="shop">
+  <Stack gap={6}>
+    <div class="site-section-head">
+      <Heading level={2}>{t.shopTitle}</Heading>
+      <p class="ms-text-muted">{t.shopLead}</p>
+    </div>
+    <Grid min="15rem" gap={6} as="ul" class="site-products">
+      {t.products.map((p) => (
+        <Card as="li" title={p.name} href={`#${p.slug}`} class="site-product">
+          <Motif slot="media" motif={p.motif} tone={p.tone} />
+          <Inline justify="between">
+            <strong class="site-price">{price(p.price)}</strong>
+            {p.badge && <Badge tone={p.badge.includes("3") || p.badge.includes("۳") ? "warning" : "accent"}>{p.badge}</Badge>}
+          </Inline>
+        </Card>
+      ))}
+    </Grid>
+    <Callout tone="info" title={t.calloutTitle}>{t.calloutBody}</Callout>
+  </Stack>
+</Section>
+
+<Section id="workshops" surface="sunken">
+  <div class="site-split">
+    <div class="site-section-head">
+      <Heading level={2}>{t.workshopsTitle}</Heading>
+      <p class="ms-text-muted">{t.workshopsLead}</p>
+    </div>
+    <Card padding="lg">
+      <Tabs label={t.workshopsTitle} idPrefix={`ws-${lang}`} items={t.tabs.map((x) => ({ value: x.value, label: x.label }))}>
+        {t.tabs.map((x) => (
+          <div slot={x.value} class="site-tab">
+            <p>{x.body}</p>
+            <Inline justify="between">
+              <Badge tone="brand">{x.price}</Badge>
+              <Button size="sm" href="#contact">{t.visitCta}</Button>
+            </Inline>
+          </div>
+        ))}
+      </Tabs>
+    </Card>
+  </div>
+</Section>
+
+<Section id="faq">
+  <div class="site-split">
+    <Heading level={2}>{t.faqTitle}</Heading>
+    <Accordion exclusive items={t.faq.map((f, i) => ({ value: f.value, title: f.title, open: i === 0 }))}>
+      {t.faq.map((f) => <p slot={f.value}>{f.body}</p>)}
+    </Accordion>
+  </div>
+</Section>
+
+<Section id="contact" surface="sunken">
+  <div class="site-split">
+    <div class="site-section-head">
+      <Heading level={2}>{t.contactTitle}</Heading>
+      <p class="ms-text-muted">{t.contactLead}</p>
+    </div>
+    <Card padding="lg">
+      <form class="site-form" data-contact-form data-thanks={`thanks-${lang}`}>
+        <Stack gap={4}>
+          <Input label={t.name} id={`name-${lang}`} name="name" required autocomplete="name" />
+          <Input label={t.email} id={`email-${lang}`} name="email" type="email" required autocomplete="email" hint={t.emailHint} />
+          <Select label={t.topic} id={`topic-${lang}`} name="topic" options={[...t.topics]} />
+          <Textarea label={t.message} id={`message-${lang}`} name="message" rows={4} required />
+          <Checkbox label={t.consent} name="newsletter" />
+          <div class="ms-form-actions"><Button type="submit">{t.send}</Button></div>
+        </Stack>
+      </form>
+    </Card>
+  </div>
+</Section>
+
+<Dialog id={`thanks-${lang}`} title={t.thanksTitle} description={t.thanksBody} size="sm" closeLabel={t.close}>
+  <div class="site-thanks" aria-hidden="true"></div>
+  <Fragment slot="footer"><Button data-ms-close>{t.close}</Button></Fragment>
+</Dialog>
+
+<script>
+  import { openDialog } from "@motifspan/dom";
+  // No backend in the demo: a valid submission just opens the thank-you dialog.
+  document.querySelectorAll<HTMLFormElement>("form[data-contact-form]").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const dialog = document.getElementById(form.dataset.thanks ?? "");
+      if (dialog instanceof HTMLDialogElement) openDialog(dialog);
+      form.reset();
+    });
+  });
+</script>

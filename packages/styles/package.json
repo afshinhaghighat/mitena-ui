@@ -16,20 +16,54 @@
     "directory": "packages/styles"
   },
   "bugs": "https://github.com/afshinhaghighat/motifspan-ui/issues",
-  "keywords": ["css", "design-system", "components", "tailwindcss", "theming", "motifspan"],
-  "sideEffects": ["*.css"],
+  "keywords": [
+    "css",
+    "design-system",
+    "components",
+    "tailwindcss",
+    "theming",
+    "motifspan"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
-    ".": "./dist/motifspan.css",
-    "./motifspan.css": "./dist/motifspan.css",
-    "./tokens.css": "./dist/tokens.css",
-    "./base.css": "./dist/base.css",
-    "./reset.css": "./dist/reset.css",
-    "./tailwind.css": "./dist/tailwind.css",
-    "./components/*": "./dist/components/*",
+    ".": {
+      "types": "./css.d.ts",
+      "default": "./dist/motifspan.css"
+    },
+    "./motifspan.css": {
+      "types": "./css.d.ts",
+      "default": "./dist/motifspan.css"
+    },
+    "./tokens.css": {
+      "types": "./css.d.ts",
+      "default": "./dist/tokens.css"
+    },
+    "./base.css": {
+      "types": "./css.d.ts",
+      "default": "./dist/base.css"
+    },
+    "./reset.css": {
+      "types": "./css.d.ts",
+      "default": "./dist/reset.css"
+    },
+    "./tailwind.css": {
+      "types": "./css.d.ts",
+      "default": "./dist/tailwind.css"
+    },
+    "./components/*": {
+      "types": "./css.d.ts",
+      "default": "./dist/components/*"
+    },
     "./package.json": "./package.json"
   },
   "style": "./dist/motifspan.css",
-  "files": ["dist", "README.md"],
+  "files": [
+    "README.md",
+    "css.d.ts",
+    "dist"
+  ],
   "scripts": {
     "build": "node scripts/build.ts",
     "test": "vitest run",
