@@ -1,0 +1,8 @@
+{
+  "name": "consumer-plain-html",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "vite build && node check.mjs" },
+  "dependencies": { "@motifspan/dom": "*", "@motifspan/styles": "*" },
+  "devDependencies": { "vite": "^8.0.0" }
+}

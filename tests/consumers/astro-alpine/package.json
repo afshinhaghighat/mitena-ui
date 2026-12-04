@@ -1,0 +1,13 @@
+{
+  "name": "consumer-astro-alpine",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "astro build && node check.mjs" },
+  "dependencies": {
+    "@motifspan/alpine": "*",
+    "@motifspan/styles": "*",
+    "@astrojs/alpinejs": "*",
+    "alpinejs": "^3.14.0",
+    "astro": "^7.0.0"
+  }
+}

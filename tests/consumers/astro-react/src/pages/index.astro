@@ -1,0 +1,12 @@
+---
+import "@motifspan/styles";
+import { Card } from "@motifspan/astro";
+import Island from "../components/Island.jsx";
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Astro + React consumer</title></head>
+  <body class="ms-root">
+    <Card><p>Static Astro card next to a React island.</p></Card>
+    <Island client:visible />
+  </body>
+</html>

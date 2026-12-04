@@ -53,6 +53,24 @@ jobs:
           pnpm validate
           pnpm test:consumer
 
+  consumers:
+    name: Consumer fixture (${{ matrix.fixture }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        fixture: [react-vite, astro-static, astro-react, astro-alpine, plain-html, node-ssr]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test:consumers ${{ matrix.fixture }}
+
   browser:
     name: Browser behavior and accessibility (${{ matrix.browser }})
     runs-on: ubuntu-latest
