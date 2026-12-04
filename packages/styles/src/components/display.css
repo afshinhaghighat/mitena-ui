@@ -13,6 +13,8 @@
   .ms-card[data-padding="sm"] { --_pad: var(--ms-space-3); }
   .ms-card[data-padding="lg"] { --_pad: var(--ms-space-8); }
   .ms-card > :is([data-part="header"], [data-part="body"], [data-part="footer"]) { padding: var(--_pad); }
+  /* Cards without parts pad their content directly. */
+  .ms-card:not(:has(> [data-part])) { padding: var(--_pad); }
   .ms-card > [data-part="header"] + [data-part="body"] { padding-block-start: 0; }
   .ms-card > [data-part="footer"] { border-block-start: 1px solid var(--ms-border); display: flex; gap: var(--ms-space-3); align-items: center; }
   .ms-card [data-part="title"] { margin: 0; font-family: var(--ms-font-heading); font-weight: var(--ms-heading-weight); font-size: var(--ms-font-size-lg); }
