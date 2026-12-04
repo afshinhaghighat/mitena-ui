@@ -1,0 +1,122 @@
+---
+layout: ../layouts/Prose.astro
+title: Extend and fork
+description: Build your own components on top of Motifspan, register them with stable IDs, and release them independently of upstream.
+eyebrow: Design to code
+---
+
+Motifspan supports two ways to grow it. Both use the same registry format and both consume components through public exports only.
+
+| | Add-on package | Fork of the monorepo |
+| --- | --- | --- |
+| Best for | Product-specific compositions | Deep changes to tokens, styles or behavior |
+| You publish | One package under your scope, e.g. `@acme/motifspan-extension` | Your own copies of the `@motifspan/*` packages under your scope |
+| Upgrading | Bump `@motifspan/*` within your declared range | Merge upstream releases into your fork |
+| Registry | A fork registry that `extends` the upstream one | The upstream registry plus your entries |
+
+Start with an add-on. Move to a fork only when you need to change something an override cannot reach.
+
+## The worked example: Order Summary
+
+The repository ships a complete add-on in [`examples/acme-extension`](https://github.com/afshinhaghighat/motifspan-ui/tree/main/examples/acme-extension). A designer composed an *Order Summary* in Figma from Motifspan Card, Badge, Button and Skeleton instances, with Ready, Loading and Error variants. The developer then registered it, built it with Motifspan's React exports and released it on its own.
+
+### 1. Start from the kit
+
+Duplicate the Figma kit, or enable the Motifspan library in your team file. Build the new main component from **linked** Motifspan instances and put `msid:acme/order-summary` in its description. If you copied the library instead of linking it, regenerate `figma-links.json` for your copy and review anything the resolver reports.
+
+### 2. Register the component
+
+Give it an ID in your own namespace and declare what it builds on:
+
+```json
+{
+  "name": "@acme/motifspan-extension",
+  "version": "0.1.0",
+  "extends": { "registry": "@motifspan/registry", "range": "^0.1.0" },
+  "components": [
+    {
+      "id": "acme/order-summary",
+      "name": "Order Summary",
+      "status": "experimental",
+      "category": "Commerce",
+      "description": "Purchase summary with ready, loading and error states.",
+      "figma": {
+        "component": "Order Summary",
+        "properties": {
+          "State": { "type": "variant", "prop": "status", "values": { "Ready": "ready", "Loading": "loading", "Error": "error" } }
+        }
+      },
+      "dependencies": ["motifspan/card", "motifspan/badge", "motifspan/button", "motifspan/skeleton"],
+      "states": ["ready", "loading", "error"],
+      "adapters": {
+        "react": { "status": "supported", "package": "@acme/motifspan-extension", "export": "OrderSummary", "example": "examples/order-summary/react.tsx" },
+        "astro": { "status": "unavailable", "note": "Embed the React component as an island for now." }
+      },
+      "since": "0.1.0"
+    }
+  ]
+}
+```
+
+`motifspan-registry validate registry.json` checks it offline. It catches:
+
+- duplicate IDs, including clashes with upstream IDs;
+- dependencies that no active registry defines;
+- variant values that are not in a code contract;
+- an `extends.range` that the installed upstream version does not satisfy;
+- adapters marked supported without a package, export or example file.
+
+### Overrides
+
+When a Figma component should resolve to your code instead of upstream's, declare it. Overrides are explicit and testable, never inferred:
+
+```json
+"overrides": [
+  { "figmaComponent": "Price Tag", "id": "acme/price-tag", "reason": "Our price tag adds tax notes." }
+]
+```
+
+Registries are searched in order: your registry first, upstream last. An override wins over a component-name match; an `msid` always resolves to the ID it names.
+
+### 3. Implement and test
+
+Compose existing components and add only what is new. `OrderSummary` takes the purchase, a `status`, a `locale` and an `onRetry` callback:
+
+```tsx
+import { Badge, Button, Card, Skeleton } from "@motifspan/react";
+
+export function OrderSummary({ order, status, locale, onRetry }: OrderSummaryProps) {
+  if (status === "loading") return <Card aria-busy="true">…<Skeleton shape="text" /></Card>;
+  if (status === "error") return <Card role="alert">…<Button onClick={onRetry}>Try again</Button></Card>;
+  const money = new Intl.NumberFormat(locale, { style: "currency", currency: order.currency });
+  return <Card>…<Badge tone="success">Paid</Badge>…{money.format(order.total)}</Card>;
+}
+```
+
+The example's tests cover the three states, currency formatting in several locales, the retry control from the keyboard, and theming through tokens only.
+
+### 4. Preview and publish
+
+Point each adapter's `example` at a runnable file and the docs framework switch picks it up. A fork that only ships React shows React as supported and the rest as unavailable, with your note. Publish under your own scope:
+
+```sh
+pnpm --filter @acme/motifspan-extension build
+pnpm --filter @acme/motifspan-extension publish --access public
+```
+
+Your app now depends on `@motifspan/react` and `@acme/motifspan-extension` separately, so either can update on its own.
+
+### 5. Upgrade and contribute
+
+Keep `@motifspan/*` as **peer dependencies** with the same range as `extends.range`. CI installs the packed extension into a clean consumer app, runs its tests, then upgrades upstream to the newest version in range and runs them again.
+
+If you build something every product needs, such as a new primitive, open a pull request upstream. Keep client-specific compositions in your extension.
+
+## With the Figma MCP server
+
+Once the fork registry is installed, pass it to the resolver. The agent then gets your imports for `acme/*` and Motifspan's for everything else, and a list of anything that still needs a decision. See [Figma kit and MCP](../figma/).
+
+```sh
+pnpm motifspan-registry resolve frame.json --framework react \
+  --registry node_modules/@acme/motifspan-extension/registry.json
+```
