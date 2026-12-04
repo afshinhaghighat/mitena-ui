@@ -1,0 +1,36 @@
+---
+/**
+ * Native Astro button. Renders <a> when `href` is set. No client JavaScript.
+ * Registry: motifspan/button
+ */
+import type { HTMLAttributes } from "astro/types";
+import { buttonContract, resolveVariants } from "@motifspan/core";
+
+type Props = (HTMLAttributes<"button"> | HTMLAttributes<"a">) & {
+  intent?: (typeof buttonContract.variants.intent)[number];
+  size?: (typeof buttonContract.variants.size)[number];
+  href?: string;
+  fullWidth?: boolean;
+  loading?: boolean;
+};
+
+const { intent, size, href, fullWidth, loading, class: className, type = "button", ...rest } = Astro.props as Props & { type?: string };
+const v = resolveVariants(buttonContract, { intent, size });
+const Tag = href ? "a" : "button";
+---
+<Tag
+  class:list={["ms-button", className]}
+  href={href}
+  type={href ? undefined : (type as "button" | "submit" | "reset")}
+  data-intent={v.intent}
+  data-size={v.size}
+  data-full-width={fullWidth ? "" : undefined}
+  data-loading={loading ? "" : undefined}
+  aria-busy={loading ? "true" : undefined}
+  aria-disabled={loading ? "true" : undefined}
+  {...rest}
+>
+  {loading && <span class="ms-spinner" data-part="spinner" aria-hidden="true"></span>}
+  {Astro.slots.has("icon") && !loading && <span data-part="icon" aria-hidden="true"><slot name="icon" /></span>}
+  <span data-part="label"><slot /></span>
+</Tag>
