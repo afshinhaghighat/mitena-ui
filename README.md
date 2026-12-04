@@ -5,7 +5,8 @@
 <h1 align="center">Motifspan UI</h1>
 
 <p align="center">
-  One accessible design system for <strong>React</strong>, <strong>Astro</strong>, <strong>Alpine.js</strong> and <strong>plain HTML</strong>,<br />
+  A free, open-source alternative to Tailwind Plus.<br />
+  Accessible components, UI blocks and templates for <strong>Tailwind CSS v4</strong>, <strong>React</strong>, <strong>Astro</strong>, <strong>Alpine.js</strong> and <strong>plain HTML</strong>,<br />
   driven by layered design tokens and mirrored in a Figma kit.
 </p>
 
@@ -17,6 +18,7 @@
 
 <p align="center">
   <a href="https://afshinhaghighat.github.io/motifspan-ui/"><strong>Docs and live demo</strong></a> ·
+  <a href="https://afshinhaghighat.github.io/motifspan-ui/blocks/">UI blocks</a> ·
   <a href="https://afshinhaghighat.github.io/motifspan-ui/theme-editor/">Theme editor</a> ·
   <a href="https://afshinhaghighat.github.io/motifspan-ui/apps/dashboard/">Dashboard demo</a> ·
   <a href="https://afshinhaghighat.github.io/motifspan-ui/apps/storefront/">Storefront demo</a> ·
@@ -27,8 +29,11 @@
 
 ## What it is
 
-Motifspan is a free, open-source component library for people who build more than one kind of site. A freelancer can ship a client's marketing site in Astro and their admin portal in React, give both the same brand with one theme file, and reuse the same tokens, CSS and interaction rules later in plain HTML or another framework.
+Motifspan is a free, open-source Tailwind CSS component library and design system: everything you'd buy a UI kit like Tailwind Plus for, with real behavior and an MIT license. It's built for people who make more than one kind of site. A freelancer can ship a client's marketing site in Astro and their admin portal in React, give both the same brand with one theme file, and reuse the same tokens, CSS and interaction rules later in plain HTML or another framework.
 
+- **Tailwind CSS v4 in one line.** `@import "@motifspan/styles/tailwind.css"` adds every component in Tailwind's `components` layer (utilities always win), theme utilities such as `bg-ms-action` and `bg-ms-brand-600`, and variants such as `ms-dark:`, `ms-open:`, `ms-selected:` and `ms-rtl:`.
+- **14 UI blocks** to copy and paste: heroes, pricing, testimonials, FAQ, footers, dashboards, tables, settings, sign-in, dialogs and shop sections. Each one follows your brand, dark mode and RTL.
+- **Templates and plugins**: a React operations dashboard and an Astro storefront to start from, an Alpine.js plugin and tiny DOM controllers for plain HTML.
 - **38 components** for forms, navigation, overlays, data display and layout, with the same names, variants and behavior in every adapter.
 - **Tokens first.** W3C design-token JSON in four layers: primitives, brand ramps, semantic roles and component aliases. Light, dark and per-brand themes nest anywhere on the page.
 - **Accessible by default.** Native elements, managed focus, shared keyboard models, RTL support and a token build that fails on low contrast. Tested with axe in Chromium, Firefox and WebKit.
@@ -56,7 +61,30 @@ Every adapter renders the same markup contract: a stable class such as `.ms-butt
 
 ## Install
 
-Pick the adapter for your stack. Every setup also needs the stylesheet.
+### With Tailwind CSS v4
+
+```sh
+npm i @motifspan/styles
+```
+
+```css
+/* main.css */
+@import "tailwindcss";
+
+/* Motifspan UI */
+@import "@motifspan/styles/tailwind.css";
+```
+
+```html
+<button class="ms-button rounded-full" data-intent="primary" data-ms-open="hello">Open</button>
+<p class="mt-2 text-sm text-ms-text-muted ms-dark:opacity-80">Utilities follow the theme.</p>
+```
+
+Add `@motifspan/dom` (plain HTML, Astro) or an adapter below for behavior. The [Tailwind guide](https://afshinhaghighat.github.io/motifspan-ui/tailwind/) lists every utility and variant, and the [UI blocks](https://afshinhaghighat.github.io/motifspan-ui/blocks/) are ready to paste.
+
+### By framework
+
+Pick the adapter for your stack. Every setup also needs the stylesheet, with or without Tailwind.
 
 ```sh
 # React
@@ -158,7 +186,13 @@ To make your own brand, open the [theme editor](https://afshinhaghighat.github.i
 npx motifspan-tokens override theme.json --out theme.css
 ```
 
-![Theme editor previewing the Caspian night theme on the dashboard](.github/assets/theme-editor.webp)
+![Theme editor with the Caspian night preset applied to live components](.github/assets/theme-editor.webp)
+
+## UI blocks
+
+![UI blocks gallery with responsive previews, a code tab and theme, brand and direction switches](.github/assets/blocks.webp)
+
+The [blocks gallery](https://afshinhaghighat.github.io/motifspan-ui/blocks/) previews every block at desktop, tablet and mobile widths, in light or dark, either brand and either text direction. Copy the HTML and paste it into any Tailwind CSS v4 project that imports the Motifspan entry.
 
 ## Design to code
 
@@ -172,7 +206,7 @@ pnpm registry codeconnect --out figma/                 # Code Connect templates
 
 The resolver never guesses: unmapped components, invalid variants and unknown variables are reported with a code and a fix. The [`design-kit`](design-kit) folder holds the generated Figma variables (with a plugin to import them on any plan), the kit manifest and Code Connect templates. See [Figma kit and MCP](https://afshinhaghighat.github.io/motifspan-ui/figma/).
 
-## Reference apps
+## Templates
 
 | | |
 | --- | --- |
@@ -186,7 +220,7 @@ The resolver never guesses: unmapped components, invalid variants and unknown va
 | Package | What it does |
 | --- | --- |
 | [`@motifspan/tokens`](packages/tokens) | Token sources, CSS and JSON builds, the contrast gate and the override CLI |
-| [`@motifspan/styles`](packages/styles) | All component CSS in `motifspan.*` cascade layers |
+| [`@motifspan/styles`](packages/styles) | All component CSS in `motifspan.*` cascade layers, plus the Tailwind CSS v4 entry, theme and variants |
 | [`@motifspan/core`](packages/core) | Variant contracts, ids, locale strings and keyboard helpers |
 | [`@motifspan/dom`](packages/dom) | Dialog, tabs, menu and disclosure controllers for plain HTML and Astro |
 | [`@motifspan/react`](packages/react) | React 18 and 19 components |
@@ -198,13 +232,13 @@ The resolver never guesses: unmapped components, invalid variants and unknown va
 
 ```
 packages/          the libraries above
-apps/docs          documentation site and theme editor (Astro)
+apps/docs          documentation site, UI blocks and theme editor (Astro)
 apps/dashboard     React reference app
 apps/storefront    Astro reference app
 examples/          acme-extension: a fork-owned component with its own registry
 design-kit/        generated Figma variables, plugin, kit manifest, Code Connect
 tests/browser      Playwright behavior and accessibility tests
-tests/consumers    clean installs into React, Astro, Alpine, HTML and Node apps
+tests/consumers    clean installs into React, Tailwind, Astro, Alpine, HTML and Node apps
 ```
 
 ```sh
