@@ -51,6 +51,7 @@
   }
   .ms-dialog [data-part="description"] { margin: var(--ms-space-1) 0 0; color: var(--ms-text-muted); font-size: var(--ms-font-size-sm); }
   .ms-dialog [data-part="body"] { padding: var(--ms-space-2) var(--ms-dialog-padding); flex: 1; }
+  .ms-dialog [data-part="body"]:last-child { padding-block-end: var(--ms-dialog-padding); }
   .ms-dialog [data-part="footer"] {
     display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ms-space-3);
     padding: var(--ms-space-4) var(--ms-dialog-padding) var(--ms-dialog-padding);
