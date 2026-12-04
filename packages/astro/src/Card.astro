@@ -1,0 +1,32 @@
+---
+/**
+ * Card with named slots: header, media, footer; default slot is the body.
+ * Pass `href` to make the whole card a link (the title becomes the link).
+ * Registry: motifspan/card
+ */
+import type { HTMLAttributes } from "astro/types";
+import { cardContract, resolveVariants } from "@motifspan/core";
+
+type Props = HTMLAttributes<"div"> & {
+  variant?: (typeof cardContract.variants.variant)[number];
+  padding?: (typeof cardContract.variants.padding)[number];
+  title?: string;
+  titleLevel?: 2 | 3 | 4;
+  href?: string;
+  as?: "div" | "article" | "li" | "section";
+};
+const { variant, padding, title, titleLevel = 3, href, as: Tag = "div", class: className, ...rest } = Astro.props;
+const v = resolveVariants(cardContract, { variant, padding });
+const H = `h${titleLevel}`;
+---
+<Tag class:list={["ms-card", className]} data-variant={v.variant} data-padding={v.padding} data-interactive={href ? "" : undefined} {...rest}>
+  {Astro.slots.has("media") && <div data-part="media"><slot name="media" /></div>}
+  {(title || Astro.slots.has("header")) && (
+    <div data-part="header">
+      {title && <H data-part="title">{href ? <a data-part="link" href={href}>{title}</a> : title}</H>}
+      <slot name="header" />
+    </div>
+  )}
+  <div data-part="body"><slot /></div>
+  {Astro.slots.has("footer") && <div data-part="footer"><slot name="footer" /></div>}
+</Tag>

@@ -1,0 +1,61 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { dialogContract, getMessages, resolveVariants } from "@motifspan/core";
+
+type Props = Omit<HTMLAttributes<"dialog">, "role"> & {
+  /** Required: trigger buttons point at it with `data-ms-open="<id>"`. */
+  id: string;
+  title: string;
+  description?: string;
+  size?: (typeof dialogContract.variants.size)[number];
+  placement?: (typeof dialogContract.variants.placement)[number];
+  /** "alertdialog" for destructive confirmations. */
+  role?: "dialog" | "alertdialog";
+  closeOnEscape?: boolean;
+  closeOnOutsideClick?: boolean;
+  hideCloseButton?: boolean;
+  /** Label for the close button; defaults to the English message. */
+  closeLabel?: string;
+};
+
+const {
+  id, title, description, size, placement, role = "dialog",
+  closeOnEscape = true, closeOnOutsideClick = role !== "alertdialog", hideCloseButton = false,
+  closeLabel = getMessages("en").close, class: className, ...rest
+} = Astro.props;
+const v = resolveVariants(dialogContract, { size, placement });
+const hasFooter = Astro.slots.has("footer");
+---
+<dialog
+  id={id}
+  class:list={["ms-dialog", className]}
+  data-ms-dialog
+  data-size={v.size}
+  data-placement={v.placement}
+  role={role === "alertdialog" ? "alertdialog" : undefined}
+  aria-labelledby={`${id}-title`}
+  aria-describedby={description ? `${id}-description` : undefined}
+  data-close-on-escape={closeOnEscape ? undefined : "false"}
+  data-close-on-outside={closeOnOutsideClick ? undefined : "false"}
+  {...rest}
+>
+  <div data-part="header">
+    <div>
+      <h2 data-part="title" id={`${id}-title`}>{title}</h2>
+      {description && <p data-part="description" id={`${id}-description`}>{description}</p>}
+    </div>
+    {!hideCloseButton && (
+      <button type="button" class="ms-icon-button" data-part="close" data-intent="ghost" data-size="md" aria-label={closeLabel} data-ms-close>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+      </button>
+    )}
+  </div>
+  <div data-part="body"><slot /></div>
+  {hasFooter && <div data-part="footer"><slot name="footer" /></div>}
+</dialog>
+
+<script>
+  import { initDialogs } from "@motifspan/dom";
+  initDialogs(document);
+  document.addEventListener("astro:page-load", () => initDialogs(document));
+</script>

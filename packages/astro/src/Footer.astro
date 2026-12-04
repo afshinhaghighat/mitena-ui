@@ -1,0 +1,8 @@
+---
+import type { HTMLAttributes } from "astro/types";
+type Props = HTMLAttributes<"footer">;
+const { class: className, ...rest } = Astro.props;
+---
+<footer class:list={["ms-footer", className]} {...rest}>
+  <div class="ms-container"><slot /></div>
+</footer>

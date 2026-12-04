@@ -1,0 +1,15 @@
+---
+/** Registry: motifspan/callout */
+import type { HTMLAttributes } from "astro/types";
+import { calloutContract, resolveVariants } from "@motifspan/core";
+type Props = HTMLAttributes<"div"> & { tone?: (typeof calloutContract.variants.tone)[number]; title?: string; live?: boolean };
+const { tone, title, live, class: className, ...rest } = Astro.props;
+const v = resolveVariants(calloutContract, { tone });
+---
+<div class:list={["ms-callout", className]} data-tone={v.tone} role={live ? (v.tone === "danger" ? "alert" : "status") : undefined} {...rest}>
+  {Astro.slots.has("icon") && <span data-part="icon" aria-hidden="true"><slot name="icon" /></span>}
+  <div data-part="body">
+    {title && <p data-part="title">{title}</p>}
+    <slot />
+  </div>
+</div>

@@ -1,0 +1,7 @@
+---
+import type { HTMLAttributes } from "astro/types";
+type Props = HTMLAttributes<"div"> & { gap?: 1 | 2 | 3 | 4 | 6 | 8; /** Minimum column width, e.g. "14rem". */ min?: string; as?: "div" | "ul" };
+const { gap, min, as: Tag = "div", class: className, style, ...rest } = Astro.props;
+const vars = min ? `--ms-grid-min: ${min};` : "";
+---
+<Tag class:list={["ms-grid", className]} data-gap={gap} style={[vars, typeof style === "string" ? style : ""].filter(Boolean).join(" ") || undefined} {...rest}><slot /></Tag>

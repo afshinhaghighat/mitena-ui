@@ -1,0 +1,19 @@
+---
+/**
+ * Applies a theme, brand, direction and locale to a subtree. Nest freely:
+ * dialogs opened inside inherit the scope because they render in place.
+ */
+import type { HTMLAttributes } from "astro/types";
+import { directionOf, type Locale } from "@motifspan/core";
+type Props = HTMLAttributes<"div"> & {
+  theme?: "light" | "dark" | "auto";
+  brand?: string;
+  dir?: "ltr" | "rtl";
+  locale?: Locale | string;
+  /** Adds base typography and surface (`.ms-root`). */
+  root?: boolean;
+};
+const { theme, brand, dir, locale, root, class: className, ...rest } = Astro.props;
+const direction = dir ?? (locale ? directionOf(locale as Locale) : undefined);
+---
+<div class:list={[root && "ms-root", className]} data-ms-theme={theme} data-ms-brand={brand} dir={direction} lang={locale} {...rest}><slot /></div>

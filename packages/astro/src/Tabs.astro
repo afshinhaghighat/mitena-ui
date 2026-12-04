@@ -1,0 +1,51 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface TabItem {
+  /** Also the name of the slot that holds the panel content. */
+  value: string;
+  label: string;
+  disabled?: boolean;
+}
+type Props = HTMLAttributes<"div"> & {
+  items: TabItem[];
+  /** Accessible name for the tab list. */
+  label: string;
+  value?: string;
+  orientation?: "horizontal" | "vertical";
+  /** Prefix for generated ids; defaults to a slug of the label. */
+  idPrefix?: string;
+};
+
+const { items, label, value, orientation = "horizontal", idPrefix, class: className, ...rest } = Astro.props;
+const prefix = idPrefix ?? `ms-tabs-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+const selected = value ?? items.find((i) => !i.disabled)?.value;
+const panels = await Promise.all(items.map((item) => Astro.slots.render(item.value)));
+---
+<div class:list={["ms-tabs", className]} data-ms-tabs {...rest}>
+  <div role="tablist" aria-label={label} aria-orientation={orientation === "vertical" ? "vertical" : undefined}>
+    {items.map((item) => (
+      <button
+        type="button"
+        role="tab"
+        id={`${prefix}-tab-${item.value}`}
+        aria-controls={`${prefix}-panel-${item.value}`}
+        aria-selected={item.value === selected ? "true" : "false"}
+        tabindex={item.value === selected ? 0 : -1}
+        data-value={item.value}
+        disabled={item.disabled}
+      >{item.label}</button>
+    ))}
+  </div>
+  {items.map((item, i) => (
+    <div role="tabpanel" id={`${prefix}-panel-${item.value}`} aria-labelledby={`${prefix}-tab-${item.value}`} tabindex="0" hidden={item.value !== selected}>
+      <Fragment set:html={panels[i]} />
+    </div>
+  ))}
+</div>
+
+<script>
+  import { initTabs } from "@motifspan/dom";
+  initTabs(document);
+  document.addEventListener("astro:page-load", () => initTabs(document));
+</script>

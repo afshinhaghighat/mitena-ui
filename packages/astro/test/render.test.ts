@@ -1,0 +1,147 @@
+import { experimental_AstroContainer as AstroContainer } from "astro/container";
+import { beforeAll, describe, expect, it } from "vitest";
+import { buttonContract, contracts } from "@motifspan/core";
+import Button from "../src/Button.astro";
+import Badge from "../src/Badge.astro";
+import Card from "../src/Card.astro";
+import Dialog from "../src/Dialog.astro";
+import Tabs from "../src/Tabs.astro";
+import Menu from "../src/Menu.astro";
+import Accordion from "../src/Accordion.astro";
+import Input from "../src/Input.astro";
+import Select from "../src/Select.astro";
+import RadioGroup from "../src/RadioGroup.astro";
+import Breadcrumb from "../src/Breadcrumb.astro";
+import ThemeScope from "../src/ThemeScope.astro";
+import Header from "../src/Header.astro";
+
+let container: AstroContainer;
+beforeAll(async () => {
+  container = await AstroContainer.create();
+});
+
+const render = (c: any, props: Record<string, unknown> = {}, slots: Record<string, string> = {}) =>
+  container.renderToString(c, { props, slots });
+
+describe("static components", () => {
+  it("renders a button with contract defaults and no script", async () => {
+    const html = await render(Button, {}, { default: "Save" });
+    expect(html).toContain('class="ms-button"');
+    expect(html).toContain(`data-intent="${buttonContract.defaults.intent}"`);
+    expect(html).toContain('type="button"');
+    expect(html).not.toContain("<script");
+  });
+
+  it("renders a link when href is set and accepts every contract intent", async () => {
+    for (const intent of contracts.button.variants.intent) {
+      const html = await render(Button, { href: "/go", intent }, { default: "Go" });
+      expect(html).toMatch(/^<a /);
+      expect(html).toContain(`data-intent="${intent}"`);
+      expect(html).not.toContain("type=");
+    }
+  });
+
+  it("falls back to defaults for unknown variant values", async () => {
+    const html = await render(Badge, { tone: "nope" }, { default: "New" });
+    expect(html).toContain('data-tone="neutral"');
+  });
+
+  it("renders card slots", async () => {
+    const html = await render(Card, { title: "Order", href: "/o/1" }, { default: "Body", footer: "Foot" });
+    expect(html).toContain("ms-card");
+    expect(html).toContain('href="/o/1"');
+    expect(html).toContain("Foot");
+  });
+
+  it("renders a native accordion without JavaScript", async () => {
+    const html = await render(Accordion, { items: [{ value: "a", title: "Shipping", open: true }, { value: "b", title: "Returns" }], exclusive: true }, { a: "Ships fast", b: "30 days" });
+    expect(html.match(/<details/g)).toHaveLength(2);
+    expect(html).toContain('name="ms-accordion"');
+    expect(html).toContain("Ships fast");
+    expect(html).not.toContain("<script");
+  });
+
+  it("marks the last breadcrumb as current", async () => {
+    const html = await render(Breadcrumb, { items: [{ label: "Home", href: "/" }, { label: "Orders" }] });
+    expect(html).toContain('aria-label="Breadcrumb"');
+    expect(html).toContain('<span aria-current="page">Orders</span>');
+  });
+
+  it("derives direction from locale in ThemeScope", async () => {
+    const html = await render(ThemeScope, { theme: "dark", brand: "pomegranate", locale: "fa", root: true }, { default: "x" });
+    expect(html).toContain('data-ms-theme="dark"');
+    expect(html).toContain('data-ms-brand="pomegranate"');
+    expect(html).toContain('dir="rtl"');
+    expect(html).toContain("ms-root");
+  });
+});
+
+describe("forms", () => {
+  it("wires label, hint and error to the input", async () => {
+    const html = await render(Input, { label: "Email", hint: "Work address", error: "Required", required: true, type: "email" });
+    expect(html).toContain('for="ms-email"');
+    expect(html).toContain('id="ms-email"');
+    expect(html).toContain('aria-describedby="ms-email-hint ms-email-error"');
+    expect(html).toContain('aria-invalid="true"');
+    expect(html).toContain('data-part="required"');
+  });
+
+  it("renders a bare input without a field wrapper", async () => {
+    const html = await render(Input, { name: "q" });
+    expect(html).not.toContain("ms-field");
+    expect(html).toContain('class="ms-input"');
+  });
+
+  it("renders select options with a placeholder and selection", async () => {
+    const html = await render(Select, { label: "Country", placeholder: "Choose…", value: "de", options: [{ value: "de", label: "Germany" }, { value: "ir", label: "Iran" }] });
+    expect(html).toMatch(/<option value="de" selected/);
+    expect(html).toContain("Choose…");
+  });
+
+  it("renders a radio group with native radios", async () => {
+    const html = await render(RadioGroup, { legend: "Plan", name: "plan", value: "pro", options: [{ value: "free", label: "Free" }, { value: "pro", label: "Pro" }] });
+    expect(html.match(/type="radio"/g)).toHaveLength(2);
+    expect(html).toMatch(/value="pro" checked/);
+  });
+});
+
+describe("interactive components", () => {
+  it("renders a labelled dialog with a close control and footer", async () => {
+    const html = await render(Dialog, { id: "invite", title: "Invite", description: "Send a link", size: "sm" }, { default: "Body", footer: "Actions" });
+    expect(html).toContain('<dialog id="invite"');
+    expect(html).toContain("data-ms-dialog");
+    expect(html).toContain('aria-labelledby="invite-title"');
+    expect(html).toContain('aria-describedby="invite-description"');
+    expect(html).toContain("data-ms-close");
+    expect(html).toContain('data-part="footer"');
+  });
+
+  it("alert dialogs do not close on outside click by default", async () => {
+    const html = await render(Dialog, { id: "del", title: "Delete?", role: "alertdialog" });
+    expect(html).toContain('role="alertdialog"');
+    expect(html).toContain('data-close-on-outside="false"');
+  });
+
+  it("renders tabs with one selected tab and hidden panels", async () => {
+    const html = await render(Tabs, { label: "Account", items: [{ value: "profile", label: "Profile" }, { value: "billing", label: "Billing" }] }, { profile: "P", billing: "B" });
+    expect(html).toContain('role="tablist"');
+    expect(html.match(/aria-selected="true"/g)).toHaveLength(1);
+    expect(html).toContain('aria-controls="ms-tabs-account-panel-billing"');
+    expect(html).toMatch(/id="ms-tabs-account-panel-billing"[^>]*hidden/);
+  });
+
+  it("renders a menu button with hidden items", async () => {
+    const html = await render(Menu, { label: "Actions", items: [{ label: "Edit" }, { separator: true }, { label: "Delete", tone: "danger" }] });
+    expect(html).toContain('aria-haspopup="menu"');
+    expect(html).toContain('aria-expanded="false"');
+    expect(html.match(/role="menuitem"/g)).toHaveLength(2);
+    expect(html).toContain('role="separator"');
+  });
+
+  it("gives the header a drawer for narrow screens", async () => {
+    const html = await render(Header, { brand: "Motif", links: [{ label: "Shop", href: "/shop", current: true }] });
+    expect(html).toContain('data-ms-open="ms-site-header-drawer"');
+    expect(html).toContain('id="ms-site-header-drawer"');
+    expect(html).toContain('aria-current="page"');
+  });
+});

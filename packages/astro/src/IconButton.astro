@@ -1,0 +1,16 @@
+---
+/** Icon-only button with a required accessible name. Registry: motifspan/icon-button */
+import type { HTMLAttributes } from "astro/types";
+import { iconButtonContract, resolveVariants } from "@motifspan/core";
+
+type Props = HTMLAttributes<"button"> & {
+  label: string;
+  intent?: (typeof iconButtonContract.variants.intent)[number];
+  size?: (typeof iconButtonContract.variants.size)[number];
+};
+const { label, intent, size, class: className, type = "button", ...rest } = Astro.props;
+const v = resolveVariants(iconButtonContract, { intent, size });
+---
+<button type={type} class:list={["ms-icon-button", className]} aria-label={label} title={label} data-intent={v.intent} data-size={v.size} {...rest}>
+  <slot />
+</button>
