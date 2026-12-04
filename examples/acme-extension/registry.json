@@ -1,0 +1,39 @@
+{
+  "$schema": "../../packages/registry/schema/registry.schema.json",
+  "name": "@acme/motifspan-extension",
+  "version": "0.1.0",
+  "extends": { "registry": "@motifspan/registry", "range": "^0.1.0" },
+  "components": [
+    {
+      "id": "acme/order-summary",
+      "name": "Order Summary",
+      "status": "experimental",
+      "category": "Commerce",
+      "description": "Purchase summary for a confirmation or account page, with ready, loading and error states.",
+      "figma": {
+        "component": "Order Summary",
+        "properties": {
+          "State": { "type": "variant", "prop": "status", "values": { "Ready": "ready", "Loading": "loading", "Error": "error" } }
+        },
+        "behaviorNotes": [
+          "Loading marks the region aria-busy and shows skeleton lines instead of numbers.",
+          "Error is announced with role=alert and offers a keyboard-accessible retry button that keeps focus while retrying.",
+          "Ready formats every amount with Intl.NumberFormat in the order's currency and the active locale."
+        ]
+      },
+      "dependencies": ["motifspan/card", "motifspan/badge", "motifspan/button", "motifspan/skeleton", "motifspan/callout"],
+      "states": ["ready", "loading", "error"],
+      "adapters": {
+        "react": { "status": "supported", "package": "@acme/motifspan-extension", "export": "OrderSummary", "example": "examples/order-summary/react.tsx" },
+        "astro": { "status": "unavailable", "note": "Embed the React component as an island with client:visible. A native Astro version can be added under its own adapter entry." },
+        "alpine": { "status": "unavailable", "note": "Not planned for this extension." },
+        "html": { "status": "unavailable", "note": "Not planned for this extension." },
+        "vue": { "status": "unavailable", "note": "Not planned for this extension." },
+        "angular": { "status": "unavailable", "note": "Not planned for this extension." }
+      },
+      "story": "stories/OrderSummary.stories.tsx",
+      "fixture": "test/OrderSummary.test.tsx",
+      "since": "0.1.0"
+    }
+  ]
+}
