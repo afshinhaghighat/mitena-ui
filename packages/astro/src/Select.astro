@@ -1,0 +1,19 @@
+---
+/** Native <select>. Pass `options` or <option> children; `label` wraps it in a Field. */
+import type { HTMLAttributes } from "astro/types";
+import Field from "./Field.astro";
+import { fieldIds, type FieldProps } from "./field.ts";
+export interface SelectOption { value: string; label: string; disabled?: boolean }
+type Props = HTMLAttributes<"select"> & FieldProps & { options?: SelectOption[]; placeholder?: string; value?: string };
+const { label, hint, error, optional, optionalText, options = [], placeholder, value, class: className, id: idProp, ...rest } = Astro.props;
+const id = idProp ?? (label ? `ms-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : undefined);
+const { describedBy } = fieldIds(id ?? "", hint, error);
+const control = { id, class: ["ms-select", className].filter(Boolean).join(" "), "aria-describedby": describedBy, "aria-invalid": error ? ("true" as const) : undefined, ...rest };
+---
+{label && id ? (
+  <Field id={id} label={label} hint={hint} error={error} required={Boolean(rest.required)} optional={optional} optionalText={optionalText}>
+    <select {...control}>{placeholder && <option value="" disabled selected={!value}>{placeholder}</option>}{options.map((o) => <option value={o.value} disabled={o.disabled} selected={o.value === value}>{o.label}</option>)}<slot /></select>
+  </Field>
+) : (
+  <select {...control}>{placeholder && <option value="" disabled selected={!value}>{placeholder}</option>}{options.map((o) => <option value={o.value} disabled={o.disabled} selected={o.value === value}>{o.label}</option>)}<slot /></select>
+)}

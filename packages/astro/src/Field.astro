@@ -1,0 +1,30 @@
+---
+/**
+ * Label, hint and error around a control. Give the control the same `id`
+ * and `aria-describedby={`${id}-hint ${id}-error`}` — or use Input, Textarea
+ * and Select with a `label`, which wire this up for you.
+ */
+import type { HTMLAttributes } from "astro/types";
+import { fieldIds } from "./field.ts";
+type Props = HTMLAttributes<"div"> & {
+  id: string;
+  label: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  optional?: boolean;
+  optionalText?: string;
+};
+const { id, label, hint, error, required, optional, optionalText = "optional", class: className, ...rest } = Astro.props;
+const { hintId, errorId } = fieldIds(id, hint, error);
+---
+<div class:list={["ms-field", className]} data-invalid={error ? "" : undefined} {...rest}>
+  <label for={id} data-part="label">
+    {label}
+    {required && <span data-part="required" aria-hidden="true">*</span>}
+    {optional && <span data-part="optional">({optionalText})</span>}
+  </label>
+  {hint && <p id={hintId} data-part="hint">{hint}</p>}
+  <slot />
+  {error && <p id={errorId} data-part="error">{error}</p>}
+</div>
