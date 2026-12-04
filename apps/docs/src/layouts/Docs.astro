@@ -1,0 +1,130 @@
+---
+import "@motifspan/styles";
+import "../styles/docs.css";
+import Logo from "../components/Logo.astro";
+import Search from "../components/Search.astro";
+import ThemeControls from "../components/ThemeControls.astro";
+import { REPO, byCategory, nav, slugOf, url } from "../lib/site.ts";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Wide pages (landing, editor) drop the sidebar. */
+  wide?: boolean;
+}
+const { title, description, wide = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/+$/, "/");
+const isCurrent = (href: string) => path === url(href) || (href !== "/" && path.startsWith(url(href)) && !href.includes("apps"));
+const fullTitle = title === "Motifspan UI" ? "Motifspan UI · A free design system for React, Astro, Alpine and HTML" : `${title} · Motifspan UI`;
+---
+<!doctype html>
+<html lang="en" data-ms-theme="light" data-ms-brand="motif">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(url("/og.png"), Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
+    <meta name="docs-base" content={url("").replace(/\/$/, "")} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+    <script is:inline>
+      // Apply the remembered theme and brand before first paint.
+      (function () {
+        var h = document.documentElement, get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+        h.dataset.msTheme = get("ms-docs-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        h.dataset.msBrand = get("ms-docs-brand") || "motif";
+      })();
+    </script>
+  </head>
+  <body class="ms-root">
+    <a class="ms-skip-link" href="#content">Skip to content</a>
+    <header class="docs-header">
+      <div class="docs-header-inner">
+        <button type="button" class="ms-icon-button docs-menu-toggle" data-intent="ghost" data-size="md" aria-label="Open navigation" data-ms-open="docs-nav-drawer">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
+        </button>
+        <a class="docs-brand" href={url("/")}><Logo /><span>Motifspan</span><span class="docs-brand-tag">UI</span></a>
+        <nav class="docs-top-nav" aria-label="Primary">
+          <a href={url("/getting-started/")} aria-current={isCurrent("/getting-started/") ? "page" : undefined}>Docs</a>
+          <a href={url("/components/")} aria-current={isCurrent("/components/") ? "page" : undefined}>Components</a>
+          <a href={url("/theme-editor/")} aria-current={isCurrent("/theme-editor/") ? "page" : undefined}>Theme editor</a>
+          <a href={url("/apps/dashboard/")}>Demos</a>
+        </nav>
+        <div class="docs-header-actions">
+          <Search />
+          <ThemeControls />
+          <a class="ms-icon-button" data-intent="ghost" data-size="md" href={REPO} aria-label="Motifspan UI on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z" /></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class:list={["docs-body", { "docs-body-wide": wide }]}>
+      {!wide && (
+        <aside class="docs-sidebar" aria-label="Documentation">
+          <nav aria-label="Sections">
+            {nav.map((group) => (
+              <div class="docs-nav-group">
+                <p class="docs-nav-title">{group.title}</p>
+                <ul class="ms-nav-list">
+                  {group.items.map((item) => <li><a href={url(item.href)} aria-current={isCurrent(item.href) && item.href !== "/" ? "page" : path === url("/") && item.href === "/" ? "page" : undefined}>{item.label}</a></li>)}
+                </ul>
+              </div>
+            ))}
+            {byCategory().map((group) => (
+              <div class="docs-nav-group">
+                <p class="docs-nav-title">{group.category}</p>
+                <ul class="ms-nav-list">
+                  {group.items.map((e) => <li><a href={url(`/components/${slugOf(e)}/`)} aria-current={path.startsWith(url(`/components/${slugOf(e)}/`)) ? "page" : undefined}>{e.name}</a></li>)}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </aside>
+      )}
+      <main id="content" class="docs-main" tabindex="-1">
+        <slot />
+        <footer class="docs-footer">
+          <p>
+            Motifspan UI is MIT licensed and built by <a href="https://afshin.dev">Afshin Haghighatnia</a>.{" "}
+            <a href={REPO}>Source on GitHub</a> ·{" "} <a href={`${REPO}/issues`}>Report an issue</a>
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <dialog id="docs-nav-drawer" class="ms-dialog" data-ms-dialog data-placement="start" data-size="sm" aria-labelledby="docs-nav-drawer-title">
+      <div data-part="header">
+        <h2 data-part="title" id="docs-nav-drawer-title">Motifspan</h2>
+        <button type="button" class="ms-icon-button" data-part="close" data-intent="ghost" data-size="md" aria-label="Close" data-ms-close>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+        </button>
+      </div>
+      <div data-part="body">
+        {nav.map((group) => (
+          <div class="docs-nav-group">
+            <p class="docs-nav-title">{group.title}</p>
+            <ul class="ms-nav-list">{group.items.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}</ul>
+          </div>
+        ))}
+        <div class="docs-nav-group">
+          <p class="docs-nav-title">Components</p>
+          <ul class="ms-nav-list"><li><a href={url("/components/")}>All components</a></li></ul>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      import { init } from "@motifspan/dom";
+      // Binds dialogs, tabs, menus and disclosures in plain-HTML examples and site chrome.
+      init(document);
+    </script>
+  </body>
+</html>
