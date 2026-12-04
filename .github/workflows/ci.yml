@@ -31,7 +31,7 @@ jobs:
       - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm motifspan-registry validate --root .
+      - run: pnpm registry validate --root .
       - run: node scripts/design-kit.ts --check
 
   extension:
@@ -46,7 +46,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm registry validate --root .
       - working-directory: examples/acme-extension
         run: |
           pnpm build
