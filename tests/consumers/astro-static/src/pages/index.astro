@@ -1,0 +1,16 @@
+---
+import "@motifspan/styles";
+import { Badge, Button, Callout, Card, Input, Stack } from "@motifspan/astro";
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Static Astro consumer</title></head>
+  <body class="ms-root" data-ms-theme="light">
+    <Stack gap={4}>
+      <Button intent="primary">Save</Button>
+      <Badge tone="success">Paid</Badge>
+      <Callout tone="info" title="Heads up">Static components ship no JavaScript.</Callout>
+      <Card><p>Card body</p></Card>
+      <Input id="email" label="Email" type="email" />
+    </Stack>
+  </body>
+</html>

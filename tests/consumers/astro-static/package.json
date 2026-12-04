@@ -1,0 +1,7 @@
+{
+  "name": "consumer-astro-static",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "astro build && node check.mjs" },
+  "dependencies": { "@motifspan/astro": "*", "@motifspan/styles": "*", "astro": "^7.0.0" }
+}
