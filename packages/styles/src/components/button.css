@@ -1,0 +1,102 @@
+@layer motifspan.components {
+  .ms-button {
+    --_bg: var(--ms-action);
+    --_bg-hover: var(--ms-action-hover);
+    --_bg-active: var(--ms-action-active);
+    --_fg: var(--ms-action-text);
+    --_border: transparent;
+    --_height: var(--ms-button-height-md);
+    --_pad: var(--ms-space-4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ms-space-2);
+    min-block-size: var(--_height);
+    padding-inline: var(--_pad);
+    border: 1px solid var(--_border);
+    border-radius: var(--ms-button-radius);
+    background: var(--_bg);
+    color: var(--_fg);
+    font: inherit;
+    font-family: var(--ms-font-body);
+    font-size: var(--ms-font-size-sm);
+    font-weight: var(--ms-button-font-weight);
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--ms-duration-fast) var(--ms-easing-standard), border-color var(--ms-duration-fast), transform var(--ms-duration-fast) var(--ms-easing-standard), box-shadow var(--ms-duration-fast);
+  }
+  .ms-button:hover { background: var(--_bg-hover); }
+  .ms-button:active { background: var(--_bg-active); transform: translateY(1px); }
+  .ms-button:focus-visible { outline: 2px solid var(--ms-focus-ring); outline-offset: 2px; }
+
+  .ms-button[data-intent="secondary"] {
+    --_bg: var(--ms-action-subtle);
+    --_bg-hover: var(--ms-action-subtle-hover);
+    --_bg-active: var(--ms-action-subtle-hover);
+    --_fg: var(--ms-action-subtle-text);
+    --_border: color-mix(in oklab, var(--ms-action) 22%, transparent);
+  }
+  .ms-button[data-intent="ghost"] {
+    --_bg: transparent;
+    --_bg-hover: var(--ms-surface-hover);
+    --_bg-active: var(--ms-surface-hover);
+    --_fg: var(--ms-text);
+  }
+  .ms-button[data-intent="danger"] {
+    --_bg: var(--ms-danger);
+    --_bg-hover: var(--ms-danger-hover);
+    --_bg-active: var(--ms-danger-hover);
+    --_fg: var(--ms-danger-text);
+  }
+  .ms-button[data-size="sm"] { --_height: var(--ms-button-height-sm); --_pad: var(--ms-space-3); }
+  .ms-button[data-size="lg"] { --_height: var(--ms-button-height-lg); --_pad: var(--ms-space-6); font-size: var(--ms-font-size-md); }
+  .ms-button[data-full-width] { inline-size: 100%; }
+
+  .ms-button:disabled,
+  .ms-button[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+  }
+  .ms-button:disabled:hover,
+  .ms-button[aria-disabled="true"]:hover { background: var(--_bg); }
+
+  .ms-button[data-loading] { cursor: progress; }
+  .ms-button[data-loading] [data-part="label"] { opacity: 0.7; }
+
+  .ms-button [data-part="icon"] { inline-size: 1.15em; block-size: 1.15em; flex: none; }
+
+  .ms-icon-button {
+    --_size: var(--ms-button-height-md);
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--ms-button-radius);
+    background: transparent;
+    color: var(--ms-text-muted);
+    cursor: pointer;
+    transition: background-color var(--ms-duration-fast), color var(--ms-duration-fast);
+  }
+  .ms-icon-button:hover { background: var(--ms-surface-hover); color: var(--ms-text); }
+  .ms-icon-button:focus-visible { outline: 2px solid var(--ms-focus-ring); outline-offset: 2px; }
+  .ms-icon-button[data-intent="primary"] { background: var(--ms-action); color: var(--ms-action-text); }
+  .ms-icon-button[data-intent="secondary"] { background: var(--ms-action-subtle); color: var(--ms-action-subtle-text); }
+  .ms-icon-button[data-intent="danger"] { color: var(--ms-danger); }
+  .ms-icon-button[data-size="sm"] { --_size: var(--ms-button-height-sm); }
+  .ms-icon-button[data-size="lg"] { --_size: var(--ms-button-height-lg); }
+  .ms-icon-button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .ms-icon-button svg { inline-size: 1.25rem; block-size: 1.25rem; }
+
+  .ms-button-group { display: inline-flex; isolation: isolate; }
+  .ms-button-group > :is(.ms-button, .ms-icon-button) { border-radius: 0; }
+  .ms-button-group > :is(.ms-button, .ms-icon-button):first-child { border-start-start-radius: var(--ms-button-radius); border-end-start-radius: var(--ms-button-radius); }
+  .ms-button-group > :is(.ms-button, .ms-icon-button):last-child { border-start-end-radius: var(--ms-button-radius); border-end-end-radius: var(--ms-button-radius); }
+  .ms-button-group > :is(.ms-button, .ms-icon-button) + :is(.ms-button, .ms-icon-button) { margin-inline-start: -1px; }
+  .ms-button-group > :focus-visible { z-index: 1; }
+}
