@@ -1,4 +1,10 @@
 @layer motifspan.components {
+  /* Components size predictably without requiring a global reset. */
+  :where([class^="ms-"], [class*=" ms-"]),
+  :where([class^="ms-"], [class*=" ms-"]) *,
+  :where([class^="ms-"], [class*=" ms-"]) ::before,
+  :where([class^="ms-"], [class*=" ms-"]) ::after { box-sizing: border-box; }
+
   .ms-container {
     inline-size: 100%;
     max-inline-size: var(--ms-container-max, 72rem);
