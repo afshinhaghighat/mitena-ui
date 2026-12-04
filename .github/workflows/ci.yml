@@ -33,6 +33,7 @@ jobs:
       - run: pnpm test
       - run: pnpm registry validate --root .
       - run: node scripts/design-kit.ts --check
+      - run: node --test scripts/figma-kit/plugin.test.mjs
 
   extension:
     name: Extension example and clean-consumer upgrade
