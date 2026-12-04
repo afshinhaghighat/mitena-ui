@@ -1,0 +1,43 @@
+/* Anar Studio: page composition only. Colors, type and radii come from the
+   pomegranate brand tokens, so theme overrides restyle the whole site. */
+@layer motifspan.utilities {
+  html { scroll-behavior: smooth; scroll-padding-block-start: 80px; }
+  body { margin: 0; }
+  main:focus { outline: none; }
+
+  .site-brand { display: inline-flex; align-items: center; gap: var(--ms-space-2); font-family: var(--ms-font-heading); font-weight: 800; letter-spacing: -0.01em; }
+  .site-mark {
+    inline-size: 26px; block-size: 26px; border-radius: 50% 50% 46% 46%;
+    background: radial-gradient(circle at 35% 35%, color-mix(in oklab, var(--ms-action) 60%, white), var(--ms-action) 60%);
+    position: relative;
+  }
+  .site-mark::after { content: ""; position: absolute; inset-block-start: -5px; inset-inline-start: 50%; translate: -50% 0; inline-size: 10px; block-size: 7px; background: var(--ms-accent); clip-path: polygon(0 100%, 20% 0, 50% 60%, 80% 0, 100% 100%); }
+  .site-lang { font-weight: var(--ms-font-weight-semibold); }
+
+  .site-hero { position: relative; overflow: hidden; background:
+    radial-gradient(60rem 30rem at 110% -10%, color-mix(in oklab, var(--ms-action) 16%, transparent), transparent 60%),
+    radial-gradient(40rem 24rem at -10% 120%, color-mix(in oklab, var(--ms-accent) 18%, transparent), transparent 60%); }
+  .site-hero-grid { display: grid; gap: var(--ms-space-8); grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; }
+  .site-title { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.02; letter-spacing: -0.03em; margin: 0; }
+  .site-lead { font-size: var(--ms-font-size-lg); color: var(--ms-text-muted); max-inline-size: 34rem; margin: 0; }
+  .site-hero-art { position: relative; aspect-ratio: 1; max-inline-size: 26rem; justify-self: center; inline-size: 100%; }
+  .site-hero-art span { position: absolute; border-radius: 50% 50% 44% 44% / 56% 56% 44% 44%; box-shadow: 0 30px 60px -30px var(--ms-shadow-color); }
+  .site-hero-art span:nth-child(1) { inset: 8% 18% 22% 6%; background: radial-gradient(circle at 30% 25%, color-mix(in oklab, var(--ms-action) 55%, white), var(--ms-action) 65%); }
+  .site-hero-art span:nth-child(2) { inset: 44% 2% 4% 48%; background: repeating-radial-gradient(circle at 50% 50%, var(--ms-accent) 0 6px, color-mix(in oklab, var(--ms-accent) 60%, white) 6px 12px); }
+  .site-hero-art span:nth-child(3) { inset: 2% 4% 66% 64%; border-radius: 50%; background: var(--ms-surface-raised); border: 6px solid var(--ms-action-subtle); }
+  @media (max-width: 52em) { .site-hero-grid { grid-template-columns: minmax(0, 1fr); } .site-hero-art { max-inline-size: 16rem; } }
+
+  .site-section-head h2 { margin: 0 0 var(--ms-space-2); font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+  .site-section-head p { margin: 0; max-inline-size: 36rem; }
+  .site-products { list-style: none; margin: 0; padding: 0; }
+  .site-product [data-part="media"] { aspect-ratio: 16 / 10; }
+  .site-motif { display: block; inline-size: 100%; block-size: 100%; }
+  .site-price { font-family: var(--ms-font-heading); font-size: var(--ms-font-size-lg); }
+  .site-split { display: grid; gap: var(--ms-space-8); grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); align-items: start; }
+  @media (max-width: 52em) { .site-split { grid-template-columns: minmax(0, 1fr); } }
+  .site-tab p { margin-block: 0 var(--ms-space-4); }
+  .site-thanks {
+    block-size: 72px; border-radius: var(--ms-radius-lg);
+    background: repeating-linear-gradient(-45deg, var(--ms-action-subtle) 0 10px, transparent 10px 20px);
+  }
+}
