@@ -44,7 +44,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm motifspan-registry validate --root .
+      - run: pnpm registry validate --root .
       - working-directory: examples/acme-extension
         run: |
           pnpm build

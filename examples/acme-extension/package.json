@@ -38,7 +38,7 @@
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "validate": "motifspan-registry validate registry.json --root .",
+    "validate": "node node_modules/@motifspan/registry/dist/cli.js validate registry.json --root .",
     "test:consumer": "node scripts/consumer-test.ts"
   },
   "peerDependencies": {
