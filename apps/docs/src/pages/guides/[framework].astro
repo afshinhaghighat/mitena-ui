@@ -97,10 +97,46 @@ Alpine.start();`,
     ],
     adapter: "html",
   },
+  vue: {
+    title: "Vue",
+    lead: "Vue 3 components for the forms, navigation and overlays slice, with v-model, slots and the same markup and keyboard behavior as every other adapter.",
+    install: "pnpm add @motifspan/vue @motifspan/styles",
+    code: `<script setup lang="ts">
+import "@motifspan/styles";
+import { ref } from "vue";
+import { MotifspanProvider, ThemeScope, Dialog, Button, Field, Input } from "@motifspan/vue";
+
+const email = ref("");
+</script>
+
+<template>
+  <MotifspanProvider locale="de">
+    <ThemeScope theme="auto" brand="motif" root>
+      <Dialog title="Teammitglied einladen">
+        <template #trigger="{ open, expanded }">
+          <Button :aria-expanded="expanded" @click="open">Einladen</Button>
+        </template>
+        <Field label="E-Mail" required>
+          <Input v-model="email" type="email" />
+        </Field>
+      </Dialog>
+    </ThemeScope>
+  </MotifspanProvider>
+</template>`,
+    lang: "vue",
+    notes: [
+      "Form controls support v-model: Input, Textarea and Select bind a string, Checkbox and Switch bind a boolean, Tabs binds the active value and Dialog binds v-model:open.",
+      "Dialog and Drawer use the native <dialog> through @motifspan/dom, the same code the HTML and Astro adapters run. Focus moves in on open and back to the trigger on close, and openChange tells you why it closed.",
+      "Field provides ids and aria wiring to the control inside it. Call useFieldControl() in your own controls to join in.",
+      "Server rendering works with vue/server-renderer and Nuxt, and ids come from Vue's useId so they match after hydration. The live previews on this site are Vue islands rendered that way.",
+      "Components outside this first slice still work in Vue templates as plain HTML with the ms-* classes. Switch any component page to HTML for the markup.",
+    ],
+    adapter: "vue",
+  },
 } as const;
 
 export function getStaticPaths() {
-  return (["react", "astro", "alpine", "html"] as const).map((framework) => ({ params: { framework } }));
+  return (["react", "astro", "vue", "alpine", "html"] as const).map((framework) => ({ params: { framework } }));
 }
 const { framework } = Astro.params as { framework: keyof typeof guides };
 const g = guides[framework];
