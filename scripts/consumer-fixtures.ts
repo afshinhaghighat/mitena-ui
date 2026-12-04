@@ -3,6 +3,7 @@
  * checks that each one builds and behaves as documented:
  *
  *   react-vite    React + Vite bundle with styles, tokens and components
+ *   tailwind-vite Tailwind CSS v4 entry: theme utilities, ms-* variants, layered components
  *   astro-static  Astro components with zero client JavaScript
  *   astro-react   Astro components next to a hydrated React island
  *   astro-alpine  The Alpine plugin through Astro's Alpine integration
