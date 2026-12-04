@@ -1,0 +1,16 @@
+---
+import "@motifspan/styles";
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Astro + Alpine consumer</title></head>
+  <body class="ms-root">
+    <div x-data="msTabs()">
+      <div x-bind="tablist('Account')">
+        <button x-bind="tab('profile')">Profile</button>
+        <button x-bind="tab('billing')">Billing</button>
+      </div>
+      <div x-bind="panel('profile')">Profile panel</div>
+      <div x-bind="panel('billing')">Billing panel</div>
+    </div>
+  </body>
+</html>
