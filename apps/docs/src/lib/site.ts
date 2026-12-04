@@ -67,6 +67,8 @@ export const nav = [
     items: [
       { label: "Dashboard (React)", href: "/apps/dashboard/", external: true },
       { label: "Storefront (Astro)", href: "/apps/storefront/", external: true },
+      { label: "Team settings (Vue)", href: "/apps/reference/vue/", external: true },
+      { label: "Team settings (Angular)", href: "/apps/reference/angular/", external: true },
       { label: "Storybook", href: "/storybook/", external: true },
     ],
   },
