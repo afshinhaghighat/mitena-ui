@@ -1,6 +1,6 @@
 import { Component, computed, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { Badge, Breadcrumb, Button, Callout, Card, Checkbox, Dialog, DialogFooter, Field, Input, Select, Switch, TabPanel, Tabs, Textarea, ThemeScope } from "@motifspan/angular";
+import { MsBadge, MsBreadcrumb, MsButton, MsCallout, MsCard, MsCheckbox, MsDialog, MsDialogFooter, MsField, MsInput, MsSelect, MsSwitch, MsTabPanel, MsTabs, MsTextarea, MsThemeScope } from "@motifspan/angular";
 
 interface Member {
   name: string;
@@ -13,7 +13,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 @Component({
   selector: "ms-reference-app",
-  imports: [FormsModule, Badge, Breadcrumb, Button, Callout, Card, Checkbox, Dialog, DialogFooter, Field, Input, Select, Switch, TabPanel, Tabs, Textarea, ThemeScope],
+  imports: [FormsModule, MsBadge, MsBreadcrumb, MsButton, MsCallout, MsCard, MsCheckbox, MsDialog, MsDialogFooter, MsField, MsInput, MsSelect, MsSwitch, MsTabPanel, MsTabs, MsTextarea, MsThemeScope],
   template: `
     <div msThemeScope [theme]="dark() ? 'dark' : 'light'" brand="motif" root class="ref-shell">
       <header class="ref-top">

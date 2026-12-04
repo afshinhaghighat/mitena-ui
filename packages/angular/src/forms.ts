@@ -35,7 +35,7 @@ export interface FieldContext {
     @if (error()) {<p [id]="controlId() + '-error'" data-part="error">{{ error() }}</p>}
   `,
 })
-export class Field {
+export class MsField {
   readonly label = input.required<string>();
   readonly hint = input<string>();
   /** Error message. Sets aria-invalid on the control and links the message. */
@@ -71,24 +71,24 @@ export class Field {
     "[attr.disabled]": "field?.context()?.disabled ? '' : null",
   },
 })
-export class FieldControl {
+export class MsFieldControl {
   readonly ownId = input<string | undefined>(undefined, { alias: "id" });
   readonly ownDescribedBy = input<string | undefined>(undefined, { alias: "aria-describedby" });
-  protected readonly field = inject(Field, { optional: true });
+  protected readonly field = inject(MsField, { optional: true });
   protected readonly describedBy = computed(() => [this.field?.context().describedBy, this.ownDescribedBy()].filter(Boolean).join(" ") || null);
 }
 
 /** Text input: `<input msInput [(ngModel)]="name" />`. Works with forms and plain bindings. */
-@Directive({ selector: "input[msInput]", host: { class: "ms-input" }, hostDirectives: [{ directive: FieldControl, inputs: ["id", "aria-describedby"] }] })
-export class Input {}
+@Directive({ selector: "input[msInput]", host: { class: "ms-input" }, hostDirectives: [{ directive: MsFieldControl, inputs: ["id", "aria-describedby"] }] })
+export class MsInput {}
 
 /** Multi-line text: `<textarea msTextarea rows="4"></textarea>`. */
-@Directive({ selector: "textarea[msTextarea]", host: { class: "ms-textarea" }, hostDirectives: [{ directive: FieldControl, inputs: ["id", "aria-describedby"] }] })
-export class Textarea {}
+@Directive({ selector: "textarea[msTextarea]", host: { class: "ms-textarea" }, hostDirectives: [{ directive: MsFieldControl, inputs: ["id", "aria-describedby"] }] })
+export class MsTextarea {}
 
 /** Native select: `<select msSelect [(ngModel)]="country">…</select>`. */
-@Directive({ selector: "select[msSelect]", host: { class: "ms-select" }, hostDirectives: [{ directive: FieldControl, inputs: ["id", "aria-describedby"] }] })
-export class Select {}
+@Directive({ selector: "select[msSelect]", host: { class: "ms-select" }, hostDirectives: [{ directive: MsFieldControl, inputs: ["id", "aria-describedby"] }] })
+export class MsSelect {}
 
 /** Shared behavior of Checkbox and Switch: `[(checked)]` plus forms support. */
 @Directive()
@@ -124,7 +124,7 @@ abstract class ChoiceBase implements ControlValueAccessor {
 /** Checkbox with its label. Supports `[(checked)]`, `ngModel` and reactive forms; `indeterminate` shows the mixed state. */
 @Component({
   selector: "ms-checkbox",
-  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => Checkbox), multi: true }],
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => MsCheckbox), multi: true }],
   template: `
     <label class="ms-choice">
       <input #box class="ms-checkbox" type="checkbox" [checked]="checked()" [disabled]="disabled()" [attr.name]="name() ?? null"
@@ -134,7 +134,7 @@ abstract class ChoiceBase implements ControlValueAccessor {
   `,
   host: { style: "display: contents" },
 })
-export class Checkbox extends ChoiceBase {
+export class MsCheckbox extends ChoiceBase {
   readonly indeterminate = input(false, { transform: booleanAttribute });
   private readonly box = viewChild<ElementRef<HTMLInputElement>>("box");
   constructor() {
@@ -149,7 +149,7 @@ export class Checkbox extends ChoiceBase {
 /** On/off switch for settings that apply immediately. Supports `[(checked)]`, `ngModel` and reactive forms. */
 @Component({
   selector: "ms-switch",
-  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => Switch), multi: true }],
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => MsSwitch), multi: true }],
   template: `
     <label class="ms-choice" style="align-items: center">
       <input class="ms-switch" type="checkbox" role="switch" [checked]="checked()" [disabled]="disabled()" [attr.name]="name() ?? null"
@@ -159,5 +159,5 @@ export class Checkbox extends ChoiceBase {
   `,
   host: { style: "display: contents" },
 })
-export class Switch extends ChoiceBase {}
+export class MsSwitch extends ChoiceBase {}
 

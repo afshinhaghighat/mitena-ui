@@ -2,7 +2,7 @@ import { Component, provideZonelessChangeDetection, signal, type Type } from "@a
 import { TestBed, type ComponentFixture } from "@angular/core/testing";
 import { FormsModule } from "@angular/forms";
 import { describe, expect, it } from "vitest";
-import { Badge, Breadcrumb, Button, Callout, Card, Checkbox, Dialog, DialogFooter, Field, Input, Switch, TabPanel, Tabs, ThemeScope, provideMotifspan } from "../dist/index.js";
+import { MsBadge, MsBreadcrumb, MsButton, MsCallout, MsCard, MsCardFooter, MsCheckbox, MsDialog, MsDialogFooter, MsField, MsInput, MsSwitch, MsTabPanel, MsTabs, MsThemeScope, provideMotifspan } from "../dist/index.js";
 
 async function render<T>(component: Type<T>, providers: unknown[] = []): Promise<ComponentFixture<T>> {
   TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), ...(providers as never[])] });
@@ -12,10 +12,10 @@ async function render<T>(component: Type<T>, providers: unknown[] = []): Promise
 }
 const q = <E extends Element = HTMLElement>(f: ComponentFixture<unknown>, s: string) => (f.nativeElement as HTMLElement).querySelector<E>(s)!;
 
-describe("Button", () => {
+describe("MsButton", () => {
   it("renders contract variants and loading state", async () => {
     let clicks = 0;
-    @Component({ imports: [Button], template: `<button msButton intent="danger" size="lg" [loading]="loading()" (click)="hit()">Delete</button>` })
+    @Component({ imports: [MsButton], template: `<button msButton intent="danger" size="lg" [loading]="loading()" (click)="hit()">Delete</button>` })
     class Host {
       loading = signal(false);
       hit() {
@@ -39,7 +39,7 @@ describe("Button", () => {
   });
 
   it("falls back to contract defaults", async () => {
-    @Component({ imports: [Button, Badge], template: `<button msButton>Save</button><ms-badge tone="success" dot>Paid</ms-badge>` })
+    @Component({ imports: [MsButton, MsBadge], template: `<button msButton>Save</button><ms-badge tone="success" dot>Paid</ms-badge>` })
     class Host {}
     const f = await render(Host);
     expect(q(f, "button").dataset.intent).toBe("primary");
@@ -49,11 +49,11 @@ describe("Button", () => {
   });
 });
 
-describe("Card and Callout", () => {
+describe("MsCard and MsCallout", () => {
   it("renders parts and live roles", async () => {
     @Component({
-      imports: [Card, Callout, Button],
-      template: `<ms-card title="Starter" [headingLevel]="2">Body<div msCardFooter data-part="footer"><button msButton>Go</button></div></ms-card>
+      imports: [MsCard, MsCardFooter, MsCallout, MsButton],
+      template: `<ms-card title="Starter" [headingLevel]="2">Body<div msCardFooter><button msButton>Go</button></div></ms-card>
         <ms-callout tone="danger" title="Build failed" live>Two tokens are missing.</ms-callout>`,
     })
     class Host {}
@@ -66,10 +66,10 @@ describe("Card and Callout", () => {
   });
 });
 
-describe("Field", () => {
+describe("MsField", () => {
   it("wires label, hint and error to the control and works with ngModel", async () => {
     @Component({
-      imports: [Field, Input, FormsModule],
+      imports: [MsField, MsInput, FormsModule],
       template: `<ms-field label="Email" hint="Work address" [error]="error()" required><input msInput type="email" [(ngModel)]="email" /></ms-field>`,
     })
     class Host {
@@ -95,9 +95,9 @@ describe("Field", () => {
     expect(q(f, ".ms-field").hasAttribute("data-invalid")).toBe(true);
   });
 
-  it("binds Checkbox and Switch two-way and through forms", async () => {
+  it("binds MsCheckbox and MsSwitch two-way and through forms", async () => {
     @Component({
-      imports: [Checkbox, Switch, FormsModule],
+      imports: [MsCheckbox, MsSwitch, FormsModule],
       template: `<ms-checkbox label="Select all" [(checked)]="all" indeterminate /><ms-switch label="Compact" [(ngModel)]="compact" />`,
     })
     class Host {
@@ -118,10 +118,10 @@ describe("Field", () => {
   });
 });
 
-describe("Tabs", () => {
+describe("MsTabs", () => {
   it("moves with the keyboard, skips disabled tabs and shows the projected panel", async () => {
     @Component({
-      imports: [Tabs, TabPanel],
+      imports: [MsTabs, MsTabPanel],
       template: `<ms-tabs label="Settings" [items]="items" [(value)]="tab">
         <ng-template msTabPanel="profile">Profile panel</ng-template>
         <ng-template msTabPanel="team">Team panel</ng-template>
@@ -152,10 +152,10 @@ describe("Tabs", () => {
   });
 });
 
-describe("Breadcrumb and ThemeScope", () => {
+describe("MsBreadcrumb and MsThemeScope", () => {
   it("localizes from the scope and marks the current page", async () => {
     @Component({
-      imports: [Breadcrumb, ThemeScope],
+      imports: [MsBreadcrumb, MsThemeScope],
       template: `<div msThemeScope theme="dark" brand="pomegranate" locale="fa" root><ms-breadcrumb [items]="[{ label: 'خانه', href: '/' }, { label: 'تنظیمات' }]" /></div>`,
     })
     class Host {}
@@ -171,18 +171,18 @@ describe("Breadcrumb and ThemeScope", () => {
   });
 
   it("uses app-wide strings from provideMotifspan", async () => {
-    @Component({ imports: [Breadcrumb], template: `<ms-breadcrumb [items]="[{ label: 'Start' }]" />` })
+    @Component({ imports: [MsBreadcrumb], template: `<ms-breadcrumb [items]="[{ label: 'Start' }]" />` })
     class Host {}
     const f = await render(Host, [provideMotifspan({ locale: "de" })]);
     expect(q(f, "nav").getAttribute("aria-label")).toBe("Brotkrümelnavigation");
   });
 });
 
-describe("Dialog", () => {
+describe("MsDialog", () => {
   it("opens, closes with the close button and reports why", async () => {
     const reasons: string[] = [];
     @Component({
-      imports: [Dialog, DialogFooter, Button],
+      imports: [MsDialog, MsDialogFooter, MsButton],
       template: `<button msButton id="trigger" (click)="dlg.show()" [attr.aria-expanded]="dlg.open()">Invite</button>
         <ms-dialog #dlg title="Invite a teammate" description="They get an email." (dismissed)="reasons.push($event)">
           <p>Body</p>
@@ -208,7 +208,7 @@ describe("Dialog", () => {
   });
 
   it("follows a two-way open binding and treats Escape as a dismissal", async () => {
-    @Component({ imports: [Dialog], template: `<ms-dialog title="Confirm" [(open)]="open" [closeOnEscape]="true">Sure?</ms-dialog>` })
+    @Component({ imports: [MsDialog], template: `<ms-dialog title="Confirm" [(open)]="open" [closeOnEscape]="true">Sure?</ms-dialog>` })
     class Host {
       open = signal(true);
     }

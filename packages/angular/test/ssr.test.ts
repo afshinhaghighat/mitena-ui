@@ -3,11 +3,11 @@ import { Component, provideZonelessChangeDetection } from "@angular/core";
 import { bootstrapApplication, type BootstrapContext } from "@angular/platform-browser";
 import { provideServerRendering, renderApplication } from "@angular/platform-server";
 import { describe, expect, it } from "vitest";
-import { Button, Dialog, Field, Input, Tabs, TabPanel, ThemeScope } from "../dist/index.js";
+import { MsButton, MsDialog, MsField, MsInput, MsTabs, MsTabPanel, MsThemeScope } from "../dist/index.js";
 
 @Component({
   selector: "app-root",
-  imports: [Button, Dialog, Field, Input, Tabs, TabPanel, ThemeScope],
+  imports: [MsButton, MsDialog, MsField, MsInput, MsTabs, MsTabPanel, MsThemeScope],
   template: `
     <main msThemeScope theme="dark" locale="fa" root>
       <ms-field label="ایمیل" error="نامعتبر"><input msInput type="email" /></ms-field>

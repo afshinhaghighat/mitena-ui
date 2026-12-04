@@ -7,7 +7,7 @@ export type ButtonSize = (typeof buttonContract.variants.size)[number];
 
 /** Marks an icon inside a button or callout: `<svg msIcon>`. It is hidden from assistive tech. */
 @Directive({ selector: "[msIcon]", host: { "data-part": "icon", "aria-hidden": "true" } })
-export class Icon {}
+export class MsIcon {}
 
 /**
  * Triggers an action: `<button msButton intent="secondary">Preview</button>`.
@@ -39,7 +39,7 @@ export class Icon {}
     }
   `,
 })
-export class Button {
+export class MsButton {
   readonly intent = input<ButtonIntent>();
   readonly size = input<ButtonSize>();
   readonly type = input<"button" | "submit" | "reset">("button");
@@ -76,7 +76,7 @@ export class Button {
   },
   template: `<span data-part="icon" aria-hidden="true" style="display: contents"><ng-content /></span>`,
 })
-export class IconButton {
+export class MsIconButton {
   readonly label = input.required<string>();
   readonly intent = input<(typeof iconButtonContract.variants.intent)[number]>();
   readonly size = input<(typeof iconButtonContract.variants.size)[number]>();

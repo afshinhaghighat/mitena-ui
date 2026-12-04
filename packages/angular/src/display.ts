@@ -1,4 +1,4 @@
-import { booleanAttribute, Component, computed, input, numberAttribute } from "@angular/core";
+import { booleanAttribute, Component, computed, Directive, input, numberAttribute } from "@angular/core";
 import { badgeContract, calloutContract, cardContract, resolveVariants } from "@motifspan/core";
 
 /** Short status label: `<ms-badge tone="success" dot>Paid</ms-badge>`. */
@@ -7,11 +7,15 @@ import { badgeContract, calloutContract, cardContract, resolveVariants } from "@
   host: { class: "ms-badge", "[attr.data-tone]": "variant()" },
   template: `@if (dot()) {<span data-part="dot" aria-hidden="true"></span>}<ng-content />`,
 })
-export class Badge {
+export class MsBadge {
   readonly tone = input<(typeof badgeContract.variants.tone)[number]>();
   readonly dot = input(false, { transform: booleanAttribute });
   protected readonly variant = computed(() => resolveVariants(badgeContract, { tone: this.tone() }).tone);
 }
+
+/** Footer actions for a Card: `<div msCardFooter>…</div>`. */
+@Directive({ selector: "[msCardFooter]", host: { "data-part": "footer" } })
+export class MsCardFooter {}
 
 /**
  * Surface for grouped content. Give it a `title`, project header actions with
@@ -35,7 +39,7 @@ export class Badge {
     <ng-content select="[msCardFooter]" />
   `,
 })
-export class Card {
+export class MsCard {
   readonly variant = input<(typeof cardContract.variants.variant)[number]>();
   readonly padding = input<(typeof cardContract.variants.padding)[number]>();
   readonly title = input<string>();
@@ -55,7 +59,7 @@ export class Card {
     </div>
   `,
 })
-export class Callout {
+export class MsCallout {
   readonly tone = input<(typeof calloutContract.variants.tone)[number]>();
   readonly title = input<string>();
   readonly live = input(false, { transform: booleanAttribute });

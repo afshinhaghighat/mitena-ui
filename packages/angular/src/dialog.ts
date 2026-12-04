@@ -1,13 +1,13 @@
 import { afterNextRender, afterRenderEffect, booleanAttribute, Component, computed, contentChild, DestroyRef, Directive, type ElementRef, inject, input, model, output, viewChild } from "@angular/core";
 import { dialogContract, resolveVariants, type DismissReason } from "@motifspan/core";
 import { bindDialogDismiss, closeDialog, openDialog } from "@motifspan/dom";
-import { IconButton } from "./button.ts";
+import { MsIconButton } from "./button.ts";
 import { nextId } from "./id.ts";
 import { injectMessages } from "./provider.ts";
 
 /** Footer actions for a Dialog or Drawer: `<div msDialogFooter>…</div>`. */
 @Directive({ selector: "[msDialogFooter]", host: { style: "display: contents" } })
-export class DialogFooter {}
+export class MsDialogFooter {}
 
 const TEMPLATE = `
   <dialog #dialog class="ms-dialog" [attr.role]="role() === 'alertdialog' ? 'alertdialog' : null" aria-modal="true"
@@ -44,11 +44,11 @@ const TEMPLATE = `
  */
 @Component({
   selector: "ms-dialog",
-  imports: [IconButton],
+  imports: [MsIconButton],
   host: { style: "display: contents" },
   template: TEMPLATE,
 })
-export class Dialog {
+export class MsDialog {
   readonly title = input.required<string>();
   readonly description = input<string>();
   readonly size = input<(typeof dialogContract.variants.size)[number]>();
@@ -64,7 +64,7 @@ export class Dialog {
 
   protected readonly messages = injectMessages();
   protected readonly titleId = nextId("ms-dialog");
-  protected readonly footer = contentChild(DialogFooter);
+  protected readonly footer = contentChild(MsDialogFooter);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>("dialog");
   protected readonly variants = computed(() => resolveVariants(dialogContract, { size: this.size(), placement: this.resolvedPlacement() }));
   protected resolvedPlacement() {
@@ -113,11 +113,11 @@ export class Dialog {
 /** A dialog that slides in from the inline start or end edge (mirrored in RTL). */
 @Component({
   selector: "ms-drawer",
-  imports: [IconButton],
+  imports: [MsIconButton],
   host: { style: "display: contents" },
   template: TEMPLATE,
 })
-export class Drawer extends Dialog {
+export class MsDrawer extends MsDialog {
   readonly side = input<"start" | "end">("end");
   protected override resolvedPlacement() {
     return this.side();

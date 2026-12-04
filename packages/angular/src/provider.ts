@@ -46,7 +46,7 @@ export function provideMotifspan(options: MotifspanOptions = {}): Provider[] {
     {
       provide: MS_MESSAGES,
       useFactory: () => {
-        const scope = inject(ThemeScope);
+        const scope = inject(MsThemeScope);
         const parent = inject(MS_MESSAGES, { skipSelf: true });
         return computed(() => {
           const locale = scope.locale();
@@ -56,7 +56,7 @@ export function provideMotifspan(options: MotifspanOptions = {}): Provider[] {
     },
   ],
 })
-export class ThemeScope {
+export class MsThemeScope {
   readonly theme = input<"light" | "dark" | "auto">();
   readonly brand = input<string>();
   readonly dir = input<"ltr" | "rtl">();

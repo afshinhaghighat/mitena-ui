@@ -12,7 +12,7 @@ export interface TabItem {
 
 /** Panel content for one tab: `<ng-template msTabPanel="billing">…</ng-template>`. */
 @Directive({ selector: "ng-template[msTabPanel]" })
-export class TabPanel {
+export class MsTabPanel {
   readonly value = input.required<string>({ alias: "msTabPanel" });
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }
@@ -42,7 +42,7 @@ export class TabPanel {
     }
   `,
 })
-export class Tabs {
+export class MsTabs {
   readonly items = input.required<TabItem[]>();
   /** Accessible name for the tab list. */
   readonly label = input.required<string>();
@@ -51,12 +51,12 @@ export class Tabs {
   readonly value = model<string>();
 
   protected readonly base = nextId("ms-tabs");
-  private readonly panels = contentChildren(TabPanel);
+  private readonly panels = contentChildren(MsTabPanel);
   private readonly list = viewChild.required<ElementRef<HTMLElement>>("list");
   protected readonly selected = linkedSignal(() => this.value() ?? this.items().find((i) => !i.disabled)?.value);
   private readonly panelMap = computed(() => new Map(this.panels().map((p) => [p.value(), p])));
 
-  protected panelFor(value: string): TabPanel | undefined {
+  protected panelFor(value: string): MsTabPanel | undefined {
     return this.panelMap().get(value);
   }
 
@@ -103,7 +103,7 @@ export interface BreadcrumbItem {
     </nav>
   `,
 })
-export class Breadcrumb {
+export class MsBreadcrumb {
   readonly items = input.required<BreadcrumbItem[]>();
   protected readonly messages = injectMessages();
 }
