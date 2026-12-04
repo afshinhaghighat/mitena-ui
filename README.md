@@ -6,7 +6,7 @@
 
 <p align="center">
   A free, open-source alternative to Tailwind Plus.<br />
-  Accessible components, UI blocks and templates for <strong>Tailwind CSS v4</strong>, <strong>React</strong>, <strong>Astro</strong>, <strong>Alpine.js</strong> and <strong>plain HTML</strong>,<br />
+  Accessible components, UI blocks and templates for <strong>Tailwind CSS v4</strong>, <strong>React</strong>, <strong>Vue</strong>, <strong>Astro</strong>, <strong>Alpine.js</strong> and <strong>plain HTML</strong>,<br />
   driven by layered design tokens and mirrored in a Figma kit.
 </p>
 
@@ -49,15 +49,15 @@ Motifspan is a free, open-source Tailwind CSS component library and design syste
                                    ▼
                          @motifspan/styles    one CSS file in cascade layers, data-* variant hooks
                                    │
-          ┌────────────────┬───────┴────────┬─────────────────┐
-          ▼                ▼                ▼                 ▼
-   @motifspan/react  @motifspan/astro  @motifspan/alpine  @motifspan/dom (plain HTML)
-          └───────── share contracts, ids and keyboard logic from @motifspan/core ───────┘
+         ┌────────────────┬────────┴───────┬─────────────────┬─────────────────┐
+         ▼                ▼                ▼                 ▼                 ▼
+ @motifspan/react  @motifspan/vue  @motifspan/astro  @motifspan/alpine  @motifspan/dom (plain HTML)
+         └─── share contracts, ids and keyboard logic from @motifspan/core ────┘
 
  @motifspan/registry  stable IDs ▸ imports per framework ▸ Figma mappings ▸ examples ▸ diagnostics
 ```
 
-Every adapter renders the same markup contract: a stable class such as `.ms-button`, variants as `data-intent` and `data-size`, and named parts as `data-part`. Styling lives in `@motifspan/styles` and reads only CSS variables, so a theme override restyles React, Astro, Alpine and HTML at once.
+Every adapter renders the same markup contract: a stable class such as `.ms-button`, variants as `data-intent` and `data-size`, and named parts as `data-part`. Styling lives in `@motifspan/styles` and reads only CSS variables, so a theme override restyles React, Vue, Astro, Alpine and HTML at once.
 
 ## Install
 
@@ -90,6 +90,9 @@ Pick the adapter for your stack. Every setup also needs the stylesheet, with or 
 # React
 pnpm add @motifspan/react @motifspan/styles
 
+# Vue 3 (forms, navigation and overlays; everything else as HTML classes)
+pnpm add @motifspan/vue @motifspan/styles
+
 # Astro (add @motifspan/react too if you use React islands)
 pnpm add @motifspan/astro @motifspan/styles
 
@@ -121,6 +124,25 @@ export function App() {
     </MotifspanProvider>
   );
 }
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import "@motifspan/styles";
+import { ref } from "vue";
+import { Button, Dialog, Field, Input } from "@motifspan/vue";
+
+const email = ref("");
+</script>
+
+<template>
+  <Dialog title="Invite a teammate">
+    <template #trigger="{ open }"><Button @click="open">Invite</Button></template>
+    <Field label="Email"><Input v-model="email" type="email" /></Field>
+  </Dialog>
+</template>
 ```
 
 **Astro** (static components render HTML only)
@@ -224,6 +246,7 @@ The resolver never guesses: unmapped components, invalid variants and unknown va
 | [`@motifspan/core`](packages/core) | Variant contracts, ids, locale strings and keyboard helpers |
 | [`@motifspan/dom`](packages/dom) | Dialog, tabs, menu and disclosure controllers for plain HTML and Astro |
 | [`@motifspan/react`](packages/react) | React 18 and 19 components |
+| [`@motifspan/vue`](packages/vue) | Vue 3 components for forms, navigation and overlays, with `v-model` and SSR |
 | [`@motifspan/astro`](packages/astro) | Native Astro components |
 | [`@motifspan/alpine`](packages/alpine) | Alpine.js plugin with `msDialog`, `msTabs`, `msMenu` and `msDisclosure` |
 | [`@motifspan/registry`](packages/registry) | Component registry, validation, Figma resolution and Code Connect generation |
@@ -238,7 +261,7 @@ apps/storefront    Astro reference app
 examples/          acme-extension: a fork-owned component with its own registry
 design-kit/        generated Figma variables, plugin, kit manifest, Code Connect
 tests/browser      Playwright behavior and accessibility tests
-tests/consumers    clean installs into React, Tailwind, Astro, Alpine, HTML and Node apps
+tests/consumers    clean installs into React, Tailwind, Vue, Astro, Alpine, HTML and Node apps
 ```
 
 ```sh

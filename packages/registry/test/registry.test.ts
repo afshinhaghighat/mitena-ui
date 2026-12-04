@@ -105,8 +105,11 @@ describe("resolveFigma", () => {
   });
 
   it("reports an adapter the fork does not implement", () => {
+    // Upstream Button has a Vue adapter; the fork's OrderSummary does not.
     const report = resolveFigma(fixture("checkout-confirmation"), { framework: "vue", registries: [extension, registry] });
-    expect(report.diagnostics.filter((d) => d.code === "MSR103").length).toBe(2);
+    const missing = report.diagnostics.filter((d) => d.code === "MSR103").map((d) => d.message);
+    expect(missing).toHaveLength(1);
+    expect(missing[0]).toMatch(/order-summary has no vue adapter/);
   });
 
   it("explicit overrides win over upstream component names", () => {
