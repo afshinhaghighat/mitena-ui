@@ -1,0 +1,161 @@
+---
+import { Code } from "astro:components";
+import Docs from "../layouts/Docs.astro";
+import ReactExample from "../components/ReactExample.tsx";
+import { components, url, REPO } from "../lib/site.ts";
+import { sources } from "../lib/examples.ts";
+
+const adaptersCount = 4;
+const snippets = [
+  { id: "react", label: "React", lang: "tsx", code: sources["button/react"]!.split("\n").slice(0, 12).join("\n") },
+  { id: "astro", label: "Astro", lang: "astro", code: sources["dialog/astro"]! },
+  { id: "alpine", label: "Alpine", lang: "html", code: sources["tabs/alpine"]! },
+  { id: "html", label: "HTML", lang: "html", code: sources["menu/html"]! },
+];
+---
+<Docs title="Motifspan UI" description="A free, open-source design system with matching components for React, native Astro, Alpine and plain HTML, layered design tokens, a theme editor and a Figma handoff registry." wide>
+  <section class="home-hero">
+    <div class="home-hero-inner">
+      <div class="home-hero-copy">
+        <p class="home-pill"><span>v0.1 preview</span> Free and MIT licensed</p>
+        <h1>One design system.<br /><em>Every</em> framework.</h1>
+        <p class="lead">Motifspan gives React apps, Astro sites, Alpine pages and plain HTML the same accessible components, driven by one set of layered design tokens. Rebrand everything with a single override.</p>
+        <div class="home-actions">
+          <a class="ms-button" data-intent="primary" data-size="lg" href={url("/getting-started/")}>Get started</a>
+          <a class="ms-button" data-intent="secondary" data-size="lg" href={url("/theme-editor/")}>Open the theme editor</a>
+        </div>
+        <dl class="home-stats">
+          <div><dt>Components</dt><dd>{components.length}</dd></div>
+          <div><dt>Adapters</dt><dd>{adaptersCount}</dd></div>
+          <div><dt>Runtime for static Astro</dt><dd>0 kB</dd></div>
+        </dl>
+      </div>
+      <div class="home-hero-demo" aria-label="Live React example">
+        <div class="home-window">
+          <div class="home-window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="home-window-body">
+            <ReactExample slug="dialog" client:visible />
+            <ReactExample slug="badge" client:visible />
+            <ReactExample slug="tabs" client:visible />
+          </div>
+        </div>
+        <div class="home-window home-window-dark" data-ms-theme="dark" data-ms-brand="pomegranate" dir="rtl" lang="fa">
+          <div class="home-window-body">
+            <p class="home-note">همان مؤلفه‌ها، پوسته تیره، راست‌به‌چپ</p>
+            <ReactExample slug="segmented-control" client:visible />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="home-section-inner">
+      <h2>Same component, your stack</h2>
+      <p class="lead">The framework adapters share one contract per component in <code>@motifspan/core</code> and one set of DOM behaviors. Static Astro pages ship no JavaScript. Interactive ones load a controller of about 3 kB.</p>
+      <div class="ms-tabs home-code-tabs" data-ms-tabs>
+        <div role="tablist" aria-label="Framework">
+          {snippets.map((s, i) => <button type="button" role="tab" id={`home-tab-${s.id}`} aria-controls={`home-panel-${s.id}`} aria-selected={i === 0 ? "true" : "false"}>{s.label}</button>)}
+        </div>
+        {snippets.map((s, i) => (
+          <div role="tabpanel" id={`home-panel-${s.id}`} aria-labelledby={`home-tab-${s.id}`} hidden={i !== 0} tabindex="0">
+            <Code code={s.code.trimEnd()} lang={s.lang as any} themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-features">
+    <div class="home-section-inner">
+      <h2>Built for teams that ship to more than one place</h2>
+      <ul class="home-feature-grid">
+        <li><span class="home-icon" aria-hidden="true">◐</span><h3>Layered tokens</h3><p>Primitives, brand ramps, semantic light and dark roles, then component aliases. Change a brand without touching a single component.</p></li>
+        <li><span class="home-icon" aria-hidden="true">⇄</span><h3>RTL and locales</h3><p>Logical properties everywhere, direction-aware keyboard handling and built-in strings for English, German and Persian.</p></li>
+        <li><span class="home-icon" aria-hidden="true">▢</span><h3>Native dialogs</h3><p>Dialogs use the top layer, so they inherit the theme and text direction of where they open. No portals, no z-index wars.</p></li>
+        <li><span class="home-icon" aria-hidden="true">✓</span><h3>Tested for real</h3><p>Unit tests per package, plus Playwright and axe runs in Chromium, Firefox and WebKit on every pull request.</p></li>
+        <li><span class="home-icon" aria-hidden="true">✎</span><h3>Design to code</h3><p>A registry maps Figma components and variants to code. Fixtures let you walk through the MCP handoff offline.</p></li>
+        <li><span class="home-icon" aria-hidden="true">⊕</span><h3>Extend safely</h3><p>Fork the registry under your own scope, add components like an order summary, and upgrade upstream without collisions.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="home-section-inner">
+      <h2>See it in real apps</h2>
+      <p class="lead">Two reference apps use only Motifspan. Both pick up overrides from the theme editor live.</p>
+      <div class="home-demos">
+        <a class="home-demo" href={url("/apps/dashboard/")}>
+          <img src={url("/shots/dashboard-light.webp")} alt="Saffron Row operations dashboard with revenue stats and recent orders" width="1360" height="900" loading="lazy" />
+          <span><strong>Operations dashboard</strong><small>React · sortable orders table, settings forms, English, German and Persian</small></span>
+        </a>
+        <a class="home-demo" href={url("/apps/storefront/")}>
+          <img src={url("/shots/storefront-light.webp")} alt="Anar Studio ceramics storefront with a pomegranate color theme" width="1360" height="900" loading="lazy" />
+          <span><strong>Ceramics storefront</strong><small>Astro · products, workshops, FAQ and contact form, bilingual</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-cta">
+    <div class="home-section-inner">
+      <h2>Start with one stylesheet</h2>
+      <pre><code>pnpm add @motifspan/styles @motifspan/react</code></pre>
+      <div class="home-actions">
+        <a class="ms-button" data-intent="primary" data-size="lg" href={url("/components/")}>Browse components</a>
+        <a class="ms-button" data-intent="ghost" data-size="lg" href={REPO}>Star on GitHub</a>
+      </div>
+    </div>
+  </section>
+</Docs>
+
+<style is:global>
+  @layer motifspan.utilities {
+    .home-hero { position: relative; overflow: hidden; border-block-end: 1px solid var(--ms-border);
+      background:
+        radial-gradient(50rem 28rem at 85% 10%, color-mix(in oklab, var(--ms-accent) 18%, transparent), transparent 60%),
+        radial-gradient(40rem 30rem at 0% 100%, color-mix(in oklab, var(--ms-action) 14%, transparent), transparent 60%); }
+    .home-hero::before { content: ""; position: absolute; inset: 0; opacity: 0.35; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23999' stroke-opacity='.25'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");
+      mask-image: linear-gradient(to bottom, black, transparent 85%); }
+    .home-hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--ms-space-10); align-items: center; max-inline-size: 84rem; margin-inline: auto; padding: clamp(3rem, 8vw, 6rem) clamp(var(--ms-space-4), 4vw, var(--ms-space-10)); }
+    @media (max-width: 60em) { .home-hero-inner { grid-template-columns: minmax(0, 1fr); } }
+    .home-hero h1 { font-size: clamp(2.8rem, 6.5vw, 5.2rem); line-height: 1; letter-spacing: -0.03em; margin: var(--ms-space-4) 0; }
+    .home-hero h1 em { font-style: italic; color: var(--ms-action); }
+    .home-hero .lead { max-inline-size: 36rem; font-size: var(--ms-font-size-lg); line-height: 1.6; }
+    .home-pill { display: inline-flex; align-items: center; gap: var(--ms-space-2); margin: 0; padding: 4px 12px 4px 4px; border-radius: var(--ms-radius-full); border: 1px solid var(--ms-border); background: var(--ms-surface); font-size: var(--ms-font-size-sm); color: var(--ms-text-muted); }
+    .home-pill span { padding: 2px 8px; border-radius: var(--ms-radius-full); background: var(--ms-accent-subtle); color: var(--ms-accent-text); font-weight: var(--ms-font-weight-semibold); }
+    .home-actions { display: flex; flex-wrap: wrap; gap: var(--ms-space-3); margin-block-start: var(--ms-space-6); }
+    .home-stats { display: flex; flex-wrap: wrap; gap: var(--ms-space-8); margin: var(--ms-space-8) 0 0; }
+    .home-stats dt { font-size: var(--ms-font-size-sm); color: var(--ms-text-muted); }
+    .home-stats dd { margin: 0; font-family: var(--ms-font-heading); font-size: var(--ms-font-size-3xl); }
+    .home-hero-demo { position: relative; display: grid; gap: var(--ms-space-4); }
+    .home-window { border: 1px solid var(--ms-border); border-radius: var(--ms-radius-xl); background: var(--ms-surface-raised); box-shadow: 0 30px 60px -30px var(--ms-shadow-color); overflow: hidden; color: var(--ms-text); }
+    .home-window-bar { display: flex; gap: 6px; padding: 10px 14px; border-block-end: 1px solid var(--ms-border); background: var(--ms-surface-sunken); }
+    .home-window-bar span { inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--ms-border-strong); }
+    .home-window-body { display: grid; gap: var(--ms-space-5); padding: var(--ms-space-6); }
+    .home-window-dark { background: var(--ms-surface); margin-inline-start: 18%; }
+    .home-note { margin: 0; color: var(--ms-text-muted); font-size: var(--ms-font-size-sm); }
+    .home-section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+    .home-section-inner { max-inline-size: 72rem; margin-inline: auto; padding-inline: clamp(var(--ms-space-4), 4vw, var(--ms-space-10)); }
+    .home-section h2 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); margin: 0 0 var(--ms-space-3); letter-spacing: -0.02em; }
+    .home-section .lead { max-inline-size: 44rem; margin: 0 0 var(--ms-space-8); }
+    .home-code-tabs pre { max-block-size: 26rem; }
+    .home-features { background: var(--ms-surface-sunken); border-block: 1px solid var(--ms-border); }
+    .home-feature-grid { list-style: none; margin: var(--ms-space-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--ms-space-6); }
+    .home-feature-grid li { padding: var(--ms-space-6); border-radius: var(--ms-radius-xl); background: var(--ms-surface); border: 1px solid var(--ms-border); }
+    .home-feature-grid h3 { margin: var(--ms-space-3) 0 var(--ms-space-2); font-family: var(--ms-font-heading); font-size: var(--ms-font-size-xl); }
+    .home-feature-grid p { margin: 0; color: var(--ms-text-muted); line-height: 1.6; }
+    .home-icon { display: inline-grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 12px; background: var(--ms-action-subtle); color: var(--ms-action-subtle-text); font-size: 20px; }
+    .home-demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--ms-space-6); }
+    .home-demo { display: grid; gap: var(--ms-space-3); color: var(--ms-text); text-decoration: none; }
+    .home-demo img { inline-size: 100%; block-size: auto; border-radius: var(--ms-radius-xl); border: 1px solid var(--ms-border); box-shadow: 0 24px 48px -28px var(--ms-shadow-color); transition: transform var(--ms-duration-base) var(--ms-easing-standard); }
+    .home-demo:hover img { transform: translateY(-4px); }
+    .home-demo span { display: grid; }
+    .home-demo strong { font-family: var(--ms-font-heading); font-size: var(--ms-font-size-xl); }
+    .home-demo small { color: var(--ms-text-muted); }
+    .home-cta { text-align: center; }
+    .home-cta pre { display: inline-block; text-align: start; }
+    .home-cta .home-actions { justify-content: center; }
+  }
+</style>
