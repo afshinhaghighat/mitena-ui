@@ -20,9 +20,17 @@
   "scripts": {
     "build": "pnpm -r --filter \"./packages/**\" run build",
     "test": "pnpm -r --filter \"./packages/**\" run test",
-    "typecheck": "pnpm -r --filter \"./packages/**\" run typecheck"
+    "typecheck": "pnpm -r --filter \"./packages/**\" run typecheck",
+    "test:browser": "playwright test",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.1.0",
+    "@playwright/test": "1.63.0",
     "typescript": "^6.0.3"
   }
 }
