@@ -20,6 +20,9 @@ importers:
       '@motifspan/registry':
         specifier: workspace:*
         version: link:packages/registry
+      '@motifspan/tokens':
+        specifier: workspace:*
+        version: link:packages/tokens
       '@playwright/test':
         specifier: 1.63.0
         version: 1.63.0
