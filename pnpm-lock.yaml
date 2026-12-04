@@ -25,7 +25,7 @@ importers:
         version: link:../styles
     devDependencies:
       '@types/alpinejs':
-        specifier: ^3.13.11
+        specifier: ^3.17.0
         version: 3.17.0
       '@types/node':
         specifier: ^24.0.0
