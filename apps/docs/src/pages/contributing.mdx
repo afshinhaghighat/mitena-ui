@@ -1,0 +1,62 @@
+---
+layout: ../layouts/Prose.astro
+title: Contributing
+description: Set up the monorepo, run the checks, and get a change merged.
+eyebrow: Project
+---
+
+Thanks for helping. Bug reports, docs fixes and new components are all welcome.
+
+## Set up
+
+You need Node 22 or newer and pnpm 10.
+
+```sh
+git clone https://github.com/afshinhaghighat/motifspan-ui.git
+cd motifspan-ui
+pnpm install
+pnpm build
+```
+
+No Figma account or API key is needed for anything in the repository. Figma fixtures are recorded and checked in.
+
+## Layout
+
+| Path | What lives there |
+| --- | --- |
+| `packages/tokens` | DTCG token sources, the build, the contrast gate and the theme-override CLI |
+| `packages/styles` | CSS in cascade layers, one file per component group |
+| `packages/core` | Variant contracts, ids, keyboard and focus helpers shared by every adapter |
+| `packages/dom` | Behavior for plain HTML: dialog, tabs, menu, toast, theme preview |
+| `packages/react`, `astro`, `alpine` | Framework adapters |
+| `packages/registry` | Component registry, validation, Figma resolution, Code Connect generation |
+| `apps/docs` | This site |
+| `apps/dashboard`, `apps/storefront` | Reference apps |
+| `examples/acme-extension` | The fork and add-on example |
+
+## Checks
+
+```sh
+pnpm typecheck        # every package and app
+pnpm test             # unit tests (vitest + jsdom)
+pnpm test:browser     # Playwright behavior and axe checks
+pnpm motifspan-registry validate --root .
+```
+
+CI runs all of them on Node 22 and 24, and the browser suite in Chromium, Firefox and WebKit.
+
+## Adding a component
+
+1. Write the variant contract in `packages/core` if it has variants.
+2. Add styles to the right file in `packages/styles`, reading only semantic or component tokens.
+3. Implement each adapter you support. Static components need no Alpine code; interactive ones share behavior from `packages/dom` or `packages/core`.
+4. Add the registry entry with examples for every supported adapter and a `note` for every unavailable one.
+5. Add docs in `apps/docs/src/content/components/<slug>.mdx`.
+6. Add tests: unit tests per adapter and a browser test for keyboard behavior.
+7. Add a changeset with `pnpm changeset`.
+
+## Pull requests
+
+Keep pull requests small and focused, with a clear description of the change and how you tested it. Visual changes should include before and after screenshots in light and dark, and in RTL when layout is involved.
+
+By contributing you agree that your work is released under the MIT license.
