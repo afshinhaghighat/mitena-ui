@@ -9,7 +9,7 @@ Motifspan is a set of small packages. Every setup uses **`@motifspan/styles`**, 
 
 | Package | What it is |
 | --- | --- |
-| `@motifspan/styles` | Tokens and component CSS in cascade layers, plus a Tailwind 4 bridge |
+| `@motifspan/styles` | Tokens and component CSS in cascade layers, plus a one-line Tailwind CSS v4 entry with utilities and variants |
 | `@motifspan/react` | Typed React components with controlled and uncontrolled modes |
 | `@motifspan/astro` | Native `.astro` components, zero JavaScript for static ones |
 | `@motifspan/alpine` | Alpine.js plugin with dialog, tabs, disclosure and menu |
@@ -41,6 +41,13 @@ import "@motifspan/styles";
 ```
 
 The CSS declares its layers up front, `motifspan.reset, tokens, overrides, base, components, utilities`. Your own unlayered CSS always wins over it, with no specificity fights.
+
+Using Tailwind CSS v4? Import the Tailwind entry instead, right after Tailwind. It adds the same CSS inside Tailwind's components layer, plus theme utilities and variants. See the [Tailwind CSS guide](../tailwind/) and the [UI blocks](../blocks/).
+
+```css
+@import "tailwindcss";
+@import "@motifspan/styles/tailwind.css";
+```
 
 ## 3. Pick a theme and brand
 
