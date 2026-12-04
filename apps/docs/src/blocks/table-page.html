@@ -1,0 +1,64 @@
+<section class="bg-ms-surface p-6 sm:p-10">
+  <div class="mx-auto max-w-6xl">
+    <nav aria-label="Breadcrumb" class="ms-breadcrumb">
+      <ol>
+        <li><a href="#">Dashboard</a></li>
+        <li><span aria-current="page">Orders</span></li>
+      </ol>
+    </nav>
+    <div class="mt-3 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="font-ms-heading text-3xl font-semibold text-ms-text">Orders</h1>
+        <p class="text-sm text-ms-text-muted">324 orders this week · 12 need attention</p>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" class="ms-button" data-intent="secondary" data-size="md">Export CSV</button>
+        <button type="button" class="ms-button" data-intent="primary" data-size="md">New order</button>
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <label for="orders-search" class="ms-visually-hidden">Search orders</label>
+      <input id="orders-search" class="ms-input max-w-xs" type="search" placeholder="Search by customer or order" />
+      <label for="orders-status" class="ms-visually-hidden">Status</label>
+      <select id="orders-status" class="ms-select w-auto"><option>All statuses</option><option>Paid</option><option>Pending</option><option>Refunded</option></select>
+      <span class="ms-badge ms-auto" data-tone="neutral">Filtered: this week</span>
+    </div>
+
+    <div class="ms-table-wrap mt-4 rounded-ms-surface border border-ms-border" tabindex="0" role="region" aria-label="Orders">
+      <table class="ms-table">
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="descending"><button type="button" data-part="sort">Order</button></th>
+            <th scope="col" aria-sort="none"><button type="button" data-part="sort">Customer</button></th>
+            <th scope="col" aria-sort="none"><button type="button" data-part="sort">Date</button></th>
+            <th scope="col" aria-sort="none"><button type="button" data-part="sort">Status</button></th>
+            <th scope="col" data-align="end" aria-sort="none"><button type="button" data-part="sort">Total</button></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" class="font-mono text-sm">SR-4821</th><td><span class="flex items-center gap-3"><span class="ms-avatar" data-size="sm" role="img" aria-label="Parisa Rahimi"><span aria-hidden="true">PR</span></span>Parisa Rahimi</span></td><td class="text-ms-text-muted">Nov 29</td><td><span class="ms-badge" data-tone="warning"><span data-part="dot" aria-hidden="true"></span>Pending</span></td><td data-align="end">€93.04</td></tr>
+          <tr><th scope="row" class="font-mono text-sm">SR-4820</th><td><span class="flex items-center gap-3"><span class="ms-avatar" data-size="sm" role="img" aria-label="Leila Ahmadi"><span aria-hidden="true">LA</span></span>Leila Ahmadi</span></td><td class="text-ms-text-muted">Nov 29</td><td><span class="ms-badge" data-tone="success"><span data-part="dot" aria-hidden="true"></span>Paid</span></td><td data-align="end">€102.56</td></tr>
+          <tr><th scope="row" class="font-mono text-sm">SR-4819</th><td><span class="flex items-center gap-3"><span class="ms-avatar" data-size="sm" role="img" aria-label="Yuki Tanaka"><span aria-hidden="true">YT</span></span>Yuki Tanaka</span></td><td class="text-ms-text-muted">Nov 29</td><td><span class="ms-badge" data-tone="success"><span data-part="dot" aria-hidden="true"></span>Paid</span></td><td data-align="end">€89.66</td></tr>
+          <tr><th scope="row" class="font-mono text-sm">SR-4818</th><td><span class="flex items-center gap-3"><span class="ms-avatar" data-size="sm" role="img" aria-label="Lucas Silva"><span aria-hidden="true">LS</span></span>Lucas Silva</span></td><td class="text-ms-text-muted">Nov 28</td><td><span class="ms-badge" data-tone="danger"><span data-part="dot" aria-hidden="true"></span>Refunded</span></td><td data-align="end">€127.40</td></tr>
+          <tr><th scope="row" class="font-mono text-sm">SR-4817</th><td><span class="flex items-center gap-3"><span class="ms-avatar" data-size="sm" role="img" aria-label="Hannah Becker"><span aria-hidden="true">HB</span></span>Hannah Becker</span></td><td class="text-ms-text-muted">Nov 28</td><td><span class="ms-badge" data-tone="success"><span data-part="dot" aria-hidden="true"></span>Paid</span></td><td data-align="end">€187.69</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-4 text-sm text-ms-text-muted">
+      <p>Showing 1 to 5 of 324</p>
+      <nav aria-label="Pagination" class="ms-pagination">
+        <ul>
+          <li><button type="button" aria-label="Previous"><span aria-hidden="true">‹</span></button></li>
+          <li><button type="button" aria-current="page" aria-label="Page 1 of 65">1</button></li>
+          <li><button type="button" aria-label="Page 2 of 65">2</button></li>
+          <li><button type="button" aria-label="Page 3 of 65">3</button></li>
+          <li><span aria-hidden="true" class="px-2">…</span></li>
+          <li><button type="button" aria-label="Page 65 of 65">65</button></li>
+          <li><button type="button" aria-label="Next"><span aria-hidden="true">›</span></button></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</section>
