@@ -110,6 +110,8 @@ describe("resolveFigma", () => {
     const missing = report.diagnostics.filter((d) => d.code === "MSR103").map((d) => d.message);
     expect(missing).toHaveLength(1);
     expect(missing[0]).toMatch(/order-summary has no vue adapter/);
+    const angular = resolveFigma(fixture("checkout-confirmation"), { framework: "angular", registries: [extension, registry] });
+    expect(angular.resolved.find((r) => r.importStatement?.includes("@motifspan/angular"))?.importStatement).toBe('import { MsButton } from "@motifspan/angular";');
   });
 
   it("explicit overrides win over upstream component names", () => {
