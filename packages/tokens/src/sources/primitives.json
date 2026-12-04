@@ -1,0 +1,463 @@
+{
+  "$description": "Primitive values. Never referenced directly by components: semantic roles and brand ramps point here.",
+  "color": {
+    "$type": "color",
+    "white": {
+      "$value": "#ffffff"
+    },
+    "black": {
+      "$value": "#000000"
+    },
+    "ink": {
+      "50": {
+        "$value": "#f3f2fb"
+      },
+      "100": {
+        "$value": "#e5e3f7"
+      },
+      "200": {
+        "$value": "#cbc7ef"
+      },
+      "300": {
+        "$value": "#a59fe2"
+      },
+      "400": {
+        "$value": "#7d74d1"
+      },
+      "500": {
+        "$value": "#5b50bf"
+      },
+      "600": {
+        "$value": "#4639a8"
+      },
+      "700": {
+        "$value": "#382d88"
+      },
+      "800": {
+        "$value": "#2c246b"
+      },
+      "900": {
+        "$value": "#1f1a4c"
+      },
+      "950": {
+        "$value": "#141033"
+      }
+    },
+    "saffron": {
+      "50": {
+        "$value": "#fff8eb"
+      },
+      "100": {
+        "$value": "#ffecc7"
+      },
+      "200": {
+        "$value": "#ffd78a"
+      },
+      "300": {
+        "$value": "#ffbe4d"
+      },
+      "400": {
+        "$value": "#f9a21f"
+      },
+      "500": {
+        "$value": "#e68a0a"
+      },
+      "600": {
+        "$value": "#c46c05"
+      },
+      "700": {
+        "$value": "#9c5108"
+      },
+      "800": {
+        "$value": "#7d400e"
+      },
+      "900": {
+        "$value": "#67360f"
+      },
+      "950": {
+        "$value": "#3b1d05"
+      }
+    },
+    "sand": {
+      "0": {
+        "$value": "#ffffff"
+      },
+      "25": {
+        "$value": "#fdfcfa"
+      },
+      "50": {
+        "$value": "#f8f6f2"
+      },
+      "100": {
+        "$value": "#efece6"
+      },
+      "200": {
+        "$value": "#e1ddd4"
+      },
+      "300": {
+        "$value": "#c9c3b7"
+      },
+      "400": {
+        "$value": "#a39d91"
+      },
+      "500": {
+        "$value": "#7f796e"
+      },
+      "600": {
+        "$value": "#625d54"
+      },
+      "700": {
+        "$value": "#4a463f"
+      },
+      "800": {
+        "$value": "#33302b"
+      },
+      "850": {
+        "$value": "#2a2824"
+      },
+      "900": {
+        "$value": "#22201c"
+      },
+      "950": {
+        "$value": "#161512"
+      }
+    },
+    "pomegranate": {
+      "50": {
+        "$value": "#fdf2f3"
+      },
+      "100": {
+        "$value": "#fbe3e6"
+      },
+      "200": {
+        "$value": "#f6c9cf"
+      },
+      "300": {
+        "$value": "#ee9fa9"
+      },
+      "400": {
+        "$value": "#e26b7c"
+      },
+      "500": {
+        "$value": "#cf4258"
+      },
+      "600": {
+        "$value": "#b02a42"
+      },
+      "700": {
+        "$value": "#922237"
+      },
+      "800": {
+        "$value": "#7a2033"
+      },
+      "900": {
+        "$value": "#5f1828"
+      },
+      "950": {
+        "$value": "#360b14"
+      }
+    },
+    "jade": {
+      "50": {
+        "$value": "#eefbf6"
+      },
+      "100": {
+        "$value": "#d5f4e8"
+      },
+      "200": {
+        "$value": "#ade8d3"
+      },
+      "300": {
+        "$value": "#77d5b8"
+      },
+      "400": {
+        "$value": "#41b996"
+      },
+      "500": {
+        "$value": "#209d7c"
+      },
+      "600": {
+        "$value": "#147e64"
+      },
+      "700": {
+        "$value": "#126552"
+      },
+      "800": {
+        "$value": "#125143"
+      },
+      "900": {
+        "$value": "#104338"
+      },
+      "950": {
+        "$value": "#062620"
+      }
+    },
+    "slate": {
+      "0": {
+        "$value": "#ffffff"
+      },
+      "25": {
+        "$value": "#fbfcfd"
+      },
+      "50": {
+        "$value": "#f5f7f9"
+      },
+      "100": {
+        "$value": "#eaeef2"
+      },
+      "200": {
+        "$value": "#d7dee5"
+      },
+      "300": {
+        "$value": "#b7c2cd"
+      },
+      "400": {
+        "$value": "#8b99a8"
+      },
+      "500": {
+        "$value": "#677686"
+      },
+      "600": {
+        "$value": "#4f5c6b"
+      },
+      "700": {
+        "$value": "#3d4855"
+      },
+      "800": {
+        "$value": "#2a323c"
+      },
+      "850": {
+        "$value": "#222932"
+      },
+      "900": {
+        "$value": "#1a2028"
+      },
+      "950": {
+        "$value": "#10141a"
+      }
+    },
+    "green": {
+      "100": {
+        "$value": "#dcf5e6"
+      },
+      "300": {
+        "$value": "#6fd39a"
+      },
+      "500": {
+        "$value": "#1f9d55"
+      },
+      "600": {
+        "$value": "#17803f"
+      },
+      "700": {
+        "$value": "#136634"
+      },
+      "900": {
+        "$value": "#0b3d1f"
+      }
+    },
+    "red": {
+      "100": {
+        "$value": "#fde4e1"
+      },
+      "300": {
+        "$value": "#f39a91"
+      },
+      "500": {
+        "$value": "#dc3b2f"
+      },
+      "600": {
+        "$value": "#bb2a20"
+      },
+      "700": {
+        "$value": "#962219"
+      },
+      "900": {
+        "$value": "#5a140f"
+      }
+    },
+    "amber": {
+      "100": {
+        "$value": "#fff0c2"
+      },
+      "300": {
+        "$value": "#ffd35c"
+      },
+      "500": {
+        "$value": "#d99a00"
+      },
+      "700": {
+        "$value": "#8a5a00"
+      },
+      "900": {
+        "$value": "#4d3200"
+      }
+    },
+    "blue": {
+      "100": {
+        "$value": "#e0eefe"
+      },
+      "300": {
+        "$value": "#8bbaf5"
+      },
+      "500": {
+        "$value": "#2f7de1"
+      },
+      "600": {
+        "$value": "#1f63c0"
+      },
+      "700": {
+        "$value": "#1a4f97"
+      },
+      "900": {
+        "$value": "#0f2e58"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": {
+      "$value": "0px"
+    },
+    "xs": {
+      "$value": "3px"
+    },
+    "sm": {
+      "$value": "6px"
+    },
+    "md": {
+      "$value": "10px"
+    },
+    "lg": {
+      "$value": "16px"
+    },
+    "xl": {
+      "$value": "24px"
+    },
+    "full": {
+      "$value": "999px"
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "0": {
+      "$value": "0px"
+    },
+    "1": {
+      "$value": "4px"
+    },
+    "2": {
+      "$value": "8px"
+    },
+    "3": {
+      "$value": "12px"
+    },
+    "4": {
+      "$value": "16px"
+    },
+    "5": {
+      "$value": "20px"
+    },
+    "6": {
+      "$value": "24px"
+    },
+    "8": {
+      "$value": "32px"
+    },
+    "10": {
+      "$value": "40px"
+    },
+    "12": {
+      "$value": "48px"
+    },
+    "16": {
+      "$value": "64px"
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "dm-sans": {
+        "$value": "\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "playfair": {
+        "$value": "\"Playfair Display\", ui-serif, Georgia, serif"
+      },
+      "poppins": {
+        "$value": "Poppins, ui-sans-serif, system-ui, sans-serif"
+      },
+      "montserrat": {
+        "$value": "Montserrat, ui-sans-serif, system-ui, sans-serif"
+      },
+      "mono": {
+        "$value": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "xs": {
+        "$value": "0.75rem"
+      },
+      "sm": {
+        "$value": "0.875rem"
+      },
+      "md": {
+        "$value": "1rem"
+      },
+      "lg": {
+        "$value": "1.125rem"
+      },
+      "xl": {
+        "$value": "1.375rem"
+      },
+      "2xl": {
+        "$value": "1.75rem"
+      },
+      "3xl": {
+        "$value": "2.25rem"
+      },
+      "4xl": {
+        "$value": "3rem"
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      }
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "instant": {
+      "$value": "0ms"
+    },
+    "fast": {
+      "$value": "120ms"
+    },
+    "base": {
+      "$value": "200ms"
+    },
+    "slow": {
+      "$value": "320ms"
+    }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "standard": {
+      "$value": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    "emphasized": {
+      "$value": "cubic-bezier(0.3, 0, 0, 1.2)"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "$description": "Component aliases. Override these to change one component without touching brand-wide roles.",
+  "button": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-control}"
+    },
+    "height-sm": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "height-md": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "height-lg": {
+      "$type": "dimension",
+      "$value": "48px"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font.weight.semibold}"
+    }
+  },
+  "input": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-control}"
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border-strong}"
+    }
+  },
+  "card": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-surface}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.5}"
+    }
+  },
+  "dialog": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-surface}"
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "min(32rem, calc(100vw - 2rem))"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.6}"
+    }
+  },
+  "badge": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    }
+  },
+  "table": {
+    "row-height": {
+      "$type": "dimension",
+      "$value": "48px"
+    },
+    "header-surface": {
+      "$type": "color",
+      "$value": "{surface-sunken}"
+    }
+  },
+  "toast": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius-surface}"
+    }
+  }
+}

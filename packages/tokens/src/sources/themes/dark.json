@@ -1,0 +1,121 @@
+{
+  "$description": "Dark theme semantic roles.",
+  "$type": "color",
+  "surface": {
+    "$value": "{neutral.950}"
+  },
+  "surface-raised": {
+    "$value": "{neutral.900}"
+  },
+  "surface-sunken": {
+    "$value": "{neutral.950}"
+  },
+  "surface-hover": {
+    "$value": "{neutral.850}"
+  },
+  "backdrop": {
+    "$value": "#000000b3"
+  },
+  "text": {
+    "$value": "{neutral.50}"
+  },
+  "text-muted": {
+    "$value": "{neutral.300}"
+  },
+  "text-subtle": {
+    "$value": "{neutral.400}"
+  },
+  "text-inverse": {
+    "$value": "{neutral.950}"
+  },
+  "border": {
+    "$value": "{neutral.800}"
+  },
+  "border-strong": {
+    "$value": "{neutral.500}"
+  },
+  "action": {
+    "$value": "{brand.300}"
+  },
+  "action-hover": {
+    "$value": "{brand.200}"
+  },
+  "action-active": {
+    "$value": "{brand.100}"
+  },
+  "action-text": {
+    "$value": "{brand.950}"
+  },
+  "action-subtle": {
+    "$value": "{brand.950}"
+  },
+  "action-subtle-hover": {
+    "$value": "{brand.900}"
+  },
+  "action-subtle-text": {
+    "$value": "{brand.200}"
+  },
+  "accent": {
+    "$value": "{accent.300}"
+  },
+  "accent-subtle": {
+    "$value": "{accent.950}"
+  },
+  "accent-text": {
+    "$value": "{accent.200}"
+  },
+  "danger": {
+    "$value": "{color.red.300}"
+  },
+  "danger-hover": {
+    "$value": "{color.red.100}"
+  },
+  "danger-text": {
+    "$value": "{color.red.900}"
+  },
+  "danger-subtle": {
+    "$value": "{color.red.900}"
+  },
+  "danger-subtle-text": {
+    "$value": "{color.red.100}"
+  },
+  "success": {
+    "$value": "{color.green.300}"
+  },
+  "success-subtle": {
+    "$value": "{color.green.900}"
+  },
+  "success-subtle-text": {
+    "$value": "{color.green.100}"
+  },
+  "warning": {
+    "$value": "{color.amber.300}"
+  },
+  "warning-subtle": {
+    "$value": "{color.amber.900}"
+  },
+  "warning-subtle-text": {
+    "$value": "{color.amber.100}"
+  },
+  "info": {
+    "$value": "{color.blue.300}"
+  },
+  "info-subtle": {
+    "$value": "{color.blue.900}"
+  },
+  "info-subtle-text": {
+    "$value": "{color.blue.100}"
+  },
+  "focus-ring": {
+    "$value": "{brand.300}"
+  },
+  "link": {
+    "$value": "{brand.300}"
+  },
+  "selection": {
+    "$value": "{brand.900}"
+  },
+  "shadow-color": {
+    "$value": "#00000066"
+  }
+}

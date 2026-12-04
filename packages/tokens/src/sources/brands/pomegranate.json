@@ -1,0 +1,146 @@
+{
+  "$description": "Example client brand: pomegranate red with jade accents, cool slate neutrals, squarer corners and geometric type.",
+  "name": "pomegranate",
+  "ramps": {
+    "brand": {
+      "50": {
+        "$value": "{color.pomegranate.50}"
+      },
+      "100": {
+        "$value": "{color.pomegranate.100}"
+      },
+      "200": {
+        "$value": "{color.pomegranate.200}"
+      },
+      "300": {
+        "$value": "{color.pomegranate.300}"
+      },
+      "400": {
+        "$value": "{color.pomegranate.400}"
+      },
+      "500": {
+        "$value": "{color.pomegranate.500}"
+      },
+      "600": {
+        "$value": "{color.pomegranate.600}"
+      },
+      "700": {
+        "$value": "{color.pomegranate.700}"
+      },
+      "800": {
+        "$value": "{color.pomegranate.800}"
+      },
+      "900": {
+        "$value": "{color.pomegranate.900}"
+      },
+      "950": {
+        "$value": "{color.pomegranate.950}"
+      }
+    },
+    "accent": {
+      "50": {
+        "$value": "{color.jade.50}"
+      },
+      "100": {
+        "$value": "{color.jade.100}"
+      },
+      "200": {
+        "$value": "{color.jade.200}"
+      },
+      "300": {
+        "$value": "{color.jade.300}"
+      },
+      "400": {
+        "$value": "{color.jade.400}"
+      },
+      "500": {
+        "$value": "{color.jade.500}"
+      },
+      "600": {
+        "$value": "{color.jade.600}"
+      },
+      "700": {
+        "$value": "{color.jade.700}"
+      },
+      "800": {
+        "$value": "{color.jade.800}"
+      },
+      "900": {
+        "$value": "{color.jade.900}"
+      },
+      "950": {
+        "$value": "{color.jade.950}"
+      }
+    },
+    "neutral": {
+      "0": {
+        "$value": "{color.slate.0}"
+      },
+      "25": {
+        "$value": "{color.slate.25}"
+      },
+      "50": {
+        "$value": "{color.slate.50}"
+      },
+      "100": {
+        "$value": "{color.slate.100}"
+      },
+      "200": {
+        "$value": "{color.slate.200}"
+      },
+      "300": {
+        "$value": "{color.slate.300}"
+      },
+      "400": {
+        "$value": "{color.slate.400}"
+      },
+      "500": {
+        "$value": "{color.slate.500}"
+      },
+      "600": {
+        "$value": "{color.slate.600}"
+      },
+      "700": {
+        "$value": "{color.slate.700}"
+      },
+      "800": {
+        "$value": "{color.slate.800}"
+      },
+      "850": {
+        "$value": "{color.slate.850}"
+      },
+      "900": {
+        "$value": "{color.slate.900}"
+      },
+      "950": {
+        "$value": "{color.slate.950}"
+      }
+    }
+  },
+  "shared": {
+    "radius-control": {
+      "$type": "dimension",
+      "$value": "{radius.xs}"
+    },
+    "radius-surface": {
+      "$type": "dimension",
+      "$value": "{radius.sm}"
+    },
+    "font-body": {
+      "$type": "fontFamily",
+      "$value": "{font.family.poppins}"
+    },
+    "font-heading": {
+      "$type": "fontFamily",
+      "$value": "{font.family.montserrat}"
+    },
+    "font-mono": {
+      "$type": "fontFamily",
+      "$value": "{font.family.mono}"
+    },
+    "heading-weight": {
+      "$type": "fontWeight",
+      "$value": "{font.weight.bold}"
+    }
+  }
+}

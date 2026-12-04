@@ -1,0 +1,146 @@
+{
+  "$description": "Default Motifspan brand: ink indigo with a saffron accent on warm sand neutrals.",
+  "name": "motif",
+  "ramps": {
+    "brand": {
+      "50": {
+        "$value": "{color.ink.50}"
+      },
+      "100": {
+        "$value": "{color.ink.100}"
+      },
+      "200": {
+        "$value": "{color.ink.200}"
+      },
+      "300": {
+        "$value": "{color.ink.300}"
+      },
+      "400": {
+        "$value": "{color.ink.400}"
+      },
+      "500": {
+        "$value": "{color.ink.500}"
+      },
+      "600": {
+        "$value": "{color.ink.600}"
+      },
+      "700": {
+        "$value": "{color.ink.700}"
+      },
+      "800": {
+        "$value": "{color.ink.800}"
+      },
+      "900": {
+        "$value": "{color.ink.900}"
+      },
+      "950": {
+        "$value": "{color.ink.950}"
+      }
+    },
+    "accent": {
+      "50": {
+        "$value": "{color.saffron.50}"
+      },
+      "100": {
+        "$value": "{color.saffron.100}"
+      },
+      "200": {
+        "$value": "{color.saffron.200}"
+      },
+      "300": {
+        "$value": "{color.saffron.300}"
+      },
+      "400": {
+        "$value": "{color.saffron.400}"
+      },
+      "500": {
+        "$value": "{color.saffron.500}"
+      },
+      "600": {
+        "$value": "{color.saffron.600}"
+      },
+      "700": {
+        "$value": "{color.saffron.700}"
+      },
+      "800": {
+        "$value": "{color.saffron.800}"
+      },
+      "900": {
+        "$value": "{color.saffron.900}"
+      },
+      "950": {
+        "$value": "{color.saffron.950}"
+      }
+    },
+    "neutral": {
+      "0": {
+        "$value": "{color.sand.0}"
+      },
+      "25": {
+        "$value": "{color.sand.25}"
+      },
+      "50": {
+        "$value": "{color.sand.50}"
+      },
+      "100": {
+        "$value": "{color.sand.100}"
+      },
+      "200": {
+        "$value": "{color.sand.200}"
+      },
+      "300": {
+        "$value": "{color.sand.300}"
+      },
+      "400": {
+        "$value": "{color.sand.400}"
+      },
+      "500": {
+        "$value": "{color.sand.500}"
+      },
+      "600": {
+        "$value": "{color.sand.600}"
+      },
+      "700": {
+        "$value": "{color.sand.700}"
+      },
+      "800": {
+        "$value": "{color.sand.800}"
+      },
+      "850": {
+        "$value": "{color.sand.850}"
+      },
+      "900": {
+        "$value": "{color.sand.900}"
+      },
+      "950": {
+        "$value": "{color.sand.950}"
+      }
+    }
+  },
+  "shared": {
+    "radius-control": {
+      "$type": "dimension",
+      "$value": "{radius.sm}"
+    },
+    "radius-surface": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "font-body": {
+      "$type": "fontFamily",
+      "$value": "{font.family.dm-sans}"
+    },
+    "font-heading": {
+      "$type": "fontFamily",
+      "$value": "{font.family.playfair}"
+    },
+    "font-mono": {
+      "$type": "fontFamily",
+      "$value": "{font.family.mono}"
+    },
+    "heading-weight": {
+      "$type": "fontWeight",
+      "$value": "{font.weight.semibold}"
+    }
+  }
+}
