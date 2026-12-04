@@ -56,6 +56,7 @@ export const nav = [
     items: [
       { label: "Figma kit and MCP", href: "/figma/" },
       { label: "Extend and fork", href: "/extend/" },
+      { label: "Example: Order Summary", href: "/extend/order-summary/" },
     ],
   },
   {

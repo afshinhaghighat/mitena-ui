@@ -12,6 +12,7 @@ const blurbs: Record<string, string> = {
   "/accessibility/": "wcag a11y keyboard focus screen reader contrast rtl",
   "/figma/": "figma kit mcp code connect registry resolve variables design handoff",
   "/extend/": "extend fork add-on extension registry override order summary acme",
+  "/extend/order-summary/": "order summary acme extension example commerce checkout",
   "/contributing/": "contributing setup tests pull request monorepo",
   "/releases/": "releases versioning changesets semver changelog compatibility",
 };
