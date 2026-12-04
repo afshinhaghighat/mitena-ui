@@ -211,6 +211,127 @@
     },
     {
       "action": "CREATE",
+      "id": "var:color.azure.50",
+      "name": "ms/color/azure/50",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-azure-50)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.azure.100",
+      "name": "ms/color/azure/100",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-azure-100)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.azure.200",
+      "name": "ms/color/azure/200",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-azure-200)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.azure.300",
+      "name": "ms/color/azure/300",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-azure-300)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.azure.400",
+      "name": "ms/color/azure/400",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-azure-400)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.azure.500",
+      "name": "ms/color/azure/500",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-azure-500)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.azure.600",
+      "name": "ms/color/azure/600",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-azure-600)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.azure.700",
+      "name": "ms/color/azure/700",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-azure-700)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.azure.800",
+      "name": "ms/color/azure/800",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-azure-800)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.azure.900",
+      "name": "ms/color/azure/900",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-azure-900)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.azure.950",
+      "name": "ms/color/azure/950",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-azure-950)"
+      }
+    },
+    {
+      "action": "CREATE",
       "id": "var:color.saffron.50",
       "name": "ms/color/saffron/50",
       "variableCollectionId": "col:primitives",
@@ -482,6 +603,160 @@
       "scopes": [],
       "codeSyntax": {
         "WEB": "var(--ms-color-sand-950)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.steel.0",
+      "name": "ms/color/steel/0",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-steel-0)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.steel.25",
+      "name": "ms/color/steel/25",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-steel-25)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.steel.50",
+      "name": "ms/color/steel/50",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-steel-50)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.steel.100",
+      "name": "ms/color/steel/100",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-steel-100)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.steel.200",
+      "name": "ms/color/steel/200",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-steel-200)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.steel.300",
+      "name": "ms/color/steel/300",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-steel-300)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.steel.400",
+      "name": "ms/color/steel/400",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-steel-400)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.steel.500",
+      "name": "ms/color/steel/500",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-steel-500)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.steel.600",
+      "name": "ms/color/steel/600",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-steel-600)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.steel.700",
+      "name": "ms/color/steel/700",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-steel-700)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.steel.800",
+      "name": "ms/color/steel/800",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-steel-800)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.steel.850",
+      "name": "ms/color/steel/850",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-steel-850)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.steel.900",
+      "name": "ms/color/steel/900",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-steel-900)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:color.steel.950",
+      "name": "ms/color/steel/950",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "COLOR",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--ms-color-steel-950)"
       }
     },
     {
@@ -3063,6 +3338,116 @@
       }
     },
     {
+      "variableId": "var:color.azure.50",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.937,
+        "g": 0.965,
+        "b": 1,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.azure.100",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.859,
+        "g": 0.918,
+        "b": 0.996,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.azure.200",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.745,
+        "g": 0.859,
+        "b": 1,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.azure.300",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.557,
+        "g": 0.773,
+        "b": 1,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.azure.400",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.318,
+        "g": 0.635,
+        "b": 1,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.azure.500",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.169,
+        "g": 0.498,
+        "b": 1,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.azure.600",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.082,
+        "g": 0.365,
+        "b": 0.988,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.azure.700",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.078,
+        "g": 0.278,
+        "b": 0.902,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.azure.800",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.098,
+        "g": 0.235,
+        "b": 0.722,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.azure.900",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.11,
+        "g": 0.224,
+        "b": 0.557,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.azure.950",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.086,
+        "g": 0.141,
+        "b": 0.337,
+        "a": 1
+      }
+    },
+    {
       "variableId": "var:color.saffron.50",
       "modeId": "mode:primitives:value",
       "value": {
@@ -3309,6 +3694,146 @@
         "r": 0.086,
         "g": 0.082,
         "b": 0.071,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.steel.0",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.steel.25",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.988,
+        "g": 0.988,
+        "b": 0.992,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.steel.50",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.976,
+        "g": 0.98,
+        "b": 0.984,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.steel.100",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.953,
+        "g": 0.957,
+        "b": 0.965,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.steel.200",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.898,
+        "g": 0.906,
+        "b": 0.922,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.steel.300",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.82,
+        "g": 0.835,
+        "b": 0.863,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.steel.400",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.6,
+        "g": 0.631,
+        "b": 0.686,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.steel.500",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.416,
+        "g": 0.447,
+        "b": 0.51,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.steel.600",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.29,
+        "g": 0.333,
+        "b": 0.396,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.steel.700",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.212,
+        "g": 0.255,
+        "b": 0.325,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.steel.800",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.118,
+        "g": 0.161,
+        "b": 0.224,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.steel.850",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.094,
+        "g": 0.133,
+        "b": 0.2,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.steel.900",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.063,
+        "g": 0.094,
+        "b": 0.157,
+        "a": 1
+      }
+    },
+    {
+      "variableId": "var:color.steel.950",
+      "modeId": "mode:primitives:value",
+      "value": {
+        "r": 0.039,
+        "g": 0.059,
+        "b": 0.11,
         "a": 1
       }
     },
@@ -4102,7 +4627,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.ink.50"
+        "id": "var:color.azure.50"
       }
     },
     {
@@ -4110,7 +4635,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.ink.100"
+        "id": "var:color.azure.100"
       }
     },
     {
@@ -4118,7 +4643,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.ink.200"
+        "id": "var:color.azure.200"
       }
     },
     {
@@ -4126,7 +4651,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.ink.300"
+        "id": "var:color.azure.300"
       }
     },
     {
@@ -4134,7 +4659,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.ink.400"
+        "id": "var:color.azure.400"
       }
     },
     {
@@ -4142,7 +4667,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.ink.500"
+        "id": "var:color.azure.500"
       }
     },
     {
@@ -4150,7 +4675,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.ink.600"
+        "id": "var:color.azure.600"
       }
     },
     {
@@ -4158,7 +4683,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.ink.700"
+        "id": "var:color.azure.700"
       }
     },
     {
@@ -4166,7 +4691,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.ink.800"
+        "id": "var:color.azure.800"
       }
     },
     {
@@ -4174,7 +4699,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.ink.900"
+        "id": "var:color.azure.900"
       }
     },
     {
@@ -4182,7 +4707,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.ink.950"
+        "id": "var:color.azure.950"
       }
     },
     {
@@ -4278,7 +4803,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.sand.0"
+        "id": "var:color.steel.0"
       }
     },
     {
@@ -4286,7 +4811,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.sand.25"
+        "id": "var:color.steel.25"
       }
     },
     {
@@ -4294,7 +4819,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.sand.50"
+        "id": "var:color.steel.50"
       }
     },
     {
@@ -4302,7 +4827,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.sand.100"
+        "id": "var:color.steel.100"
       }
     },
     {
@@ -4310,7 +4835,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.sand.200"
+        "id": "var:color.steel.200"
       }
     },
     {
@@ -4318,7 +4843,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.sand.300"
+        "id": "var:color.steel.300"
       }
     },
     {
@@ -4326,7 +4851,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.sand.400"
+        "id": "var:color.steel.400"
       }
     },
     {
@@ -4334,7 +4859,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.sand.500"
+        "id": "var:color.steel.500"
       }
     },
     {
@@ -4342,7 +4867,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.sand.600"
+        "id": "var:color.steel.600"
       }
     },
     {
@@ -4350,7 +4875,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.sand.700"
+        "id": "var:color.steel.700"
       }
     },
     {
@@ -4358,7 +4883,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.sand.800"
+        "id": "var:color.steel.800"
       }
     },
     {
@@ -4366,7 +4891,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.sand.850"
+        "id": "var:color.steel.850"
       }
     },
     {
@@ -4374,7 +4899,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.sand.900"
+        "id": "var:color.steel.900"
       }
     },
     {
@@ -4382,7 +4907,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:color.sand.950"
+        "id": "var:color.steel.950"
       }
     },
     {

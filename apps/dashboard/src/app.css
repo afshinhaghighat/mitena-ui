@@ -17,7 +17,7 @@
   .dash-sidebar-card p { margin: 0 0 var(--ms-space-2); position: relative; }
   .dash-sidebar-card a { color: inherit; font-weight: var(--ms-font-weight-semibold); position: relative; }
   .dash-motif {
-    position: absolute; inset-block-start: -30px; inset-inline-end: -30px; inline-size: 110px; block-size: 110px; opacity: 0.18;
+    position: absolute; inset-block-start: -30px; inset-inline-end: -30px; inline-size: 96px; block-size: 96px; opacity: 0.1;
     background: repeating-conic-gradient(from 0deg, var(--ms-action) 0 15deg, transparent 15deg 30deg);
     border-radius: 50%;
   }
