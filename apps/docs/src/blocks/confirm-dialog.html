@@ -1,0 +1,37 @@
+<section class="grid min-h-[420px] place-items-center bg-ms-surface-sunken p-6">
+  <div class="w-full max-w-md rounded-ms-surface border border-ms-border bg-ms-surface-raised p-6">
+    <div class="flex items-start gap-4">
+      <span class="grid size-10 shrink-0 place-items-center rounded-full bg-ms-danger-subtle text-ms-danger-subtle-text" aria-hidden="true">
+        <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10"/></svg>
+      </span>
+      <div>
+        <h2 class="font-semibold text-ms-text">Delete the “Q4 growth” project</h2>
+        <p class="mt-1 text-sm text-ms-text-muted">Reports, alerts and 14 shared links stop working. This cannot be undone.</p>
+        <button type="button" class="ms-button mt-4" data-intent="danger" data-size="md" data-ms-open="confirm-delete">Delete project…</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="confirm-delete" class="ms-dialog" data-ms-dialog data-size="sm" aria-labelledby="confirm-delete-title" aria-describedby="confirm-delete-desc">
+    <div data-part="header">
+      <div>
+        <h2 data-part="title" id="confirm-delete-title">Delete “Q4 growth”?</h2>
+        <p data-part="description" id="confirm-delete-desc">Type the project name to confirm.</p>
+      </div>
+      <button type="button" class="ms-icon-button" data-part="close" data-intent="ghost" data-size="md" aria-label="Close" data-ms-close>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+    </div>
+    <div data-part="body">
+      <div class="ms-field">
+        <label for="confirm-delete-name" data-part="label">Project name</label>
+        <input id="confirm-delete-name" class="ms-input" placeholder="Q4 growth" autocomplete="off" />
+      </div>
+      <div class="ms-callout mt-4" data-tone="warning"><div data-part="body">14 teammates will lose access to the shared reports.</div></div>
+    </div>
+    <div data-part="footer">
+      <button class="ms-button" data-intent="secondary" data-size="md" data-ms-close>Cancel</button>
+      <button class="ms-button" data-intent="danger" data-size="md" data-ms-close>Delete forever</button>
+    </div>
+  </dialog>
+</section>
