@@ -1,0 +1,16 @@
+{
+  "name": "consumer-node-ssr",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "node check.mjs" },
+  "dependencies": {
+    "@motifspan/alpine": "*",
+    "@motifspan/core": "*",
+    "@motifspan/dom": "*",
+    "@motifspan/react": "*",
+    "@motifspan/registry": "*",
+    "@motifspan/tokens": "*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
