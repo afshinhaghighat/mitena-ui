@@ -1,0 +1,13 @@
+{
+  "name": "consumer-react-vite",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "vite build && node check.mjs" },
+  "dependencies": {
+    "@motifspan/react": "*",
+    "@motifspan/styles": "*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": { "vite": "^8.0.0", "@vitejs/plugin-react": "^6.0.0" }
+}
