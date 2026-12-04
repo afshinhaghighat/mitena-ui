@@ -11,6 +11,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/apps/docs/dist"
 
 pnpm --dir "$ROOT" build
+pnpm --dir "$ROOT/examples/acme-extension" build
 DOCS_BASE="$BASE" pnpm --dir "$ROOT/apps/docs" build
 BASE="$BASE/apps/dashboard/" OUT_DIR="$OUT/apps/dashboard" pnpm --dir "$ROOT/apps/dashboard" build
 BASE="$BASE/apps/storefront" OUT_DIR="$OUT/apps/storefront" pnpm --dir "$ROOT/apps/storefront" build
