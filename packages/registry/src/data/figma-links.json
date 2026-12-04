@@ -1,0 +1,13 @@
+{
+  "$comment": "Figma references for one copy of the Motifspan kit. IDs survive file duplication; file keys and node IDs do not. Regenerate this file for a copied kit. null = unresolved.",
+  "fileKey": null,
+  "nodes": {
+    "motifspan/button": null,
+    "motifspan/icon-button": null,
+    "motifspan/dialog": null,
+    "motifspan/card": null,
+    "motifspan/badge": null,
+    "motifspan/callout": null,
+    "motifspan/skeleton": null
+  }
+}

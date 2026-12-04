@@ -1,0 +1,64 @@
+{
+  "$comment": "Deliberately broken: an unmapped component, a variant value outside the contract, a copied-library msid and an unknown variable. Used by tests and the diagnostics docs.",
+  "source": "hand-written fixture",
+  "node": {
+    "id": "60:1",
+    "name": "Product card (draft)",
+    "type": "FRAME",
+    "boundVariables": {
+      "fill": "ms/brand-gradient"
+    },
+    "children": [
+      {
+        "id": "60:2",
+        "name": "Rating",
+        "type": "INSTANCE",
+        "mainComponent": {
+          "name": "Stars=4",
+          "componentSetName": "Rating Stars"
+        },
+        "componentProperties": {
+          "Stars": {
+            "type": "VARIANT",
+            "value": "4"
+          }
+        }
+      },
+      {
+        "id": "60:3",
+        "name": "Buy",
+        "type": "INSTANCE",
+        "mainComponent": {
+          "name": "Intent=Tertiary, Size=Medium",
+          "componentSetName": "Button",
+          "description": "msid:motifspan/button"
+        },
+        "componentProperties": {
+          "Intent": {
+            "type": "VARIANT",
+            "value": "Tertiary"
+          },
+          "Size": {
+            "type": "VARIANT",
+            "value": "Medium"
+          },
+          "Label#3:1": {
+            "type": "TEXT",
+            "value": "Buy now"
+          }
+        }
+      },
+      {
+        "id": "60:4",
+        "name": "Price tag",
+        "type": "INSTANCE",
+        "mainComponent": {
+          "name": "Price Tag",
+          "componentSetName": "Price Tag",
+          "description": "msid:oldkit/price-tag"
+        },
+        "componentProperties": {}
+      }
+    ]
+  }
+}

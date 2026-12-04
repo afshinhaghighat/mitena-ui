@@ -1,0 +1,66 @@
+{
+  "$comment": "Loading variant of the same fork component.",
+  "source": "figma-mcp get_design_context (recorded fixture)",
+  "fileKey": "FORK_FILE_KEY",
+  "node": {
+    "id": "41:1",
+    "name": "Order Summary / State=Loading",
+    "type": "COMPONENT",
+    "children": [
+      {
+        "id": "41:2",
+        "name": "Card",
+        "type": "INSTANCE",
+        "mainComponent": {
+          "name": "Variant=Outlined, Padding=Medium",
+          "componentSetName": "Card",
+          "description": "msid:motifspan/card"
+        },
+        "componentProperties": {
+          "Variant": {
+            "type": "VARIANT",
+            "value": "Outlined"
+          },
+          "Padding": {
+            "type": "VARIANT",
+            "value": "Medium"
+          }
+        },
+        "children": [
+          {
+            "id": "41:3",
+            "name": "Title placeholder",
+            "type": "INSTANCE",
+            "mainComponent": {
+              "name": "Shape=Text",
+              "componentSetName": "Skeleton",
+              "description": "msid:motifspan/skeleton"
+            },
+            "componentProperties": {
+              "Shape": {
+                "type": "VARIANT",
+                "value": "Text"
+              }
+            }
+          },
+          {
+            "id": "41:4",
+            "name": "Lines placeholder",
+            "type": "INSTANCE",
+            "mainComponent": {
+              "name": "Shape=Rect",
+              "componentSetName": "Skeleton",
+              "description": "msid:motifspan/skeleton"
+            },
+            "componentProperties": {
+              "Shape": {
+                "type": "VARIANT",
+                "value": "Rect"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

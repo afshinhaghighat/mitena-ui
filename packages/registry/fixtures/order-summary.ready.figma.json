@@ -1,0 +1,166 @@
+{
+  "$comment": "Recorded from the Figma MCP server's design context for a fork-owned Order Summary main component (Ready variant), trimmed to the fields resolution uses. Lets the walkthrough run offline.",
+  "source": "figma-mcp get_design_context (recorded fixture)",
+  "fileKey": "FORK_FILE_KEY",
+  "node": {
+    "id": "40:1",
+    "name": "Order Summary / State=Ready",
+    "type": "COMPONENT",
+    "boundVariables": {
+      "gap": "ms/space-4"
+    },
+    "children": [
+      {
+        "id": "40:2",
+        "name": "Card",
+        "type": "INSTANCE",
+        "mainComponent": {
+          "name": "Variant=Outlined, Padding=Medium",
+          "componentSetName": "Card",
+          "description": "msid:motifspan/card"
+        },
+        "componentProperties": {
+          "Variant": {
+            "type": "VARIANT",
+            "value": "Outlined"
+          },
+          "Padding": {
+            "type": "VARIANT",
+            "value": "Medium"
+          }
+        },
+        "boundVariables": {
+          "fill": "ms/surface-raised",
+          "stroke": "ms/border"
+        },
+        "children": [
+          {
+            "id": "40:3",
+            "name": "Header",
+            "type": "FRAME",
+            "children": [
+              {
+                "id": "40:4",
+                "name": "Title",
+                "type": "TEXT",
+                "characters": "Order #10482",
+                "boundVariables": {
+                  "fill": "ms/text"
+                }
+              },
+              {
+                "id": "40:5",
+                "name": "Status",
+                "type": "INSTANCE",
+                "mainComponent": {
+                  "name": "Tone=Success",
+                  "componentSetName": "Badge",
+                  "description": "msid:motifspan/badge"
+                },
+                "componentProperties": {
+                  "Tone": {
+                    "type": "VARIANT",
+                    "value": "Success"
+                  },
+                  "Label#12:0": {
+                    "type": "TEXT",
+                    "value": "Paid"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "40:6",
+            "name": "Lines",
+            "type": "FRAME",
+            "children": [
+              {
+                "id": "40:7",
+                "name": "Line",
+                "type": "TEXT",
+                "characters": "2 × Indigo throw",
+                "boundVariables": {
+                  "fill": "ms/text-muted"
+                }
+              },
+              {
+                "id": "40:8",
+                "name": "Total",
+                "type": "TEXT",
+                "characters": "€ 248.00",
+                "boundVariables": {
+                  "fill": "ms/text"
+                }
+              }
+            ]
+          },
+          {
+            "id": "40:9",
+            "name": "Primary action",
+            "type": "INSTANCE",
+            "mainComponent": {
+              "name": "Intent=Primary, Size=Medium",
+              "componentSetName": "Button",
+              "description": "msid:motifspan/button"
+            },
+            "componentProperties": {
+              "Intent": {
+                "type": "VARIANT",
+                "value": "Primary"
+              },
+              "Size": {
+                "type": "VARIANT",
+                "value": "Medium"
+              },
+              "Label#3:1": {
+                "type": "TEXT",
+                "value": "Track order"
+              },
+              "Loading#3:2": {
+                "type": "BOOLEAN",
+                "value": false
+              },
+              "Disabled#3:3": {
+                "type": "BOOLEAN",
+                "value": false
+              }
+            }
+          },
+          {
+            "id": "40:10",
+            "name": "Secondary action",
+            "type": "INSTANCE",
+            "mainComponent": {
+              "name": "Intent=Ghost, Size=Medium",
+              "componentSetName": "Button",
+              "description": "msid:motifspan/button"
+            },
+            "componentProperties": {
+              "Intent": {
+                "type": "VARIANT",
+                "value": "Ghost"
+              },
+              "Size": {
+                "type": "VARIANT",
+                "value": "Medium"
+              },
+              "Label#3:1": {
+                "type": "TEXT",
+                "value": "Download invoice"
+              },
+              "Loading#3:2": {
+                "type": "BOOLEAN",
+                "value": false
+              },
+              "Disabled#3:3": {
+                "type": "BOOLEAN",
+                "value": false
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

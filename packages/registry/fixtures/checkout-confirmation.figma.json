@@ -1,0 +1,63 @@
+{
+  "$comment": "An app screen that uses the fork's Order Summary next to upstream components.",
+  "source": "figma-mcp get_design_context (recorded fixture)",
+  "fileKey": "FORK_FILE_KEY",
+  "node": {
+    "id": "50:1",
+    "name": "Checkout / Confirmation",
+    "type": "FRAME",
+    "boundVariables": {
+      "fill": "ms/surface"
+    },
+    "children": [
+      {
+        "id": "50:2",
+        "name": "Order Summary",
+        "type": "INSTANCE",
+        "mainComponent": {
+          "name": "State=Ready",
+          "componentSetName": "Order Summary",
+          "description": "msid:acme/order-summary"
+        },
+        "componentProperties": {
+          "State": {
+            "type": "VARIANT",
+            "value": "Ready"
+          }
+        }
+      },
+      {
+        "id": "50:3",
+        "name": "Continue shopping",
+        "type": "INSTANCE",
+        "mainComponent": {
+          "name": "Intent=Secondary, Size=Large",
+          "componentSetName": "Button",
+          "description": "msid:motifspan/button"
+        },
+        "componentProperties": {
+          "Intent": {
+            "type": "VARIANT",
+            "value": "Secondary"
+          },
+          "Size": {
+            "type": "VARIANT",
+            "value": "Large"
+          },
+          "Label#3:1": {
+            "type": "TEXT",
+            "value": "Continue shopping"
+          },
+          "Loading#3:2": {
+            "type": "BOOLEAN",
+            "value": false
+          },
+          "Disabled#3:3": {
+            "type": "BOOLEAN",
+            "value": false
+          }
+        }
+      }
+    ]
+  }
+}
