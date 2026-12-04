@@ -1,0 +1,65 @@
+{
+  "name": "@acme/motifspan-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Example Motifspan add-on: a fork-owned Order Summary built from public Motifspan components, with its own registry, tests and releases.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Afshin Haghighatnia",
+    "email": "afshin.hagigat@gmail.com",
+    "url": "https://afshin.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afshinhaghighat/motifspan-ui.git",
+    "directory": "examples/acme-extension"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./src/order-summary.css",
+    "./registry.json": "./registry.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src/order-summary.css",
+    "registry.json",
+    "examples",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "validate": "motifspan-registry validate registry.json --root .",
+    "test:consumer": "node scripts/consumer-test.ts"
+  },
+  "peerDependencies": {
+    "@motifspan/react": "^0.1.0",
+    "@motifspan/styles": "^0.1.0",
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@motifspan/react": "workspace:^",
+    "@motifspan/registry": "workspace:^",
+    "@motifspan/styles": "workspace:^",
+    "@storybook/react-vite": "^11.0.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.2.0",
+    "jsdom": "^27.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
