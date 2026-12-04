@@ -2,6 +2,7 @@
 import { Code } from "astro:components";
 import type { ComponentEntry } from "@motifspan/registry";
 import ReactExample from "./ReactExample.tsx";
+import VueExample from "./VueExample.vue";
 import AlpineRuntime from "./AlpineRuntime.astro";
 import { astroExamples, languageOf, sources } from "../lib/examples.ts";
 import { FRAMEWORKS, REPO, slugOf, type FrameworkId } from "../lib/site.ts";
@@ -11,7 +12,7 @@ const { entry, framework } = Astro.props;
 const slug = slugOf(entry);
 const adapter = entry.adapters[framework];
 const label = FRAMEWORKS.find((f) => f.id === framework)!.label;
-const available = adapter && adapter.status !== "unavailable" && framework !== "vue" && framework !== "angular";
+const available = adapter && adapter.status !== "unavailable" && framework !== "angular";
 const key = `${slug}/${framework}`;
 const source = available ? sources[key] : undefined;
 const AstroExample = framework === "astro" ? (astroExamples[key] as any) : null;
@@ -22,6 +23,7 @@ const file = adapter && "example" in adapter && adapter.example ? adapter.exampl
     <div class="example-preview" data-framework={framework}>
       {framework === "react" && <ReactExample slug={slug} client:visible />}
       {framework === "astro" && AstroExample && <AstroExample />}
+      {framework === "vue" && <VueExample slug={slug} client:visible />}
       {framework === "html" && <Fragment set:html={source.replace(/^<!--[^]*?-->\n/, "")} />}
       {framework === "alpine" && <><Fragment set:html={source} /><AlpineRuntime /></>}
     </div>
