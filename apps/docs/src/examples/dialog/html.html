@@ -1,0 +1,24 @@
+<!-- Load @motifspan/dom (or its IIFE build) once; it binds every data-ms-* control. -->
+<button class="ms-button" data-intent="primary" data-size="md" data-ms-open="html-invite">Invite teammate</button>
+
+<dialog id="html-invite" class="ms-dialog" data-ms-dialog aria-labelledby="html-invite-title" aria-describedby="html-invite-desc">
+  <div data-part="header">
+    <div>
+      <h2 data-part="title" id="html-invite-title">Invite a teammate</h2>
+      <p data-part="description" id="html-invite-desc">They will get an email with a link to join.</p>
+    </div>
+    <button type="button" class="ms-icon-button" data-part="close" data-intent="ghost" data-size="md" aria-label="Close" data-ms-close>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+    </button>
+  </div>
+  <div data-part="body">
+    <div class="ms-field">
+      <label for="html-invite-email" data-part="label">Email</label>
+      <input id="html-invite-email" class="ms-input" type="email">
+    </div>
+  </div>
+  <div data-part="footer">
+    <button class="ms-button" data-intent="secondary" data-size="md" data-ms-close>Cancel</button>
+    <button class="ms-button" data-intent="primary" data-size="md" data-ms-close>Send invite</button>
+  </div>
+</dialog>
