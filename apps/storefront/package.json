@@ -1,0 +1,23 @@
+{
+  "name": "@motifspan-apps/storefront",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Reference Astro storefront built with native Motifspan components (mostly zero JavaScript).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@motifspan/astro": "workspace:^",
+    "@motifspan/core": "workspace:^",
+    "@motifspan/dom": "workspace:^",
+    "@motifspan/styles": "workspace:^",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}
