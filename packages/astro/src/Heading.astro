@@ -1,0 +1,7 @@
+---
+import type { HTMLAttributes } from "astro/types";
+type Props = HTMLAttributes<"h2"> & { level?: 1 | 2 | 3 | 4 };
+const { level = 2, class: className, ...rest } = Astro.props;
+const Tag = `h${level}` as "h2";
+---
+<Tag class:list={["ms-heading", className]} data-level={level} {...rest}><slot /></Tag>

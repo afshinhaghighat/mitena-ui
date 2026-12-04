@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface AccordionItem {
+  /** Also the name of the slot that holds the panel content. */
+  value: string;
+  title: string;
+  open?: boolean;
+}
+type Props = HTMLAttributes<"div"> & {
+  items: AccordionItem[];
+  /** Only one item open at a time (native `<details name>`). */
+  exclusive?: boolean;
+  name?: string;
+};
+
+const { items, exclusive = false, name = "ms-accordion", class: className, ...rest } = Astro.props;
+const panels = await Promise.all(items.map((item) => Astro.slots.render(item.value)));
+---
+<div class:list={["ms-accordion", className]} {...rest}>
+  {items.map((item, i) => (
+    <details open={item.open} name={exclusive ? name : undefined}>
+      <summary>{item.title}</summary>
+      <div><Fragment set:html={panels[i]} /></div>
+    </details>
+  ))}
+</div>

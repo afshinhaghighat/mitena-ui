@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { getMessages } from "@motifspan/core";
+
+export interface Crumb { label: string; href?: string }
+type Props = HTMLAttributes<"nav"> & {
+  /** The last item is the current page. */
+  items: Crumb[];
+  label?: string;
+};
+const { items, label = getMessages("en").breadcrumb, class: className, ...rest } = Astro.props;
+---
+<nav aria-label={label} class:list={["ms-breadcrumb", className]} {...rest}>
+  <ol>
+    {items.map((item, i) => (
+      <li>{i === items.length - 1 ? <span aria-current="page">{item.label}</span> : <a href={item.href}>{item.label}</a>}</li>
+    ))}
+  </ol>
+</nav>
