@@ -9,9 +9,9 @@ describe("token sources", () => {
   });
 
   it("resolve semantic roles through brand ramps", () => {
-    expect(resolvedTheme(sources, "motif", "light").action).toBe("#4639a8");
+    expect(resolvedTheme(sources, "motif", "light").action).toBe("#155dfc");
     expect(resolvedTheme(sources, "pomegranate", "light").action).toBe("#b02a42");
-    expect(resolvedTheme(sources, "motif", "dark").action).toBe("#a59fe2");
+    expect(resolvedTheme(sources, "motif", "dark").action).toBe("#8ec5ff");
   });
 
   it("resolves component aliases to semantic values", () => {
