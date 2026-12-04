@@ -15,7 +15,7 @@ interface Props {
 const { title, description, wide = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/+$/, "/");
 const isCurrent = (href: string) => path === url(href) || (href !== "/" && path.startsWith(url(href)) && !href.includes("apps"));
-const fullTitle = title === "Motifspan UI" ? "Motifspan UI · A free design system for React, Astro, Alpine and HTML" : `${title} · Motifspan UI`;
+const fullTitle = title === "Motifspan UI" ? "Motifspan UI · Free Tailwind CSS components, UI blocks and design system" : `${title} · Motifspan UI`;
 ---
 <!doctype html>
 <html lang="en" data-ms-theme="light" data-ms-brand="motif">
@@ -53,6 +53,7 @@ const fullTitle = title === "Motifspan UI" ? "Motifspan UI · A free design syst
         <nav class="docs-top-nav" aria-label="Primary">
           <a href={url("/getting-started/")} aria-current={isCurrent("/getting-started/") ? "page" : undefined}>Docs</a>
           <a href={url("/components/")} aria-current={isCurrent("/components/") ? "page" : undefined}>Components</a>
+          <a href={url("/blocks/")} aria-current={isCurrent("/blocks/") ? "page" : undefined}>Blocks</a>
           <a href={url("/theme-editor/")} aria-current={isCurrent("/theme-editor/") ? "page" : undefined}>Theme editor</a>
           <a href={url("/apps/dashboard/")}>Demos</a>
         </nav>

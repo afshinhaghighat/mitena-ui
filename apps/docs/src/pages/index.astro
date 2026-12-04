@@ -4,6 +4,11 @@ import Docs from "../layouts/Docs.astro";
 import ReactExample from "../components/ReactExample.tsx";
 import { components, url, REPO } from "../lib/site.ts";
 import { sources } from "../lib/examples.ts";
+import { blocks } from "../lib/blocks.ts";
+
+const featuredBlocks = ["hero-split", "pricing", "stats-cards", "sign-in", "testimonials", "product-grid"].map((id) => blocks.find((b) => b.id === id)!);
+const tailwindSetup = `@import "tailwindcss";\n\n/* Motifspan UI */\n@import "@motifspan/styles/tailwind.css";`;
+const tailwindMarkup = `<button\n  class="ms-button rounded-full ms-open:ring-2"\n  data-intent="primary">\n  Track order\n</button>\n<p class="text-ms-text-muted ms-dark:opacity-80">\n  Ships tomorrow\n</p>`;
 
 const adaptersCount = 4;
 const snippets = [
@@ -13,19 +18,24 @@ const snippets = [
   { id: "html", label: "HTML", lang: "html", code: sources["menu/html"]! },
 ];
 ---
-<Docs title="Motifspan UI" description="A free, open-source design system with matching components for React, native Astro, Alpine and plain HTML, layered design tokens, a theme editor and a Figma handoff registry." wide>
+<Docs title="Motifspan UI" description="A free, open-source alternative to Tailwind Plus: accessible components for React, Astro, Alpine and plain HTML, Tailwind CSS v4 utilities and variants, copy-paste UI blocks, templates and a Figma kit." wide>
   <section class="home-hero">
     <div class="home-hero-inner">
       <div class="home-hero-copy">
-        <p class="home-pill"><span>v0.1 preview</span> Free and MIT licensed</p>
+        <p class="home-pill"><span>Free and MIT</span> An open-source alternative to Tailwind Plus</p>
         <h1>One design system.<br /><em>Every</em> framework.</h1>
-        <p class="lead">Motifspan gives React apps, Astro sites, Alpine pages and plain HTML the same accessible components, driven by one set of layered design tokens. Rebrand everything with a single override.</p>
+        <p class="lead">Motifspan is an open-source component library and design system for Tailwind CSS and beyond. React apps, Astro sites, Alpine pages and plain HTML get the same accessible components, copy-paste UI blocks and templates, all driven by one set of design tokens.</p>
+        <div class="home-built" aria-label="Works with">
+          <span class="home-built-label">Works with</span>
+          <span>Tailwind CSS v4</span><span>React</span><span>Astro</span><span>Alpine.js</span><span>HTML</span>
+        </div>
         <div class="home-actions">
           <a class="ms-button" data-intent="primary" data-size="lg" href={url("/getting-started/")}>Get started</a>
-          <a class="ms-button" data-intent="secondary" data-size="lg" href={url("/theme-editor/")}>Open the theme editor</a>
+          <a class="ms-button" data-intent="secondary" data-size="lg" href={url("/blocks/")}>Browse UI blocks</a>
         </div>
         <dl class="home-stats">
           <div><dt>Components</dt><dd>{components.length}</dd></div>
+          <div><dt>UI blocks</dt><dd>{blocks.length}</dd></div>
           <div><dt>Adapters</dt><dd>{adaptersCount}</dd></div>
           <div><dt>Runtime for static Astro</dt><dd>0 kB</dd></div>
         </dl>
@@ -46,6 +56,54 @@ const snippets = [
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="home-section-inner">
+      <p class="ms-eyebrow">Tailwind CSS v4</p>
+      <h2>Everything a paid UI kit gives you, free</h2>
+      <p class="lead">Add one line after Tailwind and you get components with real behavior, theme-aware utilities such as <code>bg-ms-action</code>, variants such as <code>ms-dark:</code> and <code>ms-open:</code>, and blocks you can paste straight into a page.</p>
+      <div class="home-tw">
+        <div class="home-tw-code">
+          <p class="home-tw-file">main.css</p>
+          <Code code={tailwindSetup} lang="css" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
+          <p class="home-tw-file">index.html</p>
+          <Code code={tailwindMarkup} lang="html" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
+          <a class="ms-link" href={url("/tailwind/")}>Read the Tailwind guide</a>
+        </div>
+        <ul class="home-kit">
+          <li><a href={url("/components/")}><strong>{components.length} components</strong><span>Forms, overlays, navigation and data display with keyboard and focus handling built in.</span></a></li>
+          <li><a href={url("/blocks/")}><strong>{blocks.length} UI blocks</strong><span>Heroes, pricing, dashboards, sign-in, settings and shop sections. Copy, paste, done.</span></a></li>
+          <li><a href={url("/apps/dashboard/")}><strong>2 templates</strong><span>A React operations dashboard and an Astro storefront you can start a project from.</span></a></li>
+          <li><a href={url("/guides/alpine/")}><strong>Plugins</strong><span>An Alpine.js plugin, tiny DOM controllers for plain HTML and Tailwind variants.</span></a></li>
+          <li><a href={url("/theme-editor/")}><strong>Theme editor</strong><span>Pick colors, fonts and radii, check contrast and export JSON and CSS.</span></a></li>
+          <li><a href={url("/figma/")}><strong>Figma kit</strong><span>Variables and a registry that map every Figma component to a real import.</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-blocks">
+    <div class="home-section-inner">
+      <div class="home-blocks-head">
+        <div>
+          <h2>UI blocks, ready to paste</h2>
+          <p class="lead">Every block is plain HTML with Tailwind utilities and Motifspan components, so it follows your brand, dark mode and right-to-left layouts.</p>
+        </div>
+        <a class="ms-button" data-intent="primary" data-size="md" href={url("/blocks/")}>See all {blocks.length} blocks</a>
+      </div>
+      <ul class="home-block-grid">
+        {featuredBlocks.map((b) => (
+          <li>
+            <a href={url(`/blocks/#${b.id}`)}>
+              <span class="home-block-thumb" aria-hidden="true"><iframe src={url(`/blocks/preview/${b.id}/`)} loading="lazy" tabindex="-1" title=""></iframe></span>
+              <strong>{b.title}</strong>
+              <small>{b.category}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -72,7 +130,7 @@ const snippets = [
       <ul class="home-feature-grid">
         <li><span class="home-icon" aria-hidden="true">◐</span><h3>Layered tokens</h3><p>Primitives, brand ramps, semantic light and dark roles, then component aliases. Change a brand without touching a single component.</p></li>
         <li><span class="home-icon" aria-hidden="true">⇄</span><h3>RTL and locales</h3><p>Logical properties everywhere, direction-aware keyboard handling and built-in strings for English, German and Persian.</p></li>
-        <li><span class="home-icon" aria-hidden="true">▢</span><h3>Native dialogs</h3><p>Dialogs use the top layer, so they inherit the theme and text direction of where they open. No portals, no z-index wars.</p></li>
+        <li><span class="home-icon" aria-hidden="true">≋</span><h3>Tailwind CSS v4 ready</h3><p>Components sit in Tailwind's components layer, so utilities always win. Tokens become utilities and states become variants.</p></li>
         <li><span class="home-icon" aria-hidden="true">✓</span><h3>Tested for real</h3><p>Unit tests per package, plus Playwright and axe runs in Chromium, Firefox and WebKit on every pull request.</p></li>
         <li><span class="home-icon" aria-hidden="true">✎</span><h3>Design to code</h3><p>A registry maps Figma components and variants to code. Fixtures let you walk through the MCP handoff offline.</p></li>
         <li><span class="home-icon" aria-hidden="true">⊕</span><h3>Extend safely</h3><p>Fork the registry under your own scope, add components like an order summary, and upgrade upstream without collisions.</p></li>
@@ -82,8 +140,8 @@ const snippets = [
 
   <section class="home-section">
     <div class="home-section-inner">
-      <h2>See it in real apps</h2>
-      <p class="lead">Two reference apps use only Motifspan. Both pick up overrides from the theme editor live.</p>
+      <h2>Templates you can start from</h2>
+      <p class="lead">Two complete reference apps built only with Motifspan. Both pick up overrides from the theme editor live.</p>
       <div class="home-demos">
         <a class="home-demo" href={url("/apps/dashboard/")}>
           <img src={url("/shots/dashboard-light.webp")} alt="Saffron Row operations dashboard with revenue stats and recent orders" width="1440" height="900" loading="lazy" />
@@ -100,7 +158,8 @@ const snippets = [
   <section class="home-section home-cta">
     <div class="home-section-inner">
       <h2>Start with one stylesheet</h2>
-      <pre><code>pnpm add @motifspan/styles @motifspan/react</code></pre>
+      <pre><code>npm i @motifspan/styles</code></pre>
+      <p class="home-cta-note">Then add <code>@import "@motifspan/styles/tailwind.css";</code> after Tailwind, or use the stylesheet on its own.</p>
       <div class="home-actions">
         <a class="ms-button" data-intent="primary" data-size="lg" href={url("/components/")}>Browse components</a>
         <a class="ms-button" data-intent="ghost" data-size="lg" href={REPO}>Star on GitHub</a>
@@ -108,6 +167,24 @@ const snippets = [
     </div>
   </section>
 </Docs>
+
+<script>
+  // Scale each 1280px-wide block preview to its thumbnail and match the docs theme.
+  const thumbs = document.querySelectorAll<HTMLElement>(".home-block-thumb");
+  const fit = new ResizeObserver((entries) => {
+    for (const entry of entries) (entry.target as HTMLElement).style.setProperty("--thumb-scale", String(entry.contentRect.width / 1280));
+  });
+  thumbs.forEach((thumb) => {
+    fit.observe(thumb);
+    const frame = thumb.querySelector("iframe")!;
+    const sync = () => {
+      const root = document.documentElement;
+      frame.contentWindow?.postMessage({ type: "ms-block-scope", theme: root.dataset.msTheme === "dark" ? "dark" : "light", brand: root.dataset.msBrand || "motif" }, location.origin);
+    };
+    frame.addEventListener("load", sync);
+    new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["data-ms-theme", "data-ms-brand"] });
+  });
+</script>
 
 <style is:global>
   @layer motifspan.utilities {
@@ -155,6 +232,29 @@ const snippets = [
     .home-demo strong { font-family: var(--ms-font-heading); font-size: var(--ms-font-size-xl); }
     .home-demo small { color: var(--ms-text-muted); }
     .home-cta { text-align: center; }
+    .home-cta-note { color: var(--ms-text-muted); margin: var(--ms-space-3) 0 0; }
+    .home-built { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ms-space-2); margin-block-start: var(--ms-space-5); font-size: var(--ms-font-size-sm); }
+    .home-built span:not(.home-built-label) { padding: 4px 10px; border-radius: var(--ms-radius-full); border: 1px solid var(--ms-border); background: var(--ms-surface); color: var(--ms-text); font-weight: var(--ms-font-weight-medium); }
+    .home-built-label { color: var(--ms-text-muted); font-weight: var(--ms-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--ms-font-size-xs); margin-inline-end: var(--ms-space-1); }
+    .home-tw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--ms-space-8); align-items: start; }
+    @media (max-width: 60em) { .home-tw { grid-template-columns: minmax(0, 1fr); } }
+    .home-tw-code { display: grid; gap: var(--ms-space-2); }
+    .home-tw-code pre { margin: 0 0 var(--ms-space-3); }
+    .home-tw-file { margin: 0; font-size: var(--ms-font-size-xs); font-weight: var(--ms-font-weight-semibold); color: var(--ms-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .home-kit { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--ms-space-4); }
+    .home-kit a { display: grid; gap: var(--ms-space-1); block-size: 100%; padding: var(--ms-space-5); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-xl); background: var(--ms-surface-raised); color: var(--ms-text); text-decoration: none; transition: border-color var(--ms-duration-fast), transform var(--ms-duration-fast); }
+    .home-kit a:hover { border-color: var(--ms-action); transform: translateY(-2px); }
+    .home-kit strong { font-family: var(--ms-font-heading); font-size: var(--ms-font-size-xl); color: var(--ms-action); }
+    .home-kit span { color: var(--ms-text-muted); font-size: var(--ms-font-size-sm); line-height: 1.5; }
+    .home-blocks { background: var(--ms-surface-sunken); border-block: 1px solid var(--ms-border); }
+    .home-blocks-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--ms-space-4); }
+    .home-block-grid { list-style: none; margin: var(--ms-space-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: var(--ms-space-6); }
+    .home-block-grid a { display: grid; gap: var(--ms-space-1); color: var(--ms-text); text-decoration: none; }
+    .home-block-grid small { color: var(--ms-text-muted); }
+    .home-block-thumb { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--ms-radius-xl); border: 1px solid var(--ms-border); background: var(--ms-surface); margin-block-end: var(--ms-space-2); transition: transform var(--ms-duration-base), box-shadow var(--ms-duration-base); }
+    .home-block-grid a:hover .home-block-thumb { transform: translateY(-4px); box-shadow: 0 24px 48px -28px var(--ms-shadow-color); }
+    .home-block-thumb iframe { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 1280px; block-size: 800px; border: 0; transform: scale(var(--thumb-scale, 0.3)); transform-origin: top left; pointer-events: none; }
+    [dir="rtl"] .home-block-thumb iframe { transform-origin: top right; }
     .home-cta pre { display: inline-block; text-align: start; }
     .home-cta .home-actions { justify-content: center; }
   }
