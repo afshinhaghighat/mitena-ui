@@ -1,0 +1,15 @@
+---
+id: motifspan/button
+use: "Trigger an action in place: save, submit, open a dialog."
+avoid: "Use a link when the action navigates to another page."
+---
+
+## How it works
+
+- Renders a native `<button type="button">` so keyboard and form behavior come for free.
+- `loading` keeps focus on the button, sets `aria-busy` and announces the loading label instead of removing the button.
+- Use one primary button per view; secondary and ghost intents keep hierarchy clear.
+
+## Accessibility
+
+- Disabled buttons cannot be focused. If people need to know why an action is unavailable, keep it enabled and explain on press.

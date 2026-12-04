@@ -1,0 +1,17 @@
+---
+id: motifspan/dialog
+use: "Focused tasks that need a decision or short input before people continue."
+avoid: "Use a Drawer for navigation or long side content, and inline content for anything that does not block the page."
+---
+
+## How it works
+
+- Built on the native `<dialog>` element opened with `showModal()`: the rest of the page becomes inert, and the dialog renders on the top layer.
+- Because it renders in place, a dialog inherits the theme, brand and text direction of the scope it is used in. No portals are needed.
+- Focus moves to the first focusable element (or `[autofocus]`) and returns to the trigger on close. Escape and backdrop clicks close it unless you turn them off.
+- Page scroll is locked while open.
+
+## Accessibility
+
+- Every dialog needs a visible title; it is wired to `aria-labelledby`.
+- Keep primary actions in the footer, in reading order.

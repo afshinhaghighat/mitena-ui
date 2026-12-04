@@ -1,0 +1,10 @@
+---
+id: motifspan/toast
+use: "Brief, non-blocking confirmation after an action."
+avoid: "Use a Callout for information people must read, and a Dialog for decisions."
+---
+
+## How it works
+
+- Toasts render in a polite live region inside the nearest ThemeScope, so they keep its palette and direction.
+- Auto-dismiss pauses while the pointer or focus is inside a toast. Set `duration: 0` for messages that should stay.
