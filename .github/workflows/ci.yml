@@ -31,6 +31,8 @@ jobs:
       - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm test
+      - run: pnpm registry validate --root .
+      - run: node scripts/design-kit.ts --check
 
   extension:
     name: Extension example and clean-consumer upgrade
@@ -44,7 +46,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm registry validate --root .
       - working-directory: examples/acme-extension
         run: |
           pnpm build

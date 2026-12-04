@@ -1,0 +1,223 @@
+<p align="center">
+  <img src="apps/docs/public/favicon.svg" width="72" height="72" alt="" />
+</p>
+
+<h1 align="center">Motifspan UI</h1>
+
+<p align="center">
+  One accessible design system for <strong>React</strong>, <strong>Astro</strong>, <strong>Alpine.js</strong> and <strong>plain HTML</strong>,<br />
+  driven by layered design tokens and mirrored in a Figma kit.
+</p>
+
+<p align="center">
+  <a href="https://github.com/afshinhaghighat/motifspan-ui/actions/workflows/ci.yml"><img src="https://github.com/afshinhaghighat/motifspan-ui/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/afshinhaghighat/motifspan-ui/actions/workflows/pages.yml"><img src="https://github.com/afshinhaghighat/motifspan-ui/actions/workflows/pages.yml/badge.svg" alt="Pages" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/afshinhaghighat/motifspan-ui" alt="MIT license" /></a>
+</p>
+
+<p align="center">
+  <a href="https://afshinhaghighat.github.io/motifspan-ui/"><strong>Docs and live demo</strong></a> ·
+  <a href="https://afshinhaghighat.github.io/motifspan-ui/theme-editor/">Theme editor</a> ·
+  <a href="https://afshinhaghighat.github.io/motifspan-ui/apps/dashboard/">Dashboard demo</a> ·
+  <a href="https://afshinhaghighat.github.io/motifspan-ui/apps/storefront/">Storefront demo</a> ·
+  <a href="https://afshinhaghighat.github.io/motifspan-ui/storybook/">Storybook</a>
+</p>
+
+![Motifspan docs: live React components next to an RTL, dark, pomegranate-branded preview](.github/assets/docs-home.webp)
+
+## What it is
+
+Motifspan is a free, open-source component library for people who build more than one kind of site. A freelancer can ship a client's marketing site in Astro and their admin portal in React, give both the same brand with one theme file, and reuse the same tokens, CSS and interaction rules later in plain HTML or another framework.
+
+- **38 components** for forms, navigation, overlays, data display and layout, with the same names, variants and behavior in every adapter.
+- **Tokens first.** W3C design-token JSON in four layers: primitives, brand ramps, semantic roles and component aliases. Light, dark and per-brand themes nest anywhere on the page.
+- **Accessible by default.** Native elements, managed focus, shared keyboard models, RTL support and a token build that fails on low contrast. Tested with axe in Chromium, Firefox and WebKit.
+- **Zero JavaScript where possible.** Static Astro pages ship no client code. Interactive pieces add small, opt-in controllers.
+- **Design to code.** A versioned registry gives every component a stable ID. It maps Figma components to real imports, generates Code Connect files, and lets agents using the Figma MCP server build screens without guessing.
+- **Built to be extended.** Teams add their own components in a separate package with their own registry and releases. A full example ships in [`examples/acme-extension`](examples/acme-extension).
+
+## How it works
+
+```
+ tokens (DTCG JSON) ──► @motifspan/tokens ──► CSS variables  --ms-*   (light, dark, brands)
+                                   │
+                                   ▼
+                         @motifspan/styles    one CSS file in cascade layers, data-* variant hooks
+                                   │
+          ┌────────────────┬───────┴────────┬─────────────────┐
+          ▼                ▼                ▼                 ▼
+   @motifspan/react  @motifspan/astro  @motifspan/alpine  @motifspan/dom (plain HTML)
+          └───────── share contracts, ids and keyboard logic from @motifspan/core ───────┘
+
+ @motifspan/registry  stable IDs ▸ imports per framework ▸ Figma mappings ▸ examples ▸ diagnostics
+```
+
+Every adapter renders the same markup contract: a stable class such as `.ms-button`, variants as `data-intent` and `data-size`, and named parts as `data-part`. Styling lives in `@motifspan/styles` and reads only CSS variables, so a theme override restyles React, Astro, Alpine and HTML at once.
+
+## Install
+
+Pick the adapter for your stack. Every setup also needs the stylesheet.
+
+```sh
+# React
+pnpm add @motifspan/react @motifspan/styles
+
+# Astro (add @motifspan/react too if you use React islands)
+pnpm add @motifspan/astro @motifspan/styles
+
+# Alpine.js
+pnpm add @motifspan/alpine @motifspan/styles alpinejs
+
+# Plain HTML with a bundler
+pnpm add @motifspan/dom @motifspan/styles
+```
+
+> The packages are prepared for npm under the `@motifspan` scope; until the first release, install from a clone with `pnpm build` and `pnpm pack`. See [Releasing](RELEASING.md).
+
+## Usage
+
+**React**
+
+```tsx
+import "@motifspan/styles";
+import { Button, Dialog, MotifspanProvider, ThemeScope } from "@motifspan/react";
+
+export function App() {
+  return (
+    <MotifspanProvider locale="en">
+      <ThemeScope root theme="auto" brand="motif">
+        <Dialog title="Invite a teammate" trigger={<Button>Invite</Button>}>
+          They will get an email with a link to join.
+        </Dialog>
+      </ThemeScope>
+    </MotifspanProvider>
+  );
+}
+```
+
+**Astro** (static components render HTML only)
+
+```astro
+---
+import "@motifspan/styles";
+import { Button, Card, Badge } from "@motifspan/astro";
+---
+<Card>
+  <Badge tone="success">Paid</Badge>
+  <Button intent="primary">Track order</Button>
+</Card>
+```
+
+**Alpine.js**
+
+```js
+import Alpine from "alpinejs";
+import motifspan from "@motifspan/alpine";
+import "@motifspan/styles";
+
+Alpine.plugin(motifspan);
+Alpine.start();
+```
+
+```html
+<div x-data="msDialog()">
+  <button class="ms-button" @click="show()">Open</button>
+  <dialog x-ref="dialog" class="ms-dialog">…</dialog>
+</div>
+```
+
+**Plain HTML** (no build step)
+
+```html
+<link rel="stylesheet" href="https://unpkg.com/@motifspan/styles/dist/motifspan.css" />
+<script src="https://unpkg.com/@motifspan/dom/dist/motifspan-dom.iife.js" defer></script>
+
+<button class="ms-button" data-intent="primary" data-ms-open="hello">Open</button>
+<dialog id="hello" class="ms-dialog" data-ms-dialog aria-labelledby="hello-title">
+  <h2 id="hello-title" data-part="title">Hello</h2>
+  <button class="ms-button" data-ms-close>Close</button>
+</dialog>
+```
+
+The [guides](https://afshinhaghighat.github.io/motifspan-ui/getting-started/) cover each framework in depth, and every component page has a framework switch with live examples and source.
+
+## Theming
+
+Set the theme and brand with attributes, anywhere in the tree:
+
+```html
+<html data-ms-theme="auto" data-ms-brand="motif">
+  …
+  <section data-ms-theme="dark" data-ms-brand="pomegranate" dir="rtl" lang="fa">…</section>
+</html>
+```
+
+To make your own brand, open the [theme editor](https://afshinhaghighat.github.io/motifspan-ui/theme-editor/), pick seed colors, fonts and radii, watch both reference apps update, check contrast, then export a versioned JSON override and its CSS. You can also build the CSS from the command line:
+
+```sh
+npx motifspan-tokens override theme.json --out theme.css
+```
+
+![Theme editor previewing the Caspian night theme on the dashboard](.github/assets/theme-editor.webp)
+
+## Design to code
+
+The registry is the contract between the Figma kit and the code. Each component has an ID such as `motifspan/button`, stored in the Figma component's description, so it survives file copies.
+
+```sh
+pnpm registry validate --root .                        # IDs, contracts, examples
+pnpm registry resolve frame.json --framework react     # Figma frame → imports and props
+pnpm registry codeconnect --out figma/                 # Code Connect templates
+```
+
+The resolver never guesses: unmapped components, invalid variants and unknown variables are reported with a code and a fix. The [`design-kit`](design-kit) folder holds the generated Figma variables (with a plugin to import them on any plan), the kit manifest and Code Connect templates. See [Figma kit and MCP](https://afshinhaghighat.github.io/motifspan-ui/figma/).
+
+## Reference apps
+
+| | |
+| --- | --- |
+| ![Saffron Row dashboard](.github/assets/dashboard.webp) | ![Orders in dark mode with the pomegranate brand](.github/assets/dashboard-dark.webp) |
+| **Saffron Row** · React dashboard with sortable tables, filters, settings and English, German and Persian | The same app in dark mode with another brand: only tokens change |
+| ![Anar Studio storefront in Persian](.github/assets/storefront-fa.webp) | ![Dialog component page with the Astro example](.github/assets/component-page.webp) |
+| **Anar Studio** · Astro storefront in English and right-to-left Persian, nearly zero JavaScript | Component docs with a framework switch, live preview and source |
+
+## Packages
+
+| Package | What it does |
+| --- | --- |
+| [`@motifspan/tokens`](packages/tokens) | Token sources, CSS and JSON builds, the contrast gate and the override CLI |
+| [`@motifspan/styles`](packages/styles) | All component CSS in `motifspan.*` cascade layers |
+| [`@motifspan/core`](packages/core) | Variant contracts, ids, locale strings and keyboard helpers |
+| [`@motifspan/dom`](packages/dom) | Dialog, tabs, menu and disclosure controllers for plain HTML and Astro |
+| [`@motifspan/react`](packages/react) | React 18 and 19 components |
+| [`@motifspan/astro`](packages/astro) | Native Astro components |
+| [`@motifspan/alpine`](packages/alpine) | Alpine.js plugin with `msDialog`, `msTabs`, `msMenu` and `msDisclosure` |
+| [`@motifspan/registry`](packages/registry) | Component registry, validation, Figma resolution and Code Connect generation |
+
+## Repository
+
+```
+packages/          the libraries above
+apps/docs          documentation site and theme editor (Astro)
+apps/dashboard     React reference app
+apps/storefront    Astro reference app
+examples/          acme-extension: a fork-owned component with its own registry
+design-kit/        generated Figma variables, plugin, kit manifest, Code Connect
+tests/browser      Playwright behavior and accessibility tests
+tests/consumers    clean installs into React, Astro, Alpine, HTML and Node apps
+```
+
+```sh
+pnpm install
+pnpm build
+pnpm test            # unit tests
+pnpm test:browser    # Playwright + axe
+pnpm test:consumers  # packed packages in real consumer apps
+pnpm build:site      # docs, both apps and Storybook, as deployed to Pages
+```
+
+CI runs all of this on Node 22 and 24, plus the extension's clean-install and upgrade test. Nothing needs a Figma login or an API key. See [Contributing](https://afshinhaghighat.github.io/motifspan-ui/contributing/) and [Releasing](RELEASING.md).
+
+## License
+
+[MIT](LICENSE) © [Afshin Haghighatnia](https://afshin.dev)

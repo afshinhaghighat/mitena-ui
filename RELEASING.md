@@ -28,4 +28,6 @@ git push --follow-tags
 
 - `pnpm build && pnpm typecheck && pnpm test`
 - `pnpm test:browser` (Chromium locally; CI runs Chromium, Firefox and WebKit)
-- Consumer fixtures pass (see `fixtures/`), including the zero-JavaScript check for static Astro pages.
+- `pnpm test:consumers` passes (see `tests/consumers/`), including the zero-JavaScript check for static Astro pages.
+- `pnpm --dir examples/acme-extension test:consumer` passes, so the extension still installs and upgrades cleanly.
+- `node scripts/design-kit.ts --check` passes, so the Figma kit files match the release.

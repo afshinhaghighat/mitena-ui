@@ -34,6 +34,7 @@
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.1.0",
     "@motifspan/registry": "workspace:*",
+    "@motifspan/tokens": "workspace:*",
     "@playwright/test": "1.63.0",
     "typescript": "^6.0.3"
   }

@@ -1,0 +1,380 @@
+{
+  "$comment": "What the Motifspan Figma kit contains, generated from the registry and tokens. Use it to build or audit a copy of the kit. Do not edit.",
+  "kit": "Motifspan UI",
+  "version": "0.1.0",
+  "pages": [
+    {
+      "name": "Cover",
+      "contents": "Kit version, links to docs, Storybook and the registry."
+    },
+    {
+      "name": "Foundations",
+      "contents": "Color roles per theme and brand, type scale, spacing, radii, elevation and focus."
+    },
+    {
+      "name": "Components",
+      "contents": "One section per component set below, with every variant and state."
+    },
+    {
+      "name": "Patterns",
+      "contents": "Forms with validation, empty states, data tables, navigation and overlays."
+    },
+    {
+      "name": "Examples",
+      "contents": "Dashboard and storefront screens built only from kit instances."
+    },
+    {
+      "name": "Release notes",
+      "contents": "Changes per kit version, matching the package changelog."
+    }
+  ],
+  "conventions": {
+    "stableId": "Put `msid:<id>` (for example `msid:motifspan/button`) in each main component's description. IDs survive file duplication; node IDs do not.",
+    "variables": "Bind fills, strokes, radii, gaps and type to `ms/*` variables. Semantic roles live in the Theme collection; ramps and raw colors are hidden from pickers on purpose.",
+    "links": "File and node references live in packages/registry/src/data/figma-links.json. Regenerate it for a copied kit."
+  },
+  "variableCollections": [
+    {
+      "name": "Motifspan · Primitives",
+      "modes": [
+        "Value"
+      ],
+      "variables": 136
+    },
+    {
+      "name": "Motifspan · Brand",
+      "modes": [
+        "Motif",
+        "Pomegranate"
+      ],
+      "variables": 42
+    },
+    {
+      "name": "Motifspan · Theme",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "variables": 39
+    },
+    {
+      "name": "Motifspan · Components",
+      "modes": [
+        "Value"
+      ],
+      "variables": 16
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "Display",
+      "family": "ms/font-heading",
+      "size": 48,
+      "weight": "ms/heading-weight",
+      "lineHeight": 1.05
+    },
+    {
+      "name": "Heading/1",
+      "family": "ms/font-heading",
+      "size": 36,
+      "weight": "ms/heading-weight",
+      "lineHeight": 1.1
+    },
+    {
+      "name": "Heading/2",
+      "family": "ms/font-heading",
+      "size": 28,
+      "weight": "ms/heading-weight",
+      "lineHeight": 1.2
+    },
+    {
+      "name": "Heading/3",
+      "family": "ms/font-heading",
+      "size": 22,
+      "weight": "ms/heading-weight",
+      "lineHeight": 1.25
+    },
+    {
+      "name": "Body/Large",
+      "family": "ms/font-body",
+      "size": 18,
+      "weight": 400,
+      "lineHeight": 1.6
+    },
+    {
+      "name": "Body/Default",
+      "family": "ms/font-body",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 1.6
+    },
+    {
+      "name": "Body/Small",
+      "family": "ms/font-body",
+      "size": 14,
+      "weight": 400,
+      "lineHeight": 1.5
+    },
+    {
+      "name": "Label",
+      "family": "ms/font-body",
+      "size": 14,
+      "weight": 600,
+      "lineHeight": 1.4
+    },
+    {
+      "name": "Caption",
+      "family": "ms/font-body",
+      "size": 12,
+      "weight": 400,
+      "lineHeight": 1.4
+    },
+    {
+      "name": "Code",
+      "family": "ms/font-mono",
+      "size": 14,
+      "weight": 400,
+      "lineHeight": 1.5
+    }
+  ],
+  "components": [
+    {
+      "id": "motifspan/button",
+      "name": "Button",
+      "componentSet": "Button",
+      "description": "msid:motifspan/button",
+      "status": "stable",
+      "linked": false,
+      "properties": {
+        "Intent": {
+          "type": "VARIANT",
+          "options": [
+            "Primary",
+            "Secondary",
+            "Ghost",
+            "Danger"
+          ],
+          "codeProp": "intent"
+        },
+        "Size": {
+          "type": "VARIANT",
+          "options": [
+            "Small",
+            "Medium",
+            "Large"
+          ],
+          "codeProp": "size"
+        },
+        "Label": {
+          "type": "TEXT",
+          "codeProp": "children"
+        },
+        "Loading": {
+          "type": "BOOLEAN",
+          "codeProp": "loading"
+        },
+        "Disabled": {
+          "type": "BOOLEAN",
+          "codeProp": "disabled"
+        }
+      },
+      "states": [
+        "default",
+        "loading",
+        "disabled"
+      ],
+      "behaviorNotes": [
+        "Icon-only buttons need an accessible name.",
+        "Loading keeps the button focusable, sets aria-busy and announces the loading label."
+      ]
+    },
+    {
+      "id": "motifspan/icon-button",
+      "name": "Icon button",
+      "componentSet": "Icon Button",
+      "description": "msid:motifspan/icon-button",
+      "status": "stable",
+      "linked": false,
+      "properties": {
+        "Intent": {
+          "type": "VARIANT",
+          "options": [
+            "Primary",
+            "Secondary",
+            "Ghost",
+            "Danger"
+          ],
+          "codeProp": "intent"
+        },
+        "Size": {
+          "type": "VARIANT",
+          "options": [
+            "Small",
+            "Medium",
+            "Large"
+          ],
+          "codeProp": "size"
+        }
+      },
+      "states": [],
+      "behaviorNotes": [
+        "Requires an accessible name (label prop)."
+      ]
+    },
+    {
+      "id": "motifspan/dialog",
+      "name": "Dialog",
+      "componentSet": "Dialog",
+      "description": "msid:motifspan/dialog",
+      "status": "stable",
+      "linked": false,
+      "properties": {
+        "Size": {
+          "type": "VARIANT",
+          "options": [
+            "Small",
+            "Medium",
+            "Large"
+          ],
+          "codeProp": "size"
+        },
+        "Placement": {
+          "type": "VARIANT",
+          "options": [
+            "Center",
+            "End",
+            "Start"
+          ],
+          "codeProp": "placement"
+        },
+        "Title": {
+          "type": "TEXT",
+          "codeProp": "title"
+        },
+        "Description": {
+          "type": "TEXT",
+          "codeProp": "description"
+        }
+      },
+      "states": [
+        "closed",
+        "open"
+      ],
+      "behaviorNotes": [
+        "Focus moves to the first field on open and returns to the trigger on close.",
+        "Escape and backdrop click close unless disabled.",
+        "Opened from a themed or RTL section, it keeps that palette and direction."
+      ]
+    },
+    {
+      "id": "motifspan/card",
+      "name": "Card",
+      "componentSet": "Card",
+      "description": "msid:motifspan/card",
+      "status": "stable",
+      "linked": false,
+      "properties": {
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Raised",
+            "Outlined",
+            "Sunken"
+          ],
+          "codeProp": "variant"
+        },
+        "Padding": {
+          "type": "VARIANT",
+          "options": [
+            "None",
+            "Small",
+            "Medium",
+            "Large"
+          ],
+          "codeProp": "padding"
+        }
+      },
+      "states": [],
+      "behaviorNotes": []
+    },
+    {
+      "id": "motifspan/badge",
+      "name": "Badge",
+      "componentSet": "Badge",
+      "description": "msid:motifspan/badge",
+      "status": "stable",
+      "linked": false,
+      "properties": {
+        "Tone": {
+          "type": "VARIANT",
+          "options": [
+            "Neutral",
+            "Brand",
+            "Accent",
+            "Success",
+            "Warning",
+            "Danger",
+            "Info"
+          ],
+          "codeProp": "tone"
+        },
+        "Label": {
+          "type": "TEXT",
+          "codeProp": "children"
+        }
+      },
+      "states": [],
+      "behaviorNotes": []
+    },
+    {
+      "id": "motifspan/callout",
+      "name": "Callout",
+      "componentSet": "Callout",
+      "description": "msid:motifspan/callout",
+      "status": "stable",
+      "linked": false,
+      "properties": {
+        "Tone": {
+          "type": "VARIANT",
+          "options": [
+            "Info",
+            "Success",
+            "Warning",
+            "Danger",
+            "Neutral"
+          ],
+          "codeProp": "tone"
+        },
+        "Title": {
+          "type": "TEXT",
+          "codeProp": "title"
+        }
+      },
+      "states": [],
+      "behaviorNotes": []
+    },
+    {
+      "id": "motifspan/skeleton",
+      "name": "Skeleton",
+      "componentSet": "Skeleton",
+      "description": "msid:motifspan/skeleton",
+      "status": "stable",
+      "linked": false,
+      "properties": {
+        "Shape": {
+          "type": "VARIANT",
+          "options": [
+            "Text",
+            "Rect",
+            "Circle"
+          ],
+          "codeProp": "shape"
+        }
+      },
+      "states": [],
+      "behaviorNotes": [
+        "Mark the loading region aria-busy; skeletons themselves are hidden from assistive technology."
+      ]
+    }
+  ]
+}
