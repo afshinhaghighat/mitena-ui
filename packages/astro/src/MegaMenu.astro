@@ -1,0 +1,40 @@
+---
+/** Registry: mitena/mega-menu. Disclosure buttons with wide panels; behavior from the @mitena-ui/dom mega menu controller. */
+interface Link { label: string; href: string; description?: string; icon?: string }
+interface Entry { label: string; href?: string; groups?: { title?: string; links: Link[] }[]; featured?: { title: string; text?: string; href: string } }
+interface Props { items: Entry[]; label?: string; class?: string }
+const { items, label = "Main", class: className } = Astro.props;
+const uid = `mi-mega-${Math.random().toString(36).slice(2, 8)}`;
+---
+<nav aria-label={label} class:list={["mi-megamenu", className]} data-mi-megamenu>
+  {items.map((item, i) => item.groups?.length ? (
+    <div data-part="item">
+      <button type="button" data-part="trigger" aria-expanded="false" aria-controls={`${uid}-${i}`}>
+        {item.label}
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+      <div id={`${uid}-${i}`} data-part="panel" hidden style={`--_cols:${item.groups.length}`}>
+        {item.groups.map((group) => (
+          <div data-part="group">
+            {group.title && <p data-part="group-title">{group.title}</p>}
+            <ul>
+              {group.links.map((link) => (
+                <li>
+                  <a data-part="link" href={link.href}>
+                    {link.icon && <span data-part="icon" aria-hidden="true" set:html={link.icon} />}
+                    <span data-part="link-title">{link.label}</span>
+                    {link.description && <span data-part="link-description">{link.description}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        {item.featured && <a data-part="featured" href={item.featured.href}><strong>{item.featured.title}</strong>{item.featured.text && <span>{item.featured.text}</span>}</a>}
+      </div>
+    </div>
+  ) : (
+    <div data-part="item"><a href={item.href}>{item.label}</a></div>
+  ))}
+</nav>
+<script>import "./content-client.ts";</script>

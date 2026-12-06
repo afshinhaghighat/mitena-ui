@@ -241,3 +241,25 @@ describe("layout and typography components", async () => {
     expect(fig).toContain("<figcaption>Kiel</figcaption>");
   });
 });
+
+describe("wayfinding components", async () => {
+  const [{ default: Stepper }, { default: Scrollspy }, { default: MegaMenu }] = await Promise.all([import("../src/Stepper.astro"), import("../src/Scrollspy.astro"), import("../src/MegaMenu.astro")]);
+
+  it("renders stepper states and links back to completed steps", async () => {
+    const html = await render(Stepper, { current: 1, steps: [{ label: "Cart", href: "/cart" }, { label: "Shipping" }, { label: "Pay" }] });
+    expect(html).toContain('data-state="complete"');
+    expect(html).toContain('aria-current="step"');
+    expect(html).toContain('href="/cart"');
+    expect(html).not.toContain("<script");
+  });
+
+  it("wires scrollspy and mega menu to the dom controllers", async () => {
+    const spy = await render(Scrollspy, { items: [{ id: "intro", label: "Intro" }] });
+    expect(spy).toContain("data-mi-scrollspy");
+    expect(spy).toContain('href="#intro"');
+    const menu = await render(MegaMenu, { items: [{ label: "Products", groups: [{ links: [{ label: "UI", href: "#ui" }] }] }, { label: "Pricing", href: "#p" }] });
+    expect(menu).toContain("data-mi-megamenu");
+    expect(menu).toContain('aria-expanded="false"');
+    expect(menu).toContain('href="#p"');
+  });
+});
