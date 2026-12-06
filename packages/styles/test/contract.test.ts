@@ -10,7 +10,7 @@ const tokenCss = buildCss(sources);
 const defined = new Set([...tokenCss.matchAll(/(--mi-[\w-]+):/g)].map((m) => m[1]));
 
 /** Optional hooks that consumers may set; every use has a fallback. */
-const OPTIONAL = new Set(["--mi-container-max", "--mi-container-gutter", "--mi-gap", "--mi-grid-min", "--mi-section-space", "--mi-sidebar-width", "--mi-split", "--mi-motif-color", "--mi-motif-size", "--mi-carousel-per-view", "--mi-legend-color", "--mi-rating", "--mi-marquee-duration", "--mi-number-width", "--mi-listbox-max-height", "--mi-popover-width"]);
+const OPTIONAL = new Set(["--mi-container-max", "--mi-container-gutter", "--mi-gap", "--mi-grid-min", "--mi-section-space", "--mi-sidebar-width", "--mi-split", "--mi-motif-color", "--mi-motif-size", "--mi-carousel-per-view", "--mi-legend-color", "--mi-rating", "--mi-marquee-duration", "--mi-number-width", "--mi-listbox-max-height"]);
 
 describe("styling contract", () => {
   it("only references defined tokens or documented optional hooks", () => {
