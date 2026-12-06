@@ -10,8 +10,8 @@
     "@angular/forms": "^22.0.0",
     "@angular/platform-browser": "^22.0.0",
     "@angular/platform-server": "^22.0.0",
-    "@motifspan/angular": "*",
-    "@motifspan/styles": "*",
+    "@mitena/angular": "*",
+    "@mitena/styles": "*",
     "rxjs": "^7.8.0"
   }
 }

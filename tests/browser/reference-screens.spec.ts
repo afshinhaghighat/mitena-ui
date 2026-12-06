@@ -55,7 +55,7 @@ for (const { framework, path } of screens) {
       await expect(dialog).toBeVisible();
       await expect(trigger).toHaveAttribute("aria-expanded", "true");
       await expect(page.getByLabel("Email address")).toBeFocused();
-      await expect(page.locator("html")).toHaveAttribute("data-ms-scroll-lock", /.*/);
+      await expect(page.locator("html")).toHaveAttribute("data-mi-scroll-lock", /.*/);
       await page.keyboard.press("Escape");
       await expect(dialog).toBeHidden();
       await expect(trigger).toBeFocused();
@@ -74,11 +74,11 @@ for (const { framework, path } of screens) {
     });
 
     test("the theme switch re-themes the whole scope", async ({ page }) => {
-      const scope = page.locator("[data-ms-theme]").first();
-      await expect(scope).toHaveAttribute("data-ms-theme", "light");
+      const scope = page.locator("[data-mi-theme]").first();
+      await expect(scope).toHaveAttribute("data-mi-theme", "light");
       const before = await scope.evaluate((el) => getComputedStyle(el).backgroundColor);
       await page.getByRole("switch", { name: "Dark theme" }).check();
-      await expect(scope).toHaveAttribute("data-ms-theme", "dark");
+      await expect(scope).toHaveAttribute("data-mi-theme", "dark");
       await expect.poll(() => scope.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(before);
     });
 

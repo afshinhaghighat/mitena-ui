@@ -5,9 +5,9 @@
 #   /<base>/apps/storefront Astro reference app
 #   /<base>/apps/reference  Vue and Angular reference screens
 #   /<base>/storybook       React Storybook
-# Usage: scripts/build-site.sh [base]   (default base: /motifspan-ui)
+# Usage: scripts/build-site.sh [base]   (default base: /mitena-ui)
 set -euo pipefail
-BASE="${1:-/motifspan-ui}"
+BASE="${1:-/mitena-ui}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/apps/docs/dist"
 

@@ -1,5 +1,5 @@
-import motifspan from "@motifspan/alpine";
+import mitena from "@mitena/alpine";
 
 export default (Alpine) => {
-  Alpine.plugin(motifspan);
+  Alpine.plugin(mitena);
 };
