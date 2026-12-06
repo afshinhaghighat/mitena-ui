@@ -1,0 +1,10 @@
+---
+id: mitena/advanced-select
+use: 'Tags, labels, recipients, skills, filters: choosing several items from a long list.'
+---
+
+## How it works
+
+- `Combobox multiple`: picks become removable chips inside the field, the list stays open so several items can be chosen in a row, and the listbox is `aria-multiselectable`.
+- Backspace in the empty field removes the last chip; each chip's remove button is labelled with the item name, and a polite status announces how many are selected.
+- With `name`, one hidden input per selected value submits with the form, the same shape as a native `<select multiple>`.

@@ -30,7 +30,8 @@
   "sideEffects": [
     "*.astro",
     "./src/client.ts",
-    "./src/content-client.ts"
+    "./src/content-client.ts",
+    "./src/form-client.ts"
   ],
   "exports": {
     ".": "./index.ts",

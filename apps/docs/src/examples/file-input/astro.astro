@@ -1,0 +1,7 @@
+---
+import { FileInput } from "@mitena-ui/astro";
+---
+<div class="mi-field">
+  <label for="files-astro" data-part="label">Attachments</label>
+  <FileInput id="files-astro" multiple accept=".pdf,.png,.jpg,.jpeg" maxSize={5000000} hint="PDF, PNG or JPG up to 5 MB" />
+</div>

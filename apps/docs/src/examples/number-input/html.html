@@ -1,0 +1,19 @@
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+  <div class="mi-field">
+    <label for="guests-html" data-part="label">Guests</label>
+    <p id="guests-html-hint" data-part="hint">Up to 8</p>
+    <div class="mi-number-input" data-mi-number-input>
+      <button type="button" data-part="decrement" aria-label="Decrease"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+      <input id="guests-html" class="mi-input" type="number" inputmode="numeric" min="1" max="8" step="1" value="2" aria-describedby="guests-html-hint">
+      <button type="button" data-part="increment" aria-label="Increase"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg></button>
+    </div>
+  </div>
+  <div class="mi-field">
+    <label for="port-html" data-part="label">Port</label>
+    <div class="mi-number-input" data-variant="stacked" data-mi-number-input style="--mi-number-width:7rem">
+      <input id="port-html" class="mi-input" type="number" inputmode="numeric" min="1" max="65535" value="8080">
+      <button type="button" data-part="increment" aria-label="Increase" tabindex="-1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg></button>
+      <button type="button" data-part="decrement" aria-label="Decrease" tabindex="-1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+    </div>
+  </div>
+</div>

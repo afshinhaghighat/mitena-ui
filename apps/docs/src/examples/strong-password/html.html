@@ -1,0 +1,19 @@
+<div class="mi-field" style="max-width:380px">
+  <label for="pw-html" data-part="label">New password</label>
+  <p id="pw-html-hint" data-part="hint">Use a phrase you will remember.</p>
+  <div class="mi-strong-password" data-mi-strong-password>
+    <div class="mi-input-group">
+      <input id="pw-html" class="mi-input" type="password" autocomplete="new-password" aria-describedby="pw-html-hint pw-html-rules">
+      <button type="button" class="mi-icon-button" data-mi-password-toggle aria-controls="pw-html" aria-label="Show password"></button>
+    </div>
+    <div data-part="meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <p data-part="level" aria-live="polite"></p>
+    <ul data-part="rules" id="pw-html-rules">
+      <li data-rule="min:12">At least 12 characters</li>
+      <li data-rule="upper">An uppercase letter</li>
+      <li data-rule="lower">A lowercase letter</li>
+      <li data-rule="number">A number</li>
+      <li data-rule="symbol">A symbol</li>
+    </ul>
+  </div>
+</div>

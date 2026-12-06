@@ -1,0 +1,16 @@
+---
+/** Registry: mitena/file-input. Dropzone and file list; behavior from the @mitena-ui/dom file input controller. */
+import type { HTMLAttributes } from "astro/types";
+type Props = Omit<HTMLAttributes<"input">, "type" | "title"> & { title?: string; hint?: string; maxSize?: number; removeLabel?: string };
+const { title, hint, maxSize, removeLabel, class: className, style, ...rest } = Astro.props;
+---
+<div class:list={["mi-file-input", className]} style={style} data-mi-file-input data-max-size={maxSize} data-remove-label={removeLabel}>
+  <label class="mi-dropzone">
+    <input type="file" {...rest} />
+    <span data-part="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+    <span data-part="title">{title ?? <Fragment><strong>Click to upload</strong> or drag and drop</Fragment>}</span>
+    {hint && <span data-part="hint">{hint}</span>}
+  </label>
+  <ul class="mi-upload-list" data-part="files" aria-live="polite"></ul>
+</div>
+<script>import "./form-client.ts";</script>

@@ -1,0 +1,10 @@
+---
+id: mitena/pin-input
+use: 'Two-factor and email verification codes, PINs, invite and voucher codes.'
+---
+
+## How it works
+
+- Typing moves to the next box, Backspace clears and steps back, arrow keys move between boxes, and pasting (or SMS autofill via `autocomplete="one-time-code"`) fills every box at once.
+- The boxes form a labelled group and each box says which character it is ("Character 2 of 6"); a hidden input carries the full value for forms.
+- `onComplete` fires when the last box is filled, e.g. to submit automatically. `type="alphanumeric"` accepts letters, and `mask` hides the characters.

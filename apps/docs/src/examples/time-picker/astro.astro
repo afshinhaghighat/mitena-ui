@@ -1,0 +1,7 @@
+---
+import { TimePicker } from "@mitena-ui/astro";
+---
+<div style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:start;min-height:300px">
+  <TimePicker id="start-astro" label="Starts" value="09:30" min="08:00" max="18:00" step={30} name="start" />
+  <TimePicker id="pickup-astro" label="Abholung (de)" locale="de" value="14:00" min="10:00" max="20:00" step={60} />
+</div>

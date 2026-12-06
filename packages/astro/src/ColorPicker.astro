@@ -1,0 +1,18 @@
+---
+/** Registry: mitena/color-picker. Color well, hex field and swatches kept in sync (@mitena-ui/dom color picker controller). */
+interface Swatch { value: string; label: string }
+interface Props { value?: string; label?: string; name?: string; swatches?: Swatch[]; disabled?: boolean; class?: string }
+const { value = "#155dfc", label = "Color", name, swatches = [], disabled, class: className } = Astro.props;
+---
+<div class:list={["mi-color-picker", className]} data-mi-color-picker>
+  <div class="mi-input-group">
+    <label data-part="swatch" style={`--_color:${value}`}><input type="color" name={name} value={value} aria-label={`${label}: pick a color`} disabled={disabled} /></label>
+    <input class="mi-input" data-part="hex" value={value} aria-label={`${label}: hex value`} spellcheck="false" maxlength="7" disabled={disabled} />
+  </div>
+  {swatches.length > 0 && (
+    <div data-part="swatches" role="group" aria-label={`${label}: presets`}>
+      {swatches.map((s) => <button type="button" data-color={s.value} aria-label={s.label} title={s.label} aria-pressed={s.value.toLowerCase() === value.toLowerCase() ? "true" : "false"} style={`--_color:${s.value}`} disabled={disabled}></button>)}
+    </div>
+  )}
+</div>
+<script>import "./form-client.ts";</script>

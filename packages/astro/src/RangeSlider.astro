@@ -1,0 +1,18 @@
+---
+/** Registry: mitena/range-slider. Native range input with a filled track and live value (@mitena-ui/dom range controller). */
+import type { HTMLAttributes } from "astro/types";
+type Props = Omit<HTMLAttributes<"input">, "type"> & { label: string; prefix?: string; suffix?: string; ticks?: string[]; hideValue?: boolean };
+const slug = (s: string) => `mi-${s.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+const { label, prefix = "", suffix = "", ticks, hideValue, min = 0, max = 100, value = 50, id: idProp, class: className, style, ...rest } = Astro.props;
+const id = idProp ?? slug(label);
+const fill = ((Number(value) - Number(min)) / (Number(max) - Number(min) || 1)) * 100;
+---
+<div class:list={["mi-range", className]} style={style} data-mi-range data-prefix={prefix || undefined} data-suffix={suffix || undefined}>
+  <div data-part="header">
+    <label for={id}>{label}</label>
+    {!hideValue && <output for={id}>{prefix}{value}{suffix}</output>}
+  </div>
+  <input id={id} type="range" class="mi-range-input" min={min} max={max} value={value} style={`--_fill:${fill}%`} {...rest} />
+  {ticks && <div data-part="ticks" aria-hidden="true">{ticks.map((t) => <span>{t}</span>)}</div>}
+</div>
+<script>import "./form-client.ts";</script>

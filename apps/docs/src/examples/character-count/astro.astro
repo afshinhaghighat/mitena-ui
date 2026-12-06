@@ -1,0 +1,7 @@
+---
+import { CharacterCount } from "@mitena-ui/astro";
+---
+<div class="mi-stack" data-gap="6" style="max-width:460px">
+  <CharacterCount id="bio-astro" label="Bio" hint="Shown on your public profile." max={100} rows={3} value="Product designer in Berlin. I build design systems and accessible interfaces." />
+  <CharacterCount id="meta-astro" label="Meta description" singleLine max={60} warn={10} value="Accessible components for React, Astro, Vue and plain HTML" />
+</div>

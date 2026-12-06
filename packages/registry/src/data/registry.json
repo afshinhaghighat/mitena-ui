@@ -3065,6 +3065,565 @@
       },
       "docs": "apps/docs/src/content/components/mega-menu.mdx",
       "since": "0.2.0"
+    },
+    {
+      "id": "mitena/input-group",
+      "name": "Input group",
+      "status": "beta",
+      "category": "Actions and forms",
+      "description": "Text, icons, selects and buttons joined to an input as one control.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "InputGroup",
+          "example": "apps/docs/src/examples/input-group/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "InputGroup",
+          "importPath": "@mitena-ui/astro/InputGroup.astro",
+          "example": "apps/docs/src/examples/input-group/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/styles",
+          "export": ".mi-input-group",
+          "importPath": "@mitena-ui/styles/mitena.css",
+          "example": "apps/docs/src/examples/input-group/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/input-group.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/file-input",
+      "name": "File input",
+      "status": "beta",
+      "category": "Actions and forms",
+      "description": "Dropzone for picking or dropping files, with a removable file list.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "FileInput",
+          "example": "apps/docs/src/examples/file-input/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "FileInput",
+          "importPath": "@mitena-ui/astro/FileInput.astro",
+          "example": "apps/docs/src/examples/file-input/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": "[data-mi-file-input]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/file-input/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/file-input.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/range-slider",
+      "name": "Range slider",
+      "status": "beta",
+      "category": "Actions and forms",
+      "description": "Styled native range input with a filled track and a live value.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "RangeSlider",
+          "example": "apps/docs/src/examples/range-slider/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "RangeSlider",
+          "importPath": "@mitena-ui/astro/RangeSlider.astro",
+          "example": "apps/docs/src/examples/range-slider/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": "[data-mi-range]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/range-slider/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/range-slider.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/color-picker",
+      "name": "Color picker",
+      "status": "beta",
+      "category": "Actions and forms",
+      "description": "Native color well, hex field and preset swatches kept in sync.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "ColorPicker",
+          "example": "apps/docs/src/examples/color-picker/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "ColorPicker",
+          "importPath": "@mitena-ui/astro/ColorPicker.astro",
+          "example": "apps/docs/src/examples/color-picker/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": "[data-mi-color-picker]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/color-picker/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/color-picker.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/number-input",
+      "name": "Number input",
+      "status": "beta",
+      "category": "Actions and forms",
+      "description": "Number field with decrement and increment buttons that respect min, max and step.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "NumberInput",
+          "example": "apps/docs/src/examples/number-input/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "NumberInput",
+          "importPath": "@mitena-ui/astro/NumberInput.astro",
+          "example": "apps/docs/src/examples/number-input/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": "[data-mi-number-input]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/number-input/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/number-input.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/strong-password",
+      "name": "Strong password",
+      "status": "beta",
+      "category": "Actions and forms",
+      "description": "New-password field with a strength meter, live rule checklist and show/hide toggle.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "StrongPassword",
+          "example": "apps/docs/src/examples/strong-password/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "StrongPassword",
+          "importPath": "@mitena-ui/astro/StrongPassword.astro",
+          "example": "apps/docs/src/examples/strong-password/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": "[data-mi-strong-password], [data-mi-password-toggle]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/strong-password/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/strong-password.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/character-count",
+      "name": "Character count",
+      "status": "beta",
+      "category": "Actions and forms",
+      "description": "Textarea or input with a live count against a limit.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "CharacterCount",
+          "example": "apps/docs/src/examples/character-count/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "CharacterCount",
+          "importPath": "@mitena-ui/astro/CharacterCount.astro",
+          "example": "apps/docs/src/examples/character-count/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": "[data-mi-character-count]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/character-count/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/character-count.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/pin-input",
+      "name": "PIN input",
+      "status": "beta",
+      "category": "Actions and forms",
+      "description": "One box per character for verification codes and PINs.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "PinInput",
+          "example": "apps/docs/src/examples/pin-input/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "PinInput",
+          "importPath": "@mitena-ui/astro/PinInput.astro",
+          "example": "apps/docs/src/examples/pin-input/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": "[data-mi-pin-input]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/pin-input/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/pin-input.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/repeater",
+      "name": "Repeater",
+      "status": "beta",
+      "category": "Actions and forms",
+      "description": "Repeats a group of fields so people can add and remove rows (\"copy markup\").",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "Repeater",
+          "example": "apps/docs/src/examples/repeater/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "Repeater",
+          "importPath": "@mitena-ui/astro/Repeater.astro",
+          "example": "apps/docs/src/examples/repeater/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": "[data-mi-repeater]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/repeater/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/repeater.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/search-box",
+      "name": "Search box",
+      "status": "beta",
+      "category": "Actions and forms",
+      "description": "Search field with a clear button, Escape to clear and a keyboard shortcut.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "SearchBox",
+          "example": "apps/docs/src/examples/search-box/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "SearchBox",
+          "importPath": "@mitena-ui/astro/SearchBox.astro",
+          "example": "apps/docs/src/examples/search-box/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": "[data-mi-search-box]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/search-box/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/search-box.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/combobox",
+      "name": "Combobox",
+      "status": "beta",
+      "category": "Actions and forms",
+      "description": "Text field with a filtered list of options (ARIA 1.2 combobox).",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "Combobox",
+          "example": "apps/docs/src/examples/combobox/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "Combobox",
+          "importPath": "@mitena-ui/astro/Combobox.astro",
+          "example": "apps/docs/src/examples/combobox/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": "[data-mi-combobox]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/combobox/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/combobox.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/advanced-select",
+      "name": "Advanced select",
+      "status": "beta",
+      "category": "Actions and forms",
+      "description": "Searchable multi-select with chips, built on Combobox.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "Combobox",
+          "example": "apps/docs/src/examples/advanced-select/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "Combobox",
+          "importPath": "@mitena-ui/astro/Combobox.astro",
+          "example": "apps/docs/src/examples/advanced-select/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": "[data-mi-combobox][data-multiple]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/advanced-select/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/advanced-select.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/time-picker",
+      "name": "Time picker",
+      "status": "beta",
+      "category": "Actions and forms",
+      "description": "Pick a suggested time or type one in any common format.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "TimePicker",
+          "example": "apps/docs/src/examples/time-picker/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "TimePicker",
+          "importPath": "@mitena-ui/astro/TimePicker.astro",
+          "example": "apps/docs/src/examples/time-picker/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": "[data-mi-combobox][data-time]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/time-picker/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/time-picker.mdx",
+      "since": "0.2.0"
     }
   ]
 }

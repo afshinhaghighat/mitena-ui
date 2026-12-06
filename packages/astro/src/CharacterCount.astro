@@ -1,0 +1,27 @@
+---
+/** Registry: mitena/character-count. Textarea (or input) with a live count (@mitena-ui/dom character count controller). */
+import type { HTMLAttributes } from "astro/types";
+import { fieldIds, type FieldProps } from "./field.ts";
+type Props = HTMLAttributes<"textarea"> & FieldProps & { max: number; warn?: number; singleLine?: boolean; leftLabel?: string; overLabel?: string };
+const slug = (s: string) => `mi-${s.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+const { label, hint, error, optional, optionalText = "optional", max, warn, singleLine, leftLabel, overLabel, id: idProp, class: className, value, ...rest } = Astro.props;
+const id = idProp ?? (label ? slug(label) : "mi-counted");
+const { hintId, errorId, describedBy } = fieldIds(id, hint, error);
+const countId = `${id}-count`;
+const used = [...String(value ?? "")].length;
+const control = { id, "aria-describedby": [describedBy, countId].filter(Boolean).join(" "), "aria-invalid": error ? ("true" as const) : undefined, ...rest };
+---
+<div class="mi-field" data-invalid={error ? "" : undefined} data-mi-character-count data-max={max} data-warn={warn} data-left-label={leftLabel} data-over-label={overLabel}>
+  {label && (
+    <label for={id} data-part="label">
+      {label}
+      {rest.required && <span data-part="required" aria-hidden="true">*</span>}
+      {optional && <span data-part="optional">({optionalText})</span>}
+    </label>
+  )}
+  {hint && <p id={hintId} data-part="hint">{hint}</p>}
+  {singleLine ? <input class:list={["mi-input", className]} value={value as string} {...(control as HTMLAttributes<"input">)} /> : <textarea class:list={["mi-textarea", className]} {...control}>{value}</textarea>}
+  <p class="mi-character-count" data-part="count" id={countId}>{used} / {max}</p>
+  {error && <p id={errorId} data-part="error">{error}</p>}
+</div>
+<script>import "./form-client.ts";</script>

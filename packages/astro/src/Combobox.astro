@@ -1,0 +1,54 @@
+---
+/**
+ * Registry: mitena/combobox and mitena/advanced-select (with `multiple`).
+ * Filterable list of options, ARIA 1.2 combobox; behavior from the
+ * @mitena-ui/dom combobox controller. Option `media` is trusted HTML (an icon or flag).
+ */
+import Field from "./Field.astro";
+import { fieldIds, type FieldProps } from "./field.ts";
+export interface Option { value: string; label: string; description?: string; keywords?: string; media?: string; disabled?: boolean }
+type Props = FieldProps & { options: Option[]; value?: string | string[]; multiple?: boolean; name?: string; placeholder?: string; disabled?: boolean; id?: string; ariaLabel?: string; emptyText?: string; toggleLabel?: string; removeLabel?: string; time?: boolean; class?: string };
+const slug = (s: string) => `mi-${s.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+const { options, value, multiple, name, placeholder, disabled, label: fieldLabel, ariaLabel: label, hint, error, optional, optionalText, emptyText = "No results", toggleLabel = "Show options", removeLabel = "Remove", time, id: idProp, class: className } = Astro.props;
+const id = idProp ?? slug(fieldLabel ?? label ?? "combobox");
+const listId = `${id}-list`;
+const { describedBy } = fieldIds(id, hint, error);
+const selected = value === undefined ? [] : Array.isArray(value) ? value : value ? [value] : [];
+const labelOf = (v: string) => options.find((o) => o.value === v)?.label ?? v;
+---
+{fieldLabel ? (
+  <Field id={id} label={fieldLabel} hint={hint} error={error} optional={optional} optionalText={optionalText}>
+    <div class:list={["mi-combobox", className]} data-mi-combobox data-name={name} data-multiple={multiple ? "" : undefined} data-time={time ? "" : undefined} data-value={selected.join(",") || undefined} data-remove-label={removeLabel}>
+      <div data-part="control">
+        <input id={id} data-part="input" role="combobox" aria-expanded="false" aria-controls={listId} aria-autocomplete="list" aria-label={label && !fieldLabel ? label : undefined} aria-describedby={describedBy} aria-invalid={error ? "true" : undefined} autocomplete="off" placeholder={placeholder} value={!multiple && selected[0] ? labelOf(selected[0]) : undefined} disabled={disabled} />
+        <button type="button" data-part="toggle" tabindex="-1" aria-label={toggleLabel} aria-controls={listId} aria-expanded="false" disabled={disabled}>{time ? <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/></svg> : <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>}</button>
+      </div>
+      <ul id={listId} role="listbox" aria-label={label ?? fieldLabel} aria-multiselectable={multiple ? "true" : undefined} hidden>
+        {options.map((o, i) => (
+          <li role="option" id={`${listId}-${i}`} data-value={o.value} data-keywords={o.keywords} aria-selected={selected.includes(o.value) ? "true" : "false"} aria-disabled={o.disabled ? "true" : undefined}>
+            {o.media && <span data-part="option-media" aria-hidden="true" set:html={o.media} />}
+            <span data-part="option-label">{o.label}{o.description && <span data-part="option-description">{o.description}</span>}</span>
+          </li>
+        ))}
+        <li data-part="empty" role="presentation" hidden>{emptyText}</li>
+      </ul>
+    </div>
+  </Field>
+) : (
+  <div class:list={["mi-combobox", className]} data-mi-combobox data-name={name} data-multiple={multiple ? "" : undefined} data-time={time ? "" : undefined} data-value={selected.join(",") || undefined} data-remove-label={removeLabel}>
+    <div data-part="control">
+      <input id={id} data-part="input" role="combobox" aria-expanded="false" aria-controls={listId} aria-autocomplete="list" aria-label={label && !fieldLabel ? label : undefined} aria-describedby={describedBy} aria-invalid={error ? "true" : undefined} autocomplete="off" placeholder={placeholder} value={!multiple && selected[0] ? labelOf(selected[0]) : undefined} disabled={disabled} />
+      <button type="button" data-part="toggle" tabindex="-1" aria-label={toggleLabel} aria-controls={listId} aria-expanded="false" disabled={disabled}>{time ? <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/></svg> : <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>}</button>
+    </div>
+    <ul id={listId} role="listbox" aria-label={label ?? fieldLabel} aria-multiselectable={multiple ? "true" : undefined} hidden>
+      {options.map((o, i) => (
+        <li role="option" id={`${listId}-${i}`} data-value={o.value} data-keywords={o.keywords} aria-selected={selected.includes(o.value) ? "true" : "false"} aria-disabled={o.disabled ? "true" : undefined}>
+          {o.media && <span data-part="option-media" aria-hidden="true" set:html={o.media} />}
+          <span data-part="option-label">{o.label}{o.description && <span data-part="option-description">{o.description}</span>}</span>
+        </li>
+      ))}
+      <li data-part="empty" role="presentation" hidden>{emptyText}</li>
+    </ul>
+  </div>
+)}
+<script>import "./form-client.ts";</script>
