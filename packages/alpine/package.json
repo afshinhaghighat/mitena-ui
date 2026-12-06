@@ -1,7 +1,7 @@
 {
   "name": "@motifspan/alpine",
   "version": "0.1.0",
-  "description": "Alpine.js plugin for Motifspan UI: accessible dialog, tabs, disclosure and menu components that share Motifspan's DOM behavior and styles.",
+  "description": "Alpine.js plugin for Motifspan UI and the hydration layer of its Astro components: accessible dialog, tabs, disclosure and menu that share Motifspan's DOM behavior and styles.",
   "type": "module",
   "license": "MIT",
   "author": {
@@ -9,14 +9,14 @@
     "email": "afshin.hagigat@gmail.com",
     "url": "https://afshin.dev"
   },
-  "homepage": "https://afshinhaghighat.github.io/motifspan-ui/guides/alpine/",
+  "homepage": "https://afshinhaghighat.github.io/motifspan-ui/guides/astro/#alpine-and-htmx",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/afshinhaghighat/motifspan-ui.git",
     "directory": "packages/alpine"
   },
   "bugs": "https://github.com/afshinhaghighat/motifspan-ui/issues",
-  "keywords": ["alpinejs", "alpine-plugin", "components", "design-system", "accessibility", "motifspan"],
+  "keywords": ["alpinejs", "alpine-plugin", "htmx", "astro", "components", "design-system", "accessibility", "motifspan"],
   "sideEffects": false,
   "exports": {
     ".": {
