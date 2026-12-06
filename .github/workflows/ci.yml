@@ -61,7 +61,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        fixture: [react-vite, tailwind-vite, vue-vite, angular-ssr, astro-static, astro-react, astro-alpine, plain-html, node-ssr]
+        fixture: [react-vite, tailwind-vite, vue-vite, angular-ssr, astro-static, astro-react, astro-interactive, astro-alpine, plain-html, node-ssr]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
