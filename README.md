@@ -311,7 +311,13 @@ Files live in [`apps/docs/public/brand/`](apps/docs/public/brand/): `logo.svg` a
 `mark.svg` (app icon), `mark-square.svg` (full-bleed, for platforms that round corners themselves),
 `mark-mono.svg` (single colour, follows `currentColor`) and `icon-512.png`.
 
+## Icons
+
+Mitena UI uses [Lucide](https://lucide.dev). The few icons components draw themselves (close, chevrons, search, steppers, the password eye) are Lucide icons bundled as markup in `@mitena-ui/core` (`icons`, `iconSvg()`), so no adapter needs an icon dependency. For your own icons, use Lucide's package for your stack: `lucide-react`, `@lucide/astro`, `@lucide/vue`, `@lucide/angular` or `lucide-static` for plain HTML. The docs examples do the same.
+
 ## Credits
+
+Icons are from [Lucide](https://lucide.dev) (ISC license).
 
 Persian text on the docs site, the reference apps and Storybook is set in [Lahzeh](https://fontiran.com)
 by Hossein Heidari, a variable Persian-Latin typeface used under license and self-hosted in
