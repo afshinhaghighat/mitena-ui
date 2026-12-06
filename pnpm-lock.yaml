@@ -365,6 +365,9 @@ importers:
       '@mitena-ui/core':
         specifier: workspace:^
         version: link:../core
+      '@mitena-ui/dom':
+        specifier: workspace:^
+        version: link:../dom
       '@mitena-ui/styles':
         specifier: workspace:^
         version: link:../styles

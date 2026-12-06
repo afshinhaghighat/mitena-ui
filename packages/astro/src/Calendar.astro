@@ -1,0 +1,7 @@
+---
+/** Registry: mitena/calendar. The month grid renders on the client (@mitena/dom), and dispatches mi:change. */
+interface Props { value?: string; min?: string; max?: string; weekStart?: number; locale?: string; id?: string; class?: string }
+const { value, min, max, weekStart, locale, id, class: className } = Astro.props;
+---
+<div id={id} class:list={["mi-calendar", className]} data-mi-calendar data-value={value} data-min={min} data-max={max} data-week-start={weekStart} data-locale={locale}></div>
+<script>import "./content-client.ts";</script>

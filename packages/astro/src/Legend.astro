@@ -1,0 +1,15 @@
+---
+/** Registry: mitena/legend */
+type Tone = "action" | "accent" | "success" | "warning" | "danger" | "info" | "neutral";
+interface Props { items: { label: string; tone?: Tone; color?: string; value?: string }[]; shape?: "dot" | "square" | "line"; orientation?: "horizontal" | "vertical"; class?: string }
+const { items, shape = "dot", orientation = "horizontal", class: className } = Astro.props;
+---
+<ul class:list={["mi-legend", className]} data-shape={shape === "dot" ? undefined : shape} data-orientation={orientation === "vertical" ? "vertical" : undefined}>
+  {items.map((item) => (
+    <li>
+      <span data-part="swatch" data-tone={item.color ? undefined : (item.tone ?? "action")} style={item.color ? `--mi-legend-color:${item.color}` : undefined} aria-hidden="true"></span>
+      <span>{item.label}</span>
+      {item.value != null && <span data-part="value">{item.value}</span>}
+    </li>
+  ))}
+</ul>

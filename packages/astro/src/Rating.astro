@@ -1,0 +1,19 @@
+---
+/** Registry: mitena/rating. Native radios: works in forms and without JavaScript. */
+interface Props { label: string; name?: string; value?: number; max?: number; readOnly?: boolean; hideLabel?: boolean; size?: "sm" | "md" | "lg"; starLabel?: (n: number, max: number) => string; class?: string }
+const { label, name = `rating-${Math.random().toString(36).slice(2, 8)}`, value, max = 5, readOnly, hideLabel, size = "md", starLabel = (n: number, m: number) => `${n} of ${m} stars`, class: className } = Astro.props;
+const stars = Array.from({ length: max }, (_, i) => i + 1);
+---
+{readOnly ? (
+  <span role="img" aria-label={`${label}: ${starLabel(value ?? 0, max)}`} class:list={["mi-rating", className]} data-readonly="" data-size={size === "md" ? undefined : size} style={`--mi-rating:${value ?? 0};--_max:${max}`}></span>
+) : (
+  <fieldset class:list={["mi-rating", className]} data-size={size === "md" ? undefined : size}>
+    <legend class={hideLabel ? "mi-visually-hidden" : undefined}>{label}</legend>
+    {stars.map((n) => (
+      <>
+        <input type="radio" id={`${name}-${n}`} name={name} value={n} checked={value === n} />
+        <label for={`${name}-${n}`} title={starLabel(n, max)}><span class="mi-visually-hidden">{starLabel(n, max)}</span></label>
+      </>
+    ))}
+  </fieldset>
+)}

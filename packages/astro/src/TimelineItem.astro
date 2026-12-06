@@ -1,0 +1,11 @@
+---
+/** Registry: mitena/timeline. Wrap items in <ol class="mi-timeline">. */
+interface Props { title: string; time?: string; dateTime?: string; tone?: "action" | "success" | "warning" | "danger" | "neutral" }
+const { title, time, dateTime, tone = "action" } = Astro.props;
+const hasBody = Astro.slots.has("default");
+---
+<li data-tone={tone === "action" ? undefined : tone}>
+  <p data-part="title">{title}</p>
+  {time && <time datetime={dateTime}>{time}</time>}
+  {hasBody && <div data-part="body"><slot /></div>}
+</li>

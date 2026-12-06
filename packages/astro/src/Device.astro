@@ -1,0 +1,9 @@
+---
+/** Registry: mitena/device */
+interface Props { type?: "browser" | "phone" | "tablet" | "laptop"; url?: string; class?: string }
+const { type = "browser", url, class: className } = Astro.props;
+---
+<div class:list={["mi-device", className]} data-type={type}>
+  {type === "browser" && <div data-part="bar" aria-hidden="true"><span data-part="dots"><i></i><i></i><i></i></span>{url && <span data-part="url">{url}</span>}</div>}
+  <div data-part="screen"><slot /></div>
+</div>

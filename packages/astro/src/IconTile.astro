@@ -1,0 +1,6 @@
+---
+/** Registry: mitena/icon-tile. Put an inline SVG in the slot. */
+interface Props { tone?: "action" | "accent" | "success" | "warning" | "danger" | "info" | "neutral"; variant?: "soft" | "solid" | "outline"; shape?: "rounded" | "circle"; size?: "sm" | "md" | "lg"; label?: string; class?: string }
+const { tone = "action", variant = "soft", shape = "rounded", size = "md", label, class: className } = Astro.props;
+---
+<span class:list={["mi-icon-tile", className]} data-tone={tone} data-variant={variant === "soft" ? undefined : variant} data-shape={shape === "circle" ? "circle" : undefined} data-size={size === "md" ? undefined : size} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"}><slot /></span>

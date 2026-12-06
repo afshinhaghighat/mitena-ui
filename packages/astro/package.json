@@ -16,15 +16,33 @@
     "directory": "packages/astro"
   },
   "bugs": "https://github.com/afshinhaghighat/mitena-ui/issues",
-  "keywords": ["astro", "astro-component", "withastro", "alpinejs", "htmx", "components", "design-system", "zero-js", "mitena"],
-  "sideEffects": ["*.astro", "./src/client.ts"],
+  "keywords": [
+    "astro",
+    "astro-component",
+    "withastro",
+    "alpinejs",
+    "htmx",
+    "components",
+    "design-system",
+    "zero-js",
+    "mitena"
+  ],
+  "sideEffects": [
+    "*.astro",
+    "./src/client.ts",
+    "./src/content-client.ts"
+  ],
   "exports": {
     ".": "./index.ts",
     "./*.astro": "./src/*.astro",
     "./client": "./src/client.ts",
     "./package.json": "./package.json"
   },
-  "files": ["index.ts", "src", "README.md"],
+  "files": [
+    "index.ts",
+    "src",
+    "README.md"
+  ],
   "scripts": {
     "build": "node -e \"\"",
     "test": "vitest run",
@@ -33,6 +51,7 @@
   "dependencies": {
     "@mitena-ui/alpine": "workspace:^",
     "@mitena-ui/core": "workspace:^",
+    "@mitena-ui/dom": "workspace:^",
     "@mitena-ui/styles": "workspace:^",
     "alpinejs": "^3.17.6",
     "htmx.org": "^2.0.11"
