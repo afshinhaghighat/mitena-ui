@@ -8,3 +8,4 @@ export * from "./layout.tsx";
 export { DataTable, type Column, type DataTableProps } from "./DataTable.tsx";
 export { ToastProvider, useToast, type ToastOptions } from "./Toast.tsx";
 export * from "./content.tsx";
+export * from "./typography.tsx";
