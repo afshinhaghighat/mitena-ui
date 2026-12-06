@@ -1,6 +1,6 @@
 ---
 /**
- * A single UI block on its own page: Tailwind CSS v4 + @motifspan/styles/tailwind.css,
+ * A single UI block on its own page: Tailwind CSS v4 + @mitena/styles/tailwind.css,
  * nothing from the docs. The gallery embeds it in an iframe so breakpoints are real.
  * Query: ?theme=light|dark&brand=motif|pomegranate&dir=ltr|rtl
  */
@@ -14,12 +14,12 @@ export function getStaticPaths() {
 const { block } = Astro.props;
 ---
 <!doctype html>
-<html lang="en" data-ms-theme="light" data-ms-brand="motif" dir="ltr">
+<html lang="en" data-mi-theme="light" data-mi-brand="motif" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>{block.title} · Motifspan UI blocks</title>
+    <title>{block.title} · Mitena UI blocks</title>
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,27 +27,27 @@ const { block } = Astro.props;
     <script is:inline>
       (function () {
         var q = new URLSearchParams(location.search), h = document.documentElement;
-        h.dataset.msTheme = q.get("theme") === "dark" ? "dark" : "light";
-        h.dataset.msBrand = q.get("brand") || "motif";
+        h.dataset.miTheme = q.get("theme") === "dark" ? "dark" : "light";
+        h.dataset.miBrand = q.get("brand") || "motif";
         h.dir = q.get("dir") === "rtl" ? "rtl" : "ltr";
       })();
     </script>
   </head>
-  <body class="ms-root bg-ms-surface font-ms-body text-ms-text antialiased">
+  <body class="mi-root bg-mi-surface font-mi-body text-mi-text antialiased">
     <Fragment set:html={block.html} />
     <script>
-      import { init } from "@motifspan/dom";
+      import { init } from "@mitena/dom";
       init();
       const root = document.documentElement;
       // Live updates from the gallery, and height reports so the iframe fits its block.
       addEventListener("message", (event) => {
-        if (event.origin !== location.origin || event.data?.type !== "ms-block-scope") return;
+        if (event.origin !== location.origin || event.data?.type !== "mi-block-scope") return;
         const { theme, brand, dir } = event.data;
-        if (theme) root.dataset.msTheme = theme;
-        if (brand) root.dataset.msBrand = brand;
+        if (theme) root.dataset.miTheme = theme;
+        if (brand) root.dataset.miBrand = brand;
         if (dir) root.dir = dir;
       });
-      const report = () => parent !== window && parent.postMessage({ type: "ms-block-height", height: document.body.scrollHeight }, location.origin);
+      const report = () => parent !== window && parent.postMessage({ type: "mi-block-height", height: document.body.scrollHeight }, location.origin);
       new ResizeObserver(report).observe(document.body);
       addEventListener("load", report);
     </script>

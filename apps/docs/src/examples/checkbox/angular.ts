@@ -1,14 +1,14 @@
 import { Component, signal } from "@angular/core";
-import { MsCheckbox } from "@motifspan/angular";
+import { MiCheckbox } from "@mitena/angular";
 
 @Component({
   selector: "example-checkbox",
-  imports: [MsCheckbox],
+  imports: [MiCheckbox],
   template: `
-    <div class="ms-stack" data-gap="3">
-      <ms-checkbox label="Email me about new releases" [(checked)]="releases" />
-      <ms-checkbox label="Share anonymous usage data" description="Helps us prioritise components." [(checked)]="usage" />
-      <ms-checkbox label="Select all files" indeterminate />
+    <div class="mi-stack" data-gap="3">
+      <mi-checkbox label="Email me about new releases" [(checked)]="releases" />
+      <mi-checkbox label="Share anonymous usage data" description="Helps us prioritise components." [(checked)]="usage" />
+      <mi-checkbox label="Select all files" indeterminate />
     </div>
   `,
 })

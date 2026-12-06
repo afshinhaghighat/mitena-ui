@@ -26,7 +26,7 @@ describe("token sources", () => {
     (cyclic.themes.light as any).text = { $value: "{text-muted}" };
     (cyclic.themes.light as any)["text-muted"] = { $value: "{text}" };
     const codes = validateTokens(cyclic).map((d) => d.code);
-    expect(codes).toContain("MST004");
+    expect(codes).toContain("MIT004");
   });
 
   it("flags low contrast and mismatched themes", () => {
@@ -34,14 +34,14 @@ describe("token sources", () => {
     (low.themes.light as any)["text-muted"] = { $value: "{neutral.300}" };
     delete (low.themes.dark as any).link;
     const diagnostics = validateTokens(low);
-    expect(diagnostics.find((d) => d.code === "MST005")?.message).toMatch(/Muted text/);
-    expect(diagnostics.find((d) => d.code === "MST002")?.path).toBe("link");
+    expect(diagnostics.find((d) => d.code === "MIT005")?.message).toMatch(/Muted text/);
+    expect(diagnostics.find((d) => d.code === "MIT002")?.path).toBe("link");
   });
 
   it("flags invalid values", () => {
     const bad = clone();
     (bad.components as any).card.padding.$value = "lots";
-    expect(validateTokens(bad).some((d) => d.code === "MST001")).toBe(true);
+    expect(validateTokens(bad).some((d) => d.code === "MIT001")).toBe(true);
   });
 });
 
@@ -49,25 +49,25 @@ describe("CSS output", () => {
   const css = buildCss(sources);
 
   it("declares the cascade layer order and scopes", () => {
-    expect(css).toMatch(/^\/\*.*\*\/\n\n@layer motifspan\.reset, motifspan\.tokens/);
-    expect(css).toContain('[data-ms-brand="pomegranate"] {');
-    expect(css).toContain('[data-ms-theme="dark"] [data-ms-brand]:not([data-ms-theme])');
-    expect(css).toContain("--ms-action: var(--ms-brand-600);");
-    expect(css).toContain("--ms-button-radius: var(--ms-radius-control);");
+    expect(css).toMatch(/^\/\*.*\*\/\n\n@layer mitena\.reset, mitena\.tokens/);
+    expect(css).toContain('[data-mi-brand="pomegranate"] {');
+    expect(css).toContain('[data-mi-theme="dark"] [data-mi-brand]:not([data-mi-theme])');
+    expect(css).toContain("--mi-action: var(--mi-brand-600);");
+    expect(css).toContain("--mi-button-radius: var(--mi-radius-control);");
   });
 
   it("builds override CSS with brand-wide and component sections apart", () => {
     const out = buildOverrideCss({
-      motifspan: "0.1",
+      mitena: "0.1",
       name: "acme",
       ramps: { brand: "#2d6a4f" },
       shared: { "radius-control": "999px" },
       dark: { surface: "#0b1410" },
       components: { "button.radius": "{radius.none}" },
     });
-    expect(out).toContain("@layer motifspan.overrides {");
-    expect(out).toMatch(/\[data-ms-brand="acme"\] \{\n {4}--ms-brand-50: #/);
-    expect(out).toContain('[data-ms-brand="acme"][data-ms-theme="dark"]');
-    expect(out).toContain("--ms-button-radius: var(--ms-radius-none);");
+    expect(out).toContain("@layer mitena.overrides {");
+    expect(out).toMatch(/\[data-mi-brand="acme"\] \{\n {4}--mi-brand-50: #/);
+    expect(out).toContain('[data-mi-brand="acme"][data-mi-theme="dark"]');
+    expect(out).toContain("--mi-button-radius: var(--mi-radius-none);");
   });
 });

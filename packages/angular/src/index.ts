@@ -1,6 +1,6 @@
-export { MS_MESSAGES, MsThemeScope, injectMessages, provideMotifspan, type MotifspanOptions } from "./provider.ts";
-export { MsButton, MsIconButton, MsIcon, type ButtonIntent, type ButtonSize } from "./button.ts";
-export { MsBadge, MsCard, MsCardFooter, MsCallout } from "./display.ts";
-export { MsField, MsFieldControl, MsInput, MsTextarea, MsSelect, MsCheckbox, MsSwitch, type FieldContext } from "./forms.ts";
-export { MsTabs, MsTabPanel, MsBreadcrumb, type TabItem, type BreadcrumbItem } from "./navigation.ts";
-export { MsDialog, MsDialogFooter, MsDrawer } from "./dialog.ts";
+export { MI_MESSAGES, MiThemeScope, injectMessages, provideMitena, type MitenaOptions } from "./provider.ts";
+export { MiButton, MiIconButton, MiIcon, type ButtonIntent, type ButtonSize } from "./button.ts";
+export { MiBadge, MiCard, MiCardFooter, MiCallout } from "./display.ts";
+export { MiField, MiFieldControl, MiInput, MiTextarea, MiSelect, MiCheckbox, MiSwitch, type FieldContext } from "./forms.ts";
+export { MiTabs, MiTabPanel, MiBreadcrumb, type TabItem, type BreadcrumbItem } from "./navigation.ts";
+export { MiDialog, MiDialogFooter, MiDrawer } from "./dialog.ts";

@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": { "check": "vite build && node check.mjs" },
-  "dependencies": { "@motifspan/dom": "*", "@motifspan/styles": "*" },
+  "dependencies": { "@mitena/dom": "*", "@mitena/styles": "*" },
   "devDependencies": { "vite": "^8.0.0" }
 }

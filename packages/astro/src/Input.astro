@@ -5,9 +5,9 @@ import Field from "./Field.astro";
 import { fieldIds, type FieldProps } from "./field.ts";
 type Props = HTMLAttributes<"input"> & FieldProps;
 const { label, hint, error, optional, optionalText, class: className, id: idProp, ...rest } = Astro.props;
-const id = idProp ?? (label ? `ms-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : undefined);
+const id = idProp ?? (label ? `mi-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : undefined);
 const { describedBy } = fieldIds(id ?? "", hint, error);
-const control = { id, class: ["ms-input", className].filter(Boolean).join(" "), "aria-describedby": describedBy, "aria-invalid": error ? ("true" as const) : undefined, ...rest };
+const control = { id, class: ["mi-input", className].filter(Boolean).join(" "), "aria-describedby": describedBy, "aria-invalid": error ? ("true" as const) : undefined, ...rest };
 ---
 {label && id ? (
   <Field id={id} label={label} hint={hint} error={error} required={Boolean(rest.required)} optional={optional} optionalText={optionalText}>

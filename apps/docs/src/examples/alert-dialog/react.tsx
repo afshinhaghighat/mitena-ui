@@ -1,4 +1,4 @@
-import { AlertDialog, Button } from "@motifspan/react";
+import { AlertDialog, Button } from "@mitena/react";
 
 export default function Example() {
   return (

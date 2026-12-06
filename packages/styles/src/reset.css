@@ -1,7 +1,7 @@
-/* Opt-in global reset. Import "@motifspan/styles/reset.css" only if you want it. */
-@layer motifspan.reset, motifspan.tokens, motifspan.overrides, motifspan.base, motifspan.components, motifspan.utilities;
+/* Opt-in global reset. Import "@mitena/styles/reset.css" only if you want it. */
+@layer mitena.reset, mitena.tokens, mitena.overrides, mitena.base, mitena.components, mitena.utilities;
 
-@layer motifspan.reset {
+@layer mitena.reset {
   *, *::before, *::after { box-sizing: border-box; }
   * { margin: 0; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

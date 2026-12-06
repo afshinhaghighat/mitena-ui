@@ -14,10 +14,10 @@ type Props = HTMLAttributes<"div"> & {
   name?: string;
 };
 
-const { items, exclusive = false, name = "ms-accordion", class: className, ...rest } = Astro.props;
+const { items, exclusive = false, name = "mi-accordion", class: className, ...rest } = Astro.props;
 const panels = await Promise.all(items.map((item) => Astro.slots.render(item.value)));
 ---
-<div class:list={["ms-accordion", className]} {...rest}>
+<div class:list={["mi-accordion", className]} {...rest}>
   {items.map((item, i) => (
     <details open={item.open} name={exclusive ? name : undefined}>
       <summary>{item.title}</summary>

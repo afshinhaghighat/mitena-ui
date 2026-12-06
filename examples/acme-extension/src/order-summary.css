@@ -1,22 +1,22 @@
-/* Order Summary styles. Only Motifspan tokens are used, so every brand,
+/* Order Summary styles. Only Mitena tokens are used, so every brand,
    theme and override applies without changes here. */
-@layer motifspan.components {
+@layer mitena.components {
   .acme-order-summary { inline-size: 100%; max-inline-size: 30rem; }
-  .acme-order-summary__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ms-space-3); }
-  .acme-order-summary__eyebrow { margin: 0 0 var(--ms-space-1); color: var(--ms-text-muted); font-size: var(--ms-font-size-xs); letter-spacing: 0.08em; text-transform: uppercase; }
+  .acme-order-summary__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--mi-space-3); }
+  .acme-order-summary__eyebrow { margin: 0 0 var(--mi-space-1); color: var(--mi-text-muted); font-size: var(--mi-font-size-xs); letter-spacing: 0.08em; text-transform: uppercase; }
   .acme-order-summary__lines { list-style: none; margin: 0; padding: 0; }
   .acme-order-summary__lines li,
-  .acme-order-summary__totals > div { display: flex; justify-content: space-between; gap: var(--ms-space-4); padding-block: var(--ms-space-2); }
-  .acme-order-summary__lines li { color: var(--ms-text-muted); border-block-end: 1px dashed var(--ms-border); }
+  .acme-order-summary__totals > div { display: flex; justify-content: space-between; gap: var(--mi-space-4); padding-block: var(--mi-space-2); }
+  .acme-order-summary__lines li { color: var(--mi-text-muted); border-block-end: 1px dashed var(--mi-border); }
   .acme-order-summary__lines li span:last-child,
-  .acme-order-summary__totals dd { font-variant-numeric: tabular-nums; color: var(--ms-text); }
-  .acme-order-summary__totals { margin: var(--ms-space-3) 0 0; }
-  .acme-order-summary__totals dt { color: var(--ms-text-muted); }
+  .acme-order-summary__totals dd { font-variant-numeric: tabular-nums; color: var(--mi-text); }
+  .acme-order-summary__totals { margin: var(--mi-space-3) 0 0; }
+  .acme-order-summary__totals dt { color: var(--mi-text-muted); }
   .acme-order-summary__totals dd { margin: 0; }
-  .acme-order-summary__totals > .acme-order-summary__total { margin-block-start: var(--ms-space-2); border-block-start: 1px solid var(--ms-border); padding-block-start: var(--ms-space-3); }
+  .acme-order-summary__totals > .acme-order-summary__total { margin-block-start: var(--mi-space-2); border-block-start: 1px solid var(--mi-border); padding-block-start: var(--mi-space-3); }
   .acme-order-summary__total dt,
-  .acme-order-summary__total dd { color: var(--ms-text); font-weight: var(--ms-font-weight-bold); font-size: var(--ms-font-size-lg); }
-  .acme-order-summary__actions { display: flex; flex-wrap: wrap; gap: var(--ms-space-2); }
-  .acme-order-summary__skeleton { display: grid; gap: var(--ms-space-3); }
-  .acme-order-summary .ms-callout p { margin: 0; }
+  .acme-order-summary__total dd { color: var(--mi-text); font-weight: var(--mi-font-weight-bold); font-size: var(--mi-font-size-lg); }
+  .acme-order-summary__actions { display: flex; flex-wrap: wrap; gap: var(--mi-space-2); }
+  .acme-order-summary__skeleton { display: grid; gap: var(--mi-space-3); }
+  .acme-order-summary .mi-callout p { margin: 0; }
 }

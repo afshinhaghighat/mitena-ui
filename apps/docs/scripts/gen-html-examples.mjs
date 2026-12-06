@@ -1,7 +1,7 @@
 // Generates plain-HTML examples for static components by server-rendering the
 // React examples, so the HTML tab always matches the React output exactly.
 // Interactive components (dialog, drawer, menu, tabs, header, footer) keep
-// their hand-written html.html, which shows the data-ms-* controller markup.
+// their hand-written html.html, which shows the data-mi-* controller markup.
 import { createServer } from "vite";
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -30,7 +30,7 @@ function pretty(html) {
   let n = 0;
   const ids = new Map();
   html = html.replace(/_R_[0-9a-zA-Z]+_|«r[0-9a-z]+»|:r[0-9a-z]+:/g, (m) => {
-    if (!ids.has(m)) ids.set(m, `ms-${++n}`);
+    if (!ids.has(m)) ids.set(m, `mi-${++n}`);
     return ids.get(m);
   });
   // Parse into a tree.
@@ -74,7 +74,7 @@ for (const slug of readdirSync(dir)) {
   if (handWritten.has(slug) || skip.has(slug) || !existsSync(`${dir}/${slug}/react.tsx`)) continue;
   const mod = await server.ssrLoadModule(`/src/examples/${slug}/react.tsx`);
   const html = renderToStaticMarkup(createElement(mod.default));
-  writeFileSync(`${dir}/${slug}/html.html`, `<!-- Generated from react.tsx by scripts/gen-html-examples.mjs. Styles: @motifspan/styles -->\n${pretty(html)}`);
+  writeFileSync(`${dir}/${slug}/html.html`, `<!-- Generated from react.tsx by scripts/gen-html-examples.mjs. Styles: @mitena/styles -->\n${pretty(html)}`);
   count++;
 }
 await server.close();

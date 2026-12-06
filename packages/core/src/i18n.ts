@@ -1,6 +1,6 @@
 export type Locale = "en" | "de" | "fa";
 
-/** UI strings used inside Motifspan components. Override any key per app. */
+/** UI strings used inside Mitena components. Override any key per app. */
 export interface Messages {
   close: string;
   loading: string;

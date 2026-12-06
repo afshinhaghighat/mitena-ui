@@ -1,13 +1,13 @@
 import { computed, defineComponent, h, onBeforeUnmount, onMounted, ref, watch, type PropType } from "vue";
-import { dialogContract, resolveVariants, type DismissReason } from "@motifspan/core";
-import { bindDialogDismiss, closeDialog, openDialog } from "@motifspan/dom";
+import { dialogContract, resolveVariants, type DismissReason } from "@mitena/core";
+import { bindDialogDismiss, closeDialog, openDialog } from "@mitena/dom";
 import { IconButton } from "./button.ts";
 import { useId } from "./id.ts";
 import { useMessages } from "./provider.ts";
 
 /**
  * Modal dialog on the native `<dialog>` element, using the same open, close and
- * dismiss behavior as every Motifspan adapter (`@motifspan/dom`). Focus moves inside
+ * dismiss behavior as every Mitena adapter (`@mitena/dom`). Focus moves inside
  * on open and returns to the trigger on close. Rendered in place, so it inherits
  * the theme scope and direction of where it is used.
  *
@@ -15,7 +15,7 @@ import { useMessages } from "./provider.ts";
  * Supports `v-model:open`.
  */
 export const Dialog = defineComponent({
-  name: "MsDialog",
+  name: "MiDialog",
   props: {
     open: { type: Boolean, default: undefined },
     defaultOpen: { type: Boolean, default: false },
@@ -34,7 +34,7 @@ export const Dialog = defineComponent({
     const el = ref<HTMLDialogElement | null>(null);
     const inner = ref(props.defaultOpen);
     const isOpen = computed(() => props.open ?? inner.value);
-    const titleId = useId("ms-dialog");
+    const titleId = useId("mi-dialog");
     const descriptionId = `${titleId}-desc`;
 
     const setOpen = (next: boolean, reason?: DismissReason) => {
@@ -74,7 +74,7 @@ export const Dialog = defineComponent({
           "dialog",
           {
             ref: el,
-            class: "ms-dialog",
+            class: "mi-dialog",
             role: props.role === "alertdialog" ? "alertdialog" : undefined,
             "aria-modal": "true",
             "aria-labelledby": titleId,
@@ -101,7 +101,7 @@ export const Dialog = defineComponent({
 
 /** A dialog that slides in from the inline start or end edge (RTL-aware). */
 export const Drawer = defineComponent({
-  name: "MsDrawer",
+  name: "MiDrawer",
   props: { side: { type: String as PropType<"start" | "end">, default: "end" } },
   setup(props, { slots, attrs }) {
     return () => h(Dialog, { ...attrs, placement: props.side } as never, slots);

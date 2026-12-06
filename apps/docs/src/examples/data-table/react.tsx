@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge, DataTable, type Column } from "@motifspan/react";
+import { Badge, DataTable, type Column } from "@mitena/react";
 
 interface Order { id: string; customer: string; status: "Paid" | "Shipped" | "Pending"; total: number }
 

@@ -5,12 +5,12 @@ export interface CodeConnectFile {
   contents: string;
 }
 
-const PLACEHOLDER = "https://www.figma.com/design/REPLACE_FILE_KEY/Motifspan-UI?node-id=REPLACE_NODE_ID";
+const PLACEHOLDER = "https://www.figma.com/design/REPLACE_FILE_KEY/Mitena-UI?node-id=REPLACE_NODE_ID";
 
 function nodeUrl(entry: ComponentEntry, links: FigmaLinks | undefined): { url: string; resolved: boolean } {
   const node = links?.nodes[entry.id];
   if (!links?.fileKey || !node) return { url: PLACEHOLDER, resolved: false };
-  return { url: `https://www.figma.com/design/${links.fileKey}/Motifspan-UI?node-id=${node.nodeId.replace(":", "-")}`, resolved: true };
+  return { url: `https://www.figma.com/design/${links.fileKey}/Mitena-UI?node-id=${node.nodeId.replace(":", "-")}`, resolved: true };
 }
 
 /**
@@ -51,7 +51,7 @@ export function generateCodeConnect(registry: Registry, links?: FigmaLinks): Cod
         `// url=${url}`,
         `// source=packages/react/src/${tag}.tsx`,
         `// component=${tag}`,
-        `// Generated from ${registry.name} (${entry.id}). Do not edit; run \`motifspan-registry codeconnect\`.`,
+        `// Generated from ${registry.name} (${entry.id}). Do not edit; run \`mitena-registry codeconnect\`.`,
         ...(resolved ? [] : ["// UNRESOLVED: add this component's node to figma-links.json before publishing."]),
         `import figma from "figma";`,
         ``,

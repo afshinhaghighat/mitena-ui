@@ -3,4 +3,4 @@ import type { HTMLAttributes } from "astro/types";
 type Props = HTMLAttributes<"div"> & { size?: "sm" | "md" | "lg"; as?: "div" | "main" | "article" | "section" };
 const { size, as: Tag = "div", class: className, ...rest } = Astro.props;
 ---
-<Tag class:list={["ms-container", className]} data-size={size === "md" ? undefined : size} {...rest}><slot /></Tag>
+<Tag class:list={["mi-container", className]} data-size={size === "md" ? undefined : size} {...rest}><slot /></Tag>

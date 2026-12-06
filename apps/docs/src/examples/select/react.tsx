@@ -1,4 +1,4 @@
-import { Field, Select } from "@motifspan/react";
+import { Field, Select } from "@mitena/react";
 
 export default function Example() {
   return (

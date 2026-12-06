@@ -1,4 +1,4 @@
-import "@motifspan/styles";
+import "@mitena/styles";
 import { createApp } from "vue";
 import App from "./App.vue";
 

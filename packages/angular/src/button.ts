@@ -1,22 +1,22 @@
 import { afterNextRender, booleanAttribute, Component, computed, DestroyRef, Directive, ElementRef, inject, input } from "@angular/core";
-import { buttonContract, iconButtonContract, resolveVariants } from "@motifspan/core";
+import { buttonContract, iconButtonContract, resolveVariants } from "@mitena/core";
 import { injectMessages } from "./provider.ts";
 
 export type ButtonIntent = (typeof buttonContract.variants.intent)[number];
 export type ButtonSize = (typeof buttonContract.variants.size)[number];
 
-/** Marks an icon inside a button or callout: `<svg msIcon>`. It is hidden from assistive tech. */
-@Directive({ selector: "[msIcon]", host: { "data-part": "icon", "aria-hidden": "true" } })
-export class MsIcon {}
+/** Marks an icon inside a button or callout: `<svg miIcon>`. It is hidden from assistive tech. */
+@Directive({ selector: "[miIcon]", host: { "data-part": "icon", "aria-hidden": "true" } })
+export class MiIcon {}
 
 /**
- * Triggers an action: `<button msButton intent="secondary">Preview</button>`.
+ * Triggers an action: `<button miButton intent="secondary">Preview</button>`.
  * `loading` shows a spinner, sets aria-busy and swallows clicks while keeping focus.
  */
 @Component({
-  selector: "button[msButton]",
+  selector: "button[miButton]",
   host: {
-    class: "ms-button",
+    class: "mi-button",
     "[attr.type]": "type()",
     "[attr.data-intent]": "variants().intent",
     "[attr.data-size]": "variants().size",
@@ -27,19 +27,19 @@ export class MsIcon {}
   },
   template: `
     @if (loading()) {
-      <span class="ms-spinner" data-part="spinner" aria-hidden="true"></span>
+      <span class="mi-spinner" data-part="spinner" aria-hidden="true"></span>
     } @else {
-      <ng-content select="[msIconStart]" />
+      <ng-content select="[miIconStart]" />
     }
     <span data-part="label"><ng-content /></span>
     @if (loading()) {
-      <span class="ms-visually-hidden">{{ loadingLabel() ?? messages().loading }}</span>
+      <span class="mi-visually-hidden">{{ loadingLabel() ?? messages().loading }}</span>
     } @else {
-      <ng-content select="[msIconEnd]" />
+      <ng-content select="[miIconEnd]" />
     }
   `,
 })
-export class MsButton {
+export class MiButton {
   readonly intent = input<ButtonIntent>();
   readonly size = input<ButtonSize>();
   readonly type = input<"button" | "submit" | "reset">("button");
@@ -65,9 +65,9 @@ export class MsButton {
 
 /** Icon-only button. `label` is required because there is no visible text. */
 @Component({
-  selector: "button[msIconButton]",
+  selector: "button[miIconButton]",
   host: {
-    class: "ms-icon-button",
+    class: "mi-icon-button",
     "[attr.type]": "type()",
     "[attr.aria-label]": "label()",
     "[attr.title]": "label()",
@@ -76,7 +76,7 @@ export class MsButton {
   },
   template: `<span data-part="icon" aria-hidden="true" style="display: contents"><ng-content /></span>`,
 })
-export class MsIconButton {
+export class MiIconButton {
   readonly label = input.required<string>();
   readonly intent = input<(typeof iconButtonContract.variants.intent)[number]>();
   readonly size = input<(typeof iconButtonContract.variants.size)[number]>();

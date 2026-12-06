@@ -1,8 +1,8 @@
-import { Badge } from "@motifspan/react";
+import { Badge } from "@mitena/react";
 
 export default function Example() {
   return (
-    <div className="ms-inline" data-gap="2">
+    <div className="mi-inline" data-gap="2">
       <Badge>Draft</Badge>
       <Badge tone="brand">New</Badge>
       <Badge tone="accent">Beta</Badge>

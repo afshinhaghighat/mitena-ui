@@ -3,8 +3,8 @@
  *
  * The face only covers Persian (Arabic-block) code points, so putting "Lahzeh" first
  * in a stack changes Persian glyphs alone: Latin keeps each brand's font.
- * The overrides sit outside the motifspan.tokens cascade layer, so they win
- * over the shipped primitives without changing @motifspan/tokens itself.
+ * The overrides sit outside the mitena.tokens cascade layer, so they win
+ * over the shipped primitives without changing @mitena/tokens itself.
  */
 @font-face {
   font-family: "Lahzeh";
@@ -24,9 +24,9 @@
 }
 
 :root {
-  --ms-font-family-dm-sans: "Lahzeh", "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --ms-font-family-poppins: "Lahzeh", Poppins, ui-sans-serif, system-ui, sans-serif;
-  --ms-font-family-montserrat: "Lahzeh", Montserrat, ui-sans-serif, system-ui, sans-serif;
+  --mi-font-family-dm-sans: "Lahzeh", "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mi-font-family-poppins: "Lahzeh", Poppins, ui-sans-serif, system-ui, sans-serif;
+  --mi-font-family-montserrat: "Lahzeh", Montserrat, ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Persian ascenders and descenders need more room than the Latin display sizes allow. */

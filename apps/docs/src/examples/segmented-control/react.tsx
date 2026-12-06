@@ -1,4 +1,4 @@
-import { SegmentedControl } from "@motifspan/react";
+import { SegmentedControl } from "@mitena/react";
 
 export default function Example() {
   return (

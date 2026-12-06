@@ -1,4 +1,4 @@
-import { ErrorSummary } from "@motifspan/react";
+import { ErrorSummary } from "@mitena/react";
 
 export default function Example() {
   return (

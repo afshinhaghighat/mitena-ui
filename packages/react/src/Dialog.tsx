@@ -14,8 +14,8 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { cx, dialogContract, resolveVariants, type DismissReason } from "@motifspan/core";
-import { bindDialogDismiss, closeDialog, openDialog } from "@motifspan/dom";
+import { cx, dialogContract, resolveVariants, type DismissReason } from "@mitena/core";
+import { bindDialogDismiss, closeDialog, openDialog } from "@mitena/dom";
 import { Button, IconButton } from "./Button.tsx";
 import { useMessages } from "./provider.tsx";
 
@@ -136,7 +136,7 @@ export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
-        className={cx("ms-dialog", className)}
+        className={cx("mi-dialog", className)}
         data-size={v.size}
         data-placement={v.placement}
         {...rest}

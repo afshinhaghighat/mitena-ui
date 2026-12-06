@@ -1,5 +1,5 @@
 ---
-import { Tabs } from "@motifspan/astro";
+import { Tabs } from "@mitena/astro";
 ---
 <Tabs label="Account settings" idPrefix="astro-tabs" items={[
   { value: "profile", label: "Profile" },
@@ -10,6 +10,6 @@ import { Tabs } from "@motifspan/astro";
   <p slot="team">Invite people and manage roles.</p>
   <!-- HTMX fetches the invoices the first time the panel is shown -->
   <div slot="billing" hx-get={`${import.meta.env.BASE_URL}fragments/invoices.html`} hx-trigger="intersect once">
-    <p class="ms-text-muted">Loading invoices…</p>
+    <p class="mi-text-muted">Loading invoices…</p>
   </div>
 </Tabs>

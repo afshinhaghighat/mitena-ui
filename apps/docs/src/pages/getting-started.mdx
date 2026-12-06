@@ -5,53 +5,53 @@ description: Install the package for your stack, load one stylesheet and render 
 eyebrow: Start
 ---
 
-Motifspan is a set of small packages. Every setup uses **`@motifspan/styles`**, which holds the tokens and component CSS. You then add the adapter for your framework, or none at all for plain HTML.
+Mitena is a set of small packages. Every setup uses **`@mitena/styles`**, which holds the tokens and component CSS. You then add the adapter for your framework, or none at all for plain HTML.
 
 | Package | What it is |
 | --- | --- |
-| `@motifspan/styles` | Tokens and component CSS in cascade layers, plus a one-line Tailwind CSS v4 entry with utilities and variants |
-| `@motifspan/react` | Typed React components with controlled and uncontrolled modes |
-| `@motifspan/vue` | Vue 3 components for forms, navigation and overlays, with `v-model` |
-| `@motifspan/angular` | Standalone, signal-based Angular components for forms, navigation and overlays |
-| `@motifspan/astro` | Native `.astro` components: zero JavaScript for static ones, Alpine.js and HTMX for interactive ones |
-| `@motifspan/alpine` | The Alpine.js plugin behind interactive Astro components (dialog, tabs, disclosure, menu); also usable on its own |
-| `@motifspan/dom` | Framework-free controllers for plain HTML (also a script-tag build) |
-| `@motifspan/tokens` | DTCG token sources, contrast checks and the theme override builder |
-| `@motifspan/core` | Variant contracts, keyboard helpers, i18n and table utilities |
-| `@motifspan/registry` | Component registry, Figma mapping validation and Code Connect templates |
+| `@mitena/styles` | Tokens and component CSS in cascade layers, plus a one-line Tailwind CSS v4 entry with utilities and variants |
+| `@mitena/react` | Typed React components with controlled and uncontrolled modes |
+| `@mitena/vue` | Vue 3 components for forms, navigation and overlays, with `v-model` |
+| `@mitena/angular` | Standalone, signal-based Angular components for forms, navigation and overlays |
+| `@mitena/astro` | Native `.astro` components: zero JavaScript for static ones, Alpine.js and HTMX for interactive ones |
+| `@mitena/alpine` | The Alpine.js plugin behind interactive Astro components (dialog, tabs, disclosure, menu); also usable on its own |
+| `@mitena/dom` | Framework-free controllers for plain HTML (also a script-tag build) |
+| `@mitena/tokens` | DTCG token sources, contrast checks and the theme override builder |
+| `@mitena/core` | Variant contracts, keyboard helpers, i18n and table utilities |
+| `@mitena/registry` | Component registry, Figma mapping validation and Code Connect templates |
 
 ## 1. Install
 
 ```sh
 # React
-pnpm add @motifspan/react @motifspan/styles
+pnpm add @mitena/react @mitena/styles
 
 # Vue
-pnpm add @motifspan/vue @motifspan/styles
+pnpm add @mitena/vue @mitena/styles
 
 # Angular
-pnpm add @motifspan/angular @motifspan/styles
+pnpm add @mitena/angular @mitena/styles
 
 # Astro (Alpine.js and HTMX come with it)
-pnpm add @motifspan/astro @motifspan/styles
+pnpm add @mitena/astro @mitena/styles
 
 # Plain HTML
-pnpm add @motifspan/styles @motifspan/dom
+pnpm add @mitena/styles @mitena/dom
 ```
 
 ## 2. Load the styles once
 
 ```ts
-import "@motifspan/styles";
+import "@mitena/styles";
 ```
 
-The CSS declares its layers up front, `motifspan.reset, tokens, overrides, base, components, utilities`. Your own unlayered CSS always wins over it, with no specificity fights.
+The CSS declares its layers up front, `mitena.reset, tokens, overrides, base, components, utilities`. Your own unlayered CSS always wins over it, with no specificity fights.
 
 Using Tailwind CSS v4? Import the Tailwind entry instead, right after Tailwind. It adds the same CSS inside Tailwind's components layer, plus theme utilities and variants. See the [Tailwind CSS guide](../tailwind/) and the [UI blocks](../blocks/).
 
 ```css
 @import "tailwindcss";
-@import "@motifspan/styles/tailwind.css";
+@import "@mitena/styles/tailwind.css";
 ```
 
 ## 3. Pick a theme and brand
@@ -59,9 +59,9 @@ Using Tailwind CSS v4? Import the Tailwind entry instead, right after Tailwind. 
 Any element can carry a theme and a brand, and they nest:
 
 ```html
-<html data-ms-theme="auto" data-ms-brand="motif">
+<html data-mi-theme="auto" data-mi-brand="motif">
   …
-  <section data-ms-theme="dark" data-ms-brand="pomegranate" dir="rtl">…</section>
+  <section data-mi-theme="dark" data-mi-brand="pomegranate" dir="rtl">…</section>
 </html>
 ```
 
@@ -70,7 +70,7 @@ Any element can carry a theme and a brand, and they nest:
 ## 4. Render a component
 
 ```tsx
-import { Button, Dialog } from "@motifspan/react";
+import { Button, Dialog } from "@mitena/react";
 
 export function Invite() {
   return (

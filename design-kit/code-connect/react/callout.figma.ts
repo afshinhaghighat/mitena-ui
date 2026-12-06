@@ -1,7 +1,7 @@
-// url=https://www.figma.com/design/REPLACE_FILE_KEY/Motifspan-UI?node-id=REPLACE_NODE_ID
+// url=https://www.figma.com/design/REPLACE_FILE_KEY/Mitena-UI?node-id=REPLACE_NODE_ID
 // source=packages/react/src/Callout.tsx
 // component=Callout
-// Generated from @motifspan/registry (motifspan/callout). Do not edit; run `motifspan-registry codeconnect`.
+// Generated from @mitena/registry (mitena/callout). Do not edit; run `mitena-registry codeconnect`.
 // UNRESOLVED: add this component's node to figma-links.json before publishing.
 import figma from "figma";
 
@@ -11,7 +11,7 @@ const title = instance.getString("Title");
 
 export default {
   example: figma.code`<Callout${figma.helpers.react.renderProp("tone", tone)}${figma.helpers.react.renderProp("title", title)} />`,
-  imports: ["import { Callout } from \"@motifspan/react\""],
-  id: "motifspan/callout",
+  imports: ["import { Callout } from \"@mitena/react\""],
+  id: "mitena/callout",
   metadata: { nestable: true },
 };

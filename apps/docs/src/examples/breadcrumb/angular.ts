@@ -1,11 +1,11 @@
 import { Component } from "@angular/core";
-import { MsBreadcrumb } from "@motifspan/angular";
+import { MiBreadcrumb } from "@mitena/angular";
 
 @Component({
   selector: "example-breadcrumb",
-  imports: [MsBreadcrumb],
+  imports: [MiBreadcrumb],
   template: `
-    <ms-breadcrumb [items]="items" />
+    <mi-breadcrumb [items]="items" />
   `,
 })
 export default class Example {

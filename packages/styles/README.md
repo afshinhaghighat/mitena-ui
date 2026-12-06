@@ -1,19 +1,19 @@
-# @motifspan/styles
+# @mitena/styles
 
-Compiled, namespaced component CSS and themes for [Motifspan UI](https://github.com/afshinhaghighat/motifspan-ui). Works on its own with plain HTML, Astro, React or anything else, and plugs into Tailwind CSS v4 with one import.
+Compiled, namespaced component CSS and themes for [Mitena UI](https://github.com/afshinhaghighat/mitena-ui). Works on its own with plain HTML, Astro, React or anything else, and plugs into Tailwind CSS v4 with one import.
 
 ```sh
-npm install @motifspan/styles
+npm install @mitena/styles
 ```
 
 ```css
-@import "@motifspan/styles";            /* tokens + base + all components */
-@import "@motifspan/styles/reset.css";  /* optional global reset */
+@import "@mitena/styles";            /* tokens + base + all components */
+@import "@mitena/styles/reset.css";  /* optional global reset */
 ```
 
 ```html
-<body class="ms-root" data-ms-theme="light">
-  <button class="ms-button" data-intent="primary">Save</button>
+<body class="mi-root" data-mi-theme="light">
+  <button class="mi-button" data-intent="primary">Save</button>
 </body>
 ```
 
@@ -21,24 +21,24 @@ npm install @motifspan/styles
 
 | Import | Contents |
 |---|---|
-| `@motifspan/styles` / `motifspan.css` | Everything below except the reset |
-| `tokens.css` | `--ms-*` custom properties for every brand and theme scope |
-| `base.css` | Typography, focus ring and reduced-motion defaults for `.ms-root` |
+| `@mitena/styles` / `mitena.css` | Everything below except the reset |
+| `tokens.css` | `--mi-*` custom properties for every brand and theme scope |
+| `base.css` | Typography, focus ring and reduced-motion defaults for `.mi-root` |
 | `components/<area>.css` | `button`, `forms`, `overlay`, `navigation`, `display`, `data`, `layout` |
 | `reset.css` | Opt-in global reset |
 | `tailwind.css` | Tailwind CSS v4 entry: components in `layer(components)`, plus the theme and variants below |
-| `tailwind-theme.css` | `@theme` mapping (`bg-ms-surface`, `bg-ms-brand-600`, `text-ms-action`, `rounded-ms-control`, `font-ms-heading`) |
-| `variants.css` | Custom variants: `ms-dark:`, `ms-light:`, `ms-rtl:`, `ms-open:`, `ms-selected:`, `ms-checked:`, `ms-invalid:`, `ms-disabled:`, `ms-busy:` … |
+| `tailwind-theme.css` | `@theme` mapping (`bg-mi-surface`, `bg-mi-brand-600`, `text-mi-action`, `rounded-mi-control`, `font-mi-heading`) |
+| `variants.css` | Custom variants: `mi-dark:`, `mi-light:`, `mi-rtl:`, `mi-open:`, `mi-selected:`, `mi-checked:`, `mi-invalid:`, `mi-disabled:`, `mi-busy:` … |
 
 ## Styling contract
 
 Everything public is documented and tested:
 
-- **Classes**: `.ms-<component>` root classes.
-- **Variants**: `data-intent`, `data-size`, `data-tone`, `data-variant`, `data-placement`, … The values come from `@motifspan/core` contracts, and a test fails if a contract value has no styles.
+- **Classes**: `.mi-<component>` root classes.
+- **Variants**: `data-intent`, `data-size`, `data-tone`, `data-variant`, `data-placement`, … The values come from `@mitena/core` contracts, and a test fails if a contract value has no styles.
 - **Parts**: `[data-part="title"]`, `[data-part="footer"]`, …
-- **Custom properties**: semantic roles (`--ms-surface`, `--ms-action`, `--ms-danger`, `--ms-focus-ring`, …) and component aliases (`--ms-button-radius`, `--ms-dialog-width`, …).
-- **Cascade layers**: `motifspan.reset, motifspan.tokens, motifspan.overrides, motifspan.base, motifspan.components, motifspan.utilities`. Your own unlayered CSS always wins.
+- **Custom properties**: semantic roles (`--mi-surface`, `--mi-action`, `--mi-danger`, `--mi-focus-ring`, …) and component aliases (`--mi-button-radius`, `--mi-dialog-width`, …).
+- **Cascade layers**: `mitena.reset, mitena.tokens, mitena.overrides, mitena.base, mitena.components, mitena.utilities`. Your own unlayered CSS always wins.
 
 Private markup (anything not listed above, and `--_*` locals) can change in any release.
 
@@ -46,18 +46,18 @@ Private markup (anything not listed above, and `--_*` locals) can change in any 
 
 ```css
 @import "tailwindcss";
-@import "@motifspan/styles/tailwind.css";
+@import "@mitena/styles/tailwind.css";
 ```
 
 Components are imported into Tailwind's `components` layer, so utilities override them. Tokens become theme utilities and the markup contract becomes variants:
 
 ```html
-<div class="rounded-ms-surface bg-ms-surface-raised p-6 text-ms-text ms-dark:shadow-none">
-  <button class="ms-button rounded-full ms-open:ring-2 ms-open:ring-ms-focus-ring" data-intent="primary" aria-expanded="false">Open</button>
+<div class="rounded-mi-surface bg-mi-surface-raised p-6 text-mi-text mi-dark:shadow-none">
+  <button class="mi-button rounded-full mi-open:ring-2 mi-open:ring-mi-focus-ring" data-intent="primary" aria-expanded="false">Open</button>
 </div>
 ```
 
-The full guide, variant list and copy-paste blocks are at [afshinhaghighat.github.io/motifspan-ui/tailwind](https://afshinhaghighat.github.io/motifspan-ui/tailwind/).
+The full guide, variant list and copy-paste blocks are at [afshinhaghighat.github.io/mitena-ui/tailwind](https://afshinhaghighat.github.io/mitena-ui/tailwind/).
 
 ## License
 

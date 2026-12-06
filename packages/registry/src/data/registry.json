@@ -1,10 +1,10 @@
 {
   "$schema": "../../schema/registry.schema.json",
-  "name": "@motifspan/registry",
+  "name": "@mitena/registry",
   "version": "0.1.0",
   "components": [
     {
-      "id": "motifspan/button",
+      "id": "mitena/button",
       "name": "Button",
       "status": "stable",
       "category": "Actions and forms",
@@ -53,15 +53,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Button",
           "example": "apps/docs/src/examples/button/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Button",
-          "importPath": "@motifspan/astro/Button.astro",
+          "importPath": "@mitena/astro/Button.astro",
           "example": "apps/docs/src/examples/button/astro.astro"
         },
         "alpine": {
@@ -70,21 +70,21 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-button",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-button",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/button/html.html"
         },
         "vue": {
           "status": "supported",
-          "package": "@motifspan/vue",
+          "package": "@mitena/vue",
           "export": "Button",
           "example": "apps/docs/src/examples/button/vue.vue"
         },
         "angular": {
           "status": "supported",
-          "package": "@motifspan/angular",
-          "export": "MsButton",
+          "package": "@mitena/angular",
+          "export": "MiButton",
           "example": "apps/docs/src/examples/button/angular.ts"
         }
       },
@@ -97,7 +97,7 @@
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/icon-button",
+      "id": "mitena/icon-button",
       "name": "Icon button",
       "status": "stable",
       "category": "Actions and forms",
@@ -133,15 +133,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "IconButton",
           "example": "apps/docs/src/examples/icon-button/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "IconButton",
-          "importPath": "@motifspan/astro/IconButton.astro",
+          "importPath": "@mitena/astro/IconButton.astro",
           "example": "apps/docs/src/examples/icon-button/astro.astro"
         },
         "alpine": {
@@ -150,21 +150,21 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-icon-button",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-icon-button",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/icon-button/html.html"
         },
         "vue": {
           "status": "supported",
-          "package": "@motifspan/vue",
+          "package": "@mitena/vue",
           "export": "IconButton",
           "example": "apps/docs/src/examples/icon-button/vue.vue"
         },
         "angular": {
           "status": "supported",
-          "package": "@motifspan/angular",
-          "export": "MsIconButton",
+          "package": "@mitena/angular",
+          "export": "MiIconButton",
           "example": "apps/docs/src/examples/icon-button/angular.ts"
         }
       },
@@ -172,7 +172,7 @@
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/button-group",
+      "id": "mitena/button-group",
       "name": "Button group",
       "status": "stable",
       "category": "Actions and forms",
@@ -180,7 +180,7 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "ButtonGroup",
           "example": "apps/docs/src/examples/button-group/react.tsx"
         },
@@ -194,28 +194,28 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-button-group",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-button-group",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/button-group/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "dependencies": [
-        "motifspan/button"
+        "mitena/button"
       ],
       "docs": "apps/docs/src/content/components/button-group.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/dialog",
+      "id": "mitena/dialog",
       "name": "Dialog",
       "status": "stable",
       "category": "Overlays",
@@ -260,47 +260,47 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Dialog",
           "example": "apps/docs/src/examples/dialog/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Dialog",
-          "importPath": "@motifspan/astro/Dialog.astro",
+          "importPath": "@mitena/astro/Dialog.astro",
           "example": "apps/docs/src/examples/dialog/astro.astro"
         },
         "alpine": {
           "status": "supported",
-          "package": "@motifspan/alpine",
-          "export": "msDialog",
-          "importPath": "@motifspan/alpine",
+          "package": "@mitena/alpine",
+          "export": "miDialog",
+          "importPath": "@mitena/alpine",
           "example": "apps/docs/src/examples/dialog/astro.astro"
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": "dialog.ms-dialog + @motifspan/dom",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": "dialog.mi-dialog + @mitena/dom",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/dialog/html.html"
         },
         "vue": {
           "status": "supported",
-          "package": "@motifspan/vue",
+          "package": "@mitena/vue",
           "export": "Dialog",
           "example": "apps/docs/src/examples/dialog/vue.vue"
         },
         "angular": {
           "status": "supported",
-          "package": "@motifspan/angular",
-          "export": "MsDialog",
+          "package": "@mitena/angular",
+          "export": "MiDialog",
           "example": "apps/docs/src/examples/dialog/angular.ts"
         }
       },
       "dependencies": [
-        "motifspan/button",
-        "motifspan/icon-button"
+        "mitena/button",
+        "mitena/icon-button"
       ],
       "states": [
         "closed",
@@ -310,7 +310,7 @@
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/alert-dialog",
+      "id": "mitena/alert-dialog",
       "name": "Alert dialog",
       "status": "stable",
       "category": "Overlays",
@@ -318,7 +318,7 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "AlertDialog",
           "example": "apps/docs/src/examples/alert-dialog/react.tsx"
         },
@@ -336,21 +336,21 @@
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "dependencies": [
-        "motifspan/dialog"
+        "mitena/dialog"
       ],
       "docs": "apps/docs/src/content/components/alert-dialog.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/drawer",
+      "id": "mitena/drawer",
       "name": "Drawer",
       "status": "stable",
       "category": "Overlays",
@@ -358,15 +358,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Drawer",
           "example": "apps/docs/src/examples/drawer/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Dialog",
-          "importPath": "@motifspan/astro/Dialog.astro",
+          "importPath": "@mitena/astro/Dialog.astro",
           "example": "apps/docs/src/examples/drawer/astro.astro"
         },
         "alpine": {
@@ -375,32 +375,32 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": "dialog.ms-dialog[data-placement]",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": "dialog.mi-dialog[data-placement]",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/drawer/html.html"
         },
         "vue": {
           "status": "supported",
-          "package": "@motifspan/vue",
+          "package": "@mitena/vue",
           "export": "Drawer",
           "example": "apps/docs/src/examples/drawer/vue.vue"
         },
         "angular": {
           "status": "supported",
-          "package": "@motifspan/angular",
-          "export": "MsDrawer",
+          "package": "@mitena/angular",
+          "export": "MiDrawer",
           "example": "apps/docs/src/examples/drawer/angular.ts"
         }
       },
       "dependencies": [
-        "motifspan/dialog"
+        "mitena/dialog"
       ],
       "docs": "apps/docs/src/content/components/drawer.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/menu",
+      "id": "mitena/menu",
       "name": "Menu",
       "status": "stable",
       "category": "Navigation",
@@ -408,45 +408,45 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Menu",
           "example": "apps/docs/src/examples/menu/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Menu",
-          "importPath": "@motifspan/astro/Menu.astro",
+          "importPath": "@mitena/astro/Menu.astro",
           "example": "apps/docs/src/examples/menu/astro.astro"
         },
         "alpine": {
           "status": "supported",
-          "package": "@motifspan/alpine",
-          "export": "msMenu",
-          "importPath": "@motifspan/alpine",
+          "package": "@mitena/alpine",
+          "export": "miMenu",
+          "importPath": "@mitena/alpine",
           "example": "apps/docs/src/examples/menu/astro.astro"
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": "[data-ms-menu] + @motifspan/dom",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": "[data-mi-menu] + @mitena/dom",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/menu/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/menu.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/tooltip",
+      "id": "mitena/tooltip",
       "name": "Tooltip",
       "status": "stable",
       "category": "Overlays",
@@ -454,7 +454,7 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Tooltip",
           "example": "apps/docs/src/examples/tooltip/react.tsx"
         },
@@ -468,25 +468,25 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-tooltip",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-tooltip",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/tooltip/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/tooltip.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/toast",
+      "id": "mitena/toast",
       "name": "Toast region",
       "status": "stable",
       "category": "Overlays",
@@ -494,7 +494,7 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "ToastProvider",
           "example": "apps/docs/src/examples/toast/react.tsx"
         },
@@ -512,11 +512,11 @@
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "states": [
@@ -529,7 +529,7 @@
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/card",
+      "id": "mitena/card",
       "name": "Card",
       "status": "stable",
       "category": "Feedback and display",
@@ -562,15 +562,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Card",
           "example": "apps/docs/src/examples/card/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Card",
-          "importPath": "@motifspan/astro/Card.astro",
+          "importPath": "@mitena/astro/Card.astro",
           "example": "apps/docs/src/examples/card/astro.astro"
         },
         "alpine": {
@@ -579,21 +579,21 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-card",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-card",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/card/html.html"
         },
         "vue": {
           "status": "supported",
-          "package": "@motifspan/vue",
+          "package": "@mitena/vue",
           "export": "Card",
           "example": "apps/docs/src/examples/card/vue.vue"
         },
         "angular": {
           "status": "supported",
-          "package": "@motifspan/angular",
-          "export": "MsCard",
+          "package": "@mitena/angular",
+          "export": "MiCard",
           "example": "apps/docs/src/examples/card/angular.ts"
         }
       },
@@ -601,7 +601,7 @@
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/badge",
+      "id": "mitena/badge",
       "name": "Badge",
       "status": "stable",
       "category": "Feedback and display",
@@ -632,15 +632,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Badge",
           "example": "apps/docs/src/examples/badge/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Badge",
-          "importPath": "@motifspan/astro/Badge.astro",
+          "importPath": "@mitena/astro/Badge.astro",
           "example": "apps/docs/src/examples/badge/astro.astro"
         },
         "alpine": {
@@ -649,21 +649,21 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-badge",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-badge",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/badge/html.html"
         },
         "vue": {
           "status": "supported",
-          "package": "@motifspan/vue",
+          "package": "@mitena/vue",
           "export": "Badge",
           "example": "apps/docs/src/examples/badge/vue.vue"
         },
         "angular": {
           "status": "supported",
-          "package": "@motifspan/angular",
-          "export": "MsBadge",
+          "package": "@mitena/angular",
+          "export": "MiBadge",
           "example": "apps/docs/src/examples/badge/angular.ts"
         }
       },
@@ -671,7 +671,7 @@
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/callout",
+      "id": "mitena/callout",
       "name": "Callout",
       "status": "stable",
       "category": "Feedback and display",
@@ -700,15 +700,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Callout",
           "example": "apps/docs/src/examples/callout/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Callout",
-          "importPath": "@motifspan/astro/Callout.astro",
+          "importPath": "@mitena/astro/Callout.astro",
           "example": "apps/docs/src/examples/callout/astro.astro"
         },
         "alpine": {
@@ -717,21 +717,21 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-callout",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-callout",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/callout/html.html"
         },
         "vue": {
           "status": "supported",
-          "package": "@motifspan/vue",
+          "package": "@mitena/vue",
           "export": "Callout",
           "example": "apps/docs/src/examples/callout/vue.vue"
         },
         "angular": {
           "status": "supported",
-          "package": "@motifspan/angular",
-          "export": "MsCallout",
+          "package": "@mitena/angular",
+          "export": "MiCallout",
           "example": "apps/docs/src/examples/callout/angular.ts"
         }
       },
@@ -739,7 +739,7 @@
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/skeleton",
+      "id": "mitena/skeleton",
       "name": "Skeleton",
       "status": "stable",
       "category": "Feedback and display",
@@ -765,15 +765,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Skeleton",
           "example": "apps/docs/src/examples/skeleton/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Skeleton",
-          "importPath": "@motifspan/astro/Skeleton.astro",
+          "importPath": "@mitena/astro/Skeleton.astro",
           "example": "apps/docs/src/examples/skeleton/astro.astro"
         },
         "alpine": {
@@ -782,25 +782,25 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-skeleton",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-skeleton",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/skeleton/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/skeleton.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/spinner",
+      "id": "mitena/spinner",
       "name": "Spinner",
       "status": "stable",
       "category": "Feedback and display",
@@ -808,7 +808,7 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Spinner",
           "example": "apps/docs/src/examples/spinner/react.tsx"
         },
@@ -822,25 +822,25 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-spinner",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-spinner",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/spinner/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/spinner.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/progress",
+      "id": "mitena/progress",
       "name": "Progress",
       "status": "stable",
       "category": "Feedback and display",
@@ -848,7 +848,7 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Progress",
           "example": "apps/docs/src/examples/progress/react.tsx"
         },
@@ -862,25 +862,25 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-progress",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-progress",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/progress/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/progress.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/avatar",
+      "id": "mitena/avatar",
       "name": "Avatar",
       "status": "stable",
       "category": "Feedback and display",
@@ -888,15 +888,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Avatar",
           "example": "apps/docs/src/examples/avatar/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Avatar",
-          "importPath": "@motifspan/astro/Avatar.astro",
+          "importPath": "@mitena/astro/Avatar.astro",
           "example": "apps/docs/src/examples/avatar/astro.astro"
         },
         "alpine": {
@@ -905,25 +905,25 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-avatar",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-avatar",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/avatar/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/avatar.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/empty-state",
+      "id": "mitena/empty-state",
       "name": "Empty state",
       "status": "stable",
       "category": "Feedback and display",
@@ -931,15 +931,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "EmptyState",
           "example": "apps/docs/src/examples/empty-state/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "EmptyState",
-          "importPath": "@motifspan/astro/EmptyState.astro",
+          "importPath": "@mitena/astro/EmptyState.astro",
           "example": "apps/docs/src/examples/empty-state/astro.astro"
         },
         "alpine": {
@@ -948,18 +948,18 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-empty-state",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-empty-state",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/empty-state/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "states": [
@@ -970,7 +970,7 @@
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/stat",
+      "id": "mitena/stat",
       "name": "Stat",
       "status": "stable",
       "category": "Feedback and display",
@@ -978,7 +978,7 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Stat",
           "example": "apps/docs/src/examples/stat/react.tsx"
         },
@@ -992,25 +992,25 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-stat",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-stat",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/stat/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/stat.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/field",
+      "id": "mitena/field",
       "name": "Form field",
       "status": "stable",
       "category": "Actions and forms",
@@ -1018,15 +1018,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Field",
           "example": "apps/docs/src/examples/field/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Field",
-          "importPath": "@motifspan/astro/Field.astro",
+          "importPath": "@mitena/astro/Field.astro",
           "example": "apps/docs/src/examples/field/astro.astro"
         },
         "alpine": {
@@ -1035,21 +1035,21 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-field",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-field",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/field/html.html"
         },
         "vue": {
           "status": "supported",
-          "package": "@motifspan/vue",
+          "package": "@mitena/vue",
           "export": "Field",
           "example": "apps/docs/src/examples/field/vue.vue"
         },
         "angular": {
           "status": "supported",
-          "package": "@motifspan/angular",
-          "export": "MsField",
+          "package": "@mitena/angular",
+          "export": "MiField",
           "example": "apps/docs/src/examples/field/angular.ts"
         }
       },
@@ -1062,7 +1062,7 @@
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/input",
+      "id": "mitena/input",
       "name": "Input",
       "status": "stable",
       "category": "Actions and forms",
@@ -1070,15 +1070,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Input",
           "example": "apps/docs/src/examples/input/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Input",
-          "importPath": "@motifspan/astro/Input.astro",
+          "importPath": "@mitena/astro/Input.astro",
           "example": "apps/docs/src/examples/input/astro.astro"
         },
         "alpine": {
@@ -1087,32 +1087,32 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-input",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-input",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/input/html.html"
         },
         "vue": {
           "status": "supported",
-          "package": "@motifspan/vue",
+          "package": "@mitena/vue",
           "export": "Input",
           "example": "apps/docs/src/examples/input/vue.vue"
         },
         "angular": {
           "status": "supported",
-          "package": "@motifspan/angular",
-          "export": "MsInput",
+          "package": "@mitena/angular",
+          "export": "MiInput",
           "example": "apps/docs/src/examples/input/angular.ts"
         }
       },
       "dependencies": [
-        "motifspan/field"
+        "mitena/field"
       ],
       "docs": "apps/docs/src/content/components/input.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/textarea",
+      "id": "mitena/textarea",
       "name": "Textarea",
       "status": "stable",
       "category": "Actions and forms",
@@ -1120,15 +1120,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Textarea",
           "example": "apps/docs/src/examples/textarea/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Textarea",
-          "importPath": "@motifspan/astro/Textarea.astro",
+          "importPath": "@mitena/astro/Textarea.astro",
           "example": "apps/docs/src/examples/textarea/astro.astro"
         },
         "alpine": {
@@ -1137,32 +1137,32 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-textarea",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-textarea",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/textarea/html.html"
         },
         "vue": {
           "status": "supported",
-          "package": "@motifspan/vue",
+          "package": "@mitena/vue",
           "export": "Textarea",
           "example": "apps/docs/src/examples/textarea/vue.vue"
         },
         "angular": {
           "status": "supported",
-          "package": "@motifspan/angular",
-          "export": "MsTextarea",
+          "package": "@mitena/angular",
+          "export": "MiTextarea",
           "example": "apps/docs/src/examples/textarea/angular.ts"
         }
       },
       "dependencies": [
-        "motifspan/field"
+        "mitena/field"
       ],
       "docs": "apps/docs/src/content/components/textarea.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/select",
+      "id": "mitena/select",
       "name": "Native select",
       "status": "stable",
       "category": "Actions and forms",
@@ -1170,15 +1170,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Select",
           "example": "apps/docs/src/examples/select/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Select",
-          "importPath": "@motifspan/astro/Select.astro",
+          "importPath": "@mitena/astro/Select.astro",
           "example": "apps/docs/src/examples/select/astro.astro"
         },
         "alpine": {
@@ -1187,32 +1187,32 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-select",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-select",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/select/html.html"
         },
         "vue": {
           "status": "supported",
-          "package": "@motifspan/vue",
+          "package": "@mitena/vue",
           "export": "Select",
           "example": "apps/docs/src/examples/select/vue.vue"
         },
         "angular": {
           "status": "supported",
-          "package": "@motifspan/angular",
-          "export": "MsSelect",
+          "package": "@mitena/angular",
+          "export": "MiSelect",
           "example": "apps/docs/src/examples/select/angular.ts"
         }
       },
       "dependencies": [
-        "motifspan/field"
+        "mitena/field"
       ],
       "docs": "apps/docs/src/content/components/select.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/checkbox",
+      "id": "mitena/checkbox",
       "name": "Checkbox",
       "status": "stable",
       "category": "Actions and forms",
@@ -1220,15 +1220,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Checkbox",
           "example": "apps/docs/src/examples/checkbox/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Checkbox",
-          "importPath": "@motifspan/astro/Checkbox.astro",
+          "importPath": "@mitena/astro/Checkbox.astro",
           "example": "apps/docs/src/examples/checkbox/astro.astro"
         },
         "alpine": {
@@ -1237,21 +1237,21 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-checkbox",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-checkbox",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/checkbox/html.html"
         },
         "vue": {
           "status": "supported",
-          "package": "@motifspan/vue",
+          "package": "@mitena/vue",
           "export": "Checkbox",
           "example": "apps/docs/src/examples/checkbox/vue.vue"
         },
         "angular": {
           "status": "supported",
-          "package": "@motifspan/angular",
-          "export": "MsCheckbox",
+          "package": "@mitena/angular",
+          "export": "MiCheckbox",
           "example": "apps/docs/src/examples/checkbox/angular.ts"
         }
       },
@@ -1259,7 +1259,7 @@
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/radio-group",
+      "id": "mitena/radio-group",
       "name": "Radio group",
       "status": "stable",
       "category": "Actions and forms",
@@ -1267,7 +1267,7 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "RadioGroup",
           "example": "apps/docs/src/examples/radio-group/react.tsx"
         },
@@ -1281,25 +1281,25 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-radio-group",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-radio-group",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/radio-group/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/radio-group.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/switch",
+      "id": "mitena/switch",
       "name": "Switch",
       "status": "stable",
       "category": "Actions and forms",
@@ -1307,7 +1307,7 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Switch",
           "example": "apps/docs/src/examples/switch/react.tsx"
         },
@@ -1321,21 +1321,21 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-switch",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-switch",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/switch/html.html"
         },
         "vue": {
           "status": "supported",
-          "package": "@motifspan/vue",
+          "package": "@mitena/vue",
           "export": "Switch",
           "example": "apps/docs/src/examples/switch/vue.vue"
         },
         "angular": {
           "status": "supported",
-          "package": "@motifspan/angular",
-          "export": "MsSwitch",
+          "package": "@mitena/angular",
+          "export": "MiSwitch",
           "example": "apps/docs/src/examples/switch/angular.ts"
         }
       },
@@ -1343,7 +1343,7 @@
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/segmented-control",
+      "id": "mitena/segmented-control",
       "name": "Segmented control",
       "status": "stable",
       "category": "Actions and forms",
@@ -1351,7 +1351,7 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "SegmentedControl",
           "example": "apps/docs/src/examples/segmented-control/react.tsx"
         },
@@ -1365,25 +1365,25 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-segmented",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-segmented",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/segmented-control/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/segmented-control.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/error-summary",
+      "id": "mitena/error-summary",
       "name": "Error summary",
       "status": "stable",
       "category": "Actions and forms",
@@ -1391,7 +1391,7 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "ErrorSummary",
           "example": "apps/docs/src/examples/error-summary/react.tsx"
         },
@@ -1405,25 +1405,25 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-error-summary",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-error-summary",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/error-summary/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/error-summary.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/tabs",
+      "id": "mitena/tabs",
       "name": "Tabs",
       "status": "stable",
       "category": "Navigation",
@@ -1431,41 +1431,41 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Tabs",
           "example": "apps/docs/src/examples/tabs/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Tabs",
-          "importPath": "@motifspan/astro/Tabs.astro",
+          "importPath": "@mitena/astro/Tabs.astro",
           "example": "apps/docs/src/examples/tabs/astro.astro"
         },
         "alpine": {
           "status": "supported",
-          "package": "@motifspan/alpine",
-          "export": "msTabs",
-          "importPath": "@motifspan/alpine",
+          "package": "@mitena/alpine",
+          "export": "miTabs",
+          "importPath": "@mitena/alpine",
           "example": "apps/docs/src/examples/tabs/astro.astro"
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": "[data-ms-tabs] + @motifspan/dom",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": "[data-mi-tabs] + @mitena/dom",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/tabs/html.html"
         },
         "vue": {
           "status": "supported",
-          "package": "@motifspan/vue",
+          "package": "@mitena/vue",
           "export": "Tabs",
           "example": "apps/docs/src/examples/tabs/vue.vue"
         },
         "angular": {
           "status": "supported",
-          "package": "@motifspan/angular",
-          "export": "MsTabs",
+          "package": "@mitena/angular",
+          "export": "MiTabs",
           "example": "apps/docs/src/examples/tabs/angular.ts"
         }
       },
@@ -1473,7 +1473,7 @@
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/accordion",
+      "id": "mitena/accordion",
       "name": "Accordion",
       "status": "stable",
       "category": "Navigation",
@@ -1481,45 +1481,45 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Accordion",
           "example": "apps/docs/src/examples/accordion/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Accordion",
-          "importPath": "@motifspan/astro/Accordion.astro",
+          "importPath": "@mitena/astro/Accordion.astro",
           "example": "apps/docs/src/examples/accordion/astro.astro"
         },
         "alpine": {
           "status": "supported",
-          "package": "@motifspan/alpine",
-          "export": "msDisclosure",
-          "importPath": "@motifspan/alpine",
+          "package": "@mitena/alpine",
+          "export": "miDisclosure",
+          "importPath": "@mitena/alpine",
           "example": "apps/docs/src/examples/accordion/astro.astro"
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-accordion",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-accordion",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/accordion/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/accordion.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/breadcrumb",
+      "id": "mitena/breadcrumb",
       "name": "Breadcrumb",
       "status": "stable",
       "category": "Navigation",
@@ -1527,15 +1527,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Breadcrumb",
           "example": "apps/docs/src/examples/breadcrumb/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Breadcrumb",
-          "importPath": "@motifspan/astro/Breadcrumb.astro",
+          "importPath": "@mitena/astro/Breadcrumb.astro",
           "example": "apps/docs/src/examples/breadcrumb/astro.astro"
         },
         "alpine": {
@@ -1544,21 +1544,21 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-breadcrumb",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-breadcrumb",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/breadcrumb/html.html"
         },
         "vue": {
           "status": "supported",
-          "package": "@motifspan/vue",
+          "package": "@mitena/vue",
           "export": "Breadcrumb",
           "example": "apps/docs/src/examples/breadcrumb/vue.vue"
         },
         "angular": {
           "status": "supported",
-          "package": "@motifspan/angular",
-          "export": "MsBreadcrumb",
+          "package": "@mitena/angular",
+          "export": "MiBreadcrumb",
           "example": "apps/docs/src/examples/breadcrumb/angular.ts"
         }
       },
@@ -1566,7 +1566,7 @@
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/pagination",
+      "id": "mitena/pagination",
       "name": "Pagination",
       "status": "stable",
       "category": "Navigation",
@@ -1574,7 +1574,7 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Pagination",
           "example": "apps/docs/src/examples/pagination/react.tsx"
         },
@@ -1588,25 +1588,25 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-pagination",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-pagination",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/pagination/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/pagination.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/header",
+      "id": "mitena/header",
       "name": "Header",
       "status": "stable",
       "category": "Navigation",
@@ -1618,9 +1618,9 @@
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Header",
-          "importPath": "@motifspan/astro/Header.astro",
+          "importPath": "@mitena/astro/Header.astro",
           "example": "apps/docs/src/examples/header/astro.astro"
         },
         "alpine": {
@@ -1629,28 +1629,28 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-header",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-header",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/header/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "dependencies": [
-        "motifspan/drawer"
+        "mitena/drawer"
       ],
       "docs": "apps/docs/src/content/components/header.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/footer",
+      "id": "mitena/footer",
       "name": "Footer",
       "status": "stable",
       "category": "Navigation",
@@ -1662,9 +1662,9 @@
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Footer",
-          "importPath": "@motifspan/astro/Footer.astro",
+          "importPath": "@mitena/astro/Footer.astro",
           "example": "apps/docs/src/examples/footer/astro.astro"
         },
         "alpine": {
@@ -1673,25 +1673,25 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-footer",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-footer",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/footer/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/footer.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/app-shell",
+      "id": "mitena/app-shell",
       "name": "App shell",
       "status": "stable",
       "category": "Foundations and layout",
@@ -1699,7 +1699,7 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "AppShell",
           "example": "apps/docs/src/examples/app-shell/react.tsx"
         },
@@ -1713,28 +1713,28 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-app-shell",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-app-shell",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/app-shell/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "dependencies": [
-        "motifspan/drawer"
+        "mitena/drawer"
       ],
       "docs": "apps/docs/src/content/components/app-shell.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/nav-list",
+      "id": "mitena/nav-list",
       "name": "Navigation list",
       "status": "stable",
       "category": "Navigation",
@@ -1742,7 +1742,7 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "NavList",
           "example": "apps/docs/src/examples/nav-list/react.tsx"
         },
@@ -1756,25 +1756,25 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-nav-list",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-nav-list",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/nav-list/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/nav-list.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/data-table",
+      "id": "mitena/data-table",
       "name": "Data table",
       "status": "stable",
       "category": "Data and rich interactions",
@@ -1782,7 +1782,7 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "DataTable",
           "example": "apps/docs/src/examples/data-table/react.tsx"
         },
@@ -1796,23 +1796,23 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-table",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-table",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/data-table/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "dependencies": [
-        "motifspan/checkbox",
-        "motifspan/button"
+        "mitena/checkbox",
+        "mitena/button"
       ],
       "states": [
         "ready",
@@ -1823,7 +1823,7 @@
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/layout",
+      "id": "mitena/layout",
       "name": "Layout primitives",
       "status": "stable",
       "category": "Foundations and layout",
@@ -1831,15 +1831,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "Stack",
           "example": "apps/docs/src/examples/layout/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "Stack",
-          "importPath": "@motifspan/astro/Stack.astro",
+          "importPath": "@mitena/astro/Stack.astro",
           "example": "apps/docs/src/examples/layout/astro.astro"
         },
         "alpine": {
@@ -1848,25 +1848,25 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": ".ms-stack",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": ".mi-stack",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/layout/html.html"
         },
         "vue": {
           "status": "unavailable",
-          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @motifspan/styles in your Vue template."
+          "note": "Not in the first Vue slice yet. Use the plain HTML markup with @mitena/styles in your Vue template."
         },
         "angular": {
           "status": "unavailable",
-          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @motifspan/styles in your Angular template."
+          "note": "Not in the first Angular slice yet. Use the plain HTML markup with @mitena/styles in your Angular template."
         }
       },
       "docs": "apps/docs/src/content/components/layout.mdx",
       "since": "0.1.0"
     },
     {
-      "id": "motifspan/theme-scope",
+      "id": "mitena/theme-scope",
       "name": "Theme scope",
       "status": "stable",
       "category": "Foundations and layout",
@@ -1874,15 +1874,15 @@
       "adapters": {
         "react": {
           "status": "supported",
-          "package": "@motifspan/react",
+          "package": "@mitena/react",
           "export": "ThemeScope",
           "example": "apps/docs/src/examples/theme-scope/react.tsx"
         },
         "astro": {
           "status": "supported",
-          "package": "@motifspan/astro",
+          "package": "@mitena/astro",
           "export": "ThemeScope",
-          "importPath": "@motifspan/astro/ThemeScope.astro",
+          "importPath": "@mitena/astro/ThemeScope.astro",
           "example": "apps/docs/src/examples/theme-scope/astro.astro"
         },
         "alpine": {
@@ -1891,21 +1891,21 @@
         },
         "html": {
           "status": "supported",
-          "package": "@motifspan/styles",
-          "export": "[data-ms-theme]",
-          "importPath": "@motifspan/styles/motifspan.css",
+          "package": "@mitena/styles",
+          "export": "[data-mi-theme]",
+          "importPath": "@mitena/styles/mitena.css",
           "example": "apps/docs/src/examples/theme-scope/html.html"
         },
         "vue": {
           "status": "supported",
-          "package": "@motifspan/vue",
+          "package": "@mitena/vue",
           "export": "ThemeScope",
           "example": "apps/docs/src/examples/theme-scope/vue.vue"
         },
         "angular": {
           "status": "supported",
-          "package": "@motifspan/angular",
-          "export": "MsThemeScope",
+          "package": "@mitena/angular",
+          "export": "MiThemeScope",
           "example": "apps/docs/src/examples/theme-scope/angular.ts"
         }
       },

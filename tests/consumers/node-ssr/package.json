@@ -4,12 +4,12 @@
   "type": "module",
   "scripts": { "check": "node check.mjs" },
   "dependencies": {
-    "@motifspan/alpine": "*",
-    "@motifspan/core": "*",
-    "@motifspan/dom": "*",
-    "@motifspan/react": "*",
-    "@motifspan/registry": "*",
-    "@motifspan/tokens": "*",
+    "@mitena/alpine": "*",
+    "@mitena/core": "*",
+    "@mitena/dom": "*",
+    "@mitena/react": "*",
+    "@mitena/registry": "*",
+    "@mitena/tokens": "*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   }

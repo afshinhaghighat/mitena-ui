@@ -1,10 +1,10 @@
 ---
-/** Registry: motifspan/avatar */
+/** Registry: mitena/avatar */
 interface Props { name: string; src?: string; size?: "sm" | "md" | "lg"; class?: string }
 const { name, src, size = "md", class: className } = Astro.props;
 const parts = name.trim().split(/\s+/);
 const initials = ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1]![0] : "")).toLocaleUpperCase();
 ---
-<span class:list={["ms-avatar", className]} data-size={size} role="img" aria-label={name}>
+<span class:list={["mi-avatar", className]} data-size={size} role="img" aria-label={name}>
   {src ? <img src={src} alt="" loading="lazy" /> : <span aria-hidden="true">{initials}</span>}
 </span>

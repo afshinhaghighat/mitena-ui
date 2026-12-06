@@ -1,15 +1,15 @@
 import { Component, signal } from "@angular/core";
-import { MsTabs, MsTabPanel } from "@motifspan/angular";
+import { MiTabs, MiTabPanel } from "@mitena/angular";
 
 @Component({
   selector: "example-tabs",
-  imports: [MsTabs, MsTabPanel],
+  imports: [MiTabs, MiTabPanel],
   template: `
-    <ms-tabs label="Account settings" [items]="items" [(value)]="tab">
-      <ng-template msTabPanel="profile"><p>Name, avatar and public links.</p></ng-template>
-      <ng-template msTabPanel="team"><p>Invite people and manage roles.</p></ng-template>
-      <ng-template msTabPanel="billing"><p>Plan, invoices and payment method.</p></ng-template>
-    </ms-tabs>
+    <mi-tabs label="Account settings" [items]="items" [(value)]="tab">
+      <ng-template miTabPanel="profile"><p>Name, avatar and public links.</p></ng-template>
+      <ng-template miTabPanel="team"><p>Invite people and manage roles.</p></ng-template>
+      <ng-template miTabPanel="billing"><p>Plan, invoices and payment method.</p></ng-template>
+    </mi-tabs>
   `,
 })
 export default class Example {

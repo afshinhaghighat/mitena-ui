@@ -1,17 +1,17 @@
 ---
 layout: ../layouts/Prose.astro
 title: Accessibility
-description: What Motifspan does for you, what it tests, and what stays your job.
+description: What Mitena does for you, what it tests, and what stays your job.
 eyebrow: Foundations
 ---
 
-Motifspan targets **WCAG 2.2 AA**. Accessibility is built into the shared layers rather than repeated per adapter, so React, Vue, Angular, Astro and HTML all get the same behavior.
+Mitena targets **WCAG 2.2 AA**. Accessibility is built into the shared layers rather than repeated per adapter, so React, Vue, Angular, Astro and HTML all get the same behavior.
 
 ## Built in
 
 - **Native elements first.** Buttons are `<button>`, dialogs are `<dialog>`, accordions are `<details>` and form controls are native. Keyboard handling, form submission and screen-reader semantics come for free.
 - **Focus management.** Dialogs move focus inside on open and restore it on close. Menus return focus to their button. Every interactive part has a visible `:focus-visible` ring with at least 3:1 contrast.
-- **Keyboard models.** Tabs, menus and segmented controls share one roving-focus helper (`rovingIndex` in `@motifspan/core`). It supports Home and End, wraps around, skips disabled items and follows the text direction.
+- **Keyboard models.** Tabs, menus and segmented controls share one roving-focus helper (`rovingIndex` in `@mitena/core`). It supports Home and End, wraps around, skips disabled items and follows the text direction.
 - **Contrast in tokens.** The token build fails when text, action and status pairs drop below 4.5:1, or UI boundaries below 3:1, in any theme or brand.
 - **Forms.** Field wires labels, hints and errors with `for`, `aria-describedby` and `aria-invalid`, and ErrorSummary takes focus after a failed submit.
 - **Announcements.** Sorting a data table announces the new order. Toasts use a polite live region, and callouts can opt in to `status` or `alert`.

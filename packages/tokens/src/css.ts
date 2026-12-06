@@ -3,11 +3,11 @@ import { generateRamp, RAMP_STEPS } from "./color.ts";
 import type { FlatToken, TokenSources } from "./types.ts";
 
 /**
- * Cascade layer order shared by every Motifspan stylesheet. Repeating the same
+ * Cascade layer order shared by every Mitena stylesheet. Repeating the same
  * statement in several files is harmless and keeps each file usable alone.
  */
 export const LAYER_ORDER =
-  "@layer motifspan.reset, motifspan.tokens, motifspan.overrides, motifspan.base, motifspan.components, motifspan.utilities;";
+  "@layer mitena.reset, mitena.tokens, mitena.overrides, mitena.base, mitena.components, mitena.utilities;";
 
 export const DEFAULT_BRAND = "motif";
 
@@ -27,15 +27,15 @@ function block(selectors: string[], body: string, indent = "  "): string {
 }
 
 /** Selectors for elements that start a theme or brand scope. */
-const LIGHT_SCOPE = [':root', '[data-ms-theme="light"]', '[data-ms-theme="auto"]', "[data-ms-brand]"];
+const LIGHT_SCOPE = [':root', '[data-mi-theme="light"]', '[data-mi-theme="auto"]', "[data-mi-brand]"];
 const DARK_SCOPE = [
-  '[data-ms-theme="dark"]',
-  '[data-ms-theme="dark"] [data-ms-brand]:not([data-ms-theme])',
+  '[data-mi-theme="dark"]',
+  '[data-mi-theme="dark"] [data-mi-brand]:not([data-mi-theme])',
 ];
 const AUTO_DARK_SCOPE = [
-  ':root[data-ms-theme="auto"]',
-  '[data-ms-theme="auto"]',
-  '[data-ms-theme="auto"] [data-ms-brand]:not([data-ms-theme])',
+  ':root[data-mi-theme="auto"]',
+  '[data-mi-theme="auto"]',
+  '[data-mi-theme="auto"] [data-mi-brand]:not([data-mi-theme])',
 ];
 
 /**
@@ -45,14 +45,14 @@ const AUTO_DARK_SCOPE = [
  */
 export function buildCss(sources: TokenSources): string {
   const parts: string[] = [];
-  parts.push("/* Motifspan tokens. Generated from @motifspan/tokens sources; do not edit by hand. */");
+  parts.push("/* Mitena tokens. Generated from @mitena/tokens sources; do not edit by hand. */");
   parts.push(LAYER_ORDER);
-  parts.push("@layer motifspan.tokens {");
+  parts.push("@layer mitena.tokens {");
 
   parts.push(block([":root"], declarations(flatten(sources.primitives))));
 
   for (const [name, brand] of Object.entries(sources.brands)) {
-    const selectors = name === DEFAULT_BRAND ? [":root", `[data-ms-brand="${name}"]`] : [`[data-ms-brand="${name}"]`];
+    const selectors = name === DEFAULT_BRAND ? [":root", `[data-mi-brand="${name}"]`] : [`[data-mi-brand="${name}"]`];
     const body = [
       declarations(flatten(brand.ramps.brand), "    ", "brand"),
       declarations(flatten(brand.ramps.accent), "    ", "accent"),
@@ -70,7 +70,7 @@ export function buildCss(sources: TokenSources): string {
     `  @media (prefers-color-scheme: dark) {\n${block(AUTO_DARK_SCOPE, `      color-scheme: dark;\n${declarations(dark, "      ")}`, "    ")}\n  }`,
   );
 
-  parts.push(block([":root", "[data-ms-theme]", "[data-ms-brand]"], declarations(flatten(sources.components))));
+  parts.push(block([":root", "[data-mi-theme]", "[data-mi-brand]"], declarations(flatten(sources.components))));
   parts.push("}");
   return parts.join("\n\n") + "\n";
 }
@@ -87,7 +87,7 @@ export const OVERRIDE_FORMAT_VERSION = "0.1";
  */
 export interface ThemeOverride {
   $schema?: string;
-  motifspan: typeof OVERRIDE_FORMAT_VERSION;
+  mitena: typeof OVERRIDE_FORMAT_VERSION;
   name: string;
   description?: string;
   /** A hex seed (an 11-step ramp is generated) or explicit steps. */
@@ -99,7 +99,7 @@ export interface ThemeOverride {
 }
 
 export interface OverrideCssOptions {
-  /** Defaults to `[data-ms-brand="<name>"]`. Use `:root` to rebrand a whole page. */
+  /** Defaults to `[data-mi-brand="<name>"]`. Use `:root` to rebrand a whole page. */
   selector?: string;
 }
 
@@ -113,14 +113,14 @@ function overrideDecls(entries: Record<string, string> | undefined, indent: stri
 }
 
 export function overrideSelector(override: ThemeOverride, options: OverrideCssOptions = {}): string {
-  return options.selector ?? `[data-ms-brand="${override.name}"]`;
+  return options.selector ?? `[data-mi-brand="${override.name}"]`;
 }
 
-/** Turns a {@link ThemeOverride} into CSS in the `motifspan.overrides` layer. */
+/** Turns a {@link ThemeOverride} into CSS in the `mitena.overrides` layer. */
 export function buildOverrideCss(override: ThemeOverride, options: OverrideCssOptions = {}): string {
   const sel = overrideSelector(override, options);
   const i = "    ";
-  const out: string[] = [`/* Motifspan theme override "${override.name}" (format ${override.motifspan}). */`, LAYER_ORDER, "@layer motifspan.overrides {"];
+  const out: string[] = [`/* Mitena theme override "${override.name}" (format ${override.mitena}). */`, LAYER_ORDER, "@layer mitena.overrides {"];
 
   const brandDecls: string[] = [];
   for (const kind of ["brand", "accent", "neutral"] as const) {
@@ -132,19 +132,19 @@ export function buildOverrideCss(override: ThemeOverride, options: OverrideCssOp
 
   const light = overrideDecls(override.light, i);
   if (light.length) {
-    const s = sel === ":root" ? [':root:not([data-ms-theme="dark"])', '[data-ms-theme="light"]'] : [`${sel}:not([data-ms-theme="dark"])`, `${sel} [data-ms-theme="light"]`];
+    const s = sel === ":root" ? [':root:not([data-mi-theme="dark"])', '[data-mi-theme="light"]'] : [`${sel}:not([data-mi-theme="dark"])`, `${sel} [data-mi-theme="light"]`];
     out.push(block(s, light.join("\n")));
   }
   const dark = overrideDecls(override.dark, i);
   if (dark.length) {
     const s = sel === ":root"
-      ? [':root[data-ms-theme="dark"]', '[data-ms-theme="dark"]']
-      : [`${sel}[data-ms-theme="dark"]`, `[data-ms-theme="dark"] ${sel}:not([data-ms-theme])`, `${sel} [data-ms-theme="dark"]`];
+      ? [':root[data-mi-theme="dark"]', '[data-mi-theme="dark"]']
+      : [`${sel}[data-mi-theme="dark"]`, `[data-mi-theme="dark"] ${sel}:not([data-mi-theme])`, `${sel} [data-mi-theme="dark"]`];
     out.push(block(s, dark.join("\n")));
   }
   const components = overrideDecls(override.components, i);
   if (components.length) {
-    const s = sel === ":root" ? [":root", "[data-ms-theme]", "[data-ms-brand]"] : [sel, `${sel} [data-ms-theme]`];
+    const s = sel === ":root" ? [":root", "[data-mi-theme]", "[data-mi-brand]"] : [sel, `${sel} [data-mi-theme]`];
     out.push(block(s, components.join("\n")));
   }
   out.push("}");

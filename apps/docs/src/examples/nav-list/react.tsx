@@ -1,4 +1,4 @@
-import { NavList } from "@motifspan/react";
+import { NavList } from "@mitena/react";
 
 export default function Example() {
   return (

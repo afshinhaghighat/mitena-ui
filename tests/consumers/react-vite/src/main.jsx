@@ -1,7 +1,7 @@
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
-import "@motifspan/styles";
-import { Button, Dialog, MotifspanProvider, Tabs, ThemeScope } from "@motifspan/react";
+import "@mitena/styles";
+import { Button, Dialog, MitenaProvider, Tabs, ThemeScope } from "@mitena/react";
 
 function App() {
   const [open, setOpen] = useState(false);
@@ -14,4 +14,4 @@ function App() {
   );
 }
 
-createRoot(document.getElementById("root")).render(<StrictMode><MotifspanProvider><App /></MotifspanProvider></StrictMode>);
+createRoot(document.getElementById("root")).render(<StrictMode><MitenaProvider><App /></MitenaProvider></StrictMode>);

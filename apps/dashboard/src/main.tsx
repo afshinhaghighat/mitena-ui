@@ -1,9 +1,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "@motifspan/styles";
+import "@mitena/styles";
 import "./app.css";
 import "../../shared/fonts/lahzeh/lahzeh.css";
-import { applyThemePreview, listenForThemePreview, themeFromSearch } from "@motifspan/dom";
+import { applyThemePreview, listenForThemePreview, themeFromSearch } from "@mitena/dom";
 import { App } from "./App.tsx";
 
 // Linkable previews (?theme=dark&brand=pomegranate&locale=fa) and live

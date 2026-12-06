@@ -1,6 +1,6 @@
 "use client";
 import { forwardRef, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from "react";
-import { buttonContract, cx, iconButtonContract, resolveVariants } from "@motifspan/core";
+import { buttonContract, cx, iconButtonContract, resolveVariants } from "@mitena/core";
 import { useMessages } from "./provider.tsx";
 
 export type ButtonIntent = (typeof buttonContract.variants.intent)[number];
@@ -29,7 +29,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     <button
       ref={ref}
       type={type}
-      className={cx("ms-button", className)}
+      className={cx("mi-button", className)}
       data-intent={v.intent}
       data-size={v.size}
       data-loading={loading || undefined}
@@ -40,9 +40,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       onClick={loading ? (e) => e.preventDefault() : onClick}
       {...rest}
     >
-      {loading ? <span className="ms-spinner" data-part="spinner" aria-hidden="true" /> : iconStart && <span data-part="icon" aria-hidden="true">{iconStart}</span>}
+      {loading ? <span className="mi-spinner" data-part="spinner" aria-hidden="true" /> : iconStart && <span data-part="icon" aria-hidden="true">{iconStart}</span>}
       <span data-part="label">{children}</span>
-      {loading && <span className="ms-visually-hidden">{loadingLabel ?? messages.loading}</span>}
+      {loading && <span className="mi-visually-hidden">{loadingLabel ?? messages.loading}</span>}
       {iconEnd && !loading && <span data-part="icon" aria-hidden="true">{iconEnd}</span>}
     </button>
   );
@@ -62,7 +62,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
 ) {
   const v = resolveVariants(iconButtonContract, { intent, size });
   return (
-    <button ref={ref} type={type} aria-label={label} title={label} className={cx("ms-icon-button", className)} data-intent={v.intent} data-size={v.size} {...rest}>
+    <button ref={ref} type={type} aria-label={label} title={label} className={cx("mi-icon-button", className)} data-intent={v.intent} data-size={v.size} {...rest}>
       <span data-part="icon" aria-hidden="true" style={{ display: "contents" }}>{children}</span>
     </button>
   );
@@ -74,5 +74,5 @@ export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 export function ButtonGroup({ label, className, ...rest }: ButtonGroupProps) {
-  return <div role="group" aria-label={label} className={cx("ms-button-group", className)} {...rest} />;
+  return <div role="group" aria-label={label} className={cx("mi-button-group", className)} {...rest} />;
 }

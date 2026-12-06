@@ -6,9 +6,9 @@ import { fieldIds, type FieldProps } from "./field.ts";
 export interface SelectOption { value: string; label: string; disabled?: boolean }
 type Props = HTMLAttributes<"select"> & FieldProps & { options?: SelectOption[]; placeholder?: string; value?: string };
 const { label, hint, error, optional, optionalText, options = [], placeholder, value, class: className, id: idProp, ...rest } = Astro.props;
-const id = idProp ?? (label ? `ms-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : undefined);
+const id = idProp ?? (label ? `mi-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : undefined);
 const { describedBy } = fieldIds(id ?? "", hint, error);
-const control = { id, class: ["ms-select", className].filter(Boolean).join(" "), "aria-describedby": describedBy, "aria-invalid": error ? ("true" as const) : undefined, ...rest };
+const control = { id, class: ["mi-select", className].filter(Boolean).join(" "), "aria-describedby": describedBy, "aria-invalid": error ? ("true" as const) : undefined, ...rest };
 ---
 {label && id ? (
   <Field id={id} label={label} hint={hint} error={error} required={Boolean(rest.required)} optional={optional} optionalText={optionalText}>

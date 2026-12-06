@@ -1,6 +1,6 @@
 {
-  "$comment": "What the Motifspan Figma kit contains, generated from the registry and tokens. Use it to build or audit a copy of the kit. Do not edit.",
-  "kit": "Motifspan UI",
+  "$comment": "What the Mitena Figma kit contains, generated from the registry and tokens. Use it to build or audit a copy of the kit. Do not edit.",
+  "kit": "Mitena UI",
   "version": "0.1.0",
   "pages": [
     {
@@ -29,20 +29,20 @@
     }
   ],
   "conventions": {
-    "stableId": "Put `msid:<id>` (for example `msid:motifspan/button`) in each main component's description. IDs survive file duplication; node IDs do not.",
+    "stableId": "Put `miid:<id>` (for example `miid:mitena/button`) in each main component's description. IDs survive file duplication; node IDs do not.",
     "variables": "Bind fills, strokes, radii, gaps and type to `ms/*` variables. Semantic roles live in the Theme collection; ramps and raw colors are hidden from pickers on purpose.",
     "links": "File and node references live in packages/registry/src/data/figma-links.json. Regenerate it for a copied kit."
   },
   "variableCollections": [
     {
-      "name": "Motifspan · Primitives",
+      "name": "Mitena · Primitives",
       "modes": [
         "Value"
       ],
       "variables": 160
     },
     {
-      "name": "Motifspan · Brand",
+      "name": "Mitena · Brand",
       "modes": [
         "Motif",
         "Pomegranate"
@@ -50,7 +50,7 @@
       "variables": 42
     },
     {
-      "name": "Motifspan · Theme",
+      "name": "Mitena · Theme",
       "modes": [
         "Light",
         "Dark"
@@ -58,7 +58,7 @@
       "variables": 39
     },
     {
-      "name": "Motifspan · Components",
+      "name": "Mitena · Components",
       "modes": [
         "Value"
       ],
@@ -139,10 +139,10 @@
   ],
   "components": [
     {
-      "id": "motifspan/button",
+      "id": "mitena/button",
       "name": "Button",
       "componentSet": "Button",
-      "description": "msid:motifspan/button",
+      "description": "miid:mitena/button",
       "status": "stable",
       "linked": false,
       "properties": {
@@ -189,10 +189,10 @@
       ]
     },
     {
-      "id": "motifspan/icon-button",
+      "id": "mitena/icon-button",
       "name": "Icon button",
       "componentSet": "Icon Button",
-      "description": "msid:motifspan/icon-button",
+      "description": "miid:mitena/icon-button",
       "status": "stable",
       "linked": false,
       "properties": {
@@ -222,10 +222,10 @@
       ]
     },
     {
-      "id": "motifspan/dialog",
+      "id": "mitena/dialog",
       "name": "Dialog",
       "componentSet": "Dialog",
-      "description": "msid:motifspan/dialog",
+      "description": "miid:mitena/dialog",
       "status": "stable",
       "linked": false,
       "properties": {
@@ -267,10 +267,10 @@
       ]
     },
     {
-      "id": "motifspan/card",
+      "id": "mitena/card",
       "name": "Card",
       "componentSet": "Card",
-      "description": "msid:motifspan/card",
+      "description": "miid:mitena/card",
       "status": "stable",
       "linked": false,
       "properties": {
@@ -298,10 +298,10 @@
       "behaviorNotes": []
     },
     {
-      "id": "motifspan/badge",
+      "id": "mitena/badge",
       "name": "Badge",
       "componentSet": "Badge",
-      "description": "msid:motifspan/badge",
+      "description": "miid:mitena/badge",
       "status": "stable",
       "linked": false,
       "properties": {
@@ -327,10 +327,10 @@
       "behaviorNotes": []
     },
     {
-      "id": "motifspan/callout",
+      "id": "mitena/callout",
       "name": "Callout",
       "componentSet": "Callout",
-      "description": "msid:motifspan/callout",
+      "description": "miid:mitena/callout",
       "status": "stable",
       "linked": false,
       "properties": {
@@ -354,10 +354,10 @@
       "behaviorNotes": []
     },
     {
-      "id": "motifspan/skeleton",
+      "id": "mitena/skeleton",
       "name": "Skeleton",
       "componentSet": "Skeleton",
-      "description": "msid:motifspan/skeleton",
+      "description": "miid:mitena/skeleton",
       "status": "stable",
       "linked": false,
       "properties": {

@@ -1,16 +1,16 @@
 import { afterNextRender, afterRenderEffect, booleanAttribute, Component, computed, contentChild, DestroyRef, Directive, type ElementRef, inject, input, model, output, viewChild } from "@angular/core";
-import { dialogContract, resolveVariants, type DismissReason } from "@motifspan/core";
-import { bindDialogDismiss, closeDialog, openDialog } from "@motifspan/dom";
-import { MsIconButton } from "./button.ts";
+import { dialogContract, resolveVariants, type DismissReason } from "@mitena/core";
+import { bindDialogDismiss, closeDialog, openDialog } from "@mitena/dom";
+import { MiIconButton } from "./button.ts";
 import { nextId } from "./id.ts";
 import { injectMessages } from "./provider.ts";
 
-/** Footer actions for a Dialog or Drawer: `<div msDialogFooter>…</div>`. */
-@Directive({ selector: "[msDialogFooter]", host: { style: "display: contents" } })
-export class MsDialogFooter {}
+/** Footer actions for a Dialog or Drawer: `<div miDialogFooter>…</div>`. */
+@Directive({ selector: "[miDialogFooter]", host: { style: "display: contents" } })
+export class MiDialogFooter {}
 
 const TEMPLATE = `
-  <dialog #dialog class="ms-dialog" [attr.role]="role() === 'alertdialog' ? 'alertdialog' : null" aria-modal="true"
+  <dialog #dialog class="mi-dialog" [attr.role]="role() === 'alertdialog' ? 'alertdialog' : null" aria-modal="true"
     [attr.aria-labelledby]="titleId" [attr.aria-describedby]="description() ? titleId + '-desc' : null"
     [attr.data-size]="variants().size" [attr.data-placement]="variants().placement">
     <div data-part="header">
@@ -19,36 +19,36 @@ const TEMPLATE = `
         @if (description()) {<p [id]="titleId + '-desc'" data-part="description">{{ description() }}</p>}
       </div>
       @if (!hideCloseButton()) {
-        <button msIconButton [label]="messages().close" size="sm" data-part="close" (click)="close('close-button')">
+        <button miIconButton [label]="messages().close" size="sm" data-part="close" (click)="close('close-button')">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15" /></svg>
         </button>
       }
     </div>
     <div data-part="body"><ng-content /></div>
     @if (footer()) {
-      <div data-part="footer"><ng-content select="[msDialogFooter]" /></div>
+      <div data-part="footer"><ng-content select="[miDialogFooter]" /></div>
     }
   </dialog>
 `;
 
 /**
  * Modal dialog on the native `<dialog>` element, using the same open, close and
- * dismiss behavior as every Motifspan adapter (`@motifspan/dom`). Focus moves
+ * dismiss behavior as every Mitena adapter (`@mitena/dom`). Focus moves
  * inside on open and returns to the trigger on close. It renders in place, so it
  * inherits the theme scope and direction of where it is used.
  *
  * ```html
- * <button msButton (click)="invite.show()" [attr.aria-expanded]="invite.open()">Invite</button>
- * <ms-dialog #invite title="Invite a teammate" [(open)]="inviting">…</ms-dialog>
+ * <button miButton (click)="invite.show()" [attr.aria-expanded]="invite.open()">Invite</button>
+ * <mi-dialog #invite title="Invite a teammate" [(open)]="inviting">…</mi-dialog>
  * ```
  */
 @Component({
-  selector: "ms-dialog",
-  imports: [MsIconButton],
+  selector: "mi-dialog",
+  imports: [MiIconButton],
   host: { style: "display: contents" },
   template: TEMPLATE,
 })
-export class MsDialog {
+export class MiDialog {
   readonly title = input.required<string>();
   readonly description = input<string>();
   readonly size = input<(typeof dialogContract.variants.size)[number]>();
@@ -63,8 +63,8 @@ export class MsDialog {
   readonly dismissed = output<DismissReason>();
 
   protected readonly messages = injectMessages();
-  protected readonly titleId = nextId("ms-dialog");
-  protected readonly footer = contentChild(MsDialogFooter);
+  protected readonly titleId = nextId("mi-dialog");
+  protected readonly footer = contentChild(MiDialogFooter);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>("dialog");
   protected readonly variants = computed(() => resolveVariants(dialogContract, { size: this.size(), placement: this.resolvedPlacement() }));
   protected resolvedPlacement() {
@@ -112,12 +112,12 @@ export class MsDialog {
 
 /** A dialog that slides in from the inline start or end edge (mirrored in RTL). */
 @Component({
-  selector: "ms-drawer",
-  imports: [MsIconButton],
+  selector: "mi-drawer",
+  imports: [MiIconButton],
   host: { style: "display: contents" },
   template: TEMPLATE,
 })
-export class MsDrawer extends MsDialog {
+export class MiDrawer extends MiDialog {
   readonly side = input<"start" | "end">("end");
   protected override resolvedPlacement() {
     return this.side();

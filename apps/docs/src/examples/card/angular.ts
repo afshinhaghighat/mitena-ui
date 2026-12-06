@@ -1,18 +1,18 @@
 import { Component } from "@angular/core";
-import { MsBadge, MsButton, MsCard, MsCardFooter } from "@motifspan/angular";
+import { MiBadge, MiButton, MiCard, MiCardFooter } from "@mitena/angular";
 
 @Component({
   selector: "example-card",
-  imports: [MsBadge, MsButton, MsCard, MsCardFooter],
+  imports: [MiBadge, MiButton, MiCard, MiCardFooter],
   template: `
-    <ms-card title="Starter plan" style="max-width: 360px">
-      <ms-badge msCardActions tone="brand">Popular</ms-badge>
+    <mi-card title="Starter plan" style="max-width: 360px">
+      <mi-badge miCardActions tone="brand">Popular</mi-badge>
       Everything a small team needs: 5 projects, shared themes and Figma sync.
-      <div msCardFooter>
-        <button msButton>Choose plan</button>
-        <button msButton intent="ghost">Compare</button>
+      <div miCardFooter>
+        <button miButton>Choose plan</button>
+        <button miButton intent="ghost">Compare</button>
       </div>
-    </ms-card>
+    </mi-card>
   `,
 })
 export default class Example {}

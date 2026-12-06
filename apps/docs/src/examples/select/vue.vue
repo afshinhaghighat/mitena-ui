@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Field, Select } from "@motifspan/vue";
+import { Field, Select } from "@mitena/vue";
 
 const country = ref("");
 const countries = [

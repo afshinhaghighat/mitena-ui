@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from "@angular/common";
 import { Component, computed, contentChildren, Directive, type ElementRef, inject, input, linkedSignal, model, TemplateRef, viewChild } from "@angular/core";
-import { rovingIndex, type Direction } from "@motifspan/core";
+import { rovingIndex, type Direction } from "@mitena/core";
 import { nextId } from "./id.ts";
 import { injectMessages } from "./provider.ts";
 
@@ -10,10 +10,10 @@ export interface TabItem {
   disabled?: boolean;
 }
 
-/** Panel content for one tab: `<ng-template msTabPanel="billing">…</ng-template>`. */
-@Directive({ selector: "ng-template[msTabPanel]" })
-export class MsTabPanel {
-  readonly value = input.required<string>({ alias: "msTabPanel" });
+/** Panel content for one tab: `<ng-template miTabPanel="billing">…</ng-template>`. */
+@Directive({ selector: "ng-template[miTabPanel]" })
+export class MiTabPanel {
+  readonly value = input.required<string>({ alias: "miTabPanel" });
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }
 
@@ -22,9 +22,9 @@ export class MsTabPanel {
  * disabled tabs skipped. Bind the selected tab with `[(value)]`.
  */
 @Component({
-  selector: "ms-tabs",
+  selector: "mi-tabs",
   imports: [NgTemplateOutlet],
-  host: { class: "ms-tabs" },
+  host: { class: "mi-tabs" },
   template: `
     <div #list role="tablist" [attr.aria-label]="label()" [attr.aria-orientation]="orientation() === 'vertical' ? 'vertical' : null" (keydown)="onKeydown($event)">
       @for (item of items(); track item.value) {
@@ -42,7 +42,7 @@ export class MsTabPanel {
     }
   `,
 })
-export class MsTabs {
+export class MiTabs {
   readonly items = input.required<TabItem[]>();
   /** Accessible name for the tab list. */
   readonly label = input.required<string>();
@@ -50,13 +50,13 @@ export class MsTabs {
   /** The selected tab. Defaults to the first enabled one. */
   readonly value = model<string>();
 
-  protected readonly base = nextId("ms-tabs");
-  private readonly panels = contentChildren(MsTabPanel);
+  protected readonly base = nextId("mi-tabs");
+  private readonly panels = contentChildren(MiTabPanel);
   private readonly list = viewChild.required<ElementRef<HTMLElement>>("list");
   protected readonly selected = linkedSignal(() => this.value() ?? this.items().find((i) => !i.disabled)?.value);
   private readonly panelMap = computed(() => new Map(this.panels().map((p) => [p.value(), p])));
 
-  protected panelFor(value: string): MsTabPanel | undefined {
+  protected panelFor(value: string): MiTabPanel | undefined {
     return this.panelMap().get(value);
   }
 
@@ -85,10 +85,10 @@ export interface BreadcrumbItem {
 
 /** Where the current page sits. The last item is marked as the current page. */
 @Component({
-  selector: "ms-breadcrumb",
+  selector: "mi-breadcrumb",
   host: { style: "display: contents" },
   template: `
-    <nav class="ms-breadcrumb" [attr.aria-label]="messages().breadcrumb">
+    <nav class="mi-breadcrumb" [attr.aria-label]="messages().breadcrumb">
       <ol>
         @for (item of items(); track $index; let last = $last) {
           <li>
@@ -103,7 +103,7 @@ export interface BreadcrumbItem {
     </nav>
   `,
 })
-export class MsBreadcrumb {
+export class MiBreadcrumb {
   readonly items = input.required<BreadcrumbItem[]>();
   protected readonly messages = injectMessages();
 }

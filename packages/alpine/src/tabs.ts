@@ -1,4 +1,4 @@
-import { rovingIndex } from "@motifspan/core";
+import { rovingIndex } from "@mitena/core";
 import { bindings, type Bindings, type Magics } from "./types.ts";
 
 export interface TabsOptions {
@@ -10,12 +10,12 @@ type TabsThis = Magics & { value: string | undefined; uid: string; orientation: 
 
 /**
  * Tabs with automatic activation.
- *   <div x-data="msTabs({ value: 'profile' })" class="ms-tabs">
+ *   <div x-data="miTabs({ value: 'profile' })" class="mi-tabs">
  *     <div x-bind="tablist('Account')"><button x-bind="tab('profile')">Profile</button>…</div>
  *     <div x-bind="panel('profile')">…</div>
  *   </div>
  */
-export function msTabs(options: TabsOptions = {}) {
+export function miTabs(options: TabsOptions = {}) {
   let root: HTMLElement;
   return {
     value: options.value as string | undefined,
@@ -23,9 +23,9 @@ export function msTabs(options: TabsOptions = {}) {
     orientation: options.orientation ?? "horizontal",
     init(this: TabsThis) {
       root = this.$el;
-      this.uid = this.$id("ms-tabs");
-      root.classList.add("ms-tabs");
-      this.$watch("value", (value) => this.$dispatch("ms-change", { value }));
+      this.uid = this.$id("mi-tabs");
+      root.classList.add("mi-tabs");
+      this.$watch("value", (value) => this.$dispatch("mi-change", { value }));
     },
     select(this: TabsThis, value: string) {
       this.value = value;

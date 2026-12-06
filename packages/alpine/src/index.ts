@@ -1,26 +1,26 @@
-import { bindDialogTriggers, msDialog, OPEN_REQUEST } from "./dialog.ts";
-import { msDisclosure } from "./disclosure.ts";
-import { msMenu } from "./menu.ts";
-import { msTabs } from "./tabs.ts";
+import { bindDialogTriggers, miDialog, OPEN_REQUEST } from "./dialog.ts";
+import { miDisclosure } from "./disclosure.ts";
+import { miMenu } from "./menu.ts";
+import { miTabs } from "./tabs.ts";
 import type { AlpineLike } from "./types.ts";
 
-export { bindDialogTriggers, msDialog, msDisclosure, msMenu, msTabs, OPEN_REQUEST };
+export { bindDialogTriggers, miDialog, miDisclosure, miMenu, miTabs, OPEN_REQUEST };
 export type { DialogOptions } from "./dialog.ts";
 export type { TabsOptions } from "./tabs.ts";
 export type { AlpineLike } from "./types.ts";
 
 /**
- * Alpine plugin: registers msDialog, msTabs, msDisclosure and msMenu, and
- * lets `[data-ms-open="<id>"]` buttons open dialogs from anywhere on the page.
+ * Alpine plugin: registers miDialog, miTabs, miDisclosure and miMenu, and
+ * lets `[data-mi-open="<id>"]` buttons open dialogs from anywhere on the page.
  *   import Alpine from "alpinejs";
- *   import motifspan from "@motifspan/alpine";
- *   Alpine.plugin(motifspan);
+ *   import mitena from "@mitena/alpine";
+ *   Alpine.plugin(mitena);
  */
-export default function motifspan(Alpine: AlpineLike): void {
-  Alpine.data("msDialog", msDialog);
-  Alpine.data("msTabs", msTabs);
-  Alpine.data("msDisclosure", msDisclosure);
-  Alpine.data("msMenu", msMenu);
+export default function mitena(Alpine: AlpineLike): void {
+  Alpine.data("miDialog", miDialog);
+  Alpine.data("miTabs", miTabs);
+  Alpine.data("miDisclosure", miDisclosure);
+  Alpine.data("miMenu", miMenu);
   if (typeof document !== "undefined" && !triggersBound.has(document)) {
     triggersBound.add(document);
     bindDialogTriggers(document);

@@ -2,14 +2,14 @@ import { readdirSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { createSSRApp, h } from "vue";
 import { renderToString } from "vue/server-renderer";
-import { Button, Dialog, Field, Input, ThemeScope } from "@motifspan/vue";
+import { Button, Dialog, Field, Input, ThemeScope } from "@mitena/vue";
 
 const assets = readdirSync("dist/assets");
 const css = assets.filter((f) => f.endsWith(".css")).map((f) => readFileSync(`dist/assets/${f}`, "utf8")).join("");
 const js = assets.filter((f) => f.endsWith(".js")).map((f) => readFileSync(`dist/assets/${f}`, "utf8")).join("");
-assert.match(css, /\.ms-button/, "Motifspan styles are bundled");
-assert.match(css, /--ms-surface/, "tokens are bundled");
-assert.ok(js.includes("ms-dialog") && js.includes("ms-tabs"), "Vue components are bundled");
+assert.match(css, /\.mi-button/, "Mitena styles are bundled");
+assert.match(css, /--mi-surface/, "tokens are bundled");
+assert.ok(js.includes("mi-dialog") && js.includes("mi-tabs"), "Vue components are bundled");
 
 // The package also renders on the server without a DOM.
 const app = createSSRApp({
@@ -20,8 +20,8 @@ const app = createSSRApp({
     ]),
 });
 const html = await renderToString(app);
-assert.match(html, /data-ms-theme="dark"/, "ThemeScope renders its scope");
+assert.match(html, /data-mi-theme="dark"/, "ThemeScope renders its scope");
 assert.match(html, /dir="rtl"/, "direction is applied");
 assert.match(html, /aria-invalid="true"/, "Field wires the error to the control");
-assert.match(html, /<dialog[^>]*class="ms-dialog"/, "Dialog renders the native element");
+assert.match(html, /<dialog[^>]*class="mi-dialog"/, "Dialog renders the native element");
 console.log("vue-vite: bundle contains styles and components, and SSR renders the same markup");

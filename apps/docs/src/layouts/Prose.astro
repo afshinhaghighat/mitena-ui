@@ -5,7 +5,7 @@ const { frontmatter } = Astro.props;
 ---
 <Docs title={frontmatter.title} description={frontmatter.description}>
   <article class="prose">
-    {frontmatter.eyebrow && <p class="ms-eyebrow page-eyebrow">{frontmatter.eyebrow}</p>}
+    {frontmatter.eyebrow && <p class="mi-eyebrow page-eyebrow">{frontmatter.eyebrow}</p>}
     <h1>{frontmatter.title}</h1>
     <p class="lead">{frontmatter.description}</p>
     <slot />

@@ -1,6 +1,6 @@
-# @motifspan/tokens
+# @mitena/tokens
 
-Validated design tokens for [Motifspan UI](https://github.com/afshinhaghighat/motifspan-ui).
+Validated design tokens for [Mitena UI](https://github.com/afshinhaghighat/mitena-ui).
 
 Tokens are stored in the [W3C Design Tokens](https://www.designtokens.org/) format in three layers:
 
@@ -16,21 +16,21 @@ The build validates types, references, cycles, matching keys across themes and b
 ## Install
 
 ```sh
-npm install @motifspan/tokens
+npm install @mitena/tokens
 ```
 
 ```css
-@import "@motifspan/tokens/tokens.css";
+@import "@mitena/tokens/tokens.css";
 ```
 
-Most apps import `@motifspan/styles`, which already includes the tokens.
+Most apps import `@mitena/styles`, which already includes the tokens.
 
 ## Scopes
 
 ```html
-<html data-ms-theme="light">          <!-- light, dark or auto (follows the OS) -->
-  <section data-ms-theme="dark">…</section>
-  <section data-ms-brand="pomegranate" data-ms-theme="light">…</section>
+<html data-mi-theme="light">          <!-- light, dark or auto (follows the OS) -->
+  <section data-mi-theme="dark">…</section>
+  <section data-mi-brand="pomegranate" data-mi-theme="light">…</section>
 </html>
 ```
 
@@ -41,14 +41,14 @@ Every scope element re-declares the semantic roles, so nested themes and brands 
 The theme editor exports a versioned JSON override. Turn it into CSS with the CLI or the API:
 
 ```sh
-npx motifspan-tokens override acme.theme.json --selector ":root" --out acme.css
+npx mitena-tokens override acme.theme.json --selector ":root" --out acme.css
 ```
 
 ```ts
-import { buildOverrideCss } from "@motifspan/tokens";
+import { buildOverrideCss } from "@mitena/tokens";
 
 const css = buildOverrideCss({
-  motifspan: "0.1",
+  mitena: "0.1",
   name: "acme",
   ramps: { brand: "#2d6a4f" },             // a seed generates an 11-step OKLCH ramp
   shared: { "radius-control": "999px" },   // brand-wide roles
@@ -57,14 +57,14 @@ const css = buildOverrideCss({
 });
 ```
 
-Override CSS lives in the `motifspan.overrides` cascade layer, after `motifspan.tokens`, so it wins without specificity tricks.
+Override CSS lives in the `mitena.overrides` cascade layer, after `mitena.tokens`, so it wins without specificity tricks.
 
 ## API
 
 | Export | Purpose |
 |---|---|
 | `sources` | The committed token sources |
-| `validateTokens(sources)` | Diagnostics with stable codes (`MST001`–`MST005`) |
+| `validateTokens(sources)` | Diagnostics with stable codes (`MIT001`–`MIT005`) |
 | `resolvedTheme(sources, brand, theme)` | Flat `{ role: value }` map |
 | `buildCss(sources)` | The `tokens.css` output |
 | `buildOverrideCss(override, { selector })` | CSS for a theme override |

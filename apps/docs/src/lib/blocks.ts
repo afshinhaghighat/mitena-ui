@@ -1,4 +1,4 @@
-/** UI blocks: copy-paste sections built with Tailwind CSS v4 utilities and Motifspan components. */
+/** UI blocks: copy-paste sections built with Tailwind CSS v4 utilities and Mitena components. */
 const raw = import.meta.glob<string>("../blocks/*.html", { query: "?raw", import: "default", eager: true });
 
 export interface Block {
@@ -6,7 +6,7 @@ export interface Block {
   title: string;
   description: string;
   category: "Marketing" | "Application" | "Ecommerce";
-  /** Uses @motifspan/dom for behavior (dialogs, tabs, menus). */
+  /** Uses @mitena/dom for behavior (dialogs, tabs, menus). */
   interactive?: boolean;
   components: string[];
 }

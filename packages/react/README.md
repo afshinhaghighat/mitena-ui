@@ -1,14 +1,14 @@
-# @motifspan/react
+# @mitena/react
 
-Typed React components for [Motifspan UI](https://github.com/afshinhaghighat/motifspan-ui). Native attributes and refs are forwarded, variants come from shared contracts, and stateful components work controlled or uncontrolled. Server rendering is safe; interactive components are marked `"use client"`.
+Typed React components for [Mitena UI](https://github.com/afshinhaghighat/mitena-ui). Native attributes and refs are forwarded, variants come from shared contracts, and stateful components work controlled or uncontrolled. Server rendering is safe; interactive components are marked `"use client"`.
 
 ```sh
-npm install @motifspan/react @motifspan/styles
+npm install @mitena/react @mitena/styles
 ```
 
 ```tsx
-import "@motifspan/styles";
-import { Button, Dialog, Field, Input, ThemeScope } from "@motifspan/react";
+import "@mitena/styles";
+import { Button, Dialog, Field, Input, ThemeScope } from "@mitena/react";
 
 export function Invite() {
   return (
@@ -41,7 +41,7 @@ export function Invite() {
 | Display | `Card` (+ `CardHeader`, `CardTitle`, `CardBody`, `CardFooter`, `CardMedia`, `CardLink`), `Badge`, `Callout`, `Skeleton`, `Spinner`, `Progress`, `Avatar`, `EmptyState`, `Stat`, `DescriptionList` |
 | Data | `DataTable` (sortable, selectable, bulk actions, loading and empty states) |
 | Layout | `Stack`, `Inline`, `Grid`, `Container`, `Section`, `Heading`, `VisuallyHidden` |
-| Context | `ThemeScope`, `MotifspanProvider` (locale + strings: English, German, Persian built in) |
+| Context | `ThemeScope`, `MitenaProvider` (locale + strings: English, German, Persian built in) |
 
 ## Behavior notes
 

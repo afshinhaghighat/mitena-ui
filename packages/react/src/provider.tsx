@@ -1,15 +1,15 @@
 "use client";
 import { createContext, useContext, useMemo, useState, type HTMLAttributes, type ReactNode } from "react";
-import { directionOf, getMessages, type Messages } from "@motifspan/core";
+import { directionOf, getMessages, type Messages } from "@mitena/core";
 
-interface MotifspanContextValue {
+interface MitenaContextValue {
   locale: string;
   messages: Messages;
 }
 
-const MotifspanContext = createContext<MotifspanContextValue>({ locale: "en", messages: getMessages("en") });
+const MitenaContext = createContext<MitenaContextValue>({ locale: "en", messages: getMessages("en") });
 
-export interface MotifspanProviderProps {
+export interface MitenaProviderProps {
   /** BCP 47 locale for built-in strings and formatting. Default `en`. */
   locale?: string;
   /** Override any built-in UI string. */
@@ -17,18 +17,18 @@ export interface MotifspanProviderProps {
   children: ReactNode;
 }
 
-/** Sets locale and UI strings for every Motifspan component below it. */
-export function MotifspanProvider({ locale = "en", messages, children }: MotifspanProviderProps) {
+/** Sets locale and UI strings for every Mitena component below it. */
+export function MitenaProvider({ locale = "en", messages, children }: MitenaProviderProps) {
   const value = useMemo(() => ({ locale, messages: getMessages(locale, messages) }), [locale, messages]);
-  return <MotifspanContext.Provider value={value}>{children}</MotifspanContext.Provider>;
+  return <MitenaContext.Provider value={value}>{children}</MitenaContext.Provider>;
 }
 
-export function useMotifspan(): MotifspanContextValue {
-  return useContext(MotifspanContext);
+export function useMitena(): MitenaContextValue {
+  return useContext(MitenaContext);
 }
 
 export function useMessages(): Messages {
-  return useContext(MotifspanContext).messages;
+  return useContext(MitenaContext).messages;
 }
 
 const PortalContext = createContext<HTMLElement | null>(null);
@@ -44,7 +44,7 @@ export interface ThemeScopeProps extends HTMLAttributes<HTMLDivElement> {
   /** Writing direction. Defaults to the direction of `locale` when given. */
   dir?: "ltr" | "rtl";
   locale?: string;
-  /** Render as the page root: adds the `ms-root` base styles. */
+  /** Render as the page root: adds the `mi-root` base styles. */
   root?: boolean;
 }
 
@@ -59,15 +59,15 @@ export function ThemeScope({ theme, brand, dir, locale, root, className, childre
   const content = (
     <div
       {...rest}
-      className={[root ? "ms-root" : undefined, className].filter(Boolean).join(" ") || undefined}
-      data-ms-theme={theme}
-      data-ms-brand={brand}
+      className={[root ? "mi-root" : undefined, className].filter(Boolean).join(" ") || undefined}
+      data-mi-theme={theme}
+      data-mi-brand={brand}
       dir={direction}
       lang={locale}
     >
       <PortalContext.Provider value={portal}>{children}</PortalContext.Provider>
-      <div data-ms-portal="" ref={setPortal} />
+      <div data-mi-portal="" ref={setPortal} />
     </div>
   );
-  return locale ? <MotifspanProvider locale={locale}>{content}</MotifspanProvider> : content;
+  return locale ? <MitenaProvider locale={locale}>{content}</MitenaProvider> : content;
 }

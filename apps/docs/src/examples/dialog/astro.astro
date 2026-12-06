@@ -1,8 +1,8 @@
 ---
-import { Button, Dialog, Input } from "@motifspan/astro";
+import { Button, Dialog, Input } from "@mitena/astro";
 ---
-<div class="ms-inline" data-gap="3">
-  <Button data-ms-open="invite-astro">Invite teammate</Button>
+<div class="mi-inline" data-gap="3">
+  <Button data-mi-open="invite-astro">Invite teammate</Button>
   <p id="invite-status" aria-live="polite"></p>
 </div>
 
@@ -17,7 +17,7 @@ import { Button, Dialog, Input } from "@motifspan/astro";
     <Input label="Email" name="email" type="email" hint="Use their work address" required />
   </form>
   <Fragment slot="footer">
-    <Button intent="secondary" data-ms-close>Cancel</Button>
+    <Button intent="secondary" data-mi-close>Cancel</Button>
     <Button type="submit" form="invite-form">Send invite</Button>
   </Fragment>
 </Dialog>

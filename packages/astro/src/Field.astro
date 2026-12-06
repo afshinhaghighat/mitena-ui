@@ -18,7 +18,7 @@ type Props = HTMLAttributes<"div"> & {
 const { id, label, hint, error, required, optional, optionalText = "optional", class: className, ...rest } = Astro.props;
 const { hintId, errorId } = fieldIds(id, hint, error);
 ---
-<div class:list={["ms-field", className]} data-invalid={error ? "" : undefined} {...rest}>
+<div class:list={["mi-field", className]} data-invalid={error ? "" : undefined} {...rest}>
   <label for={id} data-part="label">
     {label}
     {required && <span data-part="required" aria-hidden="true">*</span>}

@@ -16,14 +16,14 @@ export interface FieldContext {
  * Label, hint and error wired to the control inside it with ids and ARIA attributes:
  *
  * ```html
- * <ms-field label="Email" hint="We never share it" [error]="emailError()">
- *   <input msInput type="email" [(ngModel)]="email" />
- * </ms-field>
+ * <mi-field label="Email" hint="We never share it" [error]="emailError()">
+ *   <input miInput type="email" [(ngModel)]="email" />
+ * </mi-field>
  * ```
  */
 @Component({
-  selector: "ms-field",
-  host: { class: "ms-field", "[attr.data-invalid]": "error() ? '' : null" },
+  selector: "mi-field",
+  host: { class: "mi-field", "[attr.data-invalid]": "error() ? '' : null" },
   template: `
     <label [attr.for]="controlId()" data-part="label">
       {{ label() }}
@@ -35,7 +35,7 @@ export interface FieldContext {
     @if (error()) {<p [id]="controlId() + '-error'" data-part="error">{{ error() }}</p>}
   `,
 })
-export class MsField {
+export class MiField {
   readonly label = input.required<string>();
   readonly hint = input<string>();
   /** Error message. Sets aria-invalid on the control and links the message. */
@@ -46,7 +46,7 @@ export class MsField {
   readonly id = input<string>();
 
   protected readonly messages = injectMessages();
-  private readonly auto = nextId("ms-field");
+  private readonly auto = nextId("mi-field");
   protected readonly controlId = computed(() => this.id() ?? `${this.auto}-control`);
 
   /** The wiring a control inside picks up. */
@@ -58,11 +58,11 @@ export class MsField {
 }
 
 /**
- * Wires a native control to the Field around it. Applied by `msInput`, `msTextarea`
- * and `msSelect`; add `msFieldControl` to your own control to join in.
+ * Wires a native control to the Field around it. Applied by `miInput`, `miTextarea`
+ * and `miSelect`; add `miFieldControl` to your own control to join in.
  */
 @Directive({
-  selector: "[msFieldControl]",
+  selector: "[miFieldControl]",
   host: {
     "[attr.id]": "ownId() ?? field?.context()?.id ?? null",
     "[attr.aria-describedby]": "describedBy()",
@@ -71,24 +71,24 @@ export class MsField {
     "[attr.disabled]": "field?.context()?.disabled ? '' : null",
   },
 })
-export class MsFieldControl {
+export class MiFieldControl {
   readonly ownId = input<string | undefined>(undefined, { alias: "id" });
   readonly ownDescribedBy = input<string | undefined>(undefined, { alias: "aria-describedby" });
-  protected readonly field = inject(MsField, { optional: true });
+  protected readonly field = inject(MiField, { optional: true });
   protected readonly describedBy = computed(() => [this.field?.context().describedBy, this.ownDescribedBy()].filter(Boolean).join(" ") || null);
 }
 
-/** Text input: `<input msInput [(ngModel)]="name" />`. Works with forms and plain bindings. */
-@Directive({ selector: "input[msInput]", host: { class: "ms-input" }, hostDirectives: [{ directive: MsFieldControl, inputs: ["id", "aria-describedby"] }] })
-export class MsInput {}
+/** Text input: `<input miInput [(ngModel)]="name" />`. Works with forms and plain bindings. */
+@Directive({ selector: "input[miInput]", host: { class: "mi-input" }, hostDirectives: [{ directive: MiFieldControl, inputs: ["id", "aria-describedby"] }] })
+export class MiInput {}
 
-/** Multi-line text: `<textarea msTextarea rows="4"></textarea>`. */
-@Directive({ selector: "textarea[msTextarea]", host: { class: "ms-textarea" }, hostDirectives: [{ directive: MsFieldControl, inputs: ["id", "aria-describedby"] }] })
-export class MsTextarea {}
+/** Multi-line text: `<textarea miTextarea rows="4"></textarea>`. */
+@Directive({ selector: "textarea[miTextarea]", host: { class: "mi-textarea" }, hostDirectives: [{ directive: MiFieldControl, inputs: ["id", "aria-describedby"] }] })
+export class MiTextarea {}
 
-/** Native select: `<select msSelect [(ngModel)]="country">…</select>`. */
-@Directive({ selector: "select[msSelect]", host: { class: "ms-select" }, hostDirectives: [{ directive: MsFieldControl, inputs: ["id", "aria-describedby"] }] })
-export class MsSelect {}
+/** Native select: `<select miSelect [(ngModel)]="country">…</select>`. */
+@Directive({ selector: "select[miSelect]", host: { class: "mi-select" }, hostDirectives: [{ directive: MiFieldControl, inputs: ["id", "aria-describedby"] }] })
+export class MiSelect {}
 
 /** Shared behavior of Checkbox and Switch: `[(checked)]` plus forms support. */
 @Directive()
@@ -123,18 +123,18 @@ abstract class ChoiceBase implements ControlValueAccessor {
 
 /** Checkbox with its label. Supports `[(checked)]`, `ngModel` and reactive forms; `indeterminate` shows the mixed state. */
 @Component({
-  selector: "ms-checkbox",
-  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => MsCheckbox), multi: true }],
+  selector: "mi-checkbox",
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => MiCheckbox), multi: true }],
   template: `
-    <label class="ms-choice">
-      <input #box class="ms-checkbox" type="checkbox" [checked]="checked()" [disabled]="disabled()" [attr.name]="name() ?? null"
+    <label class="mi-choice">
+      <input #box class="mi-checkbox" type="checkbox" [checked]="checked()" [disabled]="disabled()" [attr.name]="name() ?? null"
         [attr.aria-checked]="indeterminate() ? 'mixed' : null" (change)="toggle($event)" (blur)="onTouched()" />
       <span>{{ label() }}@if (description()) {<span data-part="description">{{ description() }}</span>}</span>
     </label>
   `,
   host: { style: "display: contents" },
 })
-export class MsCheckbox extends ChoiceBase {
+export class MiCheckbox extends ChoiceBase {
   readonly indeterminate = input(false, { transform: booleanAttribute });
   private readonly box = viewChild<ElementRef<HTMLInputElement>>("box");
   constructor() {
@@ -148,16 +148,16 @@ export class MsCheckbox extends ChoiceBase {
 
 /** On/off switch for settings that apply immediately. Supports `[(checked)]`, `ngModel` and reactive forms. */
 @Component({
-  selector: "ms-switch",
-  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => MsSwitch), multi: true }],
+  selector: "mi-switch",
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => MiSwitch), multi: true }],
   template: `
-    <label class="ms-choice" style="align-items: center">
-      <input class="ms-switch" type="checkbox" role="switch" [checked]="checked()" [disabled]="disabled()" [attr.name]="name() ?? null"
+    <label class="mi-choice" style="align-items: center">
+      <input class="mi-switch" type="checkbox" role="switch" [checked]="checked()" [disabled]="disabled()" [attr.name]="name() ?? null"
         (change)="toggle($event)" (blur)="onTouched()" />
       <span>{{ label() }}@if (description()) {<span data-part="description">{{ description() }}</span>}</span>
     </label>
   `,
   host: { style: "display: contents" },
 })
-export class MsSwitch extends ChoiceBase {}
+export class MiSwitch extends ChoiceBase {}
 

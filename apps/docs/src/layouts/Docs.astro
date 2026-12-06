@@ -1,5 +1,5 @@
 ---
-import "@motifspan/styles";
+import "@mitena/styles";
 import "../styles/docs.css";
 import "../../../shared/fonts/lahzeh/lahzeh.css";
 import Logo from "../components/Logo.astro";
@@ -16,10 +16,10 @@ interface Props {
 const { title, description, wide = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/+$/, "/");
 const isCurrent = (href: string) => path === url(href) || (href !== "/" && path.startsWith(url(href)) && !href.includes("apps"));
-const fullTitle = title === "Motifspan UI" ? "Motifspan UI · Free Tailwind CSS components, UI blocks and design system" : `${title} · Motifspan UI`;
+const fullTitle = title === "Mitena UI" ? "Mitena UI · Free Tailwind CSS components, UI blocks and design system" : `${title} · Mitena UI`;
 ---
 <!doctype html>
-<html lang="en" data-ms-theme="light" data-ms-brand="motif">
+<html lang="en" data-mi-theme="light" data-mi-brand="motif">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,19 +38,19 @@ const fullTitle = title === "Motifspan UI" ? "Motifspan UI · Free Tailwind CSS 
       // Apply the remembered theme and brand before first paint.
       (function () {
         var h = document.documentElement, get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-        h.dataset.msTheme = get("ms-docs-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        h.dataset.msBrand = get("ms-docs-brand") || "motif";
+        h.dataset.miTheme = get("mi-docs-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        h.dataset.miBrand = get("mi-docs-brand") || "motif";
       })();
     </script>
   </head>
-  <body class="ms-root">
-    <a class="ms-skip-link" href="#content">Skip to content</a>
+  <body class="mi-root">
+    <a class="mi-skip-link" href="#content">Skip to content</a>
     <header class="docs-header">
       <div class="docs-header-inner">
-        <button type="button" class="ms-icon-button docs-menu-toggle" data-intent="ghost" data-size="md" aria-label="Open navigation" data-ms-open="docs-nav-drawer">
+        <button type="button" class="mi-icon-button docs-menu-toggle" data-intent="ghost" data-size="md" aria-label="Open navigation" data-mi-open="docs-nav-drawer">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
         </button>
-        <a class="docs-brand" href={url("/")}><Logo /><span>Motifspan</span><span class="docs-brand-tag">UI</span></a>
+        <a class="docs-brand" href={url("/")}><Logo /><span>Mitena</span><span class="docs-brand-tag">UI</span></a>
         <nav class="docs-top-nav" aria-label="Primary">
           <a href={url("/getting-started/")} aria-current={isCurrent("/getting-started/") ? "page" : undefined}>Docs</a>
           <a href={url("/components/")} aria-current={isCurrent("/components/") ? "page" : undefined}>Components</a>
@@ -61,7 +61,7 @@ const fullTitle = title === "Motifspan UI" ? "Motifspan UI · Free Tailwind CSS 
         <div class="docs-header-actions">
           <Search />
           <ThemeControls />
-          <a class="ms-icon-button" data-intent="ghost" data-size="md" href={REPO} aria-label="Motifspan UI on GitHub">
+          <a class="mi-icon-button" data-intent="ghost" data-size="md" href={REPO} aria-label="Mitena UI on GitHub">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z" /></svg>
           </a>
         </div>
@@ -75,7 +75,7 @@ const fullTitle = title === "Motifspan UI" ? "Motifspan UI · Free Tailwind CSS 
             {nav.map((group) => (
               <div class="docs-nav-group">
                 <p class="docs-nav-title">{group.title}</p>
-                <ul class="ms-nav-list">
+                <ul class="mi-nav-list">
                   {group.items.map((item) => <li><a href={url(item.href)} aria-current={isCurrent(item.href) && item.href !== "/" ? "page" : path === url("/") && item.href === "/" ? "page" : undefined}>{item.label}</a></li>)}
                 </ul>
               </div>
@@ -83,7 +83,7 @@ const fullTitle = title === "Motifspan UI" ? "Motifspan UI · Free Tailwind CSS 
             {byCategory().map((group) => (
               <div class="docs-nav-group">
                 <p class="docs-nav-title">{group.category}</p>
-                <ul class="ms-nav-list">
+                <ul class="mi-nav-list">
                   {group.items.map((e) => <li><a href={url(`/components/${slugOf(e)}/`)} aria-current={path.startsWith(url(`/components/${slugOf(e)}/`)) ? "page" : undefined}>{e.name}</a></li>)}
                 </ul>
               </div>
@@ -95,17 +95,17 @@ const fullTitle = title === "Motifspan UI" ? "Motifspan UI · Free Tailwind CSS 
         <slot />
         <footer class="docs-footer">
           <p>
-            Motifspan UI is MIT licensed and built by <a href="https://afshin.dev">Afshin Haghighatnia</a>.{" "}
+            Mitena UI is MIT licensed and built by <a href="https://afshin.dev">Afshin Haghighatnia</a>.{" "}
             <a href={REPO}>Source on GitHub</a> ·{" "} <a href={`${REPO}/issues`}>Report an issue</a>
           </p>
         </footer>
       </main>
     </div>
 
-    <dialog id="docs-nav-drawer" class="ms-dialog" data-ms-dialog data-placement="start" data-size="sm" aria-labelledby="docs-nav-drawer-title">
+    <dialog id="docs-nav-drawer" class="mi-dialog" data-mi-dialog data-placement="start" data-size="sm" aria-labelledby="docs-nav-drawer-title">
       <div data-part="header">
-        <h2 data-part="title" id="docs-nav-drawer-title">Motifspan</h2>
-        <button type="button" class="ms-icon-button" data-part="close" data-intent="ghost" data-size="md" aria-label="Close" data-ms-close>
+        <h2 data-part="title" id="docs-nav-drawer-title">Mitena</h2>
+        <button type="button" class="mi-icon-button" data-part="close" data-intent="ghost" data-size="md" aria-label="Close" data-mi-close>
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
         </button>
       </div>
@@ -113,18 +113,18 @@ const fullTitle = title === "Motifspan UI" ? "Motifspan UI · Free Tailwind CSS 
         {nav.map((group) => (
           <div class="docs-nav-group">
             <p class="docs-nav-title">{group.title}</p>
-            <ul class="ms-nav-list">{group.items.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}</ul>
+            <ul class="mi-nav-list">{group.items.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}</ul>
           </div>
         ))}
         <div class="docs-nav-group">
           <p class="docs-nav-title">Components</p>
-          <ul class="ms-nav-list"><li><a href={url("/components/")}>All components</a></li></ul>
+          <ul class="mi-nav-list"><li><a href={url("/components/")}>All components</a></li></ul>
         </div>
       </div>
     </dialog>
 
     <script>
-      import { init } from "@motifspan/dom";
+      import { init } from "@mitena/dom";
       // Binds dialogs, tabs, menus and disclosures in plain-HTML examples and site chrome.
       init(document);
     </script>

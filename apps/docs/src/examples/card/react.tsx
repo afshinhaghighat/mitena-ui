@@ -1,4 +1,4 @@
-import { Badge, Button, Card, CardBody, CardFooter, CardHeader, CardTitle } from "@motifspan/react";
+import { Badge, Button, Card, CardBody, CardFooter, CardHeader, CardTitle } from "@mitena/react";
 
 export default function Example() {
   return (

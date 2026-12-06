@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Badge, Button, Card } from "@motifspan/vue";
+import { Badge, Button, Card } from "@mitena/vue";
 </script>
 
 <template>

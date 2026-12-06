@@ -1,4 +1,4 @@
 import "./main.css";
-import { init } from "@motifspan/dom";
+import { init } from "@mitena/dom";
 
 init();

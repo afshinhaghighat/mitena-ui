@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { AlertDialog, Button, Callout, Card, ErrorSummary, Field, Heading, Input, RadioGroup, Select, Stack, Switch, Tabs, Textarea, useToast } from "@motifspan/react";
+import { AlertDialog, Button, Callout, Card, ErrorSummary, Field, Heading, Input, RadioGroup, Select, Stack, Switch, Tabs, Textarea, useToast } from "@mitena/react";
 import type { AppLocale, Strings } from "../i18n.ts";
 
 export function Settings({ t }: { t: Strings; locale: AppLocale }) {
@@ -41,7 +41,7 @@ export function Settings({ t }: { t: Strings; locale: AppLocale }) {
         <Field label={t.about} optional id="shop-about">
           <Textarea rows={3} defaultValue="Small-batch saffron, sumac and hand-thrown ceramics from Isfahan and Berlin." />
         </Field>
-        <div className="ms-form-actions">
+        <div className="mi-form-actions">
           <Button type="submit" loading={saving}>{t.save}</Button>
         </div>
       </Stack>
@@ -64,7 +64,7 @@ export function Settings({ t }: { t: Strings; locale: AppLocale }) {
         <Card variant="outlined" padding="md" className="dash-danger">
           <Stack gap={3}>
             <Heading level={3}>{t.closeShop}</Heading>
-            <p className="ms-text-muted">{t.closeShopBody}</p>
+            <p className="mi-text-muted">{t.closeShopBody}</p>
             <div><Button intent="danger" onClick={() => setCloseOpen(true)}>{t.closeShopConfirm}</Button></div>
           </Stack>
         </Card>
@@ -90,7 +90,7 @@ export function Settings({ t }: { t: Strings; locale: AppLocale }) {
       <header className="dash-page-head">
         <div>
           <Heading level={1}>{t.settingsTitle}</Heading>
-          <p className="ms-text-muted">{t.settingsSub}</p>
+          <p className="mi-text-muted">{t.settingsSub}</p>
         </div>
       </header>
       <Card padding="lg">

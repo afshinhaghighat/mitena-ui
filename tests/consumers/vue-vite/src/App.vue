@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from "vue";
-import { Button, Dialog, Field, Input, Tabs, ThemeScope } from "@motifspan/vue";
+import { Button, Dialog, Field, Input, Tabs, ThemeScope } from "@mitena/vue";
 
 const email = ref("");
 const tab = ref("profile");

@@ -16,11 +16,11 @@ type Props = HTMLAttributes<"header"> & {
   menuLabel?: string;
   id?: string;
 };
-const { brand, brandHref = "/", links = [], navLabel = "Main", menuLabel = "Menu", id = "ms-site-header", class: className, ...rest } = Astro.props;
+const { brand, brandHref = "/", links = [], navLabel = "Main", menuLabel = "Menu", id = "mi-site-header", class: className, ...rest } = Astro.props;
 const drawerId = `${id}-drawer`;
 ---
-<header id={id} class:list={["ms-header", className]} {...rest}>
-  <div class="ms-container" data-part="inner">
+<header id={id} class:list={["mi-header", className]} {...rest}>
+  <div class="mi-container" data-part="inner">
     <a href={brandHref} data-part="brand">{Astro.slots.has("brand") ? <slot name="brand" /> : brand}</a>
     {links.length > 0 && (
       <nav aria-label={navLabel} data-collapsible>
@@ -30,7 +30,7 @@ const drawerId = `${id}-drawer`;
     <div data-part="actions">
       <slot name="actions" />
       {links.length > 0 && (
-        <button type="button" class="ms-icon-button" data-intent="ghost" data-size="md" data-part="menu-toggle" aria-label={menuLabel} data-ms-open={drawerId}>
+        <button type="button" class="mi-icon-button" data-intent="ghost" data-size="md" data-part="menu-toggle" aria-label={menuLabel} data-mi-open={drawerId}>
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
         </button>
       )}
@@ -39,7 +39,7 @@ const drawerId = `${id}-drawer`;
   {links.length > 0 && (
     <Dialog id={drawerId} title={menuLabel} placement="end" size="sm">
       <nav aria-label={navLabel}>
-        <ul class="ms-nav-list">{links.map((l) => <li><a href={l.href} aria-current={l.current ? "page" : undefined}>{l.label}</a></li>)}</ul>
+        <ul class="mi-nav-list">{links.map((l) => <li><a href={l.href} aria-current={l.current ? "page" : undefined}>{l.label}</a></li>)}</ul>
       </nav>
     </Dialog>
   )}

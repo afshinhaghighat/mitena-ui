@@ -7,8 +7,8 @@ import { sources } from "../lib/examples.ts";
 import { blocks } from "../lib/blocks.ts";
 
 const featuredBlocks = ["hero-split", "pricing", "stats-cards", "sign-in", "testimonials", "product-grid"].map((id) => blocks.find((b) => b.id === id)!);
-const tailwindSetup = `@import "tailwindcss";\n\n/* Motifspan UI */\n@import "@motifspan/styles/tailwind.css";`;
-const tailwindMarkup = `<button\n  class="ms-button rounded-full ms-open:ring-2"\n  data-intent="primary">\n  Track order\n</button>\n<p class="text-ms-text-muted ms-dark:opacity-80">\n  Ships tomorrow\n</p>`;
+const tailwindSetup = `@import "tailwindcss";\n\n/* Mitena UI */\n@import "@mitena/styles/tailwind.css";`;
+const tailwindMarkup = `<button\n  class="mi-button rounded-full mi-open:ring-2"\n  data-intent="primary">\n  Track order\n</button>\n<p class="text-mi-text-muted mi-dark:opacity-80">\n  Ships tomorrow\n</p>`;
 
 const adaptersCount = 5;
 const snippets = [
@@ -19,20 +19,20 @@ const snippets = [
   { id: "html", label: "HTML", lang: "html", code: sources["menu/html"]! },
 ];
 ---
-<Docs title="Motifspan UI" description="A free, open-source alternative to Tailwind Plus: accessible components for React, Vue, Angular, Astro (with Alpine.js and HTMX) and plain HTML, Tailwind CSS v4 utilities and variants, copy-paste UI blocks, templates and a Figma kit." wide>
+<Docs title="Mitena UI" description="A free, open-source alternative to Tailwind Plus: accessible components for React, Vue, Angular, Astro (with Alpine.js and HTMX) and plain HTML, Tailwind CSS v4 utilities and variants, copy-paste UI blocks, templates and a Figma kit." wide>
   <section class="home-hero">
     <div class="home-hero-inner">
       <div class="home-hero-copy">
         <p class="home-pill"><span>Free and MIT</span> An open-source alternative to Tailwind Plus</p>
         <h1>One design system.<br /><em>Every</em> framework.</h1>
-        <p class="lead">Motifspan is an open-source component library and design system for Tailwind CSS and beyond. React, Vue and Angular apps, Astro sites (hydrated with Alpine.js and HTMX) and plain HTML get the same accessible components, copy-paste UI blocks and templates, all driven by one set of design tokens.</p>
+        <p class="lead">Mitena is an open-source component library and design system for Tailwind CSS and beyond. React, Vue and Angular apps, Astro sites (hydrated with Alpine.js and HTMX) and plain HTML get the same accessible components, copy-paste UI blocks and templates, all driven by one set of design tokens.</p>
         <div class="home-built" aria-label="Works with">
           <span class="home-built-label">Works with</span>
           <span>Tailwind v4</span><span>React</span><span>Vue</span><span>Angular</span><span>Astro</span><span>Alpine + HTMX</span><span>HTML</span>
         </div>
         <div class="home-actions">
-          <a class="ms-button" data-intent="primary" data-size="lg" href={url("/getting-started/")}>Get started</a>
-          <a class="ms-button" data-intent="secondary" data-size="lg" href={url("/blocks/")}>Browse UI blocks</a>
+          <a class="mi-button" data-intent="primary" data-size="lg" href={url("/getting-started/")}>Get started</a>
+          <a class="mi-button" data-intent="secondary" data-size="lg" href={url("/blocks/")}>Browse UI blocks</a>
         </div>
         <dl class="home-stats">
           <div><dt>Components</dt><dd>{components.length}</dd></div>
@@ -50,7 +50,7 @@ const snippets = [
             <ReactExample slug="tabs" client:visible />
           </div>
         </div>
-        <div class="home-window home-window-dark" data-ms-theme="dark" data-ms-brand="pomegranate" dir="rtl" lang="fa">
+        <div class="home-window home-window-dark" data-mi-theme="dark" data-mi-brand="pomegranate" dir="rtl" lang="fa">
           <div class="home-window-body">
             <p class="home-note">همان مؤلفه‌ها، پوسته تیره، راست‌به‌چپ</p>
             <ReactExample slug="segmented-control" client:visible />
@@ -62,16 +62,16 @@ const snippets = [
 
   <section class="home-section">
     <div class="home-section-inner">
-      <p class="ms-eyebrow">Tailwind CSS v4</p>
+      <p class="mi-eyebrow">Tailwind CSS v4</p>
       <h2>Everything a paid UI kit gives you, free</h2>
-      <p class="lead">Add one line after Tailwind and you get components with real behavior, theme-aware utilities such as <code>bg-ms-action</code>, variants such as <code>ms-dark:</code> and <code>ms-open:</code>, and blocks you can paste straight into a page.</p>
+      <p class="lead">Add one line after Tailwind and you get components with real behavior, theme-aware utilities such as <code>bg-mi-action</code>, variants such as <code>mi-dark:</code> and <code>mi-open:</code>, and blocks you can paste straight into a page.</p>
       <div class="home-tw">
         <div class="home-tw-code">
           <p class="home-tw-file">main.css</p>
           <Code code={tailwindSetup} lang="css" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
           <p class="home-tw-file">index.html</p>
           <Code code={tailwindMarkup} lang="html" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
-          <a class="ms-link" href={url("/tailwind/")}>Read the Tailwind guide</a>
+          <a class="mi-link" href={url("/tailwind/")}>Read the Tailwind guide</a>
         </div>
         <ul class="home-kit">
           <li><a href={url("/components/")}><strong>{components.length} components</strong><span>Forms, overlays, navigation and data display with keyboard and focus handling built in.</span></a></li>
@@ -90,9 +90,9 @@ const snippets = [
       <div class="home-blocks-head">
         <div>
           <h2>UI blocks, ready to paste</h2>
-          <p class="lead">Every block is plain HTML with Tailwind utilities and Motifspan components, so it follows your brand, dark mode and right-to-left layouts.</p>
+          <p class="lead">Every block is plain HTML with Tailwind utilities and Mitena components, so it follows your brand, dark mode and right-to-left layouts.</p>
         </div>
-        <a class="ms-button" data-intent="primary" data-size="md" href={url("/blocks/")}>See all {blocks.length} blocks</a>
+        <a class="mi-button" data-intent="primary" data-size="md" href={url("/blocks/")}>See all {blocks.length} blocks</a>
       </div>
       <ul class="home-block-grid">
         {featuredBlocks.map((b) => (
@@ -111,8 +111,8 @@ const snippets = [
   <section class="home-section">
     <div class="home-section-inner">
       <h2>Same component, your stack</h2>
-      <p class="lead">The framework adapters share one contract per component in <code>@motifspan/core</code> and one set of DOM behaviors. Static Astro pages ship no JavaScript. Interactive ones load a controller of about 3 kB.</p>
-      <div class="ms-tabs home-code-tabs" data-ms-tabs>
+      <p class="lead">The framework adapters share one contract per component in <code>@mitena/core</code> and one set of DOM behaviors. Static Astro pages ship no JavaScript. Interactive ones load a controller of about 3 kB.</p>
+      <div class="mi-tabs home-code-tabs" data-mi-tabs>
         <div role="tablist" aria-label="Framework">
           {snippets.map((s, i) => <button type="button" role="tab" id={`home-tab-${s.id}`} aria-controls={`home-panel-${s.id}`} aria-selected={i === 0 ? "true" : "false"}>{s.label}</button>)}
         </div>
@@ -142,7 +142,7 @@ const snippets = [
   <section class="home-section">
     <div class="home-section-inner">
       <h2>Templates you can start from</h2>
-      <p class="lead">Two complete reference apps built only with Motifspan. Both pick up overrides from the theme editor live.</p>
+      <p class="lead">Two complete reference apps built only with Mitena. Both pick up overrides from the theme editor live.</p>
       <div class="home-demos">
         <a class="home-demo" href={url("/apps/dashboard/")}>
           <img src={url("/shots/dashboard-light.webp")} alt="Saffron Row operations dashboard with revenue stats and recent orders" width="1440" height="900" loading="lazy" />
@@ -159,11 +159,11 @@ const snippets = [
   <section class="home-section home-cta">
     <div class="home-section-inner">
       <h2>Start with one stylesheet</h2>
-      <pre><code>npm i @motifspan/styles</code></pre>
-      <p class="home-cta-note">Then add <code>@import "@motifspan/styles/tailwind.css";</code> after Tailwind, or use the stylesheet on its own.</p>
+      <pre><code>npm i @mitena/styles</code></pre>
+      <p class="home-cta-note">Then add <code>@import "@mitena/styles/tailwind.css";</code> after Tailwind, or use the stylesheet on its own.</p>
       <div class="home-actions">
-        <a class="ms-button" data-intent="primary" data-size="lg" href={url("/components/")}>Browse components</a>
-        <a class="ms-button" data-intent="ghost" data-size="lg" href={REPO}>Star on GitHub</a>
+        <a class="mi-button" data-intent="primary" data-size="lg" href={url("/components/")}>Browse components</a>
+        <a class="mi-button" data-intent="ghost" data-size="lg" href={REPO}>Star on GitHub</a>
       </div>
     </div>
   </section>
@@ -180,80 +180,80 @@ const snippets = [
     const frame = thumb.querySelector("iframe")!;
     const sync = () => {
       const root = document.documentElement;
-      frame.contentWindow?.postMessage({ type: "ms-block-scope", theme: root.dataset.msTheme === "dark" ? "dark" : "light", brand: root.dataset.msBrand || "motif" }, location.origin);
+      frame.contentWindow?.postMessage({ type: "mi-block-scope", theme: root.dataset.miTheme === "dark" ? "dark" : "light", brand: root.dataset.miBrand || "motif" }, location.origin);
     };
     frame.addEventListener("load", sync);
-    new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["data-ms-theme", "data-ms-brand"] });
+    new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["data-mi-theme", "data-mi-brand"] });
   });
 </script>
 
 <style is:global>
-  @layer motifspan.utilities {
-    .home-hero { position: relative; overflow: hidden; border-block-end: 1px solid var(--ms-border);
+  @layer mitena.utilities {
+    .home-hero { position: relative; overflow: hidden; border-block-end: 1px solid var(--mi-border);
       background:
-        radial-gradient(50rem 28rem at 85% 10%, color-mix(in oklab, var(--ms-accent) 18%, transparent), transparent 60%),
-        radial-gradient(40rem 30rem at 0% 100%, color-mix(in oklab, var(--ms-action) 14%, transparent), transparent 60%); }
+        radial-gradient(50rem 28rem at 85% 10%, color-mix(in oklab, var(--mi-accent) 18%, transparent), transparent 60%),
+        radial-gradient(40rem 30rem at 0% 100%, color-mix(in oklab, var(--mi-action) 14%, transparent), transparent 60%); }
     .home-hero::before { content: ""; position: absolute; inset: 0; opacity: 0.35; pointer-events: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23999' stroke-opacity='.25'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");
       mask-image: linear-gradient(to bottom, black, transparent 85%); }
-    .home-hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--ms-space-10); align-items: center; max-inline-size: 84rem; margin-inline: auto; padding: clamp(3rem, 8vw, 6rem) clamp(var(--ms-space-4), 4vw, var(--ms-space-10)); }
+    .home-hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--mi-space-10); align-items: center; max-inline-size: 84rem; margin-inline: auto; padding: clamp(3rem, 8vw, 6rem) clamp(var(--mi-space-4), 4vw, var(--mi-space-10)); }
     @media (max-width: 60em) { .home-hero-inner { grid-template-columns: minmax(0, 1fr); } }
-    .home-hero h1 { font-size: clamp(2.8rem, 6.5vw, 5.2rem); line-height: 1; letter-spacing: -0.03em; margin: var(--ms-space-4) 0; }
-    .home-hero h1 em { font-style: normal; color: var(--ms-action); }
-    .home-hero .lead { max-inline-size: 36rem; font-size: var(--ms-font-size-lg); line-height: 1.6; }
-    .home-pill { display: inline-flex; align-items: center; gap: var(--ms-space-2); margin: 0; padding: 4px 12px 4px 4px; border-radius: var(--ms-radius-full); border: 1px solid var(--ms-border); background: var(--ms-surface); font-size: var(--ms-font-size-sm); color: var(--ms-text-muted); }
-    .home-pill span { padding: 2px 8px; border-radius: var(--ms-radius-full); background: var(--ms-accent-subtle); color: var(--ms-accent-text); font-weight: var(--ms-font-weight-semibold); }
-    .home-actions { display: flex; flex-wrap: wrap; gap: var(--ms-space-3); margin-block-start: var(--ms-space-6); }
-    .home-stats { display: flex; flex-wrap: wrap; gap: var(--ms-space-8); margin: var(--ms-space-8) 0 0; }
-    .home-stats dt { font-size: var(--ms-font-size-sm); color: var(--ms-text-muted); }
-    .home-stats dd { margin: 0; font-family: var(--ms-font-heading); font-size: var(--ms-font-size-3xl); }
-    .home-hero-demo { position: relative; display: grid; gap: var(--ms-space-4); }
-    .home-window { border: 1px solid var(--ms-border); border-radius: var(--ms-radius-xl); background: var(--ms-surface-raised); box-shadow: 0 30px 60px -30px var(--ms-shadow-color); overflow: hidden; color: var(--ms-text); }
-    .home-window-bar { display: flex; gap: 6px; padding: 10px 14px; border-block-end: 1px solid var(--ms-border); background: var(--ms-surface-sunken); }
-    .home-window-bar span { inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--ms-border-strong); }
-    .home-window-body { display: grid; gap: var(--ms-space-5); padding: var(--ms-space-6); }
-    .home-window-dark { background: var(--ms-surface); margin-inline-start: 18%; }
-    .home-note { margin: 0; color: var(--ms-text-muted); font-size: var(--ms-font-size-sm); }
+    .home-hero h1 { font-size: clamp(2.8rem, 6.5vw, 5.2rem); line-height: 1; letter-spacing: -0.03em; margin: var(--mi-space-4) 0; }
+    .home-hero h1 em { font-style: normal; color: var(--mi-action); }
+    .home-hero .lead { max-inline-size: 36rem; font-size: var(--mi-font-size-lg); line-height: 1.6; }
+    .home-pill { display: inline-flex; align-items: center; gap: var(--mi-space-2); margin: 0; padding: 4px 12px 4px 4px; border-radius: var(--mi-radius-full); border: 1px solid var(--mi-border); background: var(--mi-surface); font-size: var(--mi-font-size-sm); color: var(--mi-text-muted); }
+    .home-pill span { padding: 2px 8px; border-radius: var(--mi-radius-full); background: var(--mi-accent-subtle); color: var(--mi-accent-text); font-weight: var(--mi-font-weight-semibold); }
+    .home-actions { display: flex; flex-wrap: wrap; gap: var(--mi-space-3); margin-block-start: var(--mi-space-6); }
+    .home-stats { display: flex; flex-wrap: wrap; gap: var(--mi-space-8); margin: var(--mi-space-8) 0 0; }
+    .home-stats dt { font-size: var(--mi-font-size-sm); color: var(--mi-text-muted); }
+    .home-stats dd { margin: 0; font-family: var(--mi-font-heading); font-size: var(--mi-font-size-3xl); }
+    .home-hero-demo { position: relative; display: grid; gap: var(--mi-space-4); }
+    .home-window { border: 1px solid var(--mi-border); border-radius: var(--mi-radius-xl); background: var(--mi-surface-raised); box-shadow: 0 30px 60px -30px var(--mi-shadow-color); overflow: hidden; color: var(--mi-text); }
+    .home-window-bar { display: flex; gap: 6px; padding: 10px 14px; border-block-end: 1px solid var(--mi-border); background: var(--mi-surface-sunken); }
+    .home-window-bar span { inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--mi-border-strong); }
+    .home-window-body { display: grid; gap: var(--mi-space-5); padding: var(--mi-space-6); }
+    .home-window-dark { background: var(--mi-surface); margin-inline-start: 18%; }
+    .home-note { margin: 0; color: var(--mi-text-muted); font-size: var(--mi-font-size-sm); }
     .home-section { padding-block: clamp(3rem, 7vw, 5.5rem); }
-    .home-section-inner { max-inline-size: 72rem; margin-inline: auto; padding-inline: clamp(var(--ms-space-4), 4vw, var(--ms-space-10)); }
-    .home-section h2 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); margin: 0 0 var(--ms-space-3); letter-spacing: -0.02em; }
-    .home-section .lead { max-inline-size: 44rem; margin: 0 0 var(--ms-space-8); }
+    .home-section-inner { max-inline-size: 72rem; margin-inline: auto; padding-inline: clamp(var(--mi-space-4), 4vw, var(--mi-space-10)); }
+    .home-section h2 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); margin: 0 0 var(--mi-space-3); letter-spacing: -0.02em; }
+    .home-section .lead { max-inline-size: 44rem; margin: 0 0 var(--mi-space-8); }
     .home-code-tabs pre { max-block-size: 26rem; }
-    .home-features { background: var(--ms-surface-sunken); border-block: 1px solid var(--ms-border); }
-    .home-feature-grid { list-style: none; margin: var(--ms-space-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--ms-space-6); }
-    .home-feature-grid li { padding: var(--ms-space-6); border-radius: var(--ms-radius-xl); background: var(--ms-surface); border: 1px solid var(--ms-border); }
-    .home-feature-grid h3 { margin: var(--ms-space-3) 0 var(--ms-space-2); font-family: var(--ms-font-heading); font-size: var(--ms-font-size-xl); }
-    .home-feature-grid p { margin: 0; color: var(--ms-text-muted); line-height: 1.6; }
-    .home-icon { display: inline-grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 12px; background: var(--ms-action-subtle); color: var(--ms-action-subtle-text); font-size: 20px; }
-    .home-demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--ms-space-6); }
-    .home-demo { display: grid; gap: var(--ms-space-3); color: var(--ms-text); text-decoration: none; }
-    .home-demo img { inline-size: 100%; block-size: auto; border-radius: var(--ms-radius-xl); border: 1px solid var(--ms-border); box-shadow: 0 24px 48px -28px var(--ms-shadow-color); transition: transform var(--ms-duration-base) var(--ms-easing-standard); }
+    .home-features { background: var(--mi-surface-sunken); border-block: 1px solid var(--mi-border); }
+    .home-feature-grid { list-style: none; margin: var(--mi-space-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--mi-space-6); }
+    .home-feature-grid li { padding: var(--mi-space-6); border-radius: var(--mi-radius-xl); background: var(--mi-surface); border: 1px solid var(--mi-border); }
+    .home-feature-grid h3 { margin: var(--mi-space-3) 0 var(--mi-space-2); font-family: var(--mi-font-heading); font-size: var(--mi-font-size-xl); }
+    .home-feature-grid p { margin: 0; color: var(--mi-text-muted); line-height: 1.6; }
+    .home-icon { display: inline-grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 12px; background: var(--mi-action-subtle); color: var(--mi-action-subtle-text); font-size: 20px; }
+    .home-demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--mi-space-6); }
+    .home-demo { display: grid; gap: var(--mi-space-3); color: var(--mi-text); text-decoration: none; }
+    .home-demo img { inline-size: 100%; block-size: auto; border-radius: var(--mi-radius-xl); border: 1px solid var(--mi-border); box-shadow: 0 24px 48px -28px var(--mi-shadow-color); transition: transform var(--mi-duration-base) var(--mi-easing-standard); }
     .home-demo:hover img { transform: translateY(-4px); }
     .home-demo span { display: grid; }
-    .home-demo strong { font-family: var(--ms-font-heading); font-size: var(--ms-font-size-xl); }
-    .home-demo small { color: var(--ms-text-muted); }
+    .home-demo strong { font-family: var(--mi-font-heading); font-size: var(--mi-font-size-xl); }
+    .home-demo small { color: var(--mi-text-muted); }
     .home-cta { text-align: center; }
-    .home-cta-note { color: var(--ms-text-muted); margin: var(--ms-space-3) 0 0; }
-    .home-built { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ms-space-2); margin-block-start: var(--ms-space-5); font-size: var(--ms-font-size-sm); }
-    .home-built span:not(.home-built-label) { padding: 4px 10px; border-radius: var(--ms-radius-full); border: 1px solid var(--ms-border); background: var(--ms-surface); color: var(--ms-text); font-weight: var(--ms-font-weight-medium); }
-    .home-built-label { color: var(--ms-text-muted); font-weight: var(--ms-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--ms-font-size-xs); margin-inline-end: var(--ms-space-1); }
-    .home-tw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--ms-space-8); align-items: start; }
+    .home-cta-note { color: var(--mi-text-muted); margin: var(--mi-space-3) 0 0; }
+    .home-built { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mi-space-2); margin-block-start: var(--mi-space-5); font-size: var(--mi-font-size-sm); }
+    .home-built span:not(.home-built-label) { padding: 4px 10px; border-radius: var(--mi-radius-full); border: 1px solid var(--mi-border); background: var(--mi-surface); color: var(--mi-text); font-weight: var(--mi-font-weight-medium); }
+    .home-built-label { color: var(--mi-text-muted); font-weight: var(--mi-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--mi-font-size-xs); margin-inline-end: var(--mi-space-1); }
+    .home-tw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--mi-space-8); align-items: start; }
     @media (max-width: 60em) { .home-tw { grid-template-columns: minmax(0, 1fr); } }
-    .home-tw-code { display: grid; gap: var(--ms-space-2); }
-    .home-tw-code pre { margin: 0 0 var(--ms-space-3); }
-    .home-tw-file { margin: 0; font-size: var(--ms-font-size-xs); font-weight: var(--ms-font-weight-semibold); color: var(--ms-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
-    .home-kit { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--ms-space-4); }
-    .home-kit a { display: grid; gap: var(--ms-space-1); block-size: 100%; padding: var(--ms-space-5); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-xl); background: var(--ms-surface-raised); color: var(--ms-text); text-decoration: none; transition: border-color var(--ms-duration-fast), transform var(--ms-duration-fast); }
-    .home-kit a:hover { border-color: var(--ms-action); transform: translateY(-2px); }
-    .home-kit strong { font-family: var(--ms-font-heading); font-size: var(--ms-font-size-xl); color: var(--ms-action); }
-    .home-kit span { color: var(--ms-text-muted); font-size: var(--ms-font-size-sm); line-height: 1.5; }
-    .home-blocks { background: var(--ms-surface-sunken); border-block: 1px solid var(--ms-border); }
-    .home-blocks-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--ms-space-4); }
-    .home-block-grid { list-style: none; margin: var(--ms-space-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: var(--ms-space-6); }
-    .home-block-grid a { display: grid; gap: var(--ms-space-1); color: var(--ms-text); text-decoration: none; }
-    .home-block-grid small { color: var(--ms-text-muted); }
-    .home-block-thumb { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--ms-radius-xl); border: 1px solid var(--ms-border); background: var(--ms-surface); margin-block-end: var(--ms-space-2); transition: transform var(--ms-duration-base), box-shadow var(--ms-duration-base); }
-    .home-block-grid a:hover .home-block-thumb { transform: translateY(-4px); box-shadow: 0 24px 48px -28px var(--ms-shadow-color); }
+    .home-tw-code { display: grid; gap: var(--mi-space-2); }
+    .home-tw-code pre { margin: 0 0 var(--mi-space-3); }
+    .home-tw-file { margin: 0; font-size: var(--mi-font-size-xs); font-weight: var(--mi-font-weight-semibold); color: var(--mi-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .home-kit { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--mi-space-4); }
+    .home-kit a { display: grid; gap: var(--mi-space-1); block-size: 100%; padding: var(--mi-space-5); border: 1px solid var(--mi-border); border-radius: var(--mi-radius-xl); background: var(--mi-surface-raised); color: var(--mi-text); text-decoration: none; transition: border-color var(--mi-duration-fast), transform var(--mi-duration-fast); }
+    .home-kit a:hover { border-color: var(--mi-action); transform: translateY(-2px); }
+    .home-kit strong { font-family: var(--mi-font-heading); font-size: var(--mi-font-size-xl); color: var(--mi-action); }
+    .home-kit span { color: var(--mi-text-muted); font-size: var(--mi-font-size-sm); line-height: 1.5; }
+    .home-blocks { background: var(--mi-surface-sunken); border-block: 1px solid var(--mi-border); }
+    .home-blocks-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--mi-space-4); }
+    .home-block-grid { list-style: none; margin: var(--mi-space-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: var(--mi-space-6); }
+    .home-block-grid a { display: grid; gap: var(--mi-space-1); color: var(--mi-text); text-decoration: none; }
+    .home-block-grid small { color: var(--mi-text-muted); }
+    .home-block-thumb { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--mi-radius-xl); border: 1px solid var(--mi-border); background: var(--mi-surface); margin-block-end: var(--mi-space-2); transition: transform var(--mi-duration-base), box-shadow var(--mi-duration-base); }
+    .home-block-grid a:hover .home-block-thumb { transform: translateY(-4px); box-shadow: 0 24px 48px -28px var(--mi-shadow-color); }
     .home-block-thumb iframe { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 1280px; block-size: 800px; border: 0; transform: scale(var(--thumb-scale, 0.3)); transform-origin: top left; pointer-events: none; }
     [dir="rtl"] .home-block-thumb iframe { transform-origin: top right; }
     .home-cta pre { display: inline-block; text-align: start; }

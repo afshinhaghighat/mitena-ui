@@ -1,12 +1,12 @@
-// Builds the Motifspan Button and Dialog component sets inside a Figma file.
+// Builds the Mitena Button and Dialog component sets inside a Figma file.
 // Inlined into design-kit/plugin/code.js by scripts/design-kit.ts, and
 // exercised against a fake Figma API in scripts/figma-kit/components.test.mjs.
 //
 // Every fill, stroke, radius, gap, padding and height is bound to an ms/*
 // variable, so switching a frame's Brand or Theme mode restyles the
-// components exactly like data-ms-brand and data-ms-theme do in code. Variant
+// components exactly like data-mi-brand and data-mi-theme do in code. Variant
 // options, text and boolean properties come from the registry (KIT), and each
-// set's description carries its stable `msid:` for Code Connect and the MCP.
+// set's description carries its stable `miid:` for Code Connect and the MCP.
 
 /* eslint-disable no-undef */
 async function buildComponents(figma, KIT, variablesByName) {
@@ -58,9 +58,9 @@ async function buildComponents(figma, KIT, variablesByName) {
     page.name = "Components";
   }
   if (figma.setCurrentPageAsync) await figma.setCurrentPageAsync(page);
-  // Re-running replaces the sets this plugin made, matched by their msid.
+  // Re-running replaces the sets this plugin made, matched by their miid.
   for (const node of [...page.children]) {
-    if (node.type === "COMPONENT_SET" && /msid:motifspan\/(button|dialog)\b/.test(node.description || "")) node.remove();
+    if (node.type === "COMPONENT_SET" && /miid:mitena\/(button|dialog)\b/.test(node.description || "")) node.remove();
   }
 
   const option = (property, label) => {

@@ -2,7 +2,7 @@
   <img src="apps/docs/public/favicon.svg" width="72" height="72" alt="" />
 </p>
 
-<h1 align="center">Motifspan UI</h1>
+<h1 align="center">Mitena UI</h1>
 
 <p align="center">
   A free, open-source alternative to Tailwind Plus.<br />
@@ -11,27 +11,27 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/afshinhaghighat/motifspan-ui/actions/workflows/ci.yml"><img src="https://github.com/afshinhaghighat/motifspan-ui/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://github.com/afshinhaghighat/motifspan-ui/actions/workflows/pages.yml"><img src="https://github.com/afshinhaghighat/motifspan-ui/actions/workflows/pages.yml/badge.svg" alt="Pages" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/afshinhaghighat/motifspan-ui" alt="MIT license" /></a>
+  <a href="https://github.com/afshinhaghighat/mitena-ui/actions/workflows/ci.yml"><img src="https://github.com/afshinhaghighat/mitena-ui/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/afshinhaghighat/mitena-ui/actions/workflows/pages.yml"><img src="https://github.com/afshinhaghighat/mitena-ui/actions/workflows/pages.yml/badge.svg" alt="Pages" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/afshinhaghighat/mitena-ui" alt="MIT license" /></a>
 </p>
 
 <p align="center">
-  <a href="https://afshinhaghighat.github.io/motifspan-ui/"><strong>Docs and live demo</strong></a> ·
-  <a href="https://afshinhaghighat.github.io/motifspan-ui/blocks/">UI blocks</a> ·
-  <a href="https://afshinhaghighat.github.io/motifspan-ui/theme-editor/">Theme editor</a> ·
-  <a href="https://afshinhaghighat.github.io/motifspan-ui/apps/dashboard/">Dashboard demo</a> ·
-  <a href="https://afshinhaghighat.github.io/motifspan-ui/apps/storefront/">Storefront demo</a> ·
-  <a href="https://afshinhaghighat.github.io/motifspan-ui/storybook/">Storybook</a>
+  <a href="https://afshinhaghighat.github.io/mitena-ui/"><strong>Docs and live demo</strong></a> ·
+  <a href="https://afshinhaghighat.github.io/mitena-ui/blocks/">UI blocks</a> ·
+  <a href="https://afshinhaghighat.github.io/mitena-ui/theme-editor/">Theme editor</a> ·
+  <a href="https://afshinhaghighat.github.io/mitena-ui/apps/dashboard/">Dashboard demo</a> ·
+  <a href="https://afshinhaghighat.github.io/mitena-ui/apps/storefront/">Storefront demo</a> ·
+  <a href="https://afshinhaghighat.github.io/mitena-ui/storybook/">Storybook</a>
 </p>
 
-![Motifspan docs: live React components next to an RTL, dark, pomegranate-branded preview](.github/assets/docs-home-bold.webp)
+![Mitena docs: live React components next to an RTL, dark, pomegranate-branded preview](.github/assets/docs-home-bold.webp)
 
 ## What it is
 
-Motifspan is a free, open-source Tailwind CSS component library and design system: everything you'd buy a UI kit like Tailwind Plus for, with real behavior and an MIT license. It's built for people who make more than one kind of site. A freelancer can ship a client's marketing site in Astro and their admin portal in React, give both the same brand with one theme file, and reuse the same tokens, CSS and interaction rules later in plain HTML or another framework.
+Mitena is a free, open-source Tailwind CSS component library and design system: everything you'd buy a UI kit like Tailwind Plus for, with real behavior and an MIT license. It's built for people who make more than one kind of site. A freelancer can ship a client's marketing site in Astro and their admin portal in React, give both the same brand with one theme file, and reuse the same tokens, CSS and interaction rules later in plain HTML or another framework.
 
-- **Tailwind CSS v4 in one line.** `@import "@motifspan/styles/tailwind.css"` adds every component in Tailwind's `components` layer (utilities always win), theme utilities such as `bg-ms-action` and `bg-ms-brand-600`, and variants such as `ms-dark:`, `ms-open:`, `ms-selected:` and `ms-rtl:`.
+- **Tailwind CSS v4 in one line.** `@import "@mitena/styles/tailwind.css"` adds every component in Tailwind's `components` layer (utilities always win), theme utilities such as `bg-mi-action` and `bg-mi-brand-600`, and variants such as `mi-dark:`, `mi-open:`, `mi-selected:` and `mi-rtl:`.
 - **14 UI blocks** to copy and paste: heroes, pricing, testimonials, FAQ, footers, dashboards, tables, settings, sign-in, dialogs and shop sections. Each one follows your brand, dark mode and RTL.
 - **Templates and plugins**: a React operations dashboard and an Astro storefront to start from, the Alpine.js plugin behind interactive Astro components, and tiny DOM controllers for plain HTML.
 - **38 components** for forms, navigation, overlays, data display and layout, with the same names, variants and behavior in every adapter.
@@ -44,43 +44,43 @@ Motifspan is a free, open-source Tailwind CSS component library and design syste
 ## How it works
 
 ```
- tokens (DTCG JSON) ──► @motifspan/tokens ──► CSS variables  --ms-*   (light, dark, brands)
+ tokens (DTCG JSON) ──► @mitena/tokens ──► CSS variables  --mi-*   (light, dark, brands)
                                    │
                                    ▼
-                         @motifspan/styles    one CSS file in cascade layers, data-* variant hooks
+                         @mitena/styles    one CSS file in cascade layers, data-* variant hooks
                                    │
      ┌──────────┬───────────┬──────┴─────┬────────────┬──────────┐
      ▼          ▼           ▼            ▼            ▼          ▼
-   react       vue       angular       astro ◄─ alpine + htmx   dom (plain HTML)    (all @motifspan/*)
+   react       vue       angular       astro ◄─ alpine + htmx   dom (plain HTML)    (all @mitena/*)
      └───── shared contracts, ids and keyboard logic (core) ─────┘
 
- @motifspan/registry  stable IDs ▸ imports per framework ▸ Figma mappings ▸ examples ▸ diagnostics
+ @mitena/registry  stable IDs ▸ imports per framework ▸ Figma mappings ▸ examples ▸ diagnostics
 ```
 
-Every adapter renders the same markup contract: a stable class such as `.ms-button`, variants as `data-intent` and `data-size`, and named parts as `data-part`. Styling lives in `@motifspan/styles` and reads only CSS variables, so a theme override restyles React, Vue, Angular, Astro and HTML at once.
+Every adapter renders the same markup contract: a stable class such as `.mi-button`, variants as `data-intent` and `data-size`, and named parts as `data-part`. Styling lives in `@mitena/styles` and reads only CSS variables, so a theme override restyles React, Vue, Angular, Astro and HTML at once.
 
 ## Install
 
 ### With Tailwind CSS v4
 
 ```sh
-npm i @motifspan/styles
+npm i @mitena/styles
 ```
 
 ```css
 /* main.css */
 @import "tailwindcss";
 
-/* Motifspan UI */
-@import "@motifspan/styles/tailwind.css";
+/* Mitena UI */
+@import "@mitena/styles/tailwind.css";
 ```
 
 ```html
-<button class="ms-button rounded-full" data-intent="primary" data-ms-open="hello">Open</button>
-<p class="mt-2 text-sm text-ms-text-muted ms-dark:opacity-80">Utilities follow the theme.</p>
+<button class="mi-button rounded-full" data-intent="primary" data-mi-open="hello">Open</button>
+<p class="mt-2 text-sm text-mi-text-muted mi-dark:opacity-80">Utilities follow the theme.</p>
 ```
 
-Add `@motifspan/dom` (plain HTML, Astro) or an adapter below for behavior. The [Tailwind guide](https://afshinhaghighat.github.io/motifspan-ui/tailwind/) lists every utility and variant, and the [UI blocks](https://afshinhaghighat.github.io/motifspan-ui/blocks/) are ready to paste.
+Add `@mitena/dom` (plain HTML, Astro) or an adapter below for behavior. The [Tailwind guide](https://afshinhaghighat.github.io/mitena-ui/tailwind/) lists every utility and variant, and the [UI blocks](https://afshinhaghighat.github.io/mitena-ui/blocks/) are ready to paste.
 
 ### By framework
 
@@ -88,40 +88,40 @@ Pick the adapter for your stack. Every setup also needs the stylesheet, with or 
 
 ```sh
 # React
-pnpm add @motifspan/react @motifspan/styles
+pnpm add @mitena/react @mitena/styles
 
 # Vue 3 (forms, navigation and overlays; everything else as HTML classes)
-pnpm add @motifspan/vue @motifspan/styles
+pnpm add @mitena/vue @mitena/styles
 
 # Angular (standalone, signal-based; same slice as Vue)
-pnpm add @motifspan/angular @motifspan/styles
+pnpm add @mitena/angular @mitena/styles
 
-# Astro (Alpine.js and HTMX come with it; add @motifspan/react for React islands)
-pnpm add @motifspan/astro @motifspan/styles
+# Astro (Alpine.js and HTMX come with it; add @mitena/react for React islands)
+pnpm add @mitena/astro @mitena/styles
 
 # Plain HTML with a bundler
-pnpm add @motifspan/dom @motifspan/styles
+pnpm add @mitena/dom @mitena/styles
 ```
 
-> The packages are prepared for npm under the `@motifspan` scope; until the first release, install from a clone with `pnpm build` and `pnpm pack`. See [Releasing](RELEASING.md).
+> The packages are prepared for npm under the `@mitena` scope; until the first release, install from a clone with `pnpm build` and `pnpm pack`. See [Releasing](RELEASING.md).
 
 ## Usage
 
 **React**
 
 ```tsx
-import "@motifspan/styles";
-import { Button, Dialog, MotifspanProvider, ThemeScope } from "@motifspan/react";
+import "@mitena/styles";
+import { Button, Dialog, MitenaProvider, ThemeScope } from "@mitena/react";
 
 export function App() {
   return (
-    <MotifspanProvider locale="en">
+    <MitenaProvider locale="en">
       <ThemeScope root theme="auto" brand="motif">
         <Dialog title="Invite a teammate" trigger={<Button>Invite</Button>}>
           They will get an email with a link to join.
         </Dialog>
       </ThemeScope>
-    </MotifspanProvider>
+    </MitenaProvider>
   );
 }
 ```
@@ -130,9 +130,9 @@ export function App() {
 
 ```vue
 <script setup lang="ts">
-import "@motifspan/styles";
+import "@mitena/styles";
 import { ref } from "vue";
-import { Button, Dialog, Field, Input } from "@motifspan/vue";
+import { Button, Dialog, Field, Input } from "@mitena/vue";
 
 const email = ref("");
 </script>
@@ -150,16 +150,16 @@ const email = ref("");
 ```ts
 import { Component, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { MsButton, MsDialog, MsField, MsInput } from "@motifspan/angular";
+import { MiButton, MiDialog, MiField, MiInput } from "@mitena/angular";
 
 @Component({
   selector: "app-invite",
-  imports: [FormsModule, MsButton, MsDialog, MsField, MsInput],
+  imports: [FormsModule, MiButton, MiDialog, MiField, MiInput],
   template: `
-    <button msButton (click)="invite.show()">Invite</button>
-    <ms-dialog #invite title="Invite a teammate" [(open)]="open">
-      <ms-field label="Email"><input msInput type="email" [(ngModel)]="email" /></ms-field>
-    </ms-dialog>
+    <button miButton (click)="invite.show()">Invite</button>
+    <mi-dialog #invite title="Invite a teammate" [(open)]="open">
+      <mi-field label="Email"><input miInput type="email" [(ngModel)]="email" /></mi-field>
+    </mi-dialog>
   `,
 })
 export class Invite {
@@ -172,22 +172,22 @@ export class Invite {
 
 ```astro
 ---
-import "@motifspan/styles";
-import { Badge, Button, Card, Dialog, Tabs } from "@motifspan/astro";
+import "@mitena/styles";
+import { Badge, Button, Card, Dialog, Tabs } from "@mitena/astro";
 ---
 <Card>
   <Badge tone="success">Paid</Badge>
-  <Button intent="primary" data-ms-open="track">Track order</Button>
+  <Button intent="primary" data-mi-open="track">Track order</Button>
 </Card>
 
 <Dialog id="track" title="Tracking">
   <!-- HTMX loads the latest status when the form is sent -->
-  <form hx-get="/orders/1042/status" hx-target="#status"><button class="ms-button">Refresh</button></form>
+  <form hx-get="/orders/1042/status" hx-target="#status"><button class="mi-button">Refresh</button></form>
   <p id="status"></p>
 </Dialog>
 
 <!-- Alpine reacts to component events with plain directives -->
-<div x-data="{ tab: 'items' }" x-on:ms-change="tab = $event.detail.value">
+<div x-data="{ tab: 'items' }" x-on:mi-change="tab = $event.detail.value">
   <Tabs label="Order" items={[{ value: "items", label: "Items" }, { value: "history", label: "History" }]}>
     <p slot="items">2 items</p>
     <div slot="history" hx-get="/orders/1042/history" hx-trigger="intersect once">Loading…</div>
@@ -195,38 +195,38 @@ import { Badge, Button, Card, Dialog, Tabs } from "@motifspan/astro";
 </div>
 ```
 
-Dialog, Tabs, Menu and the header drawer carry Alpine directives and import one client module (`@motifspan/astro/client`) that starts Alpine with the `@motifspan/alpine` plugin and loads HTMX. Pages built only from static components ship no JavaScript.
+Dialog, Tabs, Menu and the header drawer carry Alpine directives and import one client module (`@mitena/astro/client`) that starts Alpine with the `@mitena/alpine` plugin and loads HTMX. Pages built only from static components ship no JavaScript.
 
 **Plain HTML** (no build step)
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@motifspan/styles/dist/motifspan.css" />
-<script src="https://unpkg.com/@motifspan/dom/dist/motifspan-dom.iife.js" defer></script>
+<link rel="stylesheet" href="https://unpkg.com/@mitena/styles/dist/mitena.css" />
+<script src="https://unpkg.com/@mitena/dom/dist/mitena-dom.iife.js" defer></script>
 
-<button class="ms-button" data-intent="primary" data-ms-open="hello">Open</button>
-<dialog id="hello" class="ms-dialog" data-ms-dialog aria-labelledby="hello-title">
+<button class="mi-button" data-intent="primary" data-mi-open="hello">Open</button>
+<dialog id="hello" class="mi-dialog" data-mi-dialog aria-labelledby="hello-title">
   <h2 id="hello-title" data-part="title">Hello</h2>
-  <button class="ms-button" data-ms-close>Close</button>
+  <button class="mi-button" data-mi-close>Close</button>
 </dialog>
 ```
 
-The [guides](https://afshinhaghighat.github.io/motifspan-ui/getting-started/) cover each framework in depth, and every component page has a framework switch with live examples and source.
+The [guides](https://afshinhaghighat.github.io/mitena-ui/getting-started/) cover each framework in depth, and every component page has a framework switch with live examples and source.
 
 ## Theming
 
 Set the theme and brand with attributes, anywhere in the tree:
 
 ```html
-<html data-ms-theme="auto" data-ms-brand="motif">
+<html data-mi-theme="auto" data-mi-brand="motif">
   …
-  <section data-ms-theme="dark" data-ms-brand="pomegranate" dir="rtl" lang="fa">…</section>
+  <section data-mi-theme="dark" data-mi-brand="pomegranate" dir="rtl" lang="fa">…</section>
 </html>
 ```
 
-To make your own brand, open the [theme editor](https://afshinhaghighat.github.io/motifspan-ui/theme-editor/), pick seed colors, fonts and radii, watch both reference apps update, check contrast, then export a versioned JSON override and its CSS. You can also build the CSS from the command line:
+To make your own brand, open the [theme editor](https://afshinhaghighat.github.io/mitena-ui/theme-editor/), pick seed colors, fonts and radii, watch both reference apps update, check contrast, then export a versioned JSON override and its CSS. You can also build the CSS from the command line:
 
 ```sh
-npx motifspan-tokens override theme.json --out theme.css
+npx mitena-tokens override theme.json --out theme.css
 ```
 
 ![Theme editor with the Caspian night preset applied to live components](.github/assets/theme-editor-bold.webp)
@@ -235,11 +235,11 @@ npx motifspan-tokens override theme.json --out theme.css
 
 ![UI blocks gallery with responsive previews, a code tab and theme, brand and direction switches](.github/assets/blocks-bold.webp)
 
-The [blocks gallery](https://afshinhaghighat.github.io/motifspan-ui/blocks/) previews every block at desktop, tablet and mobile widths, in light or dark, either brand and either text direction. Copy the HTML and paste it into any Tailwind CSS v4 project that imports the Motifspan entry.
+The [blocks gallery](https://afshinhaghighat.github.io/mitena-ui/blocks/) previews every block at desktop, tablet and mobile widths, in light or dark, either brand and either text direction. Copy the HTML and paste it into any Tailwind CSS v4 project that imports the Mitena entry.
 
 ## Design to code
 
-The registry is the contract between the Figma kit and the code. Each component has an ID such as `motifspan/button`, stored in the Figma component's description, so it survives file copies.
+The registry is the contract between the Figma kit and the code. Each component has an ID such as `mitena/button`, stored in the Figma component's description, so it survives file copies.
 
 ```sh
 pnpm registry validate --root .                        # IDs, contracts, examples
@@ -247,7 +247,7 @@ pnpm registry resolve frame.json --framework react     # Figma frame → imports
 pnpm registry codeconnect --out figma/                 # Code Connect templates
 ```
 
-The resolver never guesses: unmapped components, invalid variants and unknown variables are reported with a code and a fix. The [`design-kit`](design-kit) folder holds the generated Figma variables (with a plugin to import them on any plan), the kit manifest and Code Connect templates. See [Figma kit and MCP](https://afshinhaghighat.github.io/motifspan-ui/figma/).
+The resolver never guesses: unmapped components, invalid variants and unknown variables are reported with a code and a fix. The [`design-kit`](design-kit) folder holds the generated Figma variables (with a plugin to import them on any plan), the kit manifest and Code Connect templates. See [Figma kit and MCP](https://afshinhaghighat.github.io/mitena-ui/figma/).
 
 ## Templates
 
@@ -262,16 +262,16 @@ The resolver never guesses: unmapped components, invalid variants and unknown va
 
 | Package | What it does |
 | --- | --- |
-| [`@motifspan/tokens`](packages/tokens) | Token sources, CSS and JSON builds, the contrast gate and the override CLI |
-| [`@motifspan/styles`](packages/styles) | All component CSS in `motifspan.*` cascade layers, plus the Tailwind CSS v4 entry, theme and variants |
-| [`@motifspan/core`](packages/core) | Variant contracts, ids, locale strings and keyboard helpers |
-| [`@motifspan/dom`](packages/dom) | Dialog, tabs, menu and disclosure controllers for plain HTML and Astro |
-| [`@motifspan/react`](packages/react) | React 18 and 19 components |
-| [`@motifspan/vue`](packages/vue) | Vue 3 components for forms, navigation and overlays, with `v-model` and SSR |
-| [`@motifspan/angular`](packages/angular) | Standalone, signal-based Angular components for forms, navigation and overlays |
-| [`@motifspan/astro`](packages/astro) | Native Astro components |
-| [`@motifspan/alpine`](packages/alpine) | The Alpine.js plugin behind interactive Astro components: `msDialog`, `msTabs`, `msMenu` and `msDisclosure`; also works in any server-rendered stack |
-| [`@motifspan/registry`](packages/registry) | Component registry, validation, Figma resolution and Code Connect generation |
+| [`@mitena/tokens`](packages/tokens) | Token sources, CSS and JSON builds, the contrast gate and the override CLI |
+| [`@mitena/styles`](packages/styles) | All component CSS in `mitena.*` cascade layers, plus the Tailwind CSS v4 entry, theme and variants |
+| [`@mitena/core`](packages/core) | Variant contracts, ids, locale strings and keyboard helpers |
+| [`@mitena/dom`](packages/dom) | Dialog, tabs, menu and disclosure controllers for plain HTML and Astro |
+| [`@mitena/react`](packages/react) | React 18 and 19 components |
+| [`@mitena/vue`](packages/vue) | Vue 3 components for forms, navigation and overlays, with `v-model` and SSR |
+| [`@mitena/angular`](packages/angular) | Standalone, signal-based Angular components for forms, navigation and overlays |
+| [`@mitena/astro`](packages/astro) | Native Astro components |
+| [`@mitena/alpine`](packages/alpine) | The Alpine.js plugin behind interactive Astro components: `miDialog`, `miTabs`, `miMenu` and `miDisclosure`; also works in any server-rendered stack |
+| [`@mitena/registry`](packages/registry) | Component registry, validation, Figma resolution and Code Connect generation |
 
 ## Repository
 
@@ -296,13 +296,13 @@ pnpm test:consumers  # packed packages in real consumer apps
 pnpm build:site      # docs, both apps and Storybook, as deployed to Pages
 ```
 
-CI runs all of this on Node 22 and 24, plus the extension's clean-install and upgrade test. Nothing needs a Figma login or an API key. See [Contributing](https://afshinhaghighat.github.io/motifspan-ui/contributing/) and [Releasing](RELEASING.md).
+CI runs all of this on Node 22 and 24, plus the extension's clean-install and upgrade test. Nothing needs a Figma login or an API key. See [Contributing](https://afshinhaghighat.github.io/mitena-ui/contributing/) and [Releasing](RELEASING.md).
 
 ## Credits
 
 Persian text on the docs site, the reference apps and Storybook is set in [Lahzeh](https://fontiran.com)
 by Hossein Heidari, a variable Persian-Latin typeface used under license and self-hosted in
-`apps/shared/fonts/lahzeh/`. The font ships with the demo sites only, not with any `@motifspan/*` package.
+`apps/shared/fonts/lahzeh/`. The font ships with the demo sites only, not with any `@mitena/*` package.
 
 ## License
 

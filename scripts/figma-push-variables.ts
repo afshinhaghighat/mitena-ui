@@ -19,7 +19,7 @@ const { $comment, tokensVersion, skipped, ...body } = JSON.parse(readFileSync(fi
 const token = process.env.FIGMA_TOKEN;
 const fileKey = process.env.FIGMA_FILE_KEY;
 
-console.log(`Motifspan tokens ${tokensVersion}: ${body.variableCollections.length} collections, ${body.variables.length} variables, ${body.variableModeValues.length} mode values (${skipped.length} tokens have no Figma equivalent).`);
+console.log(`Mitena tokens ${tokensVersion}: ${body.variableCollections.length} collections, ${body.variables.length} variables, ${body.variableModeValues.length} mode values (${skipped.length} tokens have no Figma equivalent).`);
 if (process.argv.includes("--dry-run")) process.exit(0);
 if (!token || !fileKey) {
   console.error("Set FIGMA_TOKEN and FIGMA_FILE_KEY. Nothing was sent.");

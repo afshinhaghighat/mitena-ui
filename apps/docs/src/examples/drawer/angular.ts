@@ -1,20 +1,20 @@
 import { Component } from "@angular/core";
-import { MsButton, MsDrawer } from "@motifspan/angular";
+import { MiButton, MiDrawer } from "@mitena/angular";
 
 @Component({
   selector: "example-drawer",
-  imports: [MsButton, MsDrawer],
+  imports: [MiButton, MiDrawer],
   template: `
-    <button msButton intent="secondary" aria-haspopup="dialog" [attr.aria-expanded]="filters.open()" (click)="filters.show()">Open filters</button>
-    <ms-drawer #filters title="Filters" side="end">
+    <button miButton intent="secondary" aria-haspopup="dialog" [attr.aria-expanded]="filters.open()" (click)="filters.show()">Open filters</button>
+    <mi-drawer #filters title="Filters" side="end">
       <nav aria-label="Collections">
-        <ul class="ms-nav-list">
+        <ul class="mi-nav-list">
           <li><a href="#" aria-current="page">All products</a></li>
           <li><a href="#">Cups</a></li>
           <li><a href="#">Bowls</a></li>
         </ul>
       </nav>
-    </ms-drawer>
+    </mi-drawer>
   `,
 })
 export default class Example {}

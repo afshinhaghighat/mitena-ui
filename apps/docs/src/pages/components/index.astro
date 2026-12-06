@@ -2,9 +2,9 @@
 import Docs from "../../layouts/Docs.astro";
 import { byCategory, components, slugOf, url } from "../../lib/site.ts";
 ---
-<Docs title="Components" description="Every Motifspan component, with live examples for React, Astro, Vue, Angular and plain HTML.">
+<Docs title="Components" description="Every Mitena component, with live examples for React, Astro, Vue, Angular and plain HTML.">
   <div class="prose" style="max-inline-size: none">
-    <p class="ms-eyebrow page-eyebrow">Catalog</p>
+    <p class="mi-eyebrow page-eyebrow">Catalog</p>
     <h1>Components</h1>
     <p class="lead">{components.length} components from one registry. Each page shows the same component live in every framework that supports it, and says plainly when one doesn't.</p>
     {byCategory().map((group) => (

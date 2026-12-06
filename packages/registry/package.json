@@ -1,7 +1,7 @@
 {
-  "name": "@motifspan/registry",
+  "name": "@mitena/registry",
   "version": "0.1.0",
-  "description": "Versioned Motifspan component registry: stable IDs, imports, Figma mappings, examples and adapter support, with offline validation, Figma fixture resolution and Code Connect generation.",
+  "description": "Versioned Mitena component registry: stable IDs, imports, Figma mappings, examples and adapter support, with offline validation, Figma fixture resolution and Code Connect generation.",
   "type": "module",
   "license": "MIT",
   "author": {
@@ -9,14 +9,14 @@
     "email": "afshin.hagigat@gmail.com",
     "url": "https://afshin.dev"
   },
-  "homepage": "https://afshinhaghighat.github.io/motifspan-ui/figma/",
+  "homepage": "https://afshinhaghighat.github.io/mitena-ui/figma/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/afshinhaghighat/motifspan-ui.git",
+    "url": "git+https://github.com/afshinhaghighat/mitena-ui.git",
     "directory": "packages/registry"
   },
-  "bugs": "https://github.com/afshinhaghighat/motifspan-ui/issues",
-  "keywords": ["design-system", "figma", "code-connect", "mcp", "registry", "motifspan"],
+  "bugs": "https://github.com/afshinhaghighat/mitena-ui/issues",
+  "keywords": ["design-system", "figma", "code-connect", "mcp", "registry", "mitena"],
   "sideEffects": false,
   "exports": {
     ".": {
@@ -30,7 +30,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "motifspan-registry": "./dist/cli.js"
+    "mitena-registry": "./dist/cli.js"
   },
   "files": ["dist", "schema", "fixtures", "README.md"],
   "scripts": {
@@ -40,8 +40,8 @@
     "validate": "node src/cli.ts validate"
   },
   "dependencies": {
-    "@motifspan/core": "workspace:^",
-    "@motifspan/tokens": "workspace:^"
+    "@mitena/core": "workspace:^",
+    "@mitena/tokens": "workspace:^"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

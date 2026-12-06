@@ -1,7 +1,7 @@
 {
-  "name": "@motifspan/dom",
+  "name": "@mitena/dom",
   "version": "0.1.0",
-  "description": "Opt-in browser controllers for Motifspan UI in plain HTML and Astro: dialog, disclosure, tabs and menu, with safe re-initialization and teardown.",
+  "description": "Opt-in browser controllers for Mitena UI in plain HTML and Astro: dialog, disclosure, tabs and menu, with safe re-initialization and teardown.",
   "type": "module",
   "license": "MIT",
   "author": {
@@ -9,25 +9,25 @@
     "email": "afshin.hagigat@gmail.com",
     "url": "https://afshin.dev"
   },
-  "homepage": "https://afshinhaghighat.github.io/motifspan-ui/guides/html/",
+  "homepage": "https://afshinhaghighat.github.io/mitena-ui/guides/html/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/afshinhaghighat/motifspan-ui.git",
+    "url": "git+https://github.com/afshinhaghighat/mitena-ui.git",
     "directory": "packages/dom"
   },
-  "bugs": "https://github.com/afshinhaghighat/motifspan-ui/issues",
-  "keywords": ["design-system", "dialog", "tabs", "menu", "vanilla-js", "astro", "motifspan"],
-  "sideEffects": ["./dist/motifspan-dom.iife.js"],
+  "bugs": "https://github.com/afshinhaghighat/mitena-ui/issues",
+  "keywords": ["design-system", "dialog", "tabs", "menu", "vanilla-js", "astro", "mitena"],
+  "sideEffects": ["./dist/mitena-dom.iife.js"],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./iife": "./dist/motifspan-dom.iife.js",
+    "./iife": "./dist/mitena-dom.iife.js",
     "./package.json": "./package.json"
   },
-  "unpkg": "./dist/motifspan-dom.iife.js",
-  "jsdelivr": "./dist/motifspan-dom.iife.js",
+  "unpkg": "./dist/mitena-dom.iife.js",
+  "jsdelivr": "./dist/mitena-dom.iife.js",
   "files": ["dist", "README.md"],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && vite build",
@@ -35,7 +35,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@motifspan/core": "workspace:^"
+    "@mitena/core": "workspace:^"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

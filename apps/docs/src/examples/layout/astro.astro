@@ -1,9 +1,9 @@
 ---
-import { Card, Container, Grid, Inline, Stack } from "@motifspan/astro";
+import { Card, Container, Grid, Inline, Stack } from "@mitena/astro";
 ---
 <Container size="sm">
   <Stack gap={4}>
-    <Inline justify="between"><strong>Stack, Inline and Grid</strong><span class="ms-text-muted">token gaps</span></Inline>
+    <Inline justify="between"><strong>Stack, Inline and Grid</strong><span class="mi-text-muted">token gaps</span></Inline>
     <Grid min="8rem" gap={3}>
       {["One", "Two", "Three", "Four"].map((n) => <Card variant="sunken" padding="sm">{n}</Card>)}
     </Grid>

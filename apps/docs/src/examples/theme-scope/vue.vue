@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { Button, Card, ThemeScope } from "@motifspan/vue";
+import { Button, Card, ThemeScope } from "@mitena/vue";
 </script>
 
 <template>
-  <div class="ms-inline" data-gap="4">
+  <div class="mi-inline" data-gap="4">
     <ThemeScope theme="light" brand="motif"><Card padding="md"><Button>Motif, light</Button></Card></ThemeScope>
     <ThemeScope theme="dark" brand="pomegranate" locale="fa"><Card padding="md"><Button>انار، تیره</Button></Card></ThemeScope>
   </div>

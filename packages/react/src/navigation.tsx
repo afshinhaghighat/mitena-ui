@@ -11,7 +11,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { cx, rovingIndex, type Direction } from "@motifspan/core";
+import { cx, rovingIndex, type Direction } from "@mitena/core";
 import { useMessages } from "./provider.tsx";
 
 function dirOf(el: Element | null): Direction {
@@ -54,7 +54,7 @@ export function Tabs({ items, label, value, defaultValue, onValueChange, orienta
     listRef.current?.querySelectorAll<HTMLElement>('[role="tab"]')[next]?.focus();
   };
   return (
-    <div className={cx("ms-tabs", className)} {...rest}>
+    <div className={cx("mi-tabs", className)} {...rest}>
       <div role="tablist" aria-label={label} aria-orientation={orientation === "vertical" ? "vertical" : undefined} ref={listRef} onKeyDown={onKeyDown}>
         {items.map((item) => (
           <button
@@ -91,7 +91,7 @@ export interface AccordionProps extends HTMLAttributes<HTMLDivElement> {
 export function Accordion({ items, exclusive = false, className, ...rest }: AccordionProps) {
   const group = useId();
   return (
-    <div className={cx("ms-accordion", className)} {...rest}>
+    <div className={cx("mi-accordion", className)} {...rest}>
       {items.map((item) => (
         <details key={item.id} name={exclusive ? group : undefined} open={item.defaultOpen}>
           <summary>{item.title}</summary>
@@ -109,7 +109,7 @@ export interface BreadcrumbProps extends HTMLAttributes<HTMLElement> {
 export function Breadcrumb({ items, className, ...rest }: BreadcrumbProps) {
   const messages = useMessages();
   return (
-    <nav aria-label={messages.breadcrumb} className={cx("ms-breadcrumb", className)} {...rest}>
+    <nav aria-label={messages.breadcrumb} className={cx("mi-breadcrumb", className)} {...rest}>
       <ol>
         {items.map((item, i) => (
           <li key={i}>{i === items.length - 1 || !item.href ? <span aria-current={i === items.length - 1 ? "page" : undefined}>{item.label}</span> : <a href={item.href}>{item.label}</a>}</li>
@@ -141,7 +141,7 @@ export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, "onCh
 export function Pagination({ page, pageCount, onPageChange, className, ...rest }: PaginationProps) {
   const messages = useMessages();
   return (
-    <nav aria-label={messages.pagination} className={cx("ms-pagination", className)} {...rest}>
+    <nav aria-label={messages.pagination} className={cx("mi-pagination", className)} {...rest}>
       <ul>
         <li>
           <button type="button" onClick={() => onPageChange(page - 1)} disabled={page <= 1} aria-label={messages.previous}>
@@ -181,13 +181,13 @@ export interface NavListItem {
 export function NavList({ items, label, className }: { items: NavListItem[]; label: string; className?: string }) {
   return (
     <nav aria-label={label}>
-      <ul className={cx("ms-nav-list", className)}>
+      <ul className={cx("mi-nav-list", className)}>
         {items.map((item, i) => {
           const inner = (
             <>
               {item.icon && <span aria-hidden="true" style={{ display: "contents" }}>{item.icon}</span>}
               <span>{item.label}</span>
-              {item.count !== undefined && <span data-part="count" className="ms-badge">{item.count}</span>}
+              {item.count !== undefined && <span data-part="count" className="mi-badge">{item.count}</span>}
             </>
           );
           return (
@@ -264,11 +264,11 @@ export function Menu({ label, ariaLabel, items, align = "start", buttonClassName
   };
 
   return (
-    <div className="ms-menu" data-align={align} ref={root}>
+    <div className="mi-menu" data-align={align} ref={root}>
       <button
         ref={button}
         type="button"
-        className={cx("ms-button", buttonClassName)}
+        className={cx("mi-button", buttonClassName)}
         data-intent={buttonIntent}
         data-size="md"
         aria-haspopup="menu"
@@ -323,7 +323,7 @@ export interface TooltipProps {
 export function Tooltip({ content, children }: TooltipProps) {
   const id = useId();
   return (
-    <span className="ms-tooltip">
+    <span className="mi-tooltip">
       {cloneElement(children, { "aria-describedby": id } as Record<string, unknown>)}
       <span role="tooltip" id={id}>{content}</span>
     </span>

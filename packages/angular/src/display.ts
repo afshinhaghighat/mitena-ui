@@ -1,29 +1,29 @@
 import { booleanAttribute, Component, computed, Directive, input, numberAttribute } from "@angular/core";
-import { badgeContract, calloutContract, cardContract, resolveVariants } from "@motifspan/core";
+import { badgeContract, calloutContract, cardContract, resolveVariants } from "@mitena/core";
 
-/** Short status label: `<ms-badge tone="success" dot>Paid</ms-badge>`. */
+/** Short status label: `<mi-badge tone="success" dot>Paid</mi-badge>`. */
 @Component({
-  selector: "ms-badge",
-  host: { class: "ms-badge", "[attr.data-tone]": "variant()" },
+  selector: "mi-badge",
+  host: { class: "mi-badge", "[attr.data-tone]": "variant()" },
   template: `@if (dot()) {<span data-part="dot" aria-hidden="true"></span>}<ng-content />`,
 })
-export class MsBadge {
+export class MiBadge {
   readonly tone = input<(typeof badgeContract.variants.tone)[number]>();
   readonly dot = input(false, { transform: booleanAttribute });
   protected readonly variant = computed(() => resolveVariants(badgeContract, { tone: this.tone() }).tone);
 }
 
-/** Footer actions for a Card: `<div msCardFooter>…</div>`. */
-@Directive({ selector: "[msCardFooter]", host: { "data-part": "footer" } })
-export class MsCardFooter {}
+/** Footer actions for a Card: `<div miCardFooter>…</div>`. */
+@Directive({ selector: "[miCardFooter]", host: { "data-part": "footer" } })
+export class MiCardFooter {}
 
 /**
  * Surface for grouped content. Give it a `title`, project header actions with
- * `[msCardActions]` and a footer with `[msCardFooter]`; the rest is the body.
+ * `[miCardActions]` and a footer with `[miCardFooter]`; the rest is the body.
  */
 @Component({
-  selector: "ms-card",
-  host: { class: "ms-card", "[attr.data-variant]": "variants().variant", "[attr.data-padding]": "variants().padding" },
+  selector: "mi-card",
+  host: { class: "mi-card", "[attr.data-variant]": "variants().variant", "[attr.data-padding]": "variants().padding" },
   template: `
     @if (title()) {
       <div data-part="header">
@@ -32,14 +32,14 @@ export class MsCardFooter {}
           @case (4) { <h4 data-part="title">{{ title() }}</h4> }
           @default { <h3 data-part="title">{{ title() }}</h3> }
         }
-        <ng-content select="[msCardActions]" />
+        <ng-content select="[miCardActions]" />
       </div>
     }
     <div data-part="body"><ng-content /></div>
-    <ng-content select="[msCardFooter]" />
+    <ng-content select="[miCardFooter]" />
   `,
 })
-export class MsCard {
+export class MiCard {
   readonly variant = input<(typeof cardContract.variants.variant)[number]>();
   readonly padding = input<(typeof cardContract.variants.padding)[number]>();
   readonly title = input<string>();
@@ -49,17 +49,17 @@ export class MsCard {
 
 /** Inline message for information, success, warnings and errors. `live` announces it. */
 @Component({
-  selector: "ms-callout",
-  host: { class: "ms-callout", "[attr.data-tone]": "variant()", "[attr.role]": "role()" },
+  selector: "mi-callout",
+  host: { class: "mi-callout", "[attr.data-tone]": "variant()", "[attr.role]": "role()" },
   template: `
-    <ng-content select="[msIcon]" />
+    <ng-content select="[miIcon]" />
     <div data-part="body">
       @if (title()) {<p data-part="title">{{ title() }}</p>}
       <ng-content />
     </div>
   `,
 })
-export class MsCallout {
+export class MiCallout {
   readonly tone = input<(typeof calloutContract.variants.tone)[number]>();
   readonly title = input<string>();
   readonly live = input(false, { transform: booleanAttribute });

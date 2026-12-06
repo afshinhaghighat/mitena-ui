@@ -7,11 +7,11 @@ export type ComponentStatus = "stable" | "experimental" | "deprecated";
 
 export interface AdapterEntry {
   status: AdapterStatus;
-  /** npm package that exports the component, e.g. `@motifspan/react`. */
+  /** npm package that exports the component, e.g. `@mitena/react`. */
   package?: string;
   /** Named export (React/Alpine) or component file (Astro), e.g. `Button`. */
   export?: string;
-  /** Import path when it differs from the package root, e.g. `@motifspan/astro/Button.astro`. */
+  /** Import path when it differs from the package root, e.g. `@mitena/astro/Button.astro`. */
   importPath?: string;
   /** Repo-relative path to a runnable example. */
   example?: string;
@@ -31,7 +31,7 @@ export interface FigmaPropertyMapping {
 
 export interface FigmaMapping {
   /**
-   * The Figma component (set) name. Together with the `msid:` marker in the
+   * The Figma component (set) name. Together with the `miid:` marker in the
    * component description this survives file duplication; file keys and node
    * IDs do not, so they live in a separate links file per kit copy.
    */
@@ -42,13 +42,13 @@ export interface FigmaMapping {
 }
 
 export interface ComponentEntry {
-  /** Stable ID: `<scope>/<kebab-name>`, e.g. `motifspan/button` or `acme/order-summary`. */
+  /** Stable ID: `<scope>/<kebab-name>`, e.g. `mitena/button` or `acme/order-summary`. */
   id: string;
   name: string;
   status: ComponentStatus;
   category: string;
   description: string;
-  /** Key of the variant contract in `@motifspan/core`, when there is one. */
+  /** Key of the variant contract in `@mitena/core`, when there is one. */
   contract?: string;
   figma?: FigmaMapping;
   adapters: Partial<Record<AdapterName, AdapterEntry>>;
@@ -72,7 +72,7 @@ export interface RegistryOverride {
 
 export interface Registry {
   $schema?: string;
-  /** Package that owns this registry, e.g. `@motifspan/registry` or `@acme/motifspan-extension`. */
+  /** Package that owns this registry, e.g. `@mitena/registry` or `@acme/mitena-extension`. */
   name: string;
   version: string;
   /** For extensions: the upstream registry package and the supported semver range. */

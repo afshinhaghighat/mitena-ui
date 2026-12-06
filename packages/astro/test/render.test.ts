@@ -1,6 +1,6 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
-import { buttonContract, contracts } from "@motifspan/core";
+import { buttonContract, contracts } from "@mitena/core";
 import Button from "../src/Button.astro";
 import Badge from "../src/Badge.astro";
 import Card from "../src/Card.astro";
@@ -26,7 +26,7 @@ const render = (c: any, props: Record<string, unknown> = {}, slots: Record<strin
 describe("static components", () => {
   it("renders a button with contract defaults and no script", async () => {
     const html = await render(Button, {}, { default: "Save" });
-    expect(html).toContain('class="ms-button"');
+    expect(html).toContain('class="mi-button"');
     expect(html).toContain(`data-intent="${buttonContract.defaults.intent}"`);
     expect(html).toContain('type="button"');
     expect(html).not.toContain("<script");
@@ -48,7 +48,7 @@ describe("static components", () => {
 
   it("renders card slots", async () => {
     const html = await render(Card, { title: "Order", href: "/o/1" }, { default: "Body", footer: "Foot" });
-    expect(html).toContain("ms-card");
+    expect(html).toContain("mi-card");
     expect(html).toContain('href="/o/1"');
     expect(html).toContain("Foot");
   });
@@ -56,7 +56,7 @@ describe("static components", () => {
   it("renders a native accordion without JavaScript", async () => {
     const html = await render(Accordion, { items: [{ value: "a", title: "Shipping", open: true }, { value: "b", title: "Returns" }], exclusive: true }, { a: "Ships fast", b: "30 days" });
     expect(html.match(/<details/g)).toHaveLength(2);
-    expect(html).toContain('name="ms-accordion"');
+    expect(html).toContain('name="mi-accordion"');
     expect(html).toContain("Ships fast");
     expect(html).not.toContain("<script");
   });
@@ -69,27 +69,27 @@ describe("static components", () => {
 
   it("derives direction from locale in ThemeScope", async () => {
     const html = await render(ThemeScope, { theme: "dark", brand: "pomegranate", locale: "fa", root: true }, { default: "x" });
-    expect(html).toContain('data-ms-theme="dark"');
-    expect(html).toContain('data-ms-brand="pomegranate"');
+    expect(html).toContain('data-mi-theme="dark"');
+    expect(html).toContain('data-mi-brand="pomegranate"');
     expect(html).toContain('dir="rtl"');
-    expect(html).toContain("ms-root");
+    expect(html).toContain("mi-root");
   });
 });
 
 describe("forms", () => {
   it("wires label, hint and error to the input", async () => {
     const html = await render(Input, { label: "Email", hint: "Work address", error: "Required", required: true, type: "email" });
-    expect(html).toContain('for="ms-email"');
-    expect(html).toContain('id="ms-email"');
-    expect(html).toContain('aria-describedby="ms-email-hint ms-email-error"');
+    expect(html).toContain('for="mi-email"');
+    expect(html).toContain('id="mi-email"');
+    expect(html).toContain('aria-describedby="mi-email-hint mi-email-error"');
     expect(html).toContain('aria-invalid="true"');
     expect(html).toContain('data-part="required"');
   });
 
   it("renders a bare input without a field wrapper", async () => {
     const html = await render(Input, { name: "q" });
-    expect(html).not.toContain("ms-field");
-    expect(html).toContain('class="ms-input"');
+    expect(html).not.toContain("mi-field");
+    expect(html).toContain('class="mi-input"');
   });
 
   it("renders select options with a placeholder and selection", async () => {
@@ -109,30 +109,30 @@ describe("interactive components", () => {
   it("renders a labelled dialog with a close control and footer", async () => {
     const html = await render(Dialog, { id: "invite", title: "Invite", description: "Send a link", size: "sm" }, { default: "Body", footer: "Actions" });
     expect(html).toContain('<dialog id="invite"');
-    expect(html).toContain('x-data="msDialog(');
+    expect(html).toContain('x-data="miDialog(');
     expect(html).toContain('aria-labelledby="invite-title"');
     expect(html).toContain('aria-describedby="invite-description"');
-    expect(html).toContain("data-ms-close");
+    expect(html).toContain("data-mi-close");
     expect(html).toContain('data-part="footer"');
   });
 
   it("alert dialogs do not close on outside click by default", async () => {
     const html = await render(Dialog, { id: "del", title: "Delete?", role: "alertdialog" });
     expect(html).toContain('role="alertdialog"');
-    expect(html).toMatch(/x-data="msDialog\(\{&quot;closeOnEscape&quot;:true,&quot;closeOnOutsideClick&quot;:false\}\)"/);
+    expect(html).toMatch(/x-data="miDialog\(\{&quot;closeOnEscape&quot;:true,&quot;closeOnOutsideClick&quot;:false\}\)"/);
   });
 
   it("renders tabs with one selected tab and hidden panels", async () => {
     const html = await render(Tabs, { label: "Account", items: [{ value: "profile", label: "Profile" }, { value: "billing", label: "Billing" }] }, { profile: "P", billing: "B" });
     expect(html).toContain('role="tablist"');
     expect(html.match(/aria-selected="true"/g)).toHaveLength(1);
-    expect(html).toContain('aria-controls="ms-tabs-account-panel-billing"');
-    expect(html).toMatch(/id="ms-tabs-account-panel-billing"[^>]*hidden/);
+    expect(html).toContain('aria-controls="mi-tabs-account-panel-billing"');
+    expect(html).toMatch(/id="mi-tabs-account-panel-billing"[^>]*hidden/);
   });
 
   it("hands tabs to Alpine with the selected value and per-item bindings", async () => {
     const html = await render(Tabs, { label: "Account", value: "billing", items: [{ value: "profile", label: "Profile" }, { value: "billing", label: "Billing" }] }, { profile: "P", billing: "B" });
-    expect(html).toContain('x-data="msTabs({&quot;value&quot;:&quot;billing&quot;,&quot;orientation&quot;:&quot;horizontal&quot;})"');
+    expect(html).toContain('x-data="miTabs({&quot;value&quot;:&quot;billing&quot;,&quot;orientation&quot;:&quot;horizontal&quot;})"');
     expect(html).toContain('x-bind="tablist(&quot;Account&quot;)"');
     expect(html).toContain('x-bind="tab(&quot;profile&quot;)"');
     expect(html).toContain('x-bind="panel(&quot;billing&quot;)"');
@@ -145,14 +145,14 @@ describe("interactive components", () => {
     expect(html).toContain('aria-expanded="false"');
     expect(html.match(/role="menuitem"/g)).toHaveLength(2);
     expect(html).toContain('role="separator"');
-    expect(html).toContain('x-data="msMenu()"');
+    expect(html).toContain('x-data="miMenu()"');
     expect(html).toContain('x-bind="item(&quot;Delete&quot;)"');
   });
 
   it("gives the header a drawer for narrow screens", async () => {
     const html = await render(Header, { brand: "Motif", links: [{ label: "Shop", href: "/shop", current: true }] });
-    expect(html).toContain('data-ms-open="ms-site-header-drawer"');
-    expect(html).toContain('id="ms-site-header-drawer"');
+    expect(html).toContain('data-mi-open="mi-site-header-drawer"');
+    expect(html).toContain('id="mi-site-header-drawer"');
     expect(html).toContain('aria-current="page"');
   });
 });

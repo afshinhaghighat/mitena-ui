@@ -1,4 +1,4 @@
-import { Field, Input, Stack } from "@motifspan/react";
+import { Field, Input, Stack } from "@mitena/react";
 
 export default function Example() {
   return (

@@ -1,17 +1,17 @@
-import { rovingIndex } from "@motifspan/core";
+import { rovingIndex } from "@mitena/core";
 import { bindings, type Bindings, type Magics } from "./types.ts";
 
 type MenuThis = Magics & { open: boolean; uid: string; items(): HTMLElement[]; focusItem(which: "first" | "last"): void };
 
 /**
  * Menu button.
- *   <div x-data="msMenu()" class="ms-menu">
- *     <button x-bind="button" class="ms-button">Actions</button>
+ *   <div x-data="miMenu()" class="mi-menu">
+ *     <button x-bind="button" class="mi-button">Actions</button>
  *     <div x-bind="menu"><button x-bind="item('edit')">Edit</button>…</div>
  *   </div>
- * Selecting an item dispatches `ms-select` with `{ value }`.
+ * Selecting an item dispatches `mi-select` with `{ value }`.
  */
-export function msMenu() {
+export function miMenu() {
   // `$el` is relative to the element being evaluated, so keep the root here.
   let root: HTMLElement;
   return {
@@ -19,8 +19,8 @@ export function msMenu() {
     uid: "",
     init(this: MenuThis) {
       root = this.$el;
-      this.uid = this.$id("ms-menu");
-      root.classList.add("ms-menu");
+      this.uid = this.$id("mi-menu");
+      root.classList.add("mi-menu");
     },
     items(this: MenuThis): HTMLElement[] {
       return Array.from(root.querySelectorAll<HTMLElement>('[role="menuitem"]')).filter((el) => !el.hasAttribute("disabled") && el.getAttribute("aria-disabled") !== "true");
@@ -90,7 +90,7 @@ export function msMenu() {
         tabindex: "-1",
         "data-value": value,
         "@click"() {
-          self.$dispatch("ms-select", { value });
+          self.$dispatch("mi-select", { value });
           self.close();
         },
       });

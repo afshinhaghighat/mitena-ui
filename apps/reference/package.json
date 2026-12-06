@@ -1,5 +1,5 @@
 {
-  "name": "@motifspan-apps/reference",
+  "name": "@mitena-apps/reference",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -15,9 +15,9 @@
     "@angular/core": "^22.3.2",
     "@angular/forms": "^22.3.2",
     "@angular/platform-browser": "^22.3.2",
-    "@motifspan/angular": "workspace:^",
-    "@motifspan/styles": "workspace:^",
-    "@motifspan/vue": "workspace:^",
+    "@mitena/angular": "workspace:^",
+    "@mitena/styles": "workspace:^",
+    "@mitena/vue": "workspace:^",
     "rxjs": "^7.8.2",
     "vue": "^3.5.47"
   },

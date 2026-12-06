@@ -17,7 +17,7 @@
         "mainComponent": {
           "name": "Variant=Outlined, Padding=Medium",
           "componentSetName": "Card",
-          "description": "msid:motifspan/card"
+          "description": "miid:mitena/card"
         },
         "componentProperties": {
           "Variant": {
@@ -55,7 +55,7 @@
                 "mainComponent": {
                   "name": "Tone=Success",
                   "componentSetName": "Badge",
-                  "description": "msid:motifspan/badge"
+                  "description": "miid:mitena/badge"
                 },
                 "componentProperties": {
                   "Tone": {
@@ -102,7 +102,7 @@
             "mainComponent": {
               "name": "Intent=Primary, Size=Medium",
               "componentSetName": "Button",
-              "description": "msid:motifspan/button"
+              "description": "miid:mitena/button"
             },
             "componentProperties": {
               "Intent": {
@@ -134,7 +134,7 @@
             "mainComponent": {
               "name": "Intent=Ghost, Size=Medium",
               "componentSetName": "Button",
-              "description": "msid:motifspan/button"
+              "description": "miid:mitena/button"
             },
             "componentProperties": {
               "Intent": {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Drawer } from "@motifspan/vue";
+import { Button, Drawer } from "@mitena/vue";
 </script>
 
 <template>
@@ -8,7 +8,7 @@ import { Button, Drawer } from "@motifspan/vue";
       <Button intent="secondary" aria-haspopup="dialog" :aria-expanded="expanded" @click="open">Open filters</Button>
     </template>
     <nav aria-label="Collections">
-      <ul class="ms-nav-list">
+      <ul class="mi-nav-list">
         <li><a href="#" aria-current="page">All products</a></li>
         <li><a href="#">Cups</a></li>
         <li><a href="#">Bowls</a></li>

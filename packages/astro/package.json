@@ -1,7 +1,7 @@
 {
-  "name": "@motifspan/astro",
+  "name": "@mitena/astro",
   "version": "0.1.0",
-  "description": "Native Astro components for Motifspan UI. Static components ship zero JavaScript; dialogs, tabs, menus and the header drawer hydrate with Alpine.js and HTMX instead of a framework runtime.",
+  "description": "Native Astro components for Mitena UI. Static components ship zero JavaScript; dialogs, tabs, menus and the header drawer hydrate with Alpine.js and HTMX instead of a framework runtime.",
   "type": "module",
   "license": "MIT",
   "author": {
@@ -9,14 +9,14 @@
     "email": "afshin.hagigat@gmail.com",
     "url": "https://afshin.dev"
   },
-  "homepage": "https://afshinhaghighat.github.io/motifspan-ui/guides/astro/",
+  "homepage": "https://afshinhaghighat.github.io/mitena-ui/guides/astro/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/afshinhaghighat/motifspan-ui.git",
+    "url": "git+https://github.com/afshinhaghighat/mitena-ui.git",
     "directory": "packages/astro"
   },
-  "bugs": "https://github.com/afshinhaghighat/motifspan-ui/issues",
-  "keywords": ["astro", "astro-component", "withastro", "alpinejs", "htmx", "components", "design-system", "zero-js", "motifspan"],
+  "bugs": "https://github.com/afshinhaghighat/mitena-ui/issues",
+  "keywords": ["astro", "astro-component", "withastro", "alpinejs", "htmx", "components", "design-system", "zero-js", "mitena"],
   "sideEffects": ["*.astro", "./src/client.ts"],
   "exports": {
     ".": "./index.ts",
@@ -31,9 +31,9 @@
     "typecheck": "astro check --root . --minimumFailingSeverity warning"
   },
   "dependencies": {
-    "@motifspan/alpine": "workspace:^",
-    "@motifspan/core": "workspace:^",
-    "@motifspan/styles": "workspace:^",
+    "@mitena/alpine": "workspace:^",
+    "@mitena/core": "workspace:^",
+    "@mitena/styles": "workspace:^",
     "alpinejs": "^3.17.6",
     "htmx.org": "^2.0.11"
   },

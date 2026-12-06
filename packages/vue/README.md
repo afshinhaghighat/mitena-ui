@@ -1,16 +1,16 @@
-# @motifspan/vue
+# @mitena/vue
 
-Vue 3 components for [Motifspan UI](https://github.com/afshinhaghighat/motifspan-ui). They render the same markup, read the same variant contracts and share the same dialog and keyboard behavior as the React, Astro and Alpine adapters, so a screen looks and behaves the same whichever framework renders it.
+Vue 3 components for [Mitena UI](https://github.com/afshinhaghighat/mitena-ui). They render the same markup, read the same variant contracts and share the same dialog and keyboard behavior as the React, Astro and Alpine adapters, so a screen looks and behaves the same whichever framework renders it.
 
 ```sh
-npm install @motifspan/vue @motifspan/styles
+npm install @mitena/vue @mitena/styles
 ```
 
 ```vue
 <script setup lang="ts">
-import "@motifspan/styles";
+import "@mitena/styles";
 import { ref } from "vue";
-import { Button, Dialog, Field, Input, ThemeScope } from "@motifspan/vue";
+import { Button, Dialog, Field, Input, ThemeScope } from "@mitena/vue";
 
 const email = ref("");
 </script>
@@ -39,7 +39,7 @@ const email = ref("");
 
 ## Components
 
-This first release covers the forms, navigation and overlays slice. The rest of the catalog still works in Vue templates as plain HTML with the `ms-*` classes from `@motifspan/styles`.
+This first release covers the forms, navigation and overlays slice. The rest of the catalog still works in Vue templates as plain HTML with the `mi-*` classes from `@mitena/styles`.
 
 | Area | Components |
 |---|---|
@@ -48,11 +48,11 @@ This first release covers the forms, navigation and overlays slice. The rest of 
 | Navigation | `Tabs`, `Breadcrumb` |
 | Overlays | `Dialog`, `Drawer` |
 | Display | `Badge`, `Card`, `Callout` |
-| Context | `ThemeScope`, `MotifspanProvider` + `useMessages` (English, German, Persian built in) |
+| Context | `ThemeScope`, `MitenaProvider` + `useMessages` (English, German, Persian built in) |
 
 ## Behavior notes
 
-- **Dialog** uses the native `<dialog>` through `@motifspan/dom`. Focus moves inside on open and back to the trigger on close. Escape and backdrop clicks close it unless you set `:close-on-escape="false"` or `:close-on-outside-click="false"`. Use it controlled with `v-model:open`, or uncontrolled with `default-open`. `openChange` reports why it closed (`"escape"`, `"outside"`, `"close-button"`). It renders in place, so it inherits the surrounding `ThemeScope` palette and `dir`.
+- **Dialog** uses the native `<dialog>` through `@mitena/dom`. Focus moves inside on open and back to the trigger on close. Escape and backdrop clicks close it unless you set `:close-on-escape="false"` or `:close-on-outside-click="false"`. Use it controlled with `v-model:open`, or uncontrolled with `default-open`. `openChange` reports why it closed (`"escape"`, `"outside"`, `"close-button"`). It renders in place, so it inherits the surrounding `ThemeScope` palette and `dir`.
 - **Drawer** is a `Dialog` pinned to the `start` or `end` edge, which flips in right-to-left layouts.
 - **Field** links its label, hint and error to the control (`aria-describedby`, `aria-invalid`, `required`). Call `useFieldControl()` inside a custom control to get the same wiring.
 - **Tabs** follows the ARIA tabs pattern: arrow keys move between tabs (mirrored in RTL), Home and End jump, disabled tabs are skipped. Put each panel in a slot named after its tab's `value`.
@@ -69,12 +69,12 @@ Wrap any subtree in `ThemeScope` to change theme, brand, direction or language:
 </ThemeScope>
 ```
 
-With Tailwind CSS 4, add `@import "@motifspan/styles/tailwind.css";` after `@import "tailwindcss";` to use the `ms-*` color utilities and the `ms-dark:`, `ms-rtl:` and `ms-open:` variants in your own templates.
+With Tailwind CSS 4, add `@import "@mitena/styles/tailwind.css";` after `@import "tailwindcss";` to use the `mi-*` color utilities and the `mi-dark:`, `mi-rtl:` and `mi-open:` variants in your own templates.
 
 ## Docs
 
-- [Vue guide](https://afshinhaghighat.github.io/motifspan-ui/guides/vue/)
-- [Component docs](https://afshinhaghighat.github.io/motifspan-ui/components/) (pick Vue in the framework switch)
+- [Vue guide](https://afshinhaghighat.github.io/mitena-ui/guides/vue/)
+- [Component docs](https://afshinhaghighat.github.io/mitena-ui/components/) (pick Vue in the framework switch)
 
 ## License
 

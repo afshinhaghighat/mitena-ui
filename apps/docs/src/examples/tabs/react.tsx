@@ -1,4 +1,4 @@
-import { Tabs } from "@motifspan/react";
+import { Tabs } from "@mitena/react";
 
 export default function Example() {
   return (

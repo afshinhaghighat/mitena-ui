@@ -1,14 +1,14 @@
 import { Component } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { MsField, MsTextarea } from "@motifspan/angular";
+import { MiField, MiTextarea } from "@mitena/angular";
 
 @Component({
   selector: "example-textarea",
-  imports: [FormsModule, MsField, MsTextarea],
+  imports: [FormsModule, MiField, MiTextarea],
   template: `
-    <ms-field label="Release notes" hint="Markdown is supported" optional>
-      <textarea msTextarea rows="4" [(ngModel)]="notes"></textarea>
-    </ms-field>
+    <mi-field label="Release notes" hint="Markdown is supported" optional>
+      <textarea miTextarea rows="4" [(ngModel)]="notes"></textarea>
+    </mi-field>
   `,
 })
 export default class Example {

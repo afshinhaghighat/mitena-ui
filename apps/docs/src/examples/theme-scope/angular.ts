@@ -1,13 +1,13 @@
 import { Component } from "@angular/core";
-import { MsButton, MsCard, MsThemeScope } from "@motifspan/angular";
+import { MiButton, MiCard, MiThemeScope } from "@mitena/angular";
 
 @Component({
   selector: "example-theme-scope",
-  imports: [MsButton, MsCard, MsThemeScope],
+  imports: [MiButton, MiCard, MiThemeScope],
   template: `
-    <div class="ms-inline" data-gap="4">
-      <div msThemeScope theme="light" brand="motif"><ms-card padding="md"><button msButton>Motif, light</button></ms-card></div>
-      <div msThemeScope theme="dark" brand="pomegranate" locale="fa"><ms-card padding="md"><button msButton>انار، تیره</button></ms-card></div>
+    <div class="mi-inline" data-gap="4">
+      <div miThemeScope theme="light" brand="motif"><mi-card padding="md"><button miButton>Motif, light</button></mi-card></div>
+      <div miThemeScope theme="dark" brand="pomegranate" locale="fa"><mi-card padding="md"><button miButton>انار، تیره</button></mi-card></div>
     </div>
   `,
 })

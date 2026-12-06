@@ -1,16 +1,16 @@
-import { contracts, type VariantContract } from "@motifspan/core";
+import { contracts, type VariantContract } from "@mitena/core";
 import { ADAPTERS, type ComponentEntry, type Diagnostic, type Registry } from "./types.ts";
 import { isValidRange, parseVersion, satisfies } from "./semver.ts";
 
 const ID = /^[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*$/;
-export const UPSTREAM_SCOPE = "motifspan";
+export const UPSTREAM_SCOPE = "mitena";
 
 export interface ValidateOptions {
   /** The upstream registry an extension builds on. */
   upstream?: Registry;
   /** Checks that example/story/docs paths exist (repo-relative). Skipped when omitted. */
   fileExists?: (path: string) => boolean;
-  /** Variant contracts to validate Figma value mappings against. Defaults to `@motifspan/core`. */
+  /** Variant contracts to validate Figma value mappings against. Defaults to `@mitena/core`. */
   contracts?: Record<string, VariantContract>;
 }
 
@@ -25,17 +25,17 @@ export function validateRegistry(registry: Registry, options: ValidateOptions = 
   const upstreamIds = new Set(options.upstream?.components.map((c) => c.id) ?? []);
 
   if (!parseVersion(registry.version)) {
-    out.push({ level: "error", code: "MSR011", at: registry.name, message: `Registry version "${registry.version}" is not semver.`, hint: "Use the package version, e.g. 0.1.0." });
+    out.push({ level: "error", code: "MIR011", at: registry.name, message: `Registry version "${registry.version}" is not semver.`, hint: "Use the package version, e.g. 0.1.0." });
   }
 
   if (registry.extends) {
     const { range, registry: upstreamName } = registry.extends;
     if (!isValidRange(range)) {
-      out.push({ level: "error", code: "MSR004", at: registry.name, message: `Compatibility range "${range}" is not a valid semver range.`, hint: 'Use a range such as "^0.1.0" or ">=0.1.0 <0.3.0".' });
+      out.push({ level: "error", code: "MIR004", at: registry.name, message: `Compatibility range "${range}" is not a valid semver range.`, hint: 'Use a range such as "^0.1.0" or ">=0.1.0 <0.3.0".' });
     } else if (options.upstream && !satisfies(options.upstream.version, range)) {
       out.push({
         level: "error",
-        code: "MSR004",
+        code: "MIR004",
         at: registry.name,
         message: `${registry.name} supports ${upstreamName}@${range}, but ${options.upstream.version} is installed.`,
         hint: `Install a ${upstreamName} version inside ${range}, or test the extension against ${options.upstream.version} and widen the range.`,
@@ -46,11 +46,11 @@ export function validateRegistry(registry: Registry, options: ValidateOptions = 
   const seen = new Map<string, number>();
   registry.components.forEach((entry, index) => {
     if (seen.has(entry.id)) {
-      out.push({ level: "error", code: "MSR001", at: entry.id, message: `Duplicate component ID "${entry.id}" (entries ${seen.get(entry.id)! + 1} and ${index + 1}).`, hint: "IDs must be unique. Rename one entry; never reuse an ID for a different component." });
+      out.push({ level: "error", code: "MIR001", at: entry.id, message: `Duplicate component ID "${entry.id}" (entries ${seen.get(entry.id)! + 1} and ${index + 1}).`, hint: "IDs must be unique. Rename one entry; never reuse an ID for a different component." });
     }
     seen.set(entry.id, index);
     if (upstreamIds.has(entry.id)) {
-      out.push({ level: "error", code: "MSR001", at: entry.id, message: `"${entry.id}" is already defined by the upstream registry.`, hint: "Give the extension component its own scoped ID, or declare an override that maps a Figma component to your ID." });
+      out.push({ level: "error", code: "MIR001", at: entry.id, message: `"${entry.id}" is already defined by the upstream registry.`, hint: "Give the extension component its own scoped ID, or declare an override that maps a Figma component to your ID." });
     }
     checkEntry(entry, out, { isExtension, known, options, upstreamIds, ownIds: new Set(registry.components.map((c) => c.id)) });
   });
@@ -61,7 +61,7 @@ export function validateRegistry(registry: Registry, options: ValidateOptions = 
     if (!entry.figma) continue;
     const other = byFigma.get(entry.figma.component);
     if (other) {
-      out.push({ level: "error", code: "MSR010", at: entry.id, message: `Figma component "${entry.figma.component}" is mapped by both "${other}" and "${entry.id}".`, hint: "Keep one mapping, or rename the Figma component set so each maps to exactly one ID." });
+      out.push({ level: "error", code: "MIR010", at: entry.id, message: `Figma component "${entry.figma.component}" is mapped by both "${other}" and "${entry.id}".`, hint: "Keep one mapping, or rename the Figma component set so each maps to exactly one ID." });
     }
     byFigma.set(entry.figma.component, entry.id);
   }
@@ -70,10 +70,10 @@ export function validateRegistry(registry: Registry, options: ValidateOptions = 
   const overridden = new Set<string>();
   for (const o of registry.overrides ?? []) {
     if (!allIds.has(o.id)) {
-      out.push({ level: "error", code: "MSR009", at: o.id, message: `Override for Figma component "${o.figmaComponent}" points to unknown ID "${o.id}".`, hint: "Register the component first, or fix the ID in the override." });
+      out.push({ level: "error", code: "MIR009", at: o.id, message: `Override for Figma component "${o.figmaComponent}" points to unknown ID "${o.id}".`, hint: "Register the component first, or fix the ID in the override." });
     }
     if (overridden.has(o.figmaComponent)) {
-      out.push({ level: "error", code: "MSR009", at: o.figmaComponent, message: `Figma component "${o.figmaComponent}" has more than one override.`, hint: "Keep exactly one override per Figma component." });
+      out.push({ level: "error", code: "MIR009", at: o.figmaComponent, message: `Figma component "${o.figmaComponent}" has more than one override.`, hint: "Keep exactly one override per Figma component." });
     }
     overridden.add(o.figmaComponent);
   }
@@ -87,62 +87,62 @@ function checkEntry(
 ) {
   const at = entry.id;
   if (!ID.test(entry.id)) {
-    out.push({ level: "error", code: "MSR007", at, message: `ID "${entry.id}" must look like "scope/kebab-name".`, hint: 'Use lowercase letters, digits and dashes, e.g. "acme/order-summary".' });
+    out.push({ level: "error", code: "MIR007", at, message: `ID "${entry.id}" must look like "scope/kebab-name".`, hint: 'Use lowercase letters, digits and dashes, e.g. "acme/order-summary".' });
   }
   if (ctx.isExtension && entry.id.startsWith(`${UPSTREAM_SCOPE}/`)) {
-    out.push({ level: "error", code: "MSR008", at, message: `Extension component "${entry.id}" uses the upstream "${UPSTREAM_SCOPE}/" scope.`, hint: "Use your own scope (e.g. acme/…) so upstream releases can never collide with your components." });
+    out.push({ level: "error", code: "MIR008", at, message: `Extension component "${entry.id}" uses the upstream "${UPSTREAM_SCOPE}/" scope.`, hint: "Use your own scope (e.g. acme/…) so upstream releases can never collide with your components." });
   }
 
   for (const dep of entry.dependencies ?? []) {
     if (!ctx.ownIds.has(dep) && !ctx.upstreamIds.has(dep)) {
-      out.push({ level: "error", code: "MSR002", at, message: `"${entry.id}" depends on unknown component "${dep}".`, hint: ctx.isExtension ? "Check the ID, and that the installed upstream registry version includes it." : "Register the dependency or remove it." });
+      out.push({ level: "error", code: "MIR002", at, message: `"${entry.id}" depends on unknown component "${dep}".`, hint: ctx.isExtension ? "Check the ID, and that the installed upstream registry version includes it." : "Register the dependency or remove it." });
     }
   }
 
   for (const [name, adapter] of Object.entries(entry.adapters)) {
     if (!(ADAPTERS as readonly string[]).includes(name)) {
-      out.push({ level: "error", code: "MSR005", at, message: `Unknown adapter "${name}".`, hint: `Supported adapters: ${ADAPTERS.join(", ")}.` });
+      out.push({ level: "error", code: "MIR005", at, message: `Unknown adapter "${name}".`, hint: `Supported adapters: ${ADAPTERS.join(", ")}.` });
       continue;
     }
     if (!adapter) continue;
     if (adapter.status !== "unavailable" && (!adapter.package || !adapter.export)) {
-      out.push({ level: "error", code: "MSR005", at, message: `Adapter "${name}" is ${adapter.status} but has no package/export.`, hint: 'Add "package" and "export", or mark the adapter "unavailable".' });
+      out.push({ level: "error", code: "MIR005", at, message: `Adapter "${name}" is ${adapter.status} but has no package/export.`, hint: 'Add "package" and "export", or mark the adapter "unavailable".' });
     }
     if (adapter.status !== "unavailable" && !adapter.example) {
-      out.push({ level: "warning", code: "MSR006", at, message: `Adapter "${name}" has no example.`, hint: "Add a runnable example so the docs framework switch can show it." });
+      out.push({ level: "warning", code: "MIR006", at, message: `Adapter "${name}" has no example.`, hint: "Add a runnable example so the docs framework switch can show it." });
     }
     if (adapter.example && ctx.options.fileExists && !ctx.options.fileExists(adapter.example)) {
-      out.push({ level: "error", code: "MSR006", at, message: `Example "${adapter.example}" for adapter "${name}" does not exist.`, hint: "Fix the path or add the example file." });
+      out.push({ level: "error", code: "MIR006", at, message: `Example "${adapter.example}" for adapter "${name}" does not exist.`, hint: "Fix the path or add the example file." });
     }
   }
   for (const key of ["story", "fixture", "docs"] as const) {
     const path = entry[key];
     if (path && ctx.options.fileExists && !ctx.options.fileExists(path)) {
-      out.push({ level: "error", code: "MSR006", at, message: `${key} "${path}" does not exist.`, hint: "Fix the path or add the file." });
+      out.push({ level: "error", code: "MIR006", at, message: `${key} "${path}" does not exist.`, hint: "Fix the path or add the file." });
     }
   }
 
   if (entry.figma?.properties) {
     const contract = entry.contract ? ctx.known[entry.contract] : undefined;
     if (entry.contract && !contract) {
-      out.push({ level: "error", code: "MSR003", at, message: `Unknown variant contract "${entry.contract}".`, hint: `Known contracts: ${Object.keys(ctx.known).join(", ")}.` });
+      out.push({ level: "error", code: "MIR003", at, message: `Unknown variant contract "${entry.contract}".`, hint: `Known contracts: ${Object.keys(ctx.known).join(", ")}.` });
     }
     for (const [figmaProp, mapping] of Object.entries(entry.figma.properties)) {
       if (mapping.type !== "variant" || !contract) continue;
       const allowed = contract.variants[mapping.prop] as readonly string[] | undefined;
       if (!allowed) {
-        out.push({ level: "error", code: "MSR003", at, message: `Figma property "${figmaProp}" maps to "${mapping.prop}", which ${contract.id} does not define.`, hint: `Map it to one of: ${Object.keys(contract.variants).join(", ")}.` });
+        out.push({ level: "error", code: "MIR003", at, message: `Figma property "${figmaProp}" maps to "${mapping.prop}", which ${contract.id} does not define.`, hint: `Map it to one of: ${Object.keys(contract.variants).join(", ")}.` });
         continue;
       }
       for (const [figmaValue, codeValue] of Object.entries(mapping.values ?? {})) {
         if (!allowed.includes(codeValue)) {
-          out.push({ level: "error", code: "MSR003", at, message: `${figmaProp}=${figmaValue} maps to ${mapping.prop}="${codeValue}", which is not a valid value.`, hint: `Valid ${mapping.prop} values: ${allowed.join(", ")}.` });
+          out.push({ level: "error", code: "MIR003", at, message: `${figmaProp}=${figmaValue} maps to ${mapping.prop}="${codeValue}", which is not a valid value.`, hint: `Valid ${mapping.prop} values: ${allowed.join(", ")}.` });
         }
       }
       const mapped = new Set(Object.values(mapping.values ?? {}));
       const unmapped = allowed.filter((v) => !mapped.has(v));
       if (unmapped.length) {
-        out.push({ level: "warning", code: "MSR012", at, message: `${mapping.prop} values ${unmapped.join(", ")} have no Figma variant.`, hint: `Add them to the "${figmaProp}" property in the design kit, or document why they are code-only.` });
+        out.push({ level: "warning", code: "MIR012", at, message: `${mapping.prop} values ${unmapped.join(", ")} have no Figma variant.`, hint: `Add them to the "${figmaProp}" property in the design kit, or document why they are code-only.` });
       }
     }
   }

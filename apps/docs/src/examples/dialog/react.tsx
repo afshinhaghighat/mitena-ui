@@ -1,4 +1,4 @@
-import { Button, Dialog, Field, Input } from "@motifspan/react";
+import { Button, Dialog, Field, Input } from "@mitena/react";
 
 export default function Example() {
   return (

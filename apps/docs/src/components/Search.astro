@@ -1,24 +1,24 @@
 ---
 import { url } from "../lib/site.ts";
 ---
-<button type="button" class="search-trigger" data-ms-open="site-search" aria-keyshortcuts="Control+K Meta+K">
+<button type="button" class="search-trigger" data-mi-open="site-search" aria-keyshortcuts="Control+K Meta+K">
   <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6" /><path d="M14 14l4 4" stroke-linecap="round" /></svg>
   <span>Search</span>
   <kbd>⌘K</kbd>
 </button>
-<dialog id="site-search" class="ms-dialog search-dialog" data-ms-dialog aria-label="Search the docs" data-index={url("/search.json")}>
+<dialog id="site-search" class="mi-dialog search-dialog" data-mi-dialog aria-label="Search the docs" data-index={url("/search.json")}>
   <div data-part="body">
-    <div class="ms-search">
+    <div class="mi-search">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6" /><path d="M14 14l4 4" stroke-linecap="round" /></svg>
-      <input class="ms-input" type="search" placeholder="Search components, guides and tokens" aria-label="Search" aria-controls="search-results" autocomplete="off" />
+      <input class="mi-input" type="search" placeholder="Search components, guides and tokens" aria-label="Search" aria-controls="search-results" autocomplete="off" />
     </div>
     <ul id="search-results" class="search-results" role="listbox" aria-label="Results"></ul>
-    <p class="search-empty ms-text-muted" hidden>No results. Try “dialog”, “tokens” or “rtl”.</p>
+    <p class="search-empty mi-text-muted" hidden>No results. Try “dialog”, “tokens” or “rtl”.</p>
   </div>
 </dialog>
 
 <script>
-  import { openDialog } from "@motifspan/dom";
+  import { openDialog } from "@mitena/dom";
 
   interface Entry { title: string; url: string; section: string; text: string }
   const dialog = document.getElementById("site-search") as HTMLDialogElement;
@@ -70,7 +70,7 @@ import { url } from "../lib/site.ts";
       items[active]?.querySelector("a")?.click();
     }
   });
-  dialog.addEventListener("ms:open", () => {
+  dialog.addEventListener("mi:open", () => {
     input.value = "";
     update();
     input.focus();

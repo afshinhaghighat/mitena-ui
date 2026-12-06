@@ -18,14 +18,14 @@ type Props = HTMLAttributes<"div"> & {
 };
 
 const { items, label, value, orientation = "horizontal", idPrefix, class: className, ...rest } = Astro.props;
-const prefix = idPrefix ?? `ms-tabs-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+const prefix = idPrefix ?? `mi-tabs-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 const selected = value ?? items.find((i) => !i.disabled)?.value;
 const panels = await Promise.all(items.map((item) => Astro.slots.render(item.value)));
-// Server-rendered ARIA works before Alpine starts; msTabs then takes over state and keys.
+// Server-rendered ARIA works before Alpine starts; miTabs then takes over state and keys.
 const js = (value: unknown) => JSON.stringify(value);
-const alpine = `msTabs(${JSON.stringify({ value: selected, orientation })})`;
+const alpine = `miTabs(${JSON.stringify({ value: selected, orientation })})`;
 ---
-<div class:list={["ms-tabs", className]} x-data={alpine} {...rest}>
+<div class:list={["mi-tabs", className]} x-data={alpine} {...rest}>
   <div role="tablist" aria-label={label} aria-orientation={orientation === "vertical" ? "vertical" : undefined} x-bind={`tablist(${js(label)})`}>
     {items.map((item) => (
       <button
