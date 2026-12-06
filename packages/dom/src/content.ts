@@ -281,3 +281,82 @@ export function initDatePickers(root: ParentNode): Teardown[] {
   });
   return teardowns;
 }
+
+/**
+ * Splitters. Markup:
+ *   <div class="mi-splitter" data-mi-splitter style="--mi-split:40%" data-min="20" data-max="80">
+ *     <div data-part="pane">…</div>
+ *     <div data-part="handle" role="separator" tabindex="0" aria-label="Resize panes"></div>
+ *     <div data-part="pane">…</div>
+ *   </div>
+ * Add data-orientation="vertical" to stack the panes. Dispatches `mi:resize` with `{ size }`.
+ */
+export function initSplitters(root: ParentNode): Teardown[] {
+  const teardowns: Teardown[] = [];
+  root.querySelectorAll<HTMLElement>("[data-mi-splitter]").forEach((el) => {
+    const t = bindOnce(el, "splitter", () => {
+      const handle = el.querySelector<HTMLElement>(':scope > [data-part="handle"]');
+      if (!handle) return () => {};
+      const vertical = el.dataset.orientation === "vertical";
+      const min = Number(el.dataset.min ?? 15);
+      const max = Number(el.dataset.max ?? 85);
+      const initial = parseFloat(el.style.getPropertyValue("--mi-split")) || 50;
+      let size = initial;
+      let dragging = false;
+      const set = (next: number) => {
+        size = Math.round(Math.min(max, Math.max(min, next)) * 10) / 10;
+        el.style.setProperty("--mi-split", `${size}%`);
+        handle.setAttribute("aria-valuenow", String(size));
+        el.dispatchEvent(new CustomEvent("mi:resize", { bubbles: true, detail: { size } }));
+      };
+      handle.setAttribute("role", "separator");
+      handle.tabIndex = 0;
+      handle.setAttribute("aria-orientation", vertical ? "horizontal" : "vertical");
+      handle.setAttribute("aria-valuemin", String(min));
+      handle.setAttribute("aria-valuemax", String(max));
+      set(initial);
+      const onKey = (event: KeyboardEvent) => {
+        const step = event.shiftKey ? 10 : 2;
+        const rtl = isRtl(el);
+        const keys: Record<string, number> = vertical ? { ArrowUp: -step, ArrowDown: step } : { ArrowLeft: rtl ? step : -step, ArrowRight: rtl ? -step : step };
+        if (event.key in keys) set(size + keys[event.key]!);
+        else if (event.key === "Home") set(min);
+        else if (event.key === "End") set(max);
+        else return;
+        event.preventDefault();
+      };
+      const onDown = (event: PointerEvent) => {
+        dragging = true;
+        handle.dataset.dragging = "";
+        handle.setPointerCapture?.(event.pointerId);
+      };
+      const onMove = (event: PointerEvent) => {
+        if (!dragging) return;
+        const box = el.getBoundingClientRect();
+        if (vertical) set(((event.clientY - box.top) / box.height) * 100);
+        else set(((isRtl(el) ? box.right - event.clientX : event.clientX - box.left) / box.width) * 100);
+      };
+      const onUp = () => {
+        dragging = false;
+        delete handle.dataset.dragging;
+      };
+      const onDbl = () => set(initial);
+      handle.addEventListener("keydown", onKey);
+      handle.addEventListener("pointerdown", onDown);
+      handle.addEventListener("pointermove", onMove);
+      handle.addEventListener("pointerup", onUp);
+      handle.addEventListener("pointercancel", onUp);
+      handle.addEventListener("dblclick", onDbl);
+      return () => {
+        handle.removeEventListener("keydown", onKey);
+        handle.removeEventListener("pointerdown", onDown);
+        handle.removeEventListener("pointermove", onMove);
+        handle.removeEventListener("pointerup", onUp);
+        handle.removeEventListener("pointercancel", onUp);
+        handle.removeEventListener("dblclick", onDbl);
+      };
+    });
+    if (t) teardowns.push(t);
+  });
+  return teardowns;
+}

@@ -68,3 +68,23 @@ describe("carousel controller", () => {
     expect(document.querySelector("[data-part=dots] button")!.getAttribute("aria-current")).toBe("true");
   });
 });
+
+describe("splitter controller", () => {
+  it("exposes separator values and resizes with the keyboard within limits", () => {
+    document.body.innerHTML = `
+      <div class="mi-splitter" data-mi-splitter style="--mi-split:40%" data-min="20" data-max="70">
+        <div data-part="pane">A</div><div data-part="handle" aria-label="Resize"></div><div data-part="pane">B</div>
+      </div>`;
+    init();
+    const el = document.querySelector<HTMLElement>("[data-mi-splitter]")!;
+    const handle = el.querySelector<HTMLElement>("[data-part=handle]")!;
+    expect(handle.getAttribute("role")).toBe("separator");
+    expect(handle.getAttribute("aria-valuenow")).toBe("40");
+    key(handle, "ArrowRight");
+    expect(el.style.getPropertyValue("--mi-split")).toBe("42%");
+    key(handle, "End");
+    expect(handle.getAttribute("aria-valuenow")).toBe("70");
+    key(handle, "Home");
+    expect(handle.getAttribute("aria-valuenow")).toBe("20");
+  });
+});
