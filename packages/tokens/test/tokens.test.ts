@@ -9,9 +9,9 @@ describe("token sources", () => {
   });
 
   it("resolve semantic roles through brand ramps", () => {
-    expect(resolvedTheme(sources, "motif", "light").action).toBe("#155dfc");
+    expect(resolvedTheme(sources, "mitena", "light").action).toBe("#155dfc");
     expect(resolvedTheme(sources, "pomegranate", "light").action).toBe("#b02a42");
-    expect(resolvedTheme(sources, "motif", "dark").action).toBe("#8ec5ff");
+    expect(resolvedTheme(sources, "mitena", "dark").action).toBe("#8ec5ff");
   });
 
   it("resolves component aliases to semantic values", () => {
@@ -21,7 +21,7 @@ describe("token sources", () => {
   it("reports unknown references and cycles", () => {
     const broken = clone();
     (broken.themes.light as any).surface = { $value: "{neutral.9999}" };
-    expect(() => resolveTokens(broken, "motif", "light")).toThrow(/unknown token/);
+    expect(() => resolveTokens(broken, "mitena", "light")).toThrow(/unknown token/);
     const cyclic = clone();
     (cyclic.themes.light as any).text = { $value: "{text-muted}" };
     (cyclic.themes.light as any)["text-muted"] = { $value: "{text}" };

@@ -1,6 +1,6 @@
 {
   "$description": "Default Mitena UI brand: bright azure blue with a saffron accent on cool steel neutrals.",
-  "name": "motif",
+  "name": "mitena",
   "ramps": {
     "brand": {
       "50": {
