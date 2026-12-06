@@ -1,5 +1,5 @@
 import { useId, type HTMLAttributes, type ReactNode } from "react";
-import { Badge, Button, Callout, Card, CardBody, CardFooter, CardHeader, CardTitle, Skeleton, useMitena, type BadgeProps } from "@mitena/react";
+import { Badge, Button, Callout, Card, CardBody, CardFooter, CardHeader, CardTitle, Skeleton, useMitena, type BadgeProps } from "@mitena-ui/react";
 import { labelsFor, type OrderSummaryLabels } from "./labels.ts";
 
 export interface OrderLine {

@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { createSSRApp, h } from "vue";
 import { renderToString } from "vue/server-renderer";
-import { Button, Dialog, Field, Input, ThemeScope } from "@mitena/vue";
+import { Button, Dialog, Field, Input, ThemeScope } from "@mitena-ui/vue";
 
 const assets = readdirSync("dist/assets");
 const css = assets.filter((f) => f.endsWith(".css")).map((f) => readFileSync(`dist/assets/${f}`, "utf8")).join("");

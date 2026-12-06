@@ -3,7 +3,7 @@ name: Release
 # Opens a "Version Packages" pull request from pending changesets and, once it
 # is merged, publishes to npm. Enable by setting the repository variable
 # NPM_PUBLISH=true and the secret NPM_TOKEN (an npm automation token with
-# publish rights on the @mitena scope).
+# publish rights on the @mitena-ui scope).
 
 on:
   push:

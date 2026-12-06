@@ -12,7 +12,7 @@ A complete, working example of extending [Mitena UI](https://afshinhaghighat.git
 
 | Path | Purpose |
 | --- | --- |
-| `src/OrderSummary.tsx` | The component: Card, Badge, Button, Callout and Skeleton from `@mitena/react` |
+| `src/OrderSummary.tsx` | The component: Card, Badge, Button, Callout and Skeleton from `@mitena-ui/react` |
 | `src/labels.ts` | English, German and Persian labels; every string can be overridden |
 | `src/order-summary.css` | Layout only, using Mitena tokens, so every theme and brand applies |
 | `registry.json` | The fork registry: ID, Figma mapping, dependencies, states, adapters, upstream range |
@@ -24,13 +24,13 @@ A complete, working example of extending [Mitena UI](https://afshinhaghighat.git
 ## Usage
 
 ```sh
-pnpm add @acme/mitena-extension @mitena/react @mitena/styles
+pnpm add @acme/mitena-extension @mitena-ui/react @mitena-ui/styles
 ```
 
 ```tsx
-import "@mitena/styles";
+import "@mitena-ui/styles";
 import "@acme/mitena-extension/styles.css";
-import { Button } from "@mitena/react";
+import { Button } from "@mitena-ui/react";
 import { OrderSummary } from "@acme/mitena-extension";
 
 <OrderSummary

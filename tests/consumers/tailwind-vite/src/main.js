@@ -1,4 +1,4 @@
 import "./main.css";
-import { init } from "@mitena/dom";
+import { init } from "@mitena-ui/dom";
 
 init();

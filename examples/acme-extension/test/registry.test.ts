@@ -2,7 +2,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { registry as upstream, resolveFigma, validateRegistry, type FigmaFixture, type Registry } from "@mitena/registry";
+import { registry as upstream, resolveFigma, validateRegistry, type FigmaFixture, type Registry } from "@mitena-ui/registry";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const fork = JSON.parse(readFileSync(resolve(root, "registry.json"), "utf8")) as Registry;
@@ -30,7 +30,7 @@ describe("fork registry", () => {
     const summary = report.resolved.find((r) => r.id === "acme/order-summary")!;
     expect(summary.registry).toBe("@acme/mitena-extension");
     expect(summary.importStatement).toBe('import { OrderSummary } from "@acme/mitena-extension";');
-    expect(report.resolved.some((r) => r.id === "mitena/button" && r.registry === "@mitena/registry")).toBe(true);
+    expect(report.resolved.some((r) => r.id === "mitena/button" && r.registry === "@mitena-ui/registry")).toBe(true);
   });
 
   it("reports an unsupported adapter instead of guessing", () => {

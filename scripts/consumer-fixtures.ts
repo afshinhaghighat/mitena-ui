@@ -1,5 +1,5 @@
 /**
- * Installs the packed @mitena/* packages into small, real consumer apps and
+ * Installs the packed @mitena-ui/* packages into small, real consumer apps and
  * checks that each one builds and behaves as documented:
  *
  *   react-vite    React + Vite bundle with styles, tokens and components
@@ -8,7 +8,7 @@
  *   astro-react   Astro components next to a hydrated React island
  *   astro-interactive  Dialog and Tabs hydrated by the Alpine + HTMX client layer
  *   astro-alpine  The Alpine plugin through Astro's Alpine integration
- *   plain-html    @mitena/dom + styles bundled, plus the no-build CDN files
+ *   plain-html    @mitena-ui/dom + styles bundled, plus the no-build CDN files
  *   vue-vite      Vue SFC app bundled with Vite, plus Vue server rendering
  *   angular-ssr   The partial-compiled Angular build, linked and server-rendered
  *   node-ssr      Every package imports without a DOM; React renders to a string
@@ -44,7 +44,7 @@ try {
   for (const name of PACKAGES) {
     const before = new Set(readdirSync(dest));
     execFileSync("pnpm", ["pack", "--pack-destination", dest], { cwd: join(repo, "packages", name), stdio: ["ignore", "ignore", "inherit"] });
-    tarballs[`@mitena/${name}`] = `file:${join(dest, readdirSync(dest).find((f) => !before.has(f))!)}`;
+    tarballs[`@mitena-ui/${name}`] = `file:${join(dest, readdirSync(dest).find((f) => !before.has(f))!)}`;
   }
 
   const failed: string[] = [];
@@ -57,7 +57,7 @@ try {
     for (const field of ["dependencies", "devDependencies"]) {
       for (const name of Object.keys(manifest[field] ?? {})) if (tarballs[name]) manifest[field][name] = tarballs[name];
     }
-    // Transitive @mitena dependencies resolve to the same tarballs.
+    // Transitive @mitena-ui dependencies resolve to the same tarballs.
     manifest.overrides = { ...tarballs };
     writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
     try {

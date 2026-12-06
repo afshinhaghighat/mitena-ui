@@ -1,7 +1,7 @@
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
-import "@mitena/styles";
-import { Button, Dialog, MitenaProvider, Tabs, ThemeScope } from "@mitena/react";
+import "@mitena-ui/styles";
+import { Button, Dialog, MitenaProvider, Tabs, ThemeScope } from "@mitena-ui/react";
 
 function App() {
   const [open, setOpen] = useState(false);

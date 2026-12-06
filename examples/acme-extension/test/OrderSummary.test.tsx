@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
-import { MitenaProvider, ThemeScope } from "@mitena/react";
+import { MitenaProvider, ThemeScope } from "@mitena-ui/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { OrderSummary, orderTotals, labelsFor } from "../src/index.ts";
 import { sampleOrder } from "../examples/order-summary/data.ts";

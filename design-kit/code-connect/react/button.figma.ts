@@ -1,7 +1,7 @@
 // url=https://www.figma.com/design/REPLACE_FILE_KEY/Mitena-UI?node-id=REPLACE_NODE_ID
 // source=packages/react/src/Button.tsx
 // component=Button
-// Generated from @mitena/registry (mitena/button). Do not edit; run `mitena-registry codeconnect`.
+// Generated from @mitena-ui/registry (mitena/button). Do not edit; run `mitena-registry codeconnect`.
 // UNRESOLVED: add this component's node to figma-links.json before publishing.
 import figma from "figma";
 
@@ -14,7 +14,7 @@ const disabled = instance.getBoolean("Disabled");
 
 export default {
   example: figma.code`<Button${figma.helpers.react.renderProp("intent", intent)}${figma.helpers.react.renderProp("size", size)}${figma.helpers.react.renderProp("loading", loading)}${figma.helpers.react.renderProp("disabled", disabled)}>${children}</Button>`,
-  imports: ["import { Button } from \"@mitena/react\""],
+  imports: ["import { Button } from \"@mitena-ui/react\""],
   id: "mitena/button",
   metadata: { nestable: true },
 };
