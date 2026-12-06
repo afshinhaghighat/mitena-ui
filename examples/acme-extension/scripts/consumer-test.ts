@@ -7,9 +7,10 @@
  *    workspace links) and runs the consumer checks: server rendering of all
  *    three states, both stylesheets resolvable, and the fork registry valid
  *    against the installed upstream registry.
- * 3. Simulates an upstream patch release (0.1.0 → 0.1.1), upgrades only the
+ * 3. Simulates the next upstream patch release, upgrades only the
  *    upstream packages and runs the same checks again.
- * 4. Simulates an upstream release outside the supported range (0.2.0) and
+ * 4. Simulates an upstream release outside the supported range (the next
+ *    minor while upstream is 0.x, the next major after 1.0) and
  *    expects the registry check to fail with MIR004.
  *
  * Usage: node scripts/consumer-test.ts [--keep]
@@ -26,6 +27,12 @@ const extensionDir = resolve(here, "..");
 const repo = resolve(extensionDir, "../..");
 const UPSTREAM = ["tokens", "styles", "core", "dom", "react", "registry"] as const;
 const work = mkdtempSync(join(tmpdir(), "mitena-consumer-"));
+
+// Versions follow the current release, so the test keeps working as the packages are bumped.
+const current = JSON.parse(readFileSync(join(repo, "packages/core/package.json"), "utf8")).version as string;
+const [major, minor, patch] = current.split(".").map(Number) as [number, number, number];
+const nextPatch = `${major}.${minor}.${patch + 1}`;
+const outOfRange = major === 0 ? `0.${minor + 1}.0` : `${major + 1}.0.0`;
 
 const run = (cmd: string, args: string[], cwd: string) => execFileSync(cmd, args, { cwd, stdio: ["ignore", "pipe", "inherit"], encoding: "utf8" });
 const step = (message: string) => console.log(`\n▸ ${message}`);
@@ -129,19 +136,19 @@ try {
   mkdirSync(app);
   writeFileSync(join(app, "checks.mjs"), checks);
 
-  step("Installing into a clean app (upstream 0.1.0)");
+  step(`Installing into a clean app (upstream ${current})`);
   writeApp(app, v1, extension);
   install(app);
   process.stdout.write(run("node", ["checks.mjs"], app));
 
-  step("Simulating an upstream patch release (0.1.1) and upgrading only upstream");
-  const v2 = Object.fromEntries(UPSTREAM.map((name) => [name, reversion(v1[name]!, "0.1.1", join(work, "v2"))]));
+  step(`Simulating an upstream patch release (${nextPatch}) and upgrading only upstream`);
+  const v2 = Object.fromEntries(UPSTREAM.map((name) => [name, reversion(v1[name]!, nextPatch, join(work, "v2"))]));
   writeApp(app, v2, extension);
   install(app);
   process.stdout.write(run("node", ["checks.mjs"], app));
 
-  step("Simulating an upstream release outside the supported range (0.2.0)");
-  const v3 = Object.fromEntries(UPSTREAM.map((name) => [name, reversion(v1[name]!, "0.2.0", join(work, "v3"))]));
+  step(`Simulating an upstream release outside the supported range (${outOfRange})`);
+  const v3 = Object.fromEntries(UPSTREAM.map((name) => [name, reversion(v1[name]!, outOfRange, join(work, "v3"))]));
   writeApp(app, v3, extension);
   // npm itself refuses this install because of the peer range, so force it to prove the registry check catches it too.
   install(app, "--legacy-peer-deps");

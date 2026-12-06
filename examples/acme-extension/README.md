@@ -56,7 +56,7 @@ pnpm build           # compile to dist/
 pnpm test            # vitest: component and registry tests
 pnpm typecheck
 pnpm validate        # mitena-registry validate registry.json --root .
-pnpm test:consumer   # clean install, upstream 0.1.0 → 0.1.1 upgrade, out-of-range check
+pnpm test:consumer   # clean install, upstream patch upgrade, out-of-range check
 ```
 
 The consumer test packs the upstream packages and this extension as tarballs, installs them with npm into a new app outside the workspace, renders every state on the server and validates the registry. It then re-versions upstream to a patch release, upgrades only upstream and runs the checks again. Finally it installs an upstream version outside `extends.range` and expects the registry check to fail with `MIR004`.
