@@ -1,7 +1,7 @@
 {
   "name": "@mitena-apps/docs",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.7.0",
   "type": "module",
   "description": "Mitena UI documentation, theme editor and live demo.",
   "scripts": {

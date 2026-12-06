@@ -1,6 +1,6 @@
 {
   "name": "@mitena-ui/tokens",
-  "version": "0.1.0",
+  "version": "0.7.0",
   "description": "Validated design tokens for Mitena UI: primitives, semantic roles, component aliases and brand overrides, with generated CSS and JSON.",
   "type": "module",
   "license": "MIT",
@@ -16,8 +16,16 @@
     "directory": "packages/tokens"
   },
   "bugs": "https://github.com/afshinhaghighat/mitena-ui/issues",
-  "keywords": ["design-tokens", "design-system", "css-variables", "theming", "mitena"],
-  "sideEffects": ["*.css"],
+  "keywords": [
+    "design-tokens",
+    "design-system",
+    "css-variables",
+    "theming",
+    "mitena"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -28,7 +36,11 @@
     "./sources/*": "./src/sources/*",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "src/sources", "README.md"],
+  "files": [
+    "dist",
+    "src/sources",
+    "README.md"
+  ],
   "bin": {
     "mitena-tokens": "./dist/cli.js"
   },

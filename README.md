@@ -14,6 +14,7 @@
 <p align="center">
   <a href="https://github.com/afshinhaghighat/mitena-ui/actions/workflows/ci.yml"><img src="https://github.com/afshinhaghighat/mitena-ui/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/afshinhaghighat/mitena-ui/actions/workflows/pages.yml"><img src="https://github.com/afshinhaghighat/mitena-ui/actions/workflows/pages.yml/badge.svg" alt="Pages" /></a>
+  <a href="https://github.com/afshinhaghighat/mitena-ui/releases"><img src="https://img.shields.io/github/v/release/afshinhaghighat/mitena-ui" alt="Latest release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/afshinhaghighat/mitena-ui" alt="MIT license" /></a>
 </p>
 
@@ -104,7 +105,7 @@ pnpm add @mitena-ui/astro @mitena-ui/styles
 pnpm add @mitena-ui/dom @mitena-ui/styles
 ```
 
-> The packages are prepared for npm under the `@mitena-ui` scope; until the first release, install from a clone with `pnpm build` and `pnpm pack`. See [Releasing](RELEASING.md).
+> The packages are prepared for npm under the `@mitena-ui` scope; until they are published, install from a clone with `pnpm build` and `pnpm pack`. See [Releasing](RELEASING.md).
 
 ## Usage
 
@@ -298,6 +299,10 @@ pnpm build:site      # docs, both apps and Storybook, as deployed to Pages
 ```
 
 CI runs all of this on Node 22 and 24, plus the extension's clean-install and upgrade test. Nothing needs a Figma login or an API key. See [Contributing](https://afshinhaghighat.github.io/mitena-ui/contributing/) and [Releasing](RELEASING.md).
+
+## Changelog and versions
+
+Every merged change is logged in [CHANGELOG.md](CHANGELOG.md), and each version is tagged with a [GitHub release](https://github.com/afshinhaghighat/mitena-ui/releases). All packages share one version. Fixes are patch releases, new features are minor releases, and while Mitena UI is 0.x a breaking change is a minor release marked **Breaking:** in the changelog. A pull request that changes a package or the docs site adds a changeset (`pnpm changeset`); see [Releasing](RELEASING.md).
 
 ## Logo
 

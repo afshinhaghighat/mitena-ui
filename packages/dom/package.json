@@ -1,6 +1,6 @@
 {
   "name": "@mitena-ui/dom",
-  "version": "0.1.0",
+  "version": "0.7.0",
   "description": "Opt-in browser controllers for Mitena UI in plain HTML and Astro: dialog, disclosure, tabs and menu, with safe re-initialization and teardown.",
   "type": "module",
   "license": "MIT",
@@ -16,8 +16,18 @@
     "directory": "packages/dom"
   },
   "bugs": "https://github.com/afshinhaghighat/mitena-ui/issues",
-  "keywords": ["design-system", "dialog", "tabs", "menu", "vanilla-js", "astro", "mitena"],
-  "sideEffects": ["./dist/mitena-dom.iife.js"],
+  "keywords": [
+    "design-system",
+    "dialog",
+    "tabs",
+    "menu",
+    "vanilla-js",
+    "astro",
+    "mitena"
+  ],
+  "sideEffects": [
+    "./dist/mitena-dom.iife.js"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -28,7 +38,10 @@
   },
   "unpkg": "./dist/mitena-dom.iife.js",
   "jsdelivr": "./dist/mitena-dom.iife.js",
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && vite build",
     "test": "vitest run",

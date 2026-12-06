@@ -1,6 +1,6 @@
 {
   "name": "@mitena-ui/vue",
-  "version": "0.1.0",
+  "version": "0.7.0",
   "description": "Vue 3 components for Mitena UI: forms, navigation and overlays with the same markup, variants and keyboard behavior as every other Mitena UI adapter.",
   "type": "module",
   "license": "MIT",
@@ -16,7 +16,15 @@
     "directory": "packages/vue"
   },
   "bugs": "https://github.com/afshinhaghighat/mitena-ui/issues",
-  "keywords": ["vue", "vue3", "components", "design-system", "accessibility", "tailwindcss", "mitena"],
+  "keywords": [
+    "vue",
+    "vue3",
+    "components",
+    "design-system",
+    "accessibility",
+    "tailwindcss",
+    "mitena"
+  ],
   "sideEffects": false,
   "exports": {
     ".": {
@@ -25,7 +33,10 @@
     },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",

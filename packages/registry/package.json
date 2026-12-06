@@ -1,6 +1,6 @@
 {
   "name": "@mitena-ui/registry",
-  "version": "0.1.0",
+  "version": "0.7.0",
   "description": "Versioned Mitena UI component registry: stable IDs, imports, Figma mappings, examples and adapter support, with offline validation, Figma fixture resolution and Code Connect generation.",
   "type": "module",
   "license": "MIT",
@@ -16,7 +16,14 @@
     "directory": "packages/registry"
   },
   "bugs": "https://github.com/afshinhaghighat/mitena-ui/issues",
-  "keywords": ["design-system", "figma", "code-connect", "mcp", "registry", "mitena"],
+  "keywords": [
+    "design-system",
+    "figma",
+    "code-connect",
+    "mcp",
+    "registry",
+    "mitena"
+  ],
   "sideEffects": false,
   "exports": {
     ".": {
@@ -32,7 +39,12 @@
   "bin": {
     "mitena-registry": "./dist/cli.js"
   },
-  "files": ["dist", "schema", "fixtures", "README.md"],
+  "files": [
+    "dist",
+    "schema",
+    "fixtures",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",

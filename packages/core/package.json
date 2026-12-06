@@ -1,6 +1,6 @@
 {
   "name": "@mitena-ui/core",
-  "version": "0.1.0",
+  "version": "0.7.0",
   "description": "SSR-safe TypeScript contracts and behavior for Mitena UI: variants, controllable state, keyboard rules, sorting, i18n.",
   "type": "module",
   "license": "MIT",
@@ -16,7 +16,12 @@
     "directory": "packages/core"
   },
   "bugs": "https://github.com/afshinhaghighat/mitena-ui/issues",
-  "keywords": ["design-system", "headless", "ssr", "mitena"],
+  "keywords": [
+    "design-system",
+    "headless",
+    "ssr",
+    "mitena"
+  ],
   "sideEffects": false,
   "exports": {
     ".": {
@@ -25,7 +30,10 @@
     },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",

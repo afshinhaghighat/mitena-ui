@@ -1,6 +1,6 @@
 {
   "name": "@mitena-ui/astro",
-  "version": "0.1.0",
+  "version": "0.7.0",
   "description": "Native Astro components for Mitena UI. Static components ship zero JavaScript; dialogs, tabs, menus and the header drawer hydrate with Alpine.js and HTMX instead of a framework runtime.",
   "type": "module",
   "license": "MIT",
