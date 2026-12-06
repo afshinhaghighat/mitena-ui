@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { filterRows, formatDate, formatNumber, sortRows, type SortState } from "@motifspan/core";
-import { AlertDialog, Button, DataTable, DescriptionList, Drawer, EmptyState, Heading, Inline, Pagination, SegmentedControl, Stack, useToast, type Column } from "@motifspan/react";
+import { filterRows, formatDate, formatNumber, sortRows, type SortState } from "@mitena/core";
+import { AlertDialog, Button, DataTable, DescriptionList, Drawer, EmptyState, Heading, Inline, Pagination, SegmentedControl, Stack, useToast, type Column } from "@mitena/react";
 import type { AppLocale, Strings } from "../i18n.ts";
 import type { Order, OrderStatus } from "../data.ts";
 import { money } from "../money.ts";
@@ -40,8 +40,8 @@ export function Orders({ t, locale, orders, setOrders, query, setQuery }: Props)
   );
 
   const columns: Column<Order>[] = [
-    { key: "id", header: t.order, sortable: true, rowHeader: true, render: (o) => <button type="button" className="ms-link dash-link-button" onClick={() => setOpen(o)}>{o.id}</button> },
-    { key: "customer", header: t.customer, sortable: true, render: (o) => <span className="dash-cell-stack"><strong>{o.customer}</strong><small className="ms-text-muted">{o.city}</small></span> },
+    { key: "id", header: t.order, sortable: true, rowHeader: true, render: (o) => <button type="button" className="mi-link dash-link-button" onClick={() => setOpen(o)}>{o.id}</button> },
+    { key: "customer", header: t.customer, sortable: true, render: (o) => <span className="dash-cell-stack"><strong>{o.customer}</strong><small className="mi-text-muted">{o.city}</small></span> },
     { key: "date", header: t.date, sortable: true, accessor: (o) => o.date, render: (o) => formatDate(o.date, locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) },
     { key: "channel", header: t.channel, sortable: true },
     { key: "status", header: t.status, sortable: true, render: (o) => <StatusBadge status={o.status} t={t} /> },
@@ -60,7 +60,7 @@ export function Orders({ t, locale, orders, setOrders, query, setQuery }: Props)
       <header className="dash-page-head">
         <div>
           <Heading level={1}>{t.ordersTitle}</Heading>
-          <p className="ms-text-muted">{t.ordersSub}</p>
+          <p className="mi-text-muted">{t.ordersSub}</p>
         </div>
         <Button intent="secondary" iconStart={<IconDownload />} onClick={() => toast.show({ title: t.exported, description: t.exportedBody, tone: "info" })}>{t.exportCsv}</Button>
       </header>

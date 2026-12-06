@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { Badge, Breadcrumb, Button, Callout, Card, Checkbox, Dialog, Field, Input, Select, Switch, Tabs, Textarea, ThemeScope } from "@motifspan/vue";
+import { Badge, Breadcrumb, Button, Callout, Card, Checkbox, Dialog, Field, Input, Select, Switch, Tabs, Textarea, ThemeScope } from "@mitena/vue";
 
 const dark = ref(false);
 const tab = ref("profile");
@@ -51,8 +51,8 @@ function invite() {
     <main class="ref-main">
       <Breadcrumb :items="[{ label: 'Workspace', href: '#' }, { label: 'Settings', href: '#' }, { label: 'Team settings' }]" />
       <div class="ref-intro">
-        <h1 class="ms-heading" data-level="2">Team settings</h1>
-        <p class="ms-text-muted">Manage how your studio appears, what it hears about and who can get in.</p>
+        <h1 class="mi-heading" data-level="2">Team settings</h1>
+        <p class="mi-text-muted">Manage how your studio appears, what it hears about and who can get in.</p>
       </div>
 
       <Card>
@@ -68,7 +68,7 @@ function invite() {
                 <Select v-model="timezone" :options="[{ value: 'Europe/Berlin', label: 'Berlin (CET)' }, { value: 'Asia/Tehran', label: 'Tehran (IRST)' }, { value: 'America/New_York', label: 'New York (ET)' }]" />
               </Field>
               <Field label="About" optional><Textarea v-model="bio" rows="3" /></Field>
-              <div class="ms-inline"><Button type="submit">Save changes</Button></div>
+              <div class="mi-inline"><Button type="submit">Save changes</Button></div>
             </form>
           </template>
           <template #notifications>
@@ -82,7 +82,7 @@ function invite() {
           <template #members>
             <div class="ref-panel">
               <div class="ref-row">
-                <p class="ms-text-muted" style="margin: 0">{{ members.length }} people can open this workspace.</p>
+                <p class="mi-text-muted" style="margin: 0">{{ members.length }} people can open this workspace.</p>
                 <Dialog v-model:open="inviting" title="Invite a member" description="They get an email with a link to join Kite.">
                   <template #trigger="{ open, expanded }">
                     <Button aria-haspopup="dialog" :aria-expanded="expanded" @click="open">Invite member</Button>
@@ -96,9 +96,9 @@ function invite() {
                   </template>
                 </Dialog>
               </div>
-              <ul class="ms-list" aria-label="Members">
+              <ul class="mi-list" aria-label="Members">
                 <li v-for="m in members" :key="m.email">
-                  <span class="ms-avatar" data-size="sm" aria-hidden="true">{{ m.name.slice(0, 1).toUpperCase() }}</span>
+                  <span class="mi-avatar" data-size="sm" aria-hidden="true">{{ m.name.slice(0, 1).toUpperCase() }}</span>
                   <span class="ref-member"><strong>{{ m.name }}</strong><small>{{ m.email }} · {{ m.role }}</small></span>
                   <Badge :tone="m.status === 'Invited' ? 'warning' : 'success'" dot>{{ m.status }}</Badge>
                 </li>
@@ -107,7 +107,7 @@ function invite() {
           </template>
         </Tabs>
       </Card>
-      <p class="ref-foot">Built with <code>@motifspan/vue</code>. The <a href="../angular/">Angular version</a> is the same screen. · <a href="https://afshin.dev">Afshin Haghighatnia</a></p>
+      <p class="ref-foot">Built with <code>@mitena/vue</code>. The <a href="../angular/">Angular version</a> is the same screen. · <a href="https://afshin.dev">Afshin Haghighatnia</a></p>
     </main>
   </ThemeScope>
 </template>

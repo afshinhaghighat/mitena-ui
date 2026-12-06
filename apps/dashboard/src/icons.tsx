@@ -16,9 +16,9 @@ export const IconLeaf = (p: SVGProps<SVGSVGElement>) => <svg {...base} {...p}><p
 export function Logo({ size = 30 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="var(--ms-action)" />
-      <path d="M8 23c0-8 3.5-12 8-12s8 4 8 12" stroke="var(--ms-action-text)" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-      <path d="M12.5 23v-4M16 23v-6M19.5 23v-4" stroke="var(--ms-action-text)" strokeWidth="2" strokeLinecap="round" />
+      <rect width="32" height="32" rx="9" fill="var(--mi-action)" />
+      <path d="M8 23c0-8 3.5-12 8-12s8 4 8 12" stroke="var(--mi-action-text)" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      <path d="M12.5 23v-4M16 23v-6M19.5 23v-4" stroke="var(--mi-action-text)" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }

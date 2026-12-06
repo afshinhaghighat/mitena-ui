@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { directionOf, formatNumber } from "@motifspan/core";
-import { AppShell, Avatar, IconButton, Menu, MotifspanProvider, NavList, SearchInput, Select, ToastProvider } from "@motifspan/react";
+import { directionOf, formatNumber } from "@mitena/core";
+import { AppShell, Avatar, IconButton, Menu, MitenaProvider, NavList, SearchInput, Select, ToastProvider } from "@mitena/react";
 import { strings, type AppLocale } from "./i18n.ts";
 import { makeOrders, type Order } from "./data.ts";
 import { IconBox, IconCog, IconHome, IconMoon, IconSun, Logo } from "./icons.tsx";
@@ -29,7 +29,7 @@ function useHtmlAttribute(name: string): [string | null, (value: string) => void
 export function App({ initialLocale }: { initialLocale: AppLocale }) {
   const [view, setView] = useState<View>(viewFromHash);
   const [locale, setLocale] = useState<AppLocale>(initialLocale);
-  const [theme, setTheme] = useHtmlAttribute("data-ms-theme");
+  const [theme, setTheme] = useHtmlAttribute("data-mi-theme");
   const [query, setQuery] = useState("");
   const [orders, setOrders] = useState<Order[]>(() => makeOrders());
   const t = strings[locale];
@@ -52,8 +52,8 @@ export function App({ initialLocale }: { initialLocale: AppLocale }) {
       const next = (e as CustomEvent<{ locale?: string }>).detail.locale;
       if (next === "en" || next === "de" || next === "fa") setLocale(next);
     };
-    document.documentElement.addEventListener("ms:theme-preview", onPreview);
-    return () => document.documentElement.removeEventListener("ms:theme-preview", onPreview);
+    document.documentElement.addEventListener("mi:theme-preview", onPreview);
+    return () => document.documentElement.removeEventListener("mi:theme-preview", onPreview);
   }, []);
 
   const go = (v: View) => () => {
@@ -109,14 +109,14 @@ export function App({ initialLocale }: { initialLocale: AppLocale }) {
           ariaLabel={t.account}
           buttonIntent="ghost"
           align="end"
-          items={[{ label: t.navSettings, onSelect: go("settings") }, { label: t.helpCenter, href: "https://github.com/afshinhaghighat/motifspan-ui" }, { type: "separator" }, { label: t.signOut, intent: "danger" }]}
+          items={[{ label: t.navSettings, onSelect: go("settings") }, { label: t.helpCenter, href: "https://github.com/afshinhaghighat/mitena-ui" }, { type: "separator" }, { label: t.signOut, intent: "danger" }]}
         />
       </div>
     </div>
   );
 
   return (
-    <MotifspanProvider locale={locale}>
+    <MitenaProvider locale={locale}>
       <ToastProvider>
         <AppShell sidebar={sidebar} header={header} navigationLabel={t.navigation}>
           {view === "overview" && <Overview t={t} locale={locale} orders={orders} />}
@@ -124,6 +124,6 @@ export function App({ initialLocale }: { initialLocale: AppLocale }) {
           {view === "settings" && <Settings t={t} locale={locale} />}
         </AppShell>
       </ToastProvider>
-    </MotifspanProvider>
+    </MitenaProvider>
   );
 }

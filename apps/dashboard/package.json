@@ -1,19 +1,19 @@
 {
-  "name": "@motifspan-apps/dashboard",
+  "name": "@mitena-apps/dashboard",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Reference React operations dashboard built with Motifspan UI.",
+  "description": "Reference React operations dashboard built with Mitena UI.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@motifspan/core": "workspace:^",
-    "@motifspan/dom": "workspace:^",
-    "@motifspan/react": "workspace:^",
-    "@motifspan/styles": "workspace:^",
+    "@mitena/core": "workspace:^",
+    "@mitena/dom": "workspace:^",
+    "@mitena/react": "workspace:^",
+    "@mitena/styles": "workspace:^",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

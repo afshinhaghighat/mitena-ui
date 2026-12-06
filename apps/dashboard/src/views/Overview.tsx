@@ -1,5 +1,5 @@
-import { formatDate, formatNumber } from "@motifspan/core";
-import { Badge, Button, Callout, Card, CardBody, CardHeader, CardTitle, Grid, Heading, Progress, Stack, Stat } from "@motifspan/react";
+import { formatDate, formatNumber } from "@mitena/core";
+import { Badge, Button, Callout, Card, CardBody, CardHeader, CardTitle, Grid, Heading, Progress, Stack, Stat } from "@mitena/react";
 import type { AppLocale, Strings } from "../i18n.ts";
 import { weeklyRevenue, type Order } from "../data.ts";
 import { money } from "../money.ts";
@@ -12,8 +12,8 @@ function Sparkline({ values, label }: { values: number[]; label: string }) {
   const pts = values.map((v, i) => `${(i / (values.length - 1)) * 100},${36 - ((v - min) / (max - min)) * 30}`).join(" ");
   return (
     <svg className="dash-spark" viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label={label}>
-      <polyline points={`0,40 ${pts} 100,40`} fill="var(--ms-action-subtle)" stroke="none" />
-      <polyline points={pts} fill="none" stroke="var(--ms-action)" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+      <polyline points={`0,40 ${pts} 100,40`} fill="var(--mi-action-subtle)" stroke="none" />
+      <polyline points={pts} fill="none" stroke="var(--mi-action)" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -28,9 +28,9 @@ export function Overview({ t, locale, orders }: { t: Strings; locale: AppLocale;
     <Stack gap={6}>
       <header className="dash-hero">
         <div>
-          <p className="ms-eyebrow">{formatDate(Date.UTC(2026, 10, 30), locale, { weekday: "long", day: "numeric", month: "long" })}</p>
+          <p className="mi-eyebrow">{formatDate(Date.UTC(2026, 10, 30), locale, { weekday: "long", day: "numeric", month: "long" })}</p>
           <Heading level={1}>{t.greeting}</Heading>
-          <p className="ms-text-muted">{t.greetingSub}</p>
+          <p className="mi-text-muted">{t.greetingSub}</p>
         </div>
         <Button intent="secondary" iconEnd={<IconArrow className="dash-flip" />} onClick={() => (location.hash = "#/orders")}>{t.viewAll}</Button>
       </header>
@@ -49,7 +49,7 @@ export function Overview({ t, locale, orders }: { t: Strings; locale: AppLocale;
         <Card>
           <CardHeader className="dash-card-head">
             <CardTitle>{t.recentOrders}</CardTitle>
-            <a className="ms-link" href="#/orders">{t.viewAll}</a>
+            <a className="mi-link" href="#/orders">{t.viewAll}</a>
           </CardHeader>
           <CardBody>
             <ul className="dash-recent">
@@ -58,7 +58,7 @@ export function Overview({ t, locale, orders }: { t: Strings; locale: AppLocale;
                   <span className="dash-recent-id">{o.id}</span>
                   <span>
                     <strong>{o.customer}</strong>
-                    <small className="ms-text-muted">{o.city} · {formatDate(o.date, locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</small>
+                    <small className="mi-text-muted">{o.city} · {formatDate(o.date, locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</small>
                   </span>
                   <StatusBadge status={o.status} t={t} />
                   <span className="dash-num">{money(o.total, locale)}</span>

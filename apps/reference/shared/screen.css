@@ -1,21 +1,21 @@
 /* Layout shared by the Vue and Angular screens, so they look identical. */
-body { margin: 0; min-block-size: 100vh; background: var(--ms-surface-sunken, var(--ms-surface)); }
+body { margin: 0; min-block-size: 100vh; background: var(--mi-surface-sunken, var(--mi-surface)); }
 .ref-shell { min-block-size: 100vh; }
 .ref-top {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--ms-space-4);
-  padding: var(--ms-space-4) clamp(var(--ms-space-4), 4vw, var(--ms-space-10));
-  border-block-end: 1px solid var(--ms-border); background: var(--ms-surface);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--mi-space-4);
+  padding: var(--mi-space-4) clamp(var(--mi-space-4), 4vw, var(--mi-space-10));
+  border-block-end: 1px solid var(--mi-border); background: var(--mi-surface);
 }
-.ref-brand { display: flex; align-items: center; gap: var(--ms-space-3); font-family: var(--ms-font-heading); font-size: var(--ms-font-size-lg); font-weight: 700; color: var(--ms-text); text-decoration: none; }
-.ref-mark { display: grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; border-radius: 0.75rem; background: var(--ms-action); color: var(--ms-action-text, #fff); }
-.ref-framework { font-family: var(--ms-font-body); font-size: var(--ms-font-size-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--ms-accent-subtle); color: var(--ms-accent-text); }
-.ref-main { max-inline-size: 60rem; margin-inline: auto; padding: var(--ms-space-8) clamp(var(--ms-space-4), 4vw, var(--ms-space-10)) var(--ms-space-16); display: grid; gap: var(--ms-space-6); }
-.ref-intro { display: grid; gap: var(--ms-space-2); }
+.ref-brand { display: flex; align-items: center; gap: var(--mi-space-3); font-family: var(--mi-font-heading); font-size: var(--mi-font-size-lg); font-weight: 700; color: var(--mi-text); text-decoration: none; }
+.ref-mark { display: grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; border-radius: 0.75rem; background: var(--mi-action); color: var(--mi-action-text, #fff); }
+.ref-framework { font-family: var(--mi-font-body); font-size: var(--mi-font-size-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--mi-accent-subtle); color: var(--mi-accent-text); }
+.ref-main { max-inline-size: 60rem; margin-inline: auto; padding: var(--mi-space-8) clamp(var(--mi-space-4), 4vw, var(--mi-space-10)) var(--mi-space-16); display: grid; gap: var(--mi-space-6); }
+.ref-intro { display: grid; gap: var(--mi-space-2); }
 .ref-intro p { margin: 0; max-inline-size: 60ch; }
-.ref-form { display: grid; gap: var(--ms-space-5); max-inline-size: 30rem; padding-block: var(--ms-space-5) var(--ms-space-2); }
-.ref-row { display: flex; align-items: center; justify-content: space-between; gap: var(--ms-space-3); flex-wrap: wrap; }
+.ref-form { display: grid; gap: var(--mi-space-5); max-inline-size: 30rem; padding-block: var(--mi-space-5) var(--mi-space-2); }
+.ref-row { display: flex; align-items: center; justify-content: space-between; gap: var(--mi-space-3); flex-wrap: wrap; }
 .ref-member { display: grid; gap: 0.1rem; flex: 1; min-inline-size: 0; }
-.ref-member small { color: var(--ms-text-muted); }
-.ref-panel { padding-block-start: var(--ms-space-5); display: grid; gap: var(--ms-space-4); }
-.ref-foot { color: var(--ms-text-muted); font-size: var(--ms-font-size-sm); text-align: center; }
+.ref-member small { color: var(--mi-text-muted); }
+.ref-panel { padding-block-start: var(--mi-space-5); display: grid; gap: var(--mi-space-4); }
+.ref-foot { color: var(--mi-text-muted); font-size: var(--mi-font-size-sm); text-align: center; }
 .ref-foot a { color: inherit; }

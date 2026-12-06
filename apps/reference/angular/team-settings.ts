@@ -1,6 +1,6 @@
 import { Component, computed, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { MsBadge, MsBreadcrumb, MsButton, MsCallout, MsCard, MsCheckbox, MsDialog, MsDialogFooter, MsField, MsInput, MsSelect, MsSwitch, MsTabPanel, MsTabs, MsTextarea, MsThemeScope } from "@motifspan/angular";
+import { MiBadge, MiBreadcrumb, MiButton, MiCallout, MiCard, MiCheckbox, MiDialog, MiDialogFooter, MiField, MiInput, MiSelect, MiSwitch, MiTabPanel, MiTabs, MiTextarea, MiThemeScope } from "@mitena/angular";
 
 interface Member {
   name: string;
@@ -12,87 +12,87 @@ interface Member {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 @Component({
-  selector: "ms-reference-app",
-  imports: [FormsModule, MsBadge, MsBreadcrumb, MsButton, MsCallout, MsCard, MsCheckbox, MsDialog, MsDialogFooter, MsField, MsInput, MsSelect, MsSwitch, MsTabPanel, MsTabs, MsTextarea, MsThemeScope],
+  selector: "mi-reference-app",
+  imports: [FormsModule, MiBadge, MiBreadcrumb, MiButton, MiCallout, MiCard, MiCheckbox, MiDialog, MiDialogFooter, MiField, MiInput, MiSelect, MiSwitch, MiTabPanel, MiTabs, MiTextarea, MiThemeScope],
   template: `
-    <div msThemeScope [theme]="dark() ? 'dark' : 'light'" brand="motif" root class="ref-shell">
+    <div miThemeScope [theme]="dark() ? 'dark' : 'light'" brand="motif" root class="ref-shell">
       <header class="ref-top">
         <a class="ref-brand" href="#"><span class="ref-mark" aria-hidden="true">K</span>Kite <span class="ref-framework">Angular</span></a>
-        <ms-switch label="Dark theme" [(checked)]="dark" />
+        <mi-switch label="Dark theme" [(checked)]="dark" />
       </header>
 
       <main class="ref-main">
-        <ms-breadcrumb [items]="crumbs" />
+        <mi-breadcrumb [items]="crumbs" />
         <div class="ref-intro">
-          <h1 class="ms-heading" data-level="2">Team settings</h1>
-          <p class="ms-text-muted">Manage how your studio appears, what it hears about and who can get in.</p>
+          <h1 class="mi-heading" data-level="2">Team settings</h1>
+          <p class="mi-text-muted">Manage how your studio appears, what it hears about and who can get in.</p>
         </div>
 
-        <ms-card>
-          <ms-tabs label="Team settings sections" [items]="tabs" [(value)]="tab">
-            <ng-template msTabPanel="profile">
+        <mi-card>
+          <mi-tabs label="Team settings sections" [items]="tabs" [(value)]="tab">
+            <ng-template miTabPanel="profile">
               <form class="ref-form" novalidate (submit)="save($event)">
                 @if (saved()) {
-                  <ms-callout tone="success" title="Saved" live>Your team profile is up to date.</ms-callout>
+                  <mi-callout tone="success" title="Saved" live>Your team profile is up to date.</mi-callout>
                 }
-                <ms-field label="Team name" required>
-                  <input msInput name="name" autocomplete="organization" [(ngModel)]="name" />
-                </ms-field>
-                <ms-field label="Contact email" hint="Invoices and security notices go here" [error]="emailError()" required>
-                  <input msInput name="email" type="email" autocomplete="email" [ngModel]="email()" (ngModelChange)="email.set($event)" />
-                </ms-field>
-                <ms-field label="Time zone">
-                  <select msSelect name="timezone" [(ngModel)]="timezone">
+                <mi-field label="Team name" required>
+                  <input miInput name="name" autocomplete="organization" [(ngModel)]="name" />
+                </mi-field>
+                <mi-field label="Contact email" hint="Invoices and security notices go here" [error]="emailError()" required>
+                  <input miInput name="email" type="email" autocomplete="email" [ngModel]="email()" (ngModelChange)="email.set($event)" />
+                </mi-field>
+                <mi-field label="Time zone">
+                  <select miSelect name="timezone" [(ngModel)]="timezone">
                     <option value="Europe/Berlin">Berlin (CET)</option>
                     <option value="Asia/Tehran">Tehran (IRST)</option>
                     <option value="America/New_York">New York (ET)</option>
                   </select>
-                </ms-field>
-                <ms-field label="About" optional>
-                  <textarea msTextarea name="bio" rows="3" [(ngModel)]="bio"></textarea>
-                </ms-field>
-                <div class="ms-inline"><button msButton type="submit">Save changes</button></div>
+                </mi-field>
+                <mi-field label="About" optional>
+                  <textarea miTextarea name="bio" rows="3" [(ngModel)]="bio"></textarea>
+                </mi-field>
+                <div class="mi-inline"><button miButton type="submit">Save changes</button></div>
               </form>
             </ng-template>
-            <ng-template msTabPanel="notifications">
+            <ng-template miTabPanel="notifications">
               <div class="ref-panel">
-                <ms-switch label="Weekly digest" description="A Monday summary of what changed." [(checked)]="digest" />
-                <ms-switch label="Mentions" description="Email me when someone @mentions me." [(checked)]="mentions" />
-                <ms-checkbox label="Product news" description="A few emails a year about new features." [(checked)]="product" />
+                <mi-switch label="Weekly digest" description="A Monday summary of what changed." [(checked)]="digest" />
+                <mi-switch label="Mentions" description="Email me when someone @mentions me." [(checked)]="mentions" />
+                <mi-checkbox label="Product news" description="A few emails a year about new features." [(checked)]="product" />
               </div>
             </ng-template>
-            <ng-template msTabPanel="billing"><p>Billing is managed by the workspace owner.</p></ng-template>
-            <ng-template msTabPanel="members">
+            <ng-template miTabPanel="billing"><p>Billing is managed by the workspace owner.</p></ng-template>
+            <ng-template miTabPanel="members">
               <div class="ref-panel">
                 <div class="ref-row">
-                  <p class="ms-text-muted" style="margin: 0">{{ members().length }} people can open this workspace.</p>
-                  <button msButton aria-haspopup="dialog" [attr.aria-expanded]="inviteDialog.open()" (click)="inviteDialog.show()">Invite member</button>
-                  <ms-dialog #inviteDialog title="Invite a member" description="They get an email with a link to join Kite." [(open)]="inviting">
+                  <p class="mi-text-muted" style="margin: 0">{{ members().length }} people can open this workspace.</p>
+                  <button miButton aria-haspopup="dialog" [attr.aria-expanded]="inviteDialog.open()" (click)="inviteDialog.show()">Invite member</button>
+                  <mi-dialog #inviteDialog title="Invite a member" description="They get an email with a link to join Kite." [(open)]="inviting">
                     <form id="invite-form" (submit)="invite($event)">
-                      <ms-field label="Email address" hint="Use their work address">
-                        <input msInput name="invite" type="email" required [(ngModel)]="inviteEmail" />
-                      </ms-field>
+                      <mi-field label="Email address" hint="Use their work address">
+                        <input miInput name="invite" type="email" required [(ngModel)]="inviteEmail" />
+                      </mi-field>
                     </form>
-                    <div msDialogFooter>
-                      <button msButton intent="ghost" (click)="inviteDialog.close()">Cancel</button>
-                      <button msButton type="submit" form="invite-form">Send invite</button>
+                    <div miDialogFooter>
+                      <button miButton intent="ghost" (click)="inviteDialog.close()">Cancel</button>
+                      <button miButton type="submit" form="invite-form">Send invite</button>
                     </div>
-                  </ms-dialog>
+                  </mi-dialog>
                 </div>
-                <ul class="ms-list" aria-label="Members">
+                <ul class="mi-list" aria-label="Members">
                   @for (m of members(); track m.email) {
                     <li>
-                      <span class="ms-avatar" data-size="sm" aria-hidden="true">{{ m.name.slice(0, 1).toUpperCase() }}</span>
+                      <span class="mi-avatar" data-size="sm" aria-hidden="true">{{ m.name.slice(0, 1).toUpperCase() }}</span>
                       <span class="ref-member"><strong>{{ m.name }}</strong><small>{{ m.email }} · {{ m.role }}</small></span>
-                      <ms-badge [tone]="m.status === 'Invited' ? 'warning' : 'success'" dot>{{ m.status }}</ms-badge>
+                      <mi-badge [tone]="m.status === 'Invited' ? 'warning' : 'success'" dot>{{ m.status }}</mi-badge>
                     </li>
                   }
                 </ul>
               </div>
             </ng-template>
-          </ms-tabs>
-        </ms-card>
-        <p class="ref-foot">Built with <code>&#64;motifspan/angular</code>. The <a href="../vue/">Vue version</a> is the same screen. · <a href="https://afshin.dev">Afshin Haghighatnia</a></p>
+          </mi-tabs>
+        </mi-card>
+        <p class="ref-foot">Built with <code>&#64;mitena/angular</code>. The <a href="../vue/">Vue version</a> is the same screen. · <a href="https://afshin.dev">Afshin Haghighatnia</a></p>
       </main>
     </div>
   `,

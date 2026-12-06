@@ -1,4 +1,4 @@
-import { Badge } from "@motifspan/react";
+import { Badge } from "@mitena/react";
 import type { Strings } from "../i18n.ts";
 import type { OrderStatus } from "../data.ts";
 

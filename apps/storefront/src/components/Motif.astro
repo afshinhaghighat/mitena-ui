@@ -2,8 +2,8 @@
 /** Decorative glaze art for product cards: pure SVG, colored by theme tokens. */
 interface Props { motif: "arch" | "star" | "wave" | "dots"; tone: "brand" | "accent" | "neutral" }
 const { motif, tone } = Astro.props;
-const fg = tone === "accent" ? "var(--ms-accent)" : tone === "neutral" ? "var(--ms-text)" : "var(--ms-action)";
-const bg = tone === "accent" ? "var(--ms-accent-subtle)" : tone === "neutral" ? "var(--ms-surface-sunken)" : "var(--ms-action-subtle)";
+const fg = tone === "accent" ? "var(--mi-accent)" : tone === "neutral" ? "var(--mi-text)" : "var(--mi-action)";
+const bg = tone === "accent" ? "var(--mi-accent-subtle)" : tone === "neutral" ? "var(--mi-surface-sunken)" : "var(--mi-action-subtle)";
 ---
 <svg class="site-motif" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style={`--fg:${fg};--bg:${bg}`}>
   <rect width="160" height="90" fill="var(--bg)" />

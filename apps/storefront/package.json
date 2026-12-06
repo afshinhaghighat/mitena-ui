@@ -1,18 +1,18 @@
 {
-  "name": "@motifspan-apps/storefront",
+  "name": "@mitena-apps/storefront",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Reference Astro storefront built with native Motifspan components (mostly zero JavaScript).",
+  "description": "Reference Astro storefront built with native Mitena components (mostly zero JavaScript).",
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
-    "@motifspan/astro": "workspace:^",
-    "@motifspan/core": "workspace:^",
-    "@motifspan/styles": "workspace:^",
+    "@mitena/astro": "workspace:^",
+    "@mitena/core": "workspace:^",
+    "@mitena/styles": "workspace:^",
     "astro": "^7.4.14"
   },
   "devDependencies": {

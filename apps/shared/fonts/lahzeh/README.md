@@ -10,4 +10,4 @@ each brand's own font.
 - License: <https://fontiran.com/licenses>
 
 These files are included for the demo sites only. They are not part of any
-`@motifspan/*` package and are not covered by the repository's MIT license.
+`@mitena/*` package and are not covered by the repository's MIT license.
