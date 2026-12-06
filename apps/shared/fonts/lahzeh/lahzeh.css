@@ -1,0 +1,31 @@
+/*
+ * Lahzeh for Persian text across the demo sites.
+ *
+ * The face only covers Persian (Arabic-block) code points, so putting "Lahzeh" first
+ * in a stack changes Persian glyphs alone: Latin keeps each brand's font.
+ * The overrides sit outside the motifspan.tokens cascade layer, so they win
+ * over the shipped primitives without changing @motifspan/tokens itself.
+ */
+@font-face {
+  font-family: "Lahzeh";
+  src:
+    url("./Lahzeh-FamilyVF.woff2") format("woff2"),
+    url("./Lahzeh-FamilyVF.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0600-06FF, /* Arabic */
+    U+0750-077F, /* Arabic Supplement */
+    U+08A0-08FF, /* Arabic Extended-A */
+    U+200C-200F, /* ZWNJ, ZWJ, LRM, RLM */
+    U+FB50-FDFF, /* Arabic Presentation Forms-A */
+    U+FE70-FEFF; /* Arabic Presentation Forms-B */
+}
+
+:root {
+  --ms-font-family-dm-sans: "Lahzeh", "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ms-font-family-playfair: "Lahzeh", "Playfair Display", ui-serif, Georgia, serif;
+  --ms-font-family-poppins: "Lahzeh", Poppins, ui-sans-serif, system-ui, sans-serif;
+  --ms-font-family-montserrat: "Lahzeh", Montserrat, ui-sans-serif, system-ui, sans-serif;
+}
