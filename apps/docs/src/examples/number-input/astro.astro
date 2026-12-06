@@ -1,0 +1,8 @@
+---
+import { NumberInput } from "@mitena-ui/astro";
+---
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+  <NumberInput id="guests-astro" label="Guests" hint="Up to 8" value="2" min="1" max="8" />
+  <NumberInput id="dose-astro" label="Dose (ml)" value="2.5" min="0" max="10" step="0.5" />
+  <NumberInput id="port-astro" label="Port" variant="stacked" value="8080" min="1" max="65535" style="--mi-number-width:7rem" />
+</div>

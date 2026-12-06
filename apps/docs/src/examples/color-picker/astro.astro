@@ -1,0 +1,16 @@
+---
+import { ColorPicker } from "@mitena-ui/astro";
+const swatches = [
+  { value: "#155dfc", label: "Azure" },
+  { value: "#0f766e", label: "Jade" },
+  { value: "#c2410c", label: "Ember" },
+  { value: "#be123c", label: "Pomegranate" },
+  { value: "#7c3aed", label: "Violet" },
+  { value: "#ca8a04", label: "Saffron" },
+  { value: "#0f172a", label: "Ink" },
+];
+---
+<div class="mi-field" style="max-width:280px">
+  <span data-part="label">Brand color</span>
+  <ColorPicker label="Brand color" name="brand" value="#155dfc" swatches={swatches} />
+</div>

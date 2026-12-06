@@ -1,0 +1,16 @@
+---
+import { Combobox } from "@mitena-ui/astro";
+const topics = [
+  { value: "a11y", label: "Accessibility" },
+  { value: "design-systems", label: "Design systems" },
+  { value: "i18n", label: "Internationalization" },
+  { value: "performance", label: "Performance" },
+  { value: "rtl", label: "Right-to-left layouts" },
+  { value: "testing", label: "Testing" },
+  { value: "theming", label: "Theming" },
+  { value: "tokens", label: "Design tokens" },
+];
+---
+<div style="max-width:420px;min-height:340px">
+  <Combobox id="topics-astro" label="Topics" multiple options={topics} value={["a11y", "rtl"]} placeholder="Add topics" name="topics" />
+</div>

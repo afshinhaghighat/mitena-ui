@@ -1,0 +1,32 @@
+---
+import { InputGroup } from "@mitena-ui/astro";
+---
+<div style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start">
+  <div class="mi-field">
+    <label for="ig-site" data-part="label">Website</label>
+    <InputGroup prefix="https://" variant="filled"><input id="ig-site" class="mi-input" placeholder="mitena.dev" /></InputGroup>
+  </div>
+  <div class="mi-field">
+    <label for="ig-price" data-part="label">Price</label>
+    <p id="ig-price-hint" data-part="hint">Before tax</p>
+    <InputGroup prefix="€" suffix="EUR"><input id="ig-price" class="mi-input" inputmode="decimal" placeholder="0.00" aria-describedby="ig-price-hint" /></InputGroup>
+  </div>
+  <div class="mi-field">
+    <label for="ig-handle" data-part="label">Handle</label>
+    <InputGroup prefix="@"><input id="ig-handle" class="mi-input" placeholder="afshin" /></InputGroup>
+  </div>
+  <div class="mi-field">
+    <label for="ig-weight" data-part="label">Weight</label>
+    <InputGroup>
+      <input id="ig-weight" class="mi-input" inputmode="decimal" value="2.5" />
+      <select class="mi-select" aria-label="Unit"><option>kg</option><option>lb</option></select>
+    </InputGroup>
+  </div>
+  <div class="mi-field">
+    <label for="ig-invite" data-part="label">Invite by email</label>
+    <InputGroup>
+      <input id="ig-invite" type="email" class="mi-input" placeholder="name@company.com" />
+      <button type="button" class="mi-button">Send invite</button>
+    </InputGroup>
+  </div>
+</div>

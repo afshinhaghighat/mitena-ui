@@ -1,0 +1,27 @@
+---
+import { Combobox } from "@mitena-ui/astro";
+const people = [
+  { value: "ada", label: "Ada Lovelace", description: "Engineering", media: '<span class="mi-avatar" data-size="sm"><span>AL</span></span>' },
+  { value: "grace", label: "Grace Hopper", description: "Platform", media: '<span class="mi-avatar" data-size="sm"><span>GH</span></span>' },
+  { value: "alan", label: "Alan Turing", description: "Research", media: '<span class="mi-avatar" data-size="sm"><span>AT</span></span>' },
+  { value: "katherine", label: "Katherine Johnson", description: "Data", media: '<span class="mi-avatar" data-size="sm"><span>KJ</span></span>' },
+  { value: "linus", label: "Linus Torvalds", description: "Infrastructure", media: '<span class="mi-avatar" data-size="sm"><span>LT</span></span>' },
+  { value: "margaret", label: "Margaret Hamilton", description: "Flight software", media: '<span class="mi-avatar" data-size="sm"><span>MH</span></span>' },
+  { value: "tim", label: "Tim Berners-Lee", description: "Web", media: '<span class="mi-avatar" data-size="sm"><span>TB</span></span>' },
+];
+const frameworks = [
+  { value: "react", label: "React" },
+  { value: "astro", label: "Astro" },
+  { value: "vue", label: "Vue" },
+  { value: "angular", label: "Angular" },
+  { value: "svelte", label: "Svelte" },
+  { value: "solid", label: "SolidJS" },
+  { value: "qwik", label: "Qwik" },
+  { value: "htmx", label: "htmx" },
+  { value: "alpine", label: "Alpine.js" },
+];
+---
+<div style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start;min-height:320px">
+  <Combobox id="assignee-astro" label="Assignee" options={people} value="grace" placeholder="Search people" name="assignee" />
+  <Combobox id="framework-astro" label="Framework" options={frameworks} placeholder="Pick a framework" />
+</div>

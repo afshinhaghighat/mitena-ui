@@ -1,0 +1,8 @@
+---
+import { PinInput } from "@mitena-ui/astro";
+---
+<div class="mi-stack" data-gap="6">
+  <PinInput label="Verification code" name="code" separatorAfter={3} />
+  <PinInput label="Voucher code" length={5} type="alphanumeric" size="sm" value="MI2" />
+  <PinInput label="Card PIN" length={4} mask />
+</div>

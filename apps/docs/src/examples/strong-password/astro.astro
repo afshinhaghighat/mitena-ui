@@ -1,0 +1,6 @@
+---
+import { StrongPassword } from "@mitena-ui/astro";
+---
+<div style="max-width:380px">
+  <StrongPassword id="pw-astro" label="New password" hint="Use a phrase you will remember." rules={["min:12", "upper", "lower", "number", "symbol"]} />
+</div>

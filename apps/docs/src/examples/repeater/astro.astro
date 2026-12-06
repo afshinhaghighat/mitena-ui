@@ -1,0 +1,9 @@
+---
+import { Repeater } from "@mitena-ui/astro";
+---
+<div style="max-width:560px">
+  <Repeater count={2} max={5} addLabel="Add teammate" removeLabel="Remove teammate">
+    <div class="mi-field"><label for="astro-name-__index__" data-part="label">Name</label><input id="astro-name-__index__" class="mi-input" name="members[__index__][name]" placeholder="Ada Lovelace" /></div>
+    <div class="mi-field"><label for="astro-email-__index__" data-part="label">Email</label><input id="astro-email-__index__" type="email" class="mi-input" name="members[__index__][email]" placeholder="ada@example.com" /></div>
+  </Repeater>
+</div>
