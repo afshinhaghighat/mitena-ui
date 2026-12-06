@@ -1,0 +1,37 @@
+---
+import { Scrollspy } from "@mitena-ui/astro";
+const sections = [
+  {
+    id: "spy-overview-astro",
+    label: "Overview",
+    text: "Mitena is a design system with tokens, CSS and adapters."
+  },
+  {
+    id: "spy-install-astro",
+    label: "Install",
+    text: "Add the styles package, then the adapter for your framework."
+  },
+  {
+    id: "spy-theme-astro",
+    label: "Theme",
+    text: "Brands and dark mode are scopes you set with data attributes."
+  },
+  {
+    id: "spy-deploy-astro",
+    label: "Deploy",
+    text: "Ship the CSS with your app; no runtime is required."
+  }
+];
+---
+<div class="mi-columns" data-split="1-3" data-nowrap>
+  <Scrollspy items={sections} title="On this page" root="#spy-article-astro" offset={40} />
+  <div id="spy-article-astro" class="mi-scroll" role="region" aria-label="Article" tabindex="0" style="max-height:260px;border:1px solid var(--mi-border);border-radius:12px;padding:0 20px">
+    {sections.map((s) => (
+      <section id={s.id} style="min-height:200px;padding-block:16px">
+        <h3 style="margin:0 0 8px">{s.label}</h3>
+        <p>{s.text}</p>
+        <p class="mi-text-muted">Scroll this panel and watch the navigation follow along. Each section is tall enough to read on its own.</p>
+      </section>
+    ))}
+  </div>
+</div>

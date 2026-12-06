@@ -1,0 +1,13 @@
+---
+import { Stepper } from "@mitena-ui/astro";
+const steps = [
+  { label: "Account", href: "#account", description: "Name and email" },
+  { label: "Workspace", description: "Team and URL" },
+  { label: "Billing", description: "Plan and card" },
+  { label: "Invite", description: "Add teammates" },
+];
+---
+<div class="mi-stack" data-gap="8">
+  <Stepper steps={steps} current={2} label="Workspace setup" />
+  <Stepper orientation="vertical" size="sm" current={1} label="Order status" steps={[{ label: "Order placed", description: "Dec 3, 10:12" }, { label: "Payment failed", description: "Card declined, update it to continue", error: true }, { label: "Shipped" }, { label: "Delivered" }]} />
+</div>
