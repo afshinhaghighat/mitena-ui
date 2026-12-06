@@ -26,11 +26,11 @@
   <a href="https://afshinhaghighat.github.io/mitena-ui/storybook/">Storybook</a>
 </p>
 
-![Mitena docs: live React components next to an RTL, dark, pomegranate-branded preview](.github/assets/docs-home-bold.webp)
+![Mitena UI docs: live React components next to an RTL, dark, pomegranate-branded preview](.github/assets/docs-home-bold.webp)
 
 ## What it is
 
-Mitena is a free, open-source Tailwind CSS component library and design system: everything you'd buy a UI kit like Tailwind Plus for, with real behavior and an MIT license. It's built for people who make more than one kind of site. A freelancer can ship a client's marketing site in Astro and their admin portal in React, give both the same brand with one theme file, and reuse the same tokens, CSS and interaction rules later in plain HTML or another framework.
+Mitena UI is a free, open-source Tailwind CSS component library and design system: everything you'd buy a UI kit like Tailwind Plus for, with real behavior and an MIT license. It's built for people who make more than one kind of site. A freelancer can ship a client's marketing site in Astro and their admin portal in React, give both the same brand with one theme file, and reuse the same tokens, CSS and interaction rules later in plain HTML or another framework.
 
 - **Tailwind CSS v4 in one line.** `@import "@mitena-ui/styles/tailwind.css"` adds every component in Tailwind's `components` layer (utilities always win), theme utilities such as `bg-mi-action` and `bg-mi-brand-600`, and variants such as `mi-dark:`, `mi-open:`, `mi-selected:` and `mi-rtl:`.
 - **14 UI blocks** to copy and paste: heroes, pricing, testimonials, FAQ, footers, dashboards, tables, settings, sign-in, dialogs and shop sections. Each one follows your brand, dark mode and RTL.
@@ -236,7 +236,7 @@ npx mitena-tokens override theme.json --out theme.css
 
 ![UI blocks gallery with responsive previews, a code tab and theme, brand and direction switches](.github/assets/blocks-bold.webp)
 
-The [blocks gallery](https://afshinhaghighat.github.io/mitena-ui/blocks/) previews every block at desktop, tablet and mobile widths, in light or dark, either brand and either text direction. Copy the HTML and paste it into any Tailwind CSS v4 project that imports the Mitena entry.
+The [blocks gallery](https://afshinhaghighat.github.io/mitena-ui/blocks/) previews every block at desktop, tablet and mobile widths, in light or dark, either brand and either text direction. Copy the HTML and paste it into any Tailwind CSS v4 project that imports the Mitena UI entry.
 
 ## Design to code
 
