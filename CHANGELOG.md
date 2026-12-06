@@ -52,7 +52,7 @@ Releases up to 0.7.0 were recorded after the fact from the merged pull requests 
 
 - Clearer docs sidebar hierarchy with bold group headings ([#23](https://github.com/afshinhaghighat/mitena-ui/pull/23))
 
-## [0.3.0](https://github.com/afshinhaghighat/mitena-ui/releases/tag/v0.3.0) - 2026-12-04
+## [0.3.0](https://github.com/afshinhaghighat/mitena-ui/releases/tag/v0.3.0) - 2026-12-05
 
 ### Features
 
