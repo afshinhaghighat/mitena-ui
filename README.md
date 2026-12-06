@@ -255,7 +255,7 @@ The resolver never guesses: unmapped components, invalid variants and unknown va
 | --- | --- |
 | ![Saffron Row dashboard](.github/assets/dashboard-bold.webp) | ![Orders in dark mode with the pomegranate brand](.github/assets/dashboard-dark.webp) |
 | **Saffron Row** · React dashboard with sortable tables, filters, settings and English, German and Persian | The same app in dark mode with another brand: only tokens change |
-| ![Anar Studio storefront in Persian](.github/assets/storefront-fa.webp) | ![Dialog component page with the Astro example](.github/assets/component-page-sidebar.webp) |
+| ![Anar Studio storefront in Persian](.github/assets/storefront-fa.webp) | ![Dialog component page: the Astro example in the Code view, with tinted frontmatter and template regions](.github/assets/component-page-sidebar.webp) |
 | **Anar Studio** · Astro storefront in English and right-to-left Persian, nearly zero JavaScript | Component docs with a framework switch, live preview and source |
 
 ## Packages
