@@ -65,7 +65,7 @@
 
   /* ------------------------------------------------------------ editor */
   .mi-editor { border: 1px solid var(--mi-input-border); border-radius: var(--mi-input-radius); background: var(--mi-surface-raised); transition: border-color var(--mi-duration-fast), box-shadow var(--mi-duration-fast); }
-  .mi-editor:focus-within { border-color: var(--mi-focus-ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--mi-focus-ring) 30%, transparent); }
+  .mi-editor:focus-within { border-color: var(--mi-focus-ring); box-shadow: 0 0 0 1px var(--mi-focus-ring); }
   .mi-editor [data-part="toolbar"] { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: var(--mi-space-1); border-block-end: 1px solid var(--mi-border); background: var(--mi-surface-sunken); border-start-start-radius: inherit; border-start-end-radius: inherit; }
   .mi-editor [data-part="toolbar"] button {
     display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; padding: 0; border: 0; border-radius: 6px;
