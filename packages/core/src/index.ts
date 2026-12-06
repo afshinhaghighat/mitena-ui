@@ -9,3 +9,4 @@ export * from "./i18n.ts";
 export * from "./calendar.ts";
 export * from "./inputs.ts";
 export * from "./floating.ts";
+export * from "./icons.ts";
