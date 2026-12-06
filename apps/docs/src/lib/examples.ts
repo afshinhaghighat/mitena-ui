@@ -13,4 +13,4 @@ const key = (path: string) => {
 export const sources: Record<string, string> = Object.fromEntries(Object.entries(raw).map(([p, s]) => [key(p), s]));
 export const astroExamples: Record<string, unknown> = Object.fromEntries(Object.entries(astro).map(([p, m]) => [key(p), m.default]));
 
-export const languageOf = { react: "tsx", astro: "astro", html: "html", vue: "vue", angular: "ts" } as const;
+export const languageOf = { react: "tsx", astro: "astro", html: "html", vue: "vue", angular: "angular-ts" } as const;
