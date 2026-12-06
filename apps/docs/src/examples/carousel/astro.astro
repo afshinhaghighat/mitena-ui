@@ -1,0 +1,19 @@
+---
+import { Carousel } from "@mitena/astro";
+const slides = [
+  { title: "Aurora", text: "Northern lights tour", from: "#155dfc", to: "#7c3aed" },
+  { title: "Dunes", text: "Desert stargazing", from: "#f59e0b", to: "#db2777" },
+  { title: "Fjord", text: "Kayak at sunrise", from: "#0891b2", to: "#155dfc" },
+  { title: "Canopy", text: "Rainforest walk", from: "#16a34a", to: "#0d9488" },
+  { title: "Glacier", text: "Ice cave trek", from: "#64748b", to: "#0ea5e9" },
+];
+---
+<Carousel label="Featured trips">
+  {slides.map((s) => (
+    <div data-part="slide">
+      <div style={`aspect-ratio:16/10;display:grid;align-content:end;gap:4px;padding:20px;color:#fff;background:linear-gradient(135deg, ${s.from}, ${s.to})`}>
+        <strong style="font-size:1.25rem">{s.title}</strong><span>{s.text}</span>
+      </div>
+    </div>
+  ))}
+</Carousel>

@@ -7,7 +7,7 @@ import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const handWritten = new Set(["dialog", "drawer", "menu", "tabs", "header", "footer"]);
+const handWritten = new Set(["dialog", "drawer", "menu", "tabs", "header", "footer", "carousel", "collapse", "calendar", "datepicker"]);
 const skip = new Set(["alert-dialog", "toast"]); // React-only behavior, no HTML adapter
 
 import { createElement } from "react";
