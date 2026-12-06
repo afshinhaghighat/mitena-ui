@@ -1,0 +1,9 @@
+---
+import GlitchText from "@mitena-ui/motion/astro/GlitchText.astro";
+---
+<div style="display:grid;gap:12px;justify-items:start;padding:24px 0">
+  <GlitchText as="h2" text="404" trigger="always" class="te-404" />
+  <p style="margin:0">This page drifted off the grid. <GlitchText as="strong" text="Hover me" /> for a smaller glitch.</p>
+  <button type="button" class="mi-button" data-intent="secondary" data-size="sm"><span data-part="label">Back to home</span></button>
+</div>
+<style is:global>.te-404 { font-family:var(--mi-font-heading); font-weight:700; letter-spacing:-0.02em; line-height:1.1; margin:0; font-size: clamp(3rem, 9vw, 5rem); }</style>

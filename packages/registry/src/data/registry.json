@@ -3930,6 +3930,446 @@
       },
       "docs": "apps/docs/src/content/components/confetti.mdx",
       "since": "0.2.0"
+    },
+    {
+      "id": "mitena/blur-text",
+      "name": "Blur text",
+      "status": "beta",
+      "category": "Text effects",
+      "description": "Words sharpen out of a blur as they scroll into view.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "BlurText",
+          "importPath": "@mitena-ui/motion/react",
+          "example": "apps/docs/src/examples/blur-text/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "BlurText",
+          "importPath": "@mitena-ui/motion/astro/BlurText.astro",
+          "example": "apps/docs/src/examples/blur-text/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup; @mitena-ui/motion/auto starts it, including after HTMX swaps."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "[data-mi-text-effect=\"blur\"]",
+          "importPath": "@mitena-ui/motion/auto",
+          "example": "apps/docs/src/examples/blur-text/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in onMounted."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in ngAfterViewInit."
+        }
+      },
+      "docs": "apps/docs/src/content/components/blur-text.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/circular-text",
+      "name": "Circular text",
+      "status": "beta",
+      "category": "Text effects",
+      "description": "Text set around a ring that turns slowly and slows down on hover.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "CircularText",
+          "importPath": "@mitena-ui/motion/react",
+          "example": "apps/docs/src/examples/circular-text/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "CircularText",
+          "importPath": "@mitena-ui/motion/astro/CircularText.astro",
+          "example": "apps/docs/src/examples/circular-text/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup; @mitena-ui/motion/auto starts it, including after HTMX swaps."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "[data-mi-text-effect=\"circular\"]",
+          "importPath": "@mitena-ui/motion/auto",
+          "example": "apps/docs/src/examples/circular-text/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in onMounted."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in ngAfterViewInit."
+        }
+      },
+      "docs": "apps/docs/src/content/components/circular-text.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/dynamic-text",
+      "name": "Dynamic text",
+      "status": "beta",
+      "category": "Text effects",
+      "description": "Cycles through words in place with a soft lift and blur.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "DynamicText",
+          "importPath": "@mitena-ui/motion/react",
+          "example": "apps/docs/src/examples/dynamic-text/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "DynamicText",
+          "importPath": "@mitena-ui/motion/astro/DynamicText.astro",
+          "example": "apps/docs/src/examples/dynamic-text/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup; @mitena-ui/motion/auto starts it, including after HTMX swaps."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "[data-mi-text-effect=\"dynamic\"]",
+          "importPath": "@mitena-ui/motion/auto",
+          "example": "apps/docs/src/examples/dynamic-text/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in onMounted."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in ngAfterViewInit."
+        }
+      },
+      "docs": "apps/docs/src/content/components/dynamic-text.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/focus-text",
+      "name": "Focus text",
+      "status": "beta",
+      "category": "Text effects",
+      "description": "Hovering a word keeps it sharp and softly blurs the others.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "FocusText",
+          "importPath": "@mitena-ui/motion/react",
+          "example": "apps/docs/src/examples/focus-text/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "FocusText",
+          "importPath": "@mitena-ui/motion/astro/FocusText.astro",
+          "example": "apps/docs/src/examples/focus-text/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup; @mitena-ui/motion/auto starts it, including after HTMX swaps."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "[data-mi-text-effect=\"focus\"]",
+          "importPath": "@mitena-ui/motion/auto",
+          "example": "apps/docs/src/examples/focus-text/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in onMounted."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in ngAfterViewInit."
+        }
+      },
+      "docs": "apps/docs/src/content/components/focus-text.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/glitch-text",
+      "name": "Glitch text",
+      "status": "beta",
+      "category": "Text effects",
+      "description": "Color-split slices jitter over the text, on hover or all the time.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "GlitchText",
+          "importPath": "@mitena-ui/motion/react",
+          "example": "apps/docs/src/examples/glitch-text/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "GlitchText",
+          "importPath": "@mitena-ui/motion/astro/GlitchText.astro",
+          "example": "apps/docs/src/examples/glitch-text/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup; @mitena-ui/motion/auto starts it, including after HTMX swaps."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "[data-mi-text-effect=\"glitch\"]",
+          "importPath": "@mitena-ui/motion/auto",
+          "example": "apps/docs/src/examples/glitch-text/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in onMounted."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in ngAfterViewInit."
+        }
+      },
+      "docs": "apps/docs/src/content/components/glitch-text.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/gradient-text",
+      "name": "Gradient text",
+      "status": "beta",
+      "category": "Text effects",
+      "description": "A brand gradient drifts across the letters.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "GradientText",
+          "importPath": "@mitena-ui/motion/react",
+          "example": "apps/docs/src/examples/gradient-text/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "GradientText",
+          "importPath": "@mitena-ui/motion/astro/GradientText.astro",
+          "example": "apps/docs/src/examples/gradient-text/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup; @mitena-ui/motion/auto starts it, including after HTMX swaps."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "[data-mi-text-effect=\"gradient\"]",
+          "importPath": "@mitena-ui/motion/auto",
+          "example": "apps/docs/src/examples/gradient-text/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in onMounted."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in ngAfterViewInit."
+        }
+      },
+      "docs": "apps/docs/src/content/components/gradient-text.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/shimmer-text",
+      "name": "Shimmer text",
+      "status": "beta",
+      "category": "Text effects",
+      "description": "A band of light sweeps across muted text, for loading or thinking states.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "ShimmerText",
+          "importPath": "@mitena-ui/motion/react",
+          "example": "apps/docs/src/examples/shimmer-text/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "ShimmerText",
+          "importPath": "@mitena-ui/motion/astro/ShimmerText.astro",
+          "example": "apps/docs/src/examples/shimmer-text/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup; @mitena-ui/motion/auto starts it, including after HTMX swaps."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "[data-mi-text-effect=\"shimmer\"]",
+          "importPath": "@mitena-ui/motion/auto",
+          "example": "apps/docs/src/examples/shimmer-text/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in onMounted."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in ngAfterViewInit."
+        }
+      },
+      "docs": "apps/docs/src/content/components/shimmer-text.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/split-text",
+      "name": "Split text",
+      "status": "beta",
+      "category": "Text effects",
+      "description": "Letters rise into place one after another.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "SplitText",
+          "importPath": "@mitena-ui/motion/react",
+          "example": "apps/docs/src/examples/split-text/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "SplitText",
+          "importPath": "@mitena-ui/motion/astro/SplitText.astro",
+          "example": "apps/docs/src/examples/split-text/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup; @mitena-ui/motion/auto starts it, including after HTMX swaps."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "[data-mi-text-effect=\"split\"]",
+          "importPath": "@mitena-ui/motion/auto",
+          "example": "apps/docs/src/examples/split-text/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in onMounted."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in ngAfterViewInit."
+        }
+      },
+      "docs": "apps/docs/src/content/components/split-text.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/typewriter",
+      "name": "Typewriter",
+      "status": "beta",
+      "category": "Text effects",
+      "description": "Types each word, pauses, deletes it and moves on, with a blinking caret.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "Typewriter",
+          "importPath": "@mitena-ui/motion/react",
+          "example": "apps/docs/src/examples/typewriter/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "Typewriter",
+          "importPath": "@mitena-ui/motion/astro/Typewriter.astro",
+          "example": "apps/docs/src/examples/typewriter/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup; @mitena-ui/motion/auto starts it, including after HTMX swaps."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "[data-mi-text-effect=\"typewriter\"]",
+          "importPath": "@mitena-ui/motion/auto",
+          "example": "apps/docs/src/examples/typewriter/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in onMounted."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in ngAfterViewInit."
+        }
+      },
+      "docs": "apps/docs/src/content/components/typewriter.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/wavy-text",
+      "name": "Wavy text",
+      "status": "beta",
+      "category": "Text effects",
+      "description": "Letters bob in a continuous wave.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "WavyText",
+          "importPath": "@mitena-ui/motion/react",
+          "example": "apps/docs/src/examples/wavy-text/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "WavyText",
+          "importPath": "@mitena-ui/motion/astro/WavyText.astro",
+          "example": "apps/docs/src/examples/wavy-text/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup; @mitena-ui/motion/auto starts it, including after HTMX swaps."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/motion",
+          "export": "[data-mi-text-effect=\"wavy\"]",
+          "importPath": "@mitena-ui/motion/auto",
+          "example": "apps/docs/src/examples/wavy-text/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in onMounted."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Use the plain HTML markup with @mitena-ui/motion/auto, or call initTextEffects in ngAfterViewInit."
+        }
+      },
+      "docs": "apps/docs/src/content/components/wavy-text.mdx",
+      "since": "0.2.0"
     }
   ]
 }

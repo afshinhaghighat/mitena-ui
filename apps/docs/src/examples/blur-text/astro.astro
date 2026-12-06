@@ -1,0 +1,12 @@
+---
+import BlurText from "@mitena-ui/motion/astro/BlurText.astro";
+---
+<div style="display:grid;gap:12px;max-width:560px;padding:24px 0">
+  <p class="mi-eyebrow" style="margin:0">Mitena UI 0.2</p>
+  <BlurText as="h2" text="Interfaces that feel calm, fast and yours" class="te-hero" />
+  <BlurText as="p" text="Scroll this page back up and down: every heading sharpens in as it arrives." stagger={0.03} class="mi-text-muted te-sub" />
+</div>
+<style is:global>
+  .te-hero { font-family:var(--mi-font-heading); font-weight:700; letter-spacing:-0.02em; line-height:1.1; margin:0; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  .te-sub { margin: 0; }
+</style>
