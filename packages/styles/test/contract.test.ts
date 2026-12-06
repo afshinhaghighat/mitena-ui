@@ -33,6 +33,20 @@ describe("styling contract", () => {
     expect(missing).toEqual([]);
   });
 
+  it("uses every component token, so none is a dead knob", () => {
+    const componentCss = css + tokenCss.split("Component tokens.")[1];
+    const unused: string[] = [];
+    for (const [group, tokens] of Object.entries(sources.components)) {
+      if (group.startsWith("$") || typeof tokens !== "object") continue;
+      for (const key of Object.keys(tokens)) {
+        if (key.startsWith("$")) continue;
+        const name = `--mi-${group}-${key}`;
+        if (!componentCss.includes(`var(${name})`)) unused.push(name);
+      }
+    }
+    expect(unused).toEqual([]);
+  });
+
   it("keeps every rule inside a mitena cascade layer", () => {
     for (const file of readdirSync(join(dir, "components"))) {
       const text = readFileSync(join(dir, "components", file), "utf8").trim();
