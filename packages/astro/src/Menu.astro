@@ -12,28 +12,27 @@ type Props = HTMLAttributes<"div"> & {
   intent?: "primary" | "secondary" | "ghost";
 };
 
+const js = (value: unknown) => JSON.stringify(value);
 const { label, items, id = `ms-menu-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, intent = "secondary", class: className, ...rest } = Astro.props;
 ---
-<div class:list={["ms-menu", className]} data-ms-menu {...rest}>
-  <button type="button" class="ms-button" data-intent={intent} data-size="md" aria-haspopup="menu" aria-expanded="false" aria-controls={id}>
+<div class:list={["ms-menu", className]} x-data="msMenu()" {...rest}>
+  <button type="button" class="ms-button" data-intent={intent} data-size="md" aria-haspopup="menu" aria-expanded="false" aria-controls={id} x-bind="button">
     {label}
     <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 8l4 4 4-4" /></svg>
   </button>
-  <div role="menu" id={id} aria-label={label} hidden>
+  <div role="menu" id={id} aria-label={label} hidden x-bind="menu">
     {items.map((item) =>
       "separator" in item ? (
         <div role="separator"></div>
       ) : item.href ? (
-        <a role="menuitem" href={item.href} tabindex="-1" data-value={item.value} data-tone={item.tone} aria-disabled={item.disabled ? "true" : undefined}>{item.label}</a>
+        <a role="menuitem" href={item.href} tabindex="-1" data-value={item.value} x-bind={`item(${js(item.value ?? item.label)})`} data-tone={item.tone} aria-disabled={item.disabled ? "true" : undefined}>{item.label}</a>
       ) : (
-        <button type="button" role="menuitem" tabindex="-1" data-value={item.value ?? item.label} data-tone={item.tone} disabled={item.disabled}>{item.label}</button>
+        <button type="button" role="menuitem" tabindex="-1" data-value={item.value ?? item.label} x-bind={`item(${js(item.value ?? item.label)})`} data-tone={item.tone} disabled={item.disabled}>{item.label}</button>
       ),
     )}
   </div>
 </div>
 
 <script>
-  import { initMenus } from "@motifspan/dom";
-  initMenus(document);
-  document.addEventListener("astro:page-load", () => initMenus(document));
+  import "./client.ts";
 </script>

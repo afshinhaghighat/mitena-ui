@@ -33,7 +33,6 @@
   "dependencies": {
     "@motifspan/alpine": "workspace:^",
     "@motifspan/core": "workspace:^",
-    "@motifspan/dom": "workspace:^",
     "@motifspan/styles": "workspace:^",
     "alpinejs": "^3.17.6",
     "htmx.org": "^2.0.11"

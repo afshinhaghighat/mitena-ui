@@ -3,7 +3,8 @@
  * a single component (`@motifspan/astro/Button.astro`).
  *
  * Static components render HTML only. Dialog, Tabs, Menu and Header (drawer)
- * include a small hoisted script that binds @motifspan/dom controllers.
+ * carry Alpine directives and load the shared Alpine + HTMX client layer
+ * (`@motifspan/astro/client`) from one hoisted script.
  */
 export { default as Accordion } from "./src/Accordion.astro";
 export { default as Avatar } from "./src/Avatar.astro";

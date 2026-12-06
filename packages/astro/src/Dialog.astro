@@ -25,18 +25,18 @@ const {
 } = Astro.props;
 const v = resolveVariants(dialogContract, { size, placement });
 const hasFooter = Astro.slots.has("footer");
+// Alpine state for the dialog; @motifspan/alpine's msDialog does focus, scroll lock and dismissal.
+const alpine = `msDialog(${JSON.stringify({ closeOnEscape, closeOnOutsideClick })})`;
 ---
 <dialog
   id={id}
   class:list={["ms-dialog", className]}
-  data-ms-dialog
+  x-data={alpine}
   data-size={v.size}
   data-placement={v.placement}
   role={role === "alertdialog" ? "alertdialog" : undefined}
   aria-labelledby={`${id}-title`}
   aria-describedby={description ? `${id}-description` : undefined}
-  data-close-on-escape={closeOnEscape ? undefined : "false"}
-  data-close-on-outside={closeOnOutsideClick ? undefined : "false"}
   {...rest}
 >
   <div data-part="header">
@@ -55,7 +55,5 @@ const hasFooter = Astro.slots.has("footer");
 </dialog>
 
 <script>
-  import { initDialogs } from "@motifspan/dom";
-  initDialogs(document);
-  document.addEventListener("astro:page-load", () => initDialogs(document));
+  import "./client.ts";
 </script>

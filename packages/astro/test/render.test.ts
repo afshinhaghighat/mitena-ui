@@ -109,7 +109,7 @@ describe("interactive components", () => {
   it("renders a labelled dialog with a close control and footer", async () => {
     const html = await render(Dialog, { id: "invite", title: "Invite", description: "Send a link", size: "sm" }, { default: "Body", footer: "Actions" });
     expect(html).toContain('<dialog id="invite"');
-    expect(html).toContain("data-ms-dialog");
+    expect(html).toContain('x-data="msDialog(');
     expect(html).toContain('aria-labelledby="invite-title"');
     expect(html).toContain('aria-describedby="invite-description"');
     expect(html).toContain("data-ms-close");
@@ -119,7 +119,7 @@ describe("interactive components", () => {
   it("alert dialogs do not close on outside click by default", async () => {
     const html = await render(Dialog, { id: "del", title: "Delete?", role: "alertdialog" });
     expect(html).toContain('role="alertdialog"');
-    expect(html).toContain('data-close-on-outside="false"');
+    expect(html).toMatch(/x-data="msDialog\(\{&quot;closeOnEscape&quot;:true,&quot;closeOnOutsideClick&quot;:false\}\)"/);
   });
 
   it("renders tabs with one selected tab and hidden panels", async () => {
@@ -130,12 +130,23 @@ describe("interactive components", () => {
     expect(html).toMatch(/id="ms-tabs-account-panel-billing"[^>]*hidden/);
   });
 
+  it("hands tabs to Alpine with the selected value and per-item bindings", async () => {
+    const html = await render(Tabs, { label: "Account", value: "billing", items: [{ value: "profile", label: "Profile" }, { value: "billing", label: "Billing" }] }, { profile: "P", billing: "B" });
+    expect(html).toContain('x-data="msTabs({&quot;value&quot;:&quot;billing&quot;,&quot;orientation&quot;:&quot;horizontal&quot;})"');
+    expect(html).toContain('x-bind="tablist(&quot;Account&quot;)"');
+    expect(html).toContain('x-bind="tab(&quot;profile&quot;)"');
+    expect(html).toContain('x-bind="panel(&quot;billing&quot;)"');
+    expect(html).toContain("<script");
+  });
+
   it("renders a menu button with hidden items", async () => {
     const html = await render(Menu, { label: "Actions", items: [{ label: "Edit" }, { separator: true }, { label: "Delete", tone: "danger" }] });
     expect(html).toContain('aria-haspopup="menu"');
     expect(html).toContain('aria-expanded="false"');
     expect(html.match(/role="menuitem"/g)).toHaveLength(2);
     expect(html).toContain('role="separator"');
+    expect(html).toContain('x-data="msMenu()"');
+    expect(html).toContain('x-bind="item(&quot;Delete&quot;)"');
   });
 
   it("gives the header a drawer for narrow screens", async () => {

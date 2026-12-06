@@ -374,9 +374,6 @@ importers:
       '@motifspan/core':
         specifier: workspace:^
         version: link:../core
-      '@motifspan/dom':
-        specifier: workspace:^
-        version: link:../dom
       '@motifspan/styles':
         specifier: workspace:^
         version: link:../styles
