@@ -1,0 +1,16 @@
+---
+/** A brand gradient that drifts across the letters. */
+type Tag = "span" | "p" | "h1" | "h2" | "h3" | "h4" | "div" | "strong" | "em";
+interface Props {
+  /** The text to animate. */
+  text: string;
+  /** Element to render. Default span. */
+  as?: Tag;
+  class?: string;
+}
+const { text, as: Tag = "span", class: className } = Astro.props;
+---
+<Tag class:list={["mi-text-effect", className]} data-mi-text-effect="gradient">{text}</Tag>
+<script>
+  import "../dist/auto.js";
+</script>

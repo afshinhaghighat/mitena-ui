@@ -32,13 +32,15 @@
   }
   [dir="rtl"] .mi-select { background-position: 13px 55%, 18px 55%; }
   .mi-input::placeholder, .mi-textarea::placeholder { color: var(--mi-text-subtle); }
-  .mi-input:hover, .mi-textarea:hover, .mi-select:hover { border-color: var(--mi-text-muted); }
+  .mi-input:hover, .mi-textarea:hover, .mi-select:hover { border-color: color-mix(in oklab, var(--mi-input-border), var(--mi-text) 14%); }
+  /* Focus: the border turns brand blue and a 1px ring of the same color
+     doubles it, the way Preline and Tailwind forms draw focused fields. */
   .mi-input:focus-visible, .mi-textarea:focus-visible, .mi-select:focus-visible {
     outline: none; border-color: var(--mi-focus-ring);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--mi-focus-ring) 30%, transparent);
+    box-shadow: 0 0 0 1px var(--mi-focus-ring);
   }
   :is(.mi-input, .mi-textarea, .mi-select)[aria-invalid="true"] { border-color: var(--mi-danger); }
-  :is(.mi-input, .mi-textarea, .mi-select)[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--mi-danger) 25%, transparent); }
+  :is(.mi-input, .mi-textarea, .mi-select)[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 1px var(--mi-danger); }
   :is(.mi-input, .mi-textarea, .mi-select):disabled { opacity: 0.6; cursor: not-allowed; background: var(--mi-surface-sunken); }
 
   .mi-input-group {
@@ -46,7 +48,7 @@
     border: 1px solid var(--mi-input-border); border-radius: var(--mi-input-radius);
     background: var(--mi-surface-raised);
   }
-  .mi-input-group:focus-within { border-color: var(--mi-focus-ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--mi-focus-ring) 30%, transparent); }
+  .mi-input-group:focus-within { border-color: var(--mi-focus-ring); box-shadow: 0 0 0 1px var(--mi-focus-ring); }
   .mi-input-group > .mi-input { border: 0; box-shadow: none !important; background: transparent; }
   .mi-input-group > [data-part="addon"] {
     display: inline-flex; align-items: center; padding-inline: var(--mi-space-3);
@@ -63,7 +65,7 @@
   .mi-checkbox, .mi-radio {
     appearance: none; flex: none; margin: 2px 0 0;
     inline-size: 18px; block-size: 18px;
-    border: 1.5px solid var(--mi-input-border); background: var(--mi-surface-raised);
+    border: 1.5px solid color-mix(in oklab, var(--mi-input-border), var(--mi-text) 22%); background: var(--mi-surface-raised);
     display: inline-grid; place-content: center; cursor: pointer;
     transition: background-color var(--mi-duration-fast), border-color var(--mi-duration-fast);
   }

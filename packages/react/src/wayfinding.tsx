@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
 import { cx } from "@mitena-ui/core";
+import { Icon } from "./icon.tsx";
 
 /* ------------------------------------------------------------------ Stepper */
 
@@ -25,9 +26,7 @@ export interface StepperProps extends Omit<HTMLAttributes<HTMLOListElement>, "on
 }
 
 const Check = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-    <path d="m3.5 8.5 3 3 6-7" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
+  <Icon name="check" strokeWidth={2.5} />
 );
 
 /** Progress through a multi-step flow. The current step gets `aria-current="step"`. */
@@ -166,9 +165,7 @@ export interface MegaMenuProps extends HTMLAttributes<HTMLElement> {
 }
 
 const Caret = () => (
-  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-    <path d="m5 7.5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
+  <Icon name="chevron-down" />
 );
 
 /**

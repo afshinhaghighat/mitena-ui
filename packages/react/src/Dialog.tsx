@@ -18,6 +18,7 @@ import { cx, dialogContract, resolveVariants, type DismissReason } from "@mitena
 import { bindDialogDismiss, closeDialog, openDialog } from "@mitena-ui/dom";
 import { Button, IconButton } from "./Button.tsx";
 import { useMessages } from "./provider.tsx";
+import { Icon } from "./icon.tsx";
 
 export interface DialogProps extends Omit<DialogHTMLAttributes<HTMLDialogElement>, "open" | "title"> {
   /** Controlled open state. */
@@ -148,7 +149,7 @@ export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog
           </div>
           {!hideCloseButton && (
             <IconButton label={messages.close} data-part="close" size="sm" onClick={() => setOpen(false, "close-button")}>
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M5 5l10 10M15 5L5 15" /></svg>
+              <Icon name="x" />
             </IconButton>
           )}
         </div>

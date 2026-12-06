@@ -1,0 +1,12 @@
+---
+id: mitena/rich-text-editor
+use: 'Comments, descriptions, release notes and CMS fields where people need headings, lists and emphasis but not a full page builder.'
+---
+
+## How it works
+
+- Built on [Tiptap](https://tiptap.dev/) with its StarterKit and a placeholder. The editing area is a labelled multi-line textbox.
+- The toolbar is one tab stop: arrow keys, Home and End move between buttons (mirrored in right-to-left layouts). Toggle buttons report `aria-pressed`, and Undo and Redo disable themselves when there is nothing to undo.
+- Usual shortcuts work inside the editor: Ctrl or Cmd with B, I, Z and Shift+Z, plus Markdown shortcuts such as `## ` and `- `.
+- Give it a `name` and the HTML is mirrored into a hidden input, so it submits with a normal form. React's `onChange` and the bubbling `mi:change` event both carry the HTML.
+- Pick and order the toolbar buttons with `toolbar`, using `"|"` for separators. Icons come from Lucide. Sanitize the HTML on the server before you render it for other people.

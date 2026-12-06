@@ -1,17 +1,18 @@
 ---
+import { iconSvg } from "@mitena-ui/core";
 /** Registry: mitena/search-box. Search field with clear button and shortcut (@mitena-ui/dom search box controller). */
 import type { HTMLAttributes } from "astro/types";
 type Props = Omit<HTMLAttributes<"input">, "type" | "size"> & { shortcut?: "/" | "mod+k"; size?: "md" | "lg"; clearLabel?: string };
 const { shortcut, size = "md", clearLabel = "Clear search", class: className, style, value, ...rest } = Astro.props;
 ---
 <div class:list={["mi-search-box", className]} style={style} data-size={size === "lg" ? "lg" : undefined} data-mi-search-box data-shortcut={shortcut}>
-  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4" stroke-linecap="round"/></svg>
+  <Fragment set:html={iconSvg("search")} />
   <input type="search" class="mi-input" value={value} aria-keyshortcuts={shortcut === "mod+k" ? "Control+K" : shortcut} {...rest} />
   {shortcut && (
     <span class="mi-kbd-combo" data-part="shortcut" aria-hidden="true" hidden={Boolean(value)}>
       {shortcut === "mod+k" ? <Fragment><kbd class="mi-kbd">Ctrl</kbd><kbd class="mi-kbd">K</kbd></Fragment> : <kbd class="mi-kbd">/</kbd>}
     </span>
   )}
-  <button type="button" data-part="clear" aria-label={clearLabel} hidden={!value}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  <button type="button" data-part="clear" aria-label={clearLabel} hidden={!value}><Fragment set:html={iconSvg("x")} /></button>
 </div>
 <script>import "./form-client.ts";</script>

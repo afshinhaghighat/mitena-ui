@@ -33,7 +33,7 @@
     },
     "border": {
       "$type": "color",
-      "$value": "{border-strong}"
+      "$value": "{border}"
     }
   },
   "card": {

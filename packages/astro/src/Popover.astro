@@ -1,0 +1,31 @@
+---
+import { iconSvg } from "@mitena-ui/core";
+/**
+ * Registry: mitena/popover. Non-modal dialog anchored to a trigger, on the
+ * native Popover API; positioning and focus from the @mitena-ui/dom popover
+ * controller. Pass `triggerLabel` to render the trigger button, or point your
+ * own button at the panel with popovertarget={id}. Slots: default (body),
+ * footer, trigger (button content, e.g. an icon).
+ */
+import type { Placement } from "@mitena-ui/core";
+interface Props { id: string; title?: string; label?: string; triggerLabel?: string; triggerIntent?: "primary" | "secondary" | "ghost"; placement?: Placement; width?: string; hideClose?: boolean; closeLabel?: string; class?: string }
+const { id, title, label, triggerLabel, triggerIntent = "secondary", placement = "bottom-start", width, hideClose, closeLabel = "Close", class: className } = Astro.props;
+const hasFooter = Astro.slots.has("footer");
+const hasTrigger = Astro.slots.has("trigger");
+---
+{(triggerLabel || hasTrigger) && (
+  <button type="button" class="mi-button" data-intent={triggerIntent} popovertarget={id} aria-haspopup="dialog" aria-controls={id} aria-expanded="false">
+    {hasTrigger ? <slot name="trigger" /> : triggerLabel}
+  </button>
+)}
+<div id={id} class:list={["mi-popover-panel", className]} popover="auto" role="dialog" tabindex="-1" aria-labelledby={title ? `${id}-title` : undefined} aria-label={title ? undefined : label} data-placement={placement} style={width ? `--mi-popover-width:${width}` : undefined}>
+  {(title || !hideClose) && (
+    <div data-part="header">
+      {title && <h3 id={`${id}-title`} data-part="title">{title}</h3>}
+      {!hideClose && <button type="button" class="mi-icon-button" data-size="sm" data-part="close" popovertarget={id} popovertargetaction="hide" aria-label={closeLabel}><Fragment set:html={iconSvg("x")} /></button>}
+    </div>
+  )}
+  <div data-part="body"><slot /></div>
+  {hasFooter && <div data-part="footer"><slot name="footer" /></div>}
+</div>
+<script>import "./floating-client.ts";</script>

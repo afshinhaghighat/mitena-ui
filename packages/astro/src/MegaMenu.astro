@@ -1,4 +1,5 @@
 ---
+import { iconSvg } from "@mitena-ui/core";
 /** Registry: mitena/mega-menu. Disclosure buttons with wide panels; behavior from the @mitena-ui/dom mega menu controller. */
 interface Link { label: string; href: string; description?: string; icon?: string }
 interface Entry { label: string; href?: string; groups?: { title?: string; links: Link[] }[]; featured?: { title: string; text?: string; href: string } }
@@ -11,7 +12,7 @@ const uid = `mi-mega-${Math.random().toString(36).slice(2, 8)}`;
     <div data-part="item">
       <button type="button" data-part="trigger" aria-expanded="false" aria-controls={`${uid}-${i}`}>
         {item.label}
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <Fragment set:html={iconSvg("chevron-down")} />
       </button>
       <div id={`${uid}-${i}`} data-part="panel" hidden style={`--_cols:${item.groups.length}`}>
         {item.groups.map((group) => (

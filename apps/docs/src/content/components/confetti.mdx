@@ -1,0 +1,10 @@
+---
+id: mitena/confetti
+use: 'Celebrating a finished checkout, a first project, a published release or a completed onboarding step.'
+---
+
+## How it works
+
+- Fires a short [canvas-confetti](https://github.com/catdad/canvas-confetti) burst from the button that was pressed, in the brand colors of the surrounding theme.
+- When the user prefers reduced motion, nothing animates and `onCelebrate` (or `celebrate()`) reports `false`, so you can show a calm confirmation instead. Always pair it with a text message; confetti alone tells assistive tech nothing.
+- `useConfetti()` and `celebrate({ from, particleCount, spread, colors })` let you trigger it from any event, such as a successful request. The library loads on first use.

@@ -1,4 +1,5 @@
 ---
+import { iconSvg } from "@mitena-ui/core";
 /** Registry: mitena/collapse. Alpine-driven (miDisclosure) through @mitena-ui/astro/client. */
 interface Props { label: string; openLabel?: string; open?: boolean; class?: string }
 const { label, openLabel, open = false, class: className } = Astro.props;
@@ -8,7 +9,7 @@ const openText = JSON.stringify(openLabel ?? label);
 <div class:list={["mi-collapse", className]} x-data={`miDisclosure(${JSON.stringify({ open })})`}>
   <button type="button" data-part="trigger" x-bind="trigger" aria-expanded={open ? "true" : "false"}>
     <span x-text={`open ? ${openText} : ${text}`}>{open && openLabel ? openLabel : label}</span>
-    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    <Fragment set:html={iconSvg("chevron-down")} />
   </button>
   <div data-part="panel" x-bind="panel" hidden={!open}><slot /></div>
 </div>

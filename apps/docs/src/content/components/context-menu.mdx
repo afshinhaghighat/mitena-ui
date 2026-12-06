@@ -1,0 +1,11 @@
+---
+id: mitena/context-menu
+use: 'File browsers, canvases and editors, table rows, kanban cards: anywhere people expect right-click actions.'
+---
+
+## How it works
+
+- Opens at the pointer on right-click, on long-press on touch screens, and with Shift+F10 or the ContextMenu key on the focused area, so it never depends on a mouse.
+- It is an ARIA `menu`: focus moves to the first item, arrow keys, Home/End and typing a letter move between items, and Escape or Tab closes it and returns focus.
+- Items can show an icon and a shortcut hint, be disabled or destructive, or be `menuitemcheckbox`/`menuitemradio`. The menu flips to stay on screen and closes on scroll.
+- Always offer the same actions somewhere visible too (a menu button or toolbar): a context menu is a shortcut, not the only way in.

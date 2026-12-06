@@ -1,0 +1,11 @@
+---
+id: mitena/popover
+use: 'Share and filter panels, inline edits, profile cards, date and color pickers: content too rich for a tooltip but too small for a dialog.'
+---
+
+## How it works
+
+- Built on the native Popover API, so the panel renders in the top layer above any overflow or z-index, with a scripted fallback for older browsers.
+- The trigger gets `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls`; the panel is a labelled `dialog`. Focus moves to its first control on open and back to the trigger on close.
+- Escape, the close button and clicking outside close it. It opens on the preferred side (`placement`), flips when there is no room, mirrors in right-to-left layouts, and follows the trigger on scroll.
+- Unlike a Dialog it does not trap focus or block the page; use a Dialog when people must finish or cancel before going on.

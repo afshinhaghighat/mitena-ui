@@ -1,0 +1,20 @@
+<!-- Load once: import "@mitena-ui/integrations/auto"; plus integrations.css -->
+<div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+  <div style="grid-column:1/-1">
+  <figure class="mi-chart" data-mi-chart style="--mi-chart-height:260px">
+    <figcaption><span><span data-part="title">Active users</span><br><span data-part="meta">Last 8 weeks</span></span><span data-part="value">2,045</span></figcaption>
+    <div data-part="plot"><canvas role="img" aria-label="Weekly active users rose from 1,240 to 2,045 over eight weeks; trials rose from 310 to 498."></canvas></div>
+    <script type="application/json">{"type": "line", "data": {"labels": ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"], "datasets": [{"label": "Active users", "data": [1240, 1380, 1325, 1510, 1690, 1655, 1870, 2045]}, {"label": "Trials", "data": [310, 335, 360, 348, 402, 431, 455, 498]}]}}</script>
+  </figure>
+  </div>
+  <figure class="mi-chart" data-mi-chart>
+    <figcaption><span><span data-part="title">Revenue by plan</span><br><span data-part="meta">This month, thousands of dollars</span></span></figcaption>
+    <div data-part="plot"><canvas role="img" aria-label="Monthly revenue by plan: Starter 8.4k, Team 21.6k, Business 17.2k, Enterprise 12.9k dollars."></canvas></div>
+    <script type="application/json">{"type": "bar", "data": {"labels": ["Starter", "Team", "Business", "Enterprise"], "datasets": [{"label": "Revenue (k$)", "data": [8.4, 21.6, 17.2, 12.9]}]}, "options": {"plugins": {"legend": {"display": false}}}}</script>
+  </figure>
+  <figure class="mi-chart" data-mi-chart>
+    <figcaption><span><span data-part="title">Traffic sources</span><br><span data-part="meta">Share of visits</span></span></figcaption>
+    <div data-part="plot"><canvas role="img" aria-label="Traffic sources: search 46%, direct 27%, referral 17%, social 10%."></canvas></div>
+    <script type="application/json">{"type": "doughnut", "data": {"labels": ["Search", "Direct", "Referral", "Social"], "datasets": [{"label": "Share of visits (%)", "data": [46, 27, 17, 10]}]}, "options": {"cutout": "68%"}}</script>
+  </figure>
+</div>

@@ -3,6 +3,7 @@ import { useState, type CSSProperties, type ElementType, type HTMLAttributes, ty
 import { cx } from "@mitena-ui/core";
 import { Drawer } from "./Dialog.tsx";
 import { IconButton } from "./Button.tsx";
+import { Icon } from "./icon.tsx";
 
 type Gap = 1 | 2 | 3 | 4 | 6 | 8;
 interface LayoutProps extends HTMLAttributes<HTMLElement> {
@@ -59,7 +60,7 @@ export function AppShell({ sidebar, header, navigationLabel = "Navigation", chil
       <aside data-part="sidebar">{sidebar}</aside>
       <header data-part="header">
         <IconButton label={navigationLabel} data-part="sidebar-toggle" onClick={() => setOpen(true)} aria-expanded={open}>
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
+          <Icon name="menu" />
         </IconButton>
         {header}
       </header>

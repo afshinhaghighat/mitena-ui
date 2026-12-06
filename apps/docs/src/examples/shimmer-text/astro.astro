@@ -1,0 +1,11 @@
+---
+import ShimmerText from "@mitena-ui/motion/astro/ShimmerText.astro";
+---
+<div class="mi-card" style="max-width:420px;display:grid;gap:10px">
+  <div role="status" style="display:flex;align-items:center;gap:10px">
+    <span class="mi-spinner" aria-hidden="true"></span>
+    <ShimmerText text="Building your monthly report…" class="te-strong" />
+  </div>
+  <ShimmerText text="Syncing 128 files from the design kit" class="te-small" />
+</div>
+<style is:global>.te-strong { font-weight: 600; } .te-small { font-size: 14px; }</style>

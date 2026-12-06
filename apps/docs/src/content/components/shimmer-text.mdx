@@ -1,0 +1,10 @@
+---
+id: mitena/shimmer-text
+use: 'Progress messages, skeleton labels and long-running background tasks.'
+---
+
+## How it works
+
+- A light band sweeps across the text with CSS. Pair it with `role="status"` on the container so the message is announced.
+- Under reduced motion the text stays still. Set the speed with `--mi-shimmer-duration`.
+- The full text is always in the page for assistive tech, and the animated letters are hidden from it. With reduced motion turned on, the effect shows its final, still text.

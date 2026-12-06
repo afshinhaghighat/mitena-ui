@@ -1,4 +1,5 @@
 ---
+import { iconSvg } from "@mitena-ui/core";
 /** Registry: mitena/stepper. Static: completed steps with an href become links. */
 interface Step { label: string; description?: string; error?: boolean; href?: string }
 interface Props { steps: Step[]; current: number; orientation?: "horizontal" | "vertical"; size?: "sm" | "md"; label?: string; messages?: { complete?: string; current?: string; error?: string }; class?: string }
@@ -16,7 +17,7 @@ const items = steps.map((step, i) => {
     return (
       <li data-state={s.state} aria-current={s.state === "current" ? "step" : undefined}>
         <Tag data-part="step" href={s.link || undefined}>
-          <span data-part="marker" aria-hidden="true">{s.state === "complete" ? <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3.5 8.5 3 3 6-7" stroke-linecap="round" stroke-linejoin="round" /></svg> : s.state === "error" ? "!" : null}</span>
+          <span data-part="marker" aria-hidden="true">{s.state === "complete" ? <Fragment set:html={iconSvg("check", {"stroke-width": "2.5"})} /> : s.state === "error" ? "!" : null}</span>
           <span data-part="copy">
             <span data-part="label">{s.label}</span>
             {s.description && <span data-part="description">{s.description}</span>}

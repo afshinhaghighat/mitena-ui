@@ -1,5 +1,6 @@
 import { forwardRef, useCallback, useRef, useState, type AnchorHTMLAttributes, type CSSProperties, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { cx } from "@mitena-ui/core";
+import { Icon } from "./icon.tsx";
 
 /* ------------------------------------------------------------------ Columns */
 
@@ -194,16 +195,12 @@ export function Link({ variant = "default", external, arrow, disabled, messages,
       {children}
       {external && (
         <>
-          <svg data-part="icon" data-kind="external" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-            <path d="M6.5 3.5h-3v9h9v-3M9 3h4v4M13 3 7.5 8.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <Icon name="external-link" data-part="icon" data-kind="external" />
           <span className="mi-visually-hidden"> ({messages?.newTab ?? "opens in a new tab"})</span>
         </>
       )}
       {arrow && !external && (
-        <svg data-part="icon" data-kind="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <Icon name="arrow-right" data-part="icon" data-kind="arrow" />
       )}
     </a>
   );

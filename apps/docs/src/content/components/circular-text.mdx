@@ -1,0 +1,11 @@
+---
+id: mitena/circular-text
+use: 'Badges, stickers and scroll cues around a logo or icon.'
+---
+
+## How it works
+
+- Places each letter around a ring and turns it with [Motion](https://motion.dev); hovering slows the turn to a quarter speed.
+- Put an icon, logo or avatar in the middle with `center` (React) or the default slot (Astro), or a `[data-part="center"]` child in HTML.
+- End the text with a separator such as ` · ` so the start and end meet cleanly. Size the ring with `size` or `--mi-circular-size`.
+- The full text is always in the page for assistive tech, and the animated letters are hidden from it. With reduced motion turned on, the effect shows its final, still text.

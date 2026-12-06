@@ -219,7 +219,7 @@
     transition: border-color var(--mi-duration-fast), box-shadow var(--mi-duration-fast);
   }
   .mi-combobox [data-part="control"]:hover { border-color: var(--mi-text-muted); }
-  .mi-combobox [data-part="control"]:focus-within { border-color: var(--mi-focus-ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--mi-focus-ring) 30%, transparent); }
+  .mi-combobox [data-part="control"]:focus-within { border-color: var(--mi-focus-ring); box-shadow: 0 0 0 1px var(--mi-focus-ring); }
   .mi-combobox[data-invalid] [data-part="control"], .mi-combobox:has([aria-invalid="true"]) [data-part="control"] { border-color: var(--mi-danger); }
   .mi-combobox [data-part="input"] {
     flex: 1 1 6rem; min-inline-size: 4rem; min-block-size: calc(var(--mi-input-height) - 8px); padding: 0 calc(var(--mi-space-3) - 3px);

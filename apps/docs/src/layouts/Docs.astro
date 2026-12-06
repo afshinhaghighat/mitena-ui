@@ -1,5 +1,9 @@
 ---
+import { Menu, X } from "@lucide/astro";
 import "@mitena-ui/styles";
+import "@mitena-ui/integrations/integrations.css";
+import "leaflet/dist/leaflet.css";
+import "@mitena-ui/motion/text-effects.css";
 import "../styles/docs.css";
 import "../../../shared/fonts/lahzeh/lahzeh.css";
 import Logo from "../components/Logo.astro";
@@ -50,7 +54,7 @@ const fullTitle = title === "Mitena UI" ? "Mitena UI · Free Tailwind CSS compon
     <header class="docs-header">
       <div class="docs-header-inner">
         <button type="button" class="mi-icon-button docs-menu-toggle" data-intent="ghost" data-size="md" aria-label="Open navigation" data-mi-open="docs-nav-drawer">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
+          <Menu size={20} aria-hidden="true" />
         </button>
         <a class="docs-brand" href={url("/")}><Logo /><span>Mitena <span class="docs-brand-ui">UI</span></span></a>
         <nav class="docs-top-nav" aria-label="Primary">
@@ -108,7 +112,7 @@ const fullTitle = title === "Mitena UI" ? "Mitena UI · Free Tailwind CSS compon
       <div data-part="header">
         <h2 data-part="title" id="docs-nav-drawer-title">Mitena UI</h2>
         <button type="button" class="mi-icon-button" data-part="close" data-intent="ghost" data-size="md" aria-label="Close" data-mi-close>
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+          <X size={20} aria-hidden="true" />
         </button>
       </div>
       <div data-part="body">
@@ -129,6 +133,10 @@ const fullTitle = title === "Mitena UI" ? "Mitena UI · Free Tailwind CSS compon
       import { init } from "@mitena-ui/dom";
       // Binds dialogs, tabs, menus and disclosures in plain-HTML examples and site chrome.
       init(document);
+      // Charts, maps, sortable lists, editors and confetti in plain-HTML examples.
+      import "@mitena-ui/integrations/auto";
+      // Text effects in plain-HTML and Astro examples.
+      import "@mitena-ui/motion/auto";
     </script>
   </body>
 </html>

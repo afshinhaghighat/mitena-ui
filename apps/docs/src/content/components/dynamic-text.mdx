@@ -1,0 +1,11 @@
+---
+id: mitena/dynamic-text
+use: 'Hero lines that name several audiences, products or use cases in one sentence.'
+---
+
+## How it works
+
+- Swaps one word at a time with [Motion](https://motion.dev). The slot reserves the width of the longest word, so the line never jumps.
+- Screen readers get every word once, as a list, instead of hearing changes every few seconds.
+- `interval` sets how long each word stays.
+- The full text is always in the page for assistive tech, and the animated letters are hidden from it. With reduced motion turned on, the effect shows its final, still text.
