@@ -1,8 +1,9 @@
-<p align="center">
-  <img src="apps/docs/public/favicon.svg" width="72" height="72" alt="" />
-</p>
-
-<h1 align="center">Mitena UI</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/docs/public/brand/logo-dark.svg" />
+    <img src="apps/docs/public/brand/logo.svg" height="64" alt="Mitena UI" />
+  </picture>
+</h1>
 
 <p align="center">
   A free, open-source alternative to Tailwind Plus.<br />
@@ -297,6 +298,18 @@ pnpm build:site      # docs, both apps and Storybook, as deployed to Pages
 ```
 
 CI runs all of this on Node 22 and 24, plus the extension's clean-install and upgrade test. Nothing needs a Figma login or an API key. See [Contributing](https://afshinhaghighat.github.io/mitena-ui/contributing/) and [Releasing](RELEASING.md).
+
+## Logo
+
+<img src="apps/docs/public/brand/mark.svg" width="48" height="48" alt="" align="left" />
+
+The mark is an **M** with a crescent rising in its valley. *Mitena* is usually given as a Native American
+name meaning "born under a new moon", and the mark reads as that coming moon over the letter. It uses the
+default brand blue (`#155dfc`), and the wordmark is set in Montserrat 700.
+
+Files live in [`apps/docs/public/brand/`](apps/docs/public/brand/): `logo.svg` and `logo-dark.svg` (lockups),
+`mark.svg` (app icon), `mark-square.svg` (full-bleed, for platforms that round corners themselves),
+`mark-mono.svg` (single colour, follows `currentColor`) and `icon-512.png`.
 
 ## Credits
 
