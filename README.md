@@ -317,7 +317,7 @@ Mitena UI uses [Lucide](https://lucide.dev). The few icons components draw thems
 
 ## Credits
 
-Icons are from [Lucide](https://lucide.dev) (ISC license).
+Built with [Tailwind CSS](https://tailwindcss.com) (the v4 entry point and variants), icons from [Lucide](https://lucide.dev) (ISC license) and text effects animated with [Motion](https://motion.dev) (MIT).
 
 Persian text on the docs site, the reference apps and Storybook is set in [Lahzeh](https://fontiran.com)
 by Hossein Heidari, a variable Persian-Latin typeface used under license and self-hosted in
