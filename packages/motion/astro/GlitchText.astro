@@ -1,0 +1,17 @@
+---
+/** Color-split slices jitter over the text, on hover or all the time. */
+type Tag = "span" | "p" | "h1" | "h2" | "h3" | "h4" | "div" | "strong" | "em";
+interface Props {
+  /** The text to animate. */
+  text: string;
+  trigger?: "hover" | "always";
+  /** Element to render. Default span. */
+  as?: Tag;
+  class?: string;
+}
+const { text, trigger, as: Tag = "span", class: className } = Astro.props;
+---
+<Tag class:list={["mi-text-effect", className]} data-mi-text-effect="glitch" data-text={text} data-trigger={trigger === "always" ? "always" : undefined}>{text}</Tag>
+<script>
+  import "../dist/auto.js";
+</script>

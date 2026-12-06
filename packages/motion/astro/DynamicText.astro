@@ -1,0 +1,17 @@
+---
+/** Cycles through words in place with a soft lift and blur. */
+type Tag = "span" | "p" | "h1" | "h2" | "h3" | "h4" | "div" | "strong" | "em";
+interface Props {
+  words: string[];
+  /** Seconds each word stays. */
+  interval?: number;
+  /** Element to render. Default span. */
+  as?: Tag;
+  class?: string;
+}
+const { words, interval, as: Tag = "span", class: className } = Astro.props;
+---
+<Tag class:list={["mi-text-effect", className]} data-mi-text-effect="dynamic" data-words={words.join("|")} data-interval={interval}>{words.join(", ")}</Tag>
+<script>
+  import "../dist/auto.js";
+</script>
