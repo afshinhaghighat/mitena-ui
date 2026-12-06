@@ -4937,7 +4937,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:font.weight.semibold"
+        "id": "var:font.weight.bold"
       }
     },
     {
