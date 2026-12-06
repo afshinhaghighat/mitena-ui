@@ -50,7 +50,7 @@ if (command === "validate") {
     registries: [...forks, upstream],
     tokenNames: [
       ...flatten(sources.themes.light).map((t) => t.path),
-      ...flatten(sources.brands.motif!.shared).map((t) => t.path),
+      ...flatten(sources.brands.mitena!.shared).map((t) => t.path),
       ...flatten(sources.primitives).map((t) => t.path.replace(/\./g, "-")),
       ...flatten(sources.components).map((t) => t.path.replace(/\./g, "-")),
     ],

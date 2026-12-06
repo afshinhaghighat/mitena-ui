@@ -4,12 +4,12 @@ import Docs from "../../layouts/Docs.astro";
 import { BLOCK_CATEGORIES, blocks } from "../../lib/blocks.ts";
 import { url } from "../../lib/site.ts";
 ---
-<Docs title="UI blocks" description="Free, copy-paste UI blocks built with Tailwind CSS v4 and Mitena components: heroes, pricing, dashboards, forms and ecommerce sections." wide>
+<Docs title="UI blocks" description="Free, copy-paste UI blocks built with Tailwind CSS v4 and Mitena UI components: heroes, pricing, dashboards, forms and ecommerce sections." wide>
   <div class="blocks-page">
     <header class="blocks-hero">
       <p class="mi-eyebrow page-eyebrow">Tailwind CSS v4 · Free and MIT licensed</p>
       <h1>UI blocks</h1>
-      <p class="blocks-lede">{blocks.length} ready-made sections for marketing sites, apps and shops. Each one is plain HTML with Tailwind utilities and Mitena components, so it follows your theme, dark mode and right-to-left layouts. Copy it, paste it, ship it.</p>
+      <p class="blocks-lede">{blocks.length} ready-made sections for marketing sites, apps and shops. Each one is plain HTML with Tailwind utilities and Mitena UI components, so it follows your theme, dark mode and right-to-left layouts. Copy it, paste it, ship it.</p>
       <div class="blocks-setup">
         <span>Setup:</span>
         <code>@import "tailwindcss";</code>
@@ -26,7 +26,7 @@ import { url } from "../../lib/site.ts";
         <select class="mi-select" data-scope="theme"><option value="light">Light</option><option value="dark">Dark</option></select>
       </label>
       <label class="blocks-scope-item">Brand
-        <select class="mi-select" data-scope="brand"><option value="motif">Motif (blue)</option><option value="pomegranate">Pomegranate</option></select>
+        <select class="mi-select" data-scope="brand"><option value="mitena">Mitena (blue)</option><option value="pomegranate">Pomegranate</option></select>
       </label>
       <label class="blocks-scope-item">Direction
         <select class="mi-select" data-scope="dir"><option value="ltr">Left to right</option><option value="rtl">Right to left</option></select>
@@ -77,13 +77,13 @@ import { url } from "../../lib/site.ts";
 </Docs>
 
 <script>
-  const scope = { theme: "light", brand: "motif", dir: "ltr" } as Record<string, string>;
+  const scope = { theme: "light", brand: "mitena", dir: "ltr" } as Record<string, string>;
   const frames = () => [...document.querySelectorAll<HTMLIFrameElement>(".block-stage iframe")];
   const send = (frame: HTMLIFrameElement) => frame.contentWindow?.postMessage({ type: "mi-block-scope", ...scope }, location.origin);
 
   // Start from the docs theme so the gallery matches the page.
   scope.theme = document.documentElement.dataset.miTheme === "dark" ? "dark" : "light";
-  scope.brand = document.documentElement.dataset.miBrand || "motif";
+  scope.brand = document.documentElement.dataset.miBrand || "mitena";
   for (const select of document.querySelectorAll<HTMLSelectElement>("[data-scope]")) {
     const key = select.dataset.scope!;
     select.value = scope[key]!;

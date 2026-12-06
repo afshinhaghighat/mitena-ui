@@ -5,25 +5,25 @@
     {
       "action": "CREATE",
       "id": "col:primitives",
-      "name": "Mitena · Primitives",
+      "name": "Mitena UI · Primitives",
       "initialModeId": "mode:primitives:value"
     },
     {
       "action": "CREATE",
       "id": "col:brand",
-      "name": "Mitena · Brand",
-      "initialModeId": "mode:brand:motif"
+      "name": "Mitena UI · Brand",
+      "initialModeId": "mode:brand:mitena"
     },
     {
       "action": "CREATE",
       "id": "col:theme",
-      "name": "Mitena · Theme",
+      "name": "Mitena UI · Theme",
       "initialModeId": "mode:theme:light"
     },
     {
       "action": "CREATE",
       "id": "col:components",
-      "name": "Mitena · Components",
+      "name": "Mitena UI · Components",
       "initialModeId": "mode:components:value"
     }
   ],
@@ -36,8 +36,8 @@
     },
     {
       "action": "UPDATE",
-      "id": "mode:brand:motif",
-      "name": "Motif",
+      "id": "mode:brand:mitena",
+      "name": "Mitena",
       "variableCollectionId": "col:brand"
     },
     {
@@ -4606,7 +4606,7 @@
     },
     {
       "variableId": "var:brand.50",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.azure.50"
@@ -4614,7 +4614,7 @@
     },
     {
       "variableId": "var:brand.100",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.azure.100"
@@ -4622,7 +4622,7 @@
     },
     {
       "variableId": "var:brand.200",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.azure.200"
@@ -4630,7 +4630,7 @@
     },
     {
       "variableId": "var:brand.300",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.azure.300"
@@ -4638,7 +4638,7 @@
     },
     {
       "variableId": "var:brand.400",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.azure.400"
@@ -4646,7 +4646,7 @@
     },
     {
       "variableId": "var:brand.500",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.azure.500"
@@ -4654,7 +4654,7 @@
     },
     {
       "variableId": "var:brand.600",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.azure.600"
@@ -4662,7 +4662,7 @@
     },
     {
       "variableId": "var:brand.700",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.azure.700"
@@ -4670,7 +4670,7 @@
     },
     {
       "variableId": "var:brand.800",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.azure.800"
@@ -4678,7 +4678,7 @@
     },
     {
       "variableId": "var:brand.900",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.azure.900"
@@ -4686,7 +4686,7 @@
     },
     {
       "variableId": "var:brand.950",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.azure.950"
@@ -4694,7 +4694,7 @@
     },
     {
       "variableId": "var:accent.50",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.saffron.50"
@@ -4702,7 +4702,7 @@
     },
     {
       "variableId": "var:accent.100",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.saffron.100"
@@ -4710,7 +4710,7 @@
     },
     {
       "variableId": "var:accent.200",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.saffron.200"
@@ -4718,7 +4718,7 @@
     },
     {
       "variableId": "var:accent.300",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.saffron.300"
@@ -4726,7 +4726,7 @@
     },
     {
       "variableId": "var:accent.400",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.saffron.400"
@@ -4734,7 +4734,7 @@
     },
     {
       "variableId": "var:accent.500",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.saffron.500"
@@ -4742,7 +4742,7 @@
     },
     {
       "variableId": "var:accent.600",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.saffron.600"
@@ -4750,7 +4750,7 @@
     },
     {
       "variableId": "var:accent.700",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.saffron.700"
@@ -4758,7 +4758,7 @@
     },
     {
       "variableId": "var:accent.800",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.saffron.800"
@@ -4766,7 +4766,7 @@
     },
     {
       "variableId": "var:accent.900",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.saffron.900"
@@ -4774,7 +4774,7 @@
     },
     {
       "variableId": "var:accent.950",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.saffron.950"
@@ -4782,7 +4782,7 @@
     },
     {
       "variableId": "var:neutral.0",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.steel.0"
@@ -4790,7 +4790,7 @@
     },
     {
       "variableId": "var:neutral.25",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.steel.25"
@@ -4798,7 +4798,7 @@
     },
     {
       "variableId": "var:neutral.50",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.steel.50"
@@ -4806,7 +4806,7 @@
     },
     {
       "variableId": "var:neutral.100",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.steel.100"
@@ -4814,7 +4814,7 @@
     },
     {
       "variableId": "var:neutral.200",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.steel.200"
@@ -4822,7 +4822,7 @@
     },
     {
       "variableId": "var:neutral.300",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.steel.300"
@@ -4830,7 +4830,7 @@
     },
     {
       "variableId": "var:neutral.400",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.steel.400"
@@ -4838,7 +4838,7 @@
     },
     {
       "variableId": "var:neutral.500",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.steel.500"
@@ -4846,7 +4846,7 @@
     },
     {
       "variableId": "var:neutral.600",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.steel.600"
@@ -4854,7 +4854,7 @@
     },
     {
       "variableId": "var:neutral.700",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.steel.700"
@@ -4862,7 +4862,7 @@
     },
     {
       "variableId": "var:neutral.800",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.steel.800"
@@ -4870,7 +4870,7 @@
     },
     {
       "variableId": "var:neutral.850",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.steel.850"
@@ -4878,7 +4878,7 @@
     },
     {
       "variableId": "var:neutral.900",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.steel.900"
@@ -4886,7 +4886,7 @@
     },
     {
       "variableId": "var:neutral.950",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:color.steel.950"
@@ -4894,7 +4894,7 @@
     },
     {
       "variableId": "var:radius-control",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:radius.sm"
@@ -4902,7 +4902,7 @@
     },
     {
       "variableId": "var:radius-surface",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:radius.lg"
@@ -4910,7 +4910,7 @@
     },
     {
       "variableId": "var:font-body",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:font.family.dm-sans"
@@ -4918,7 +4918,7 @@
     },
     {
       "variableId": "var:font-heading",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:font.family.montserrat"
@@ -4926,7 +4926,7 @@
     },
     {
       "variableId": "var:font-mono",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:font.family.mono"
@@ -4934,7 +4934,7 @@
     },
     {
       "variableId": "var:heading-weight",
-      "modeId": "mode:brand:motif",
+      "modeId": "mode:brand:mitena",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:font.weight.bold"
@@ -5957,7 +5957,7 @@
       "modeId": "mode:components:value",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:border-strong"
+        "id": "var:border"
       }
     },
     {

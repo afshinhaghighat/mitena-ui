@@ -2,7 +2,7 @@
 /**
  * A single UI block on its own page: Tailwind CSS v4 + @mitena-ui/styles/tailwind.css,
  * nothing from the docs. The gallery embeds it in an iframe so breakpoints are real.
- * Query: ?theme=light|dark&brand=motif|pomegranate&dir=ltr|rtl
+ * Query: ?theme=light|dark&brand=mitena|pomegranate&dir=ltr|rtl
  */
 import "../../../styles/blocks.css";
 import { blocks } from "../../../lib/blocks.ts";
@@ -14,7 +14,7 @@ export function getStaticPaths() {
 const { block } = Astro.props;
 ---
 <!doctype html>
-<html lang="en" data-mi-theme="light" data-mi-brand="motif" dir="ltr">
+<html lang="en" data-mi-theme="light" data-mi-brand="mitena" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,7 +28,7 @@ const { block } = Astro.props;
       (function () {
         var q = new URLSearchParams(location.search), h = document.documentElement;
         h.dataset.miTheme = q.get("theme") === "dark" ? "dark" : "light";
-        h.dataset.miBrand = q.get("brand") || "motif";
+        h.dataset.miBrand = q.get("brand") || "mitena";
         h.dir = q.get("dir") === "rtl" ? "rtl" : "ltr";
       })();
     </script>

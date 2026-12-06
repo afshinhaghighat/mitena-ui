@@ -1,6 +1,6 @@
 ---
 import { Code } from "astro:components";
-import { ArrowLeftRight, CircleCheck, Layers, PenTool, Puzzle, Shapes, Sparkles, Wind } from "@lucide/astro";
+import { ArrowLeftRight, ArrowRight, CircleCheck, Keyboard, Languages, Layers, PenTool, Puzzle, Search, Shapes, Sparkles, Wind } from "@lucide/astro";
 import Docs from "../layouts/Docs.astro";
 import ReactExample from "../components/ReactExample.tsx";
 import { components, url, REPO } from "../lib/site.ts";
@@ -26,7 +26,7 @@ const snippets = [
       <div class="home-hero-copy">
         <p class="home-pill"><span>Free and MIT</span> An open-source alternative to Tailwind Plus</p>
         <h1>One design system.<br /><em>Every</em> framework.</h1>
-        <p class="lead">Mitena is an open-source component library and design system for Tailwind CSS and beyond. React, Vue and Angular apps, Astro sites (hydrated with Alpine.js and HTMX) and plain HTML get the same accessible components, copy-paste UI blocks and templates, all driven by one set of design tokens.</p>
+        <p class="lead">Mitena UI is an open-source component library and design system for Tailwind CSS and beyond. React, Vue and Angular apps, Astro sites (hydrated with Alpine.js and HTMX) and plain HTML get the same accessible components, copy-paste UI blocks and templates, all driven by one set of design tokens.</p>
         <div class="home-built" aria-label="Works with">
           <span class="home-built-label">Works with</span>
           <span>Tailwind v4</span><span>React</span><span>Vue</span><span>Angular</span><span>Astro</span><span>Alpine + HTMX</span><span>HTML</span>
@@ -51,12 +51,18 @@ const snippets = [
             <ReactExample slug="tabs" client:visible />
           </div>
         </div>
-        <div class="home-window home-window-dark" data-mi-theme="dark" data-mi-brand="pomegranate" dir="rtl" lang="fa">
+        <form class="home-window home-window-form" aria-label="Sign-in form example" onsubmit="return false">
           <div class="home-window-body">
-            <p class="home-note">همان مؤلفه‌ها، پوسته تیره، راست‌به‌چپ</p>
-            <ReactExample slug="segmented-control" client:visible />
+            <div class="mi-field">
+              <label for="home-email" data-part="label">Email</label>
+              <input class="mi-input" id="home-email" type="email" placeholder="you@company.com" autocomplete="off" />
+            </div>
+            <div class="home-form-row">
+              <label class="mi-choice" style="align-items:center"><input type="checkbox" class="mi-checkbox" checked /> <span>Remember me</span></label>
+              <button type="submit" class="mi-button" data-intent="primary" data-size="sm">Continue <ArrowRight size={16} class="home-flip" aria-hidden="true" /></button>
+            </div>
           </div>
-        </div>
+        </form>
       </div>
     </div>
   </section>
@@ -91,7 +97,7 @@ const snippets = [
       <div class="home-blocks-head">
         <div>
           <h2>UI blocks, ready to paste</h2>
-          <p class="lead">Every block is plain HTML with Tailwind utilities and Mitena components, so it follows your brand, dark mode and right-to-left layouts.</p>
+          <p class="lead">Every block is plain HTML with Tailwind utilities and Mitena UI components, so it follows your brand, dark mode and right-to-left layouts.</p>
         </div>
         <a class="mi-button" data-intent="primary" data-size="md" href={url("/blocks/")}>See all {blocks.length} blocks</a>
       </div>
@@ -126,6 +132,134 @@ const snippets = [
     </div>
   </section>
 
+  <section class="home-section home-rtl" id="rtl" aria-labelledby="rtl-title">
+    <div class="home-section-inner">
+      <h2 id="rtl-title">Right-to-left, built in</h2>
+      <p class="lead">Set <code>dir="rtl"</code> on any element and every component mirrors: layout, icons, focus order and arrow keys. The same markup renders the English and Persian screens below, with no RTL-only styles.</p>
+      <div class="home-rtl-grid">
+        <figure class="home-rtl-pane" dir="ltr" lang="en">
+          <figcaption class="home-rtl-caption"><span class="mi-badge" data-tone="brand">LTR</span> English</figcaption>
+          <div class="home-window">
+            <div class="home-window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="home-window-body home-rtl-body">
+              <nav aria-label="Breadcrumb" class="mi-breadcrumb">
+                <ol>
+                  <li><a href="#rtl">Home</a></li>
+                  <li><a href="#rtl">Settings</a></li>
+                  <li><span aria-current="page">Team</span></li>
+                </ol>
+              </nav>
+              <div class="home-rtl-head">
+                <div>
+                  <h3>Team members</h3>
+                  <p>Invite teammates and manage what they can access.</p>
+                </div>
+                <div role="group" aria-label="Team" class="mi-avatar-group" data-size="sm">
+                  <span class="mi-avatar" data-size="sm" role="img" aria-label="Leila Ahmadi"><span aria-hidden="true">LA</span></span>
+                  <span class="mi-avatar" data-size="sm" role="img" aria-label="Mina Karimi"><span aria-hidden="true">MK</span></span>
+                  <span class="mi-avatar" data-size="sm" role="img" aria-label="Sara Rahimi"><span aria-hidden="true">SR</span></span>
+                  <span class="mi-avatar" data-size="sm" data-part="more" role="img" aria-label="3 more"><span aria-hidden="true">+3</span></span>
+                </div>
+              </div>
+              <div class="mi-field">
+                <label for="rtl-search-en" data-part="label">Find a member</label>
+                <div class="mi-search">
+                  <Search size={16} aria-hidden="true" />
+                  <input class="mi-input" id="rtl-search-en" type="search" placeholder="Name or email" />
+                </div>
+              </div>
+              <div class="home-rtl-row">
+                <div role="radiogroup" aria-label="Activity range" class="mi-segmented">
+                  <label><input type="radio" name="rtl-range-en" /><span>Day</span></label>
+                  <label><input type="radio" name="rtl-range-en" checked /><span>Week</span></label>
+                  <label><input type="radio" name="rtl-range-en" /><span>Month</span></label>
+                </div>
+                <label class="mi-choice" style="align-items:center"><input type="checkbox" role="switch" class="mi-switch" checked /><span>Email alerts</span></label>
+              </div>
+              <div class="home-rtl-seats">
+                <div class="home-rtl-seats-label"><span>Seats used</span><span>6 of 10</span></div>
+                <div role="progressbar" aria-label="Seats used" aria-valuemin="0" aria-valuemax="10" aria-valuenow="6" class="mi-progress" style="--_value:60%"><span data-part="bar"></span></div>
+              </div>
+              <div class="home-rtl-row">
+                <div class="mi-inline" data-gap="2">
+                  <span class="mi-badge" data-tone="success"><span data-part="dot" aria-hidden="true"></span>Active</span>
+                  <span class="mi-badge" data-tone="warning"><span data-part="dot" aria-hidden="true"></span>Pending</span>
+                  <span class="mi-badge" data-tone="brand">Admin</span>
+                </div>
+                <div class="mi-inline" data-gap="2">
+                  <button type="button" class="mi-button" data-intent="ghost" data-size="sm">Cancel</button>
+                  <button type="button" class="mi-button" data-intent="primary" data-size="sm">Invite <ArrowRight size={16} class="home-flip" aria-hidden="true" /></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <figure class="home-rtl-pane" dir="rtl" lang="fa">
+          <figcaption class="home-rtl-caption"><span class="mi-badge" data-tone="brand">RTL</span> فارسی</figcaption>
+          <div class="home-window">
+            <div class="home-window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="home-window-body home-rtl-body">
+              <nav aria-label="مسیر صفحه" class="mi-breadcrumb">
+                <ol>
+                  <li><a href="#rtl">خانه</a></li>
+                  <li><a href="#rtl">تنظیمات</a></li>
+                  <li><span aria-current="page">تیم</span></li>
+                </ol>
+              </nav>
+              <div class="home-rtl-head">
+                <div>
+                  <h3>اعضای تیم</h3>
+                  <p>هم‌تیمی‌ها را دعوت کنید و دسترسی‌ها را مدیریت کنید.</p>
+                </div>
+                <div role="group" aria-label="تیم" class="mi-avatar-group" data-size="sm">
+                  <span class="mi-avatar" data-size="sm" role="img" aria-label="لیلا احمدی"><span aria-hidden="true">ل</span></span>
+                  <span class="mi-avatar" data-size="sm" role="img" aria-label="مینا کریمی"><span aria-hidden="true">م</span></span>
+                  <span class="mi-avatar" data-size="sm" role="img" aria-label="سارا رحیمی"><span aria-hidden="true">س</span></span>
+                  <span class="mi-avatar" data-size="sm" data-part="more" role="img" aria-label="۳ نفر دیگر"><span aria-hidden="true">+۳</span></span>
+                </div>
+              </div>
+              <div class="mi-field">
+                <label for="rtl-search-fa" data-part="label">جستجوی اعضا</label>
+                <div class="mi-search">
+                  <Search size={16} aria-hidden="true" />
+                  <input class="mi-input" id="rtl-search-fa" type="search" placeholder="نام یا ایمیل" />
+                </div>
+              </div>
+              <div class="home-rtl-row">
+                <div role="radiogroup" aria-label="بازه فعالیت" class="mi-segmented">
+                  <label><input type="radio" name="rtl-range-fa" /><span>روز</span></label>
+                  <label><input type="radio" name="rtl-range-fa" checked /><span>هفته</span></label>
+                  <label><input type="radio" name="rtl-range-fa" /><span>ماه</span></label>
+                </div>
+                <label class="mi-choice" style="align-items:center"><input type="checkbox" role="switch" class="mi-switch" checked /><span>اعلان ایمیلی</span></label>
+              </div>
+              <div class="home-rtl-seats">
+                <div class="home-rtl-seats-label"><span>صندلی‌های استفاده‌شده</span><span>۶ از ۱۰</span></div>
+                <div role="progressbar" aria-label="صندلی‌های استفاده‌شده" aria-valuemin="0" aria-valuemax="10" aria-valuenow="6" class="mi-progress" style="--_value:60%"><span data-part="bar"></span></div>
+              </div>
+              <div class="home-rtl-row">
+                <div class="mi-inline" data-gap="2">
+                  <span class="mi-badge" data-tone="success"><span data-part="dot" aria-hidden="true"></span>فعال</span>
+                  <span class="mi-badge" data-tone="warning"><span data-part="dot" aria-hidden="true"></span>در انتظار</span>
+                  <span class="mi-badge" data-tone="brand">مدیر</span>
+                </div>
+                <div class="mi-inline" data-gap="2">
+                  <button type="button" class="mi-button" data-intent="ghost" data-size="sm">انصراف</button>
+                  <button type="button" class="mi-button" data-intent="primary" data-size="sm">دعوت <ArrowRight size={16} class="home-flip" aria-hidden="true" /></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <ul class="home-rtl-points">
+        <li><ArrowLeftRight size={18} aria-hidden="true" /> Logical properties only, so spacing and borders follow the reading direction.</li>
+        <li><Keyboard size={18} aria-hidden="true" /> Arrow keys in tabs, menus and sliders follow the direction too.</li>
+        <li><Languages size={18} aria-hidden="true" /> Built-in strings for English, German and Persian, with Persian digits.</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="home-section home-features">
     <div class="home-section-inner">
       <h2>Built for teams that ship to more than one place</h2>
@@ -143,7 +277,7 @@ const snippets = [
   <section class="home-section">
     <div class="home-section-inner">
       <h2>Templates you can start from</h2>
-      <p class="lead">Two complete reference apps built only with Mitena. Both pick up overrides from the theme editor live.</p>
+      <p class="lead">Two complete reference apps built only with Mitena UI. Both pick up overrides from the theme editor live.</p>
       <div class="home-demos">
         <a class="home-demo" href={url("/apps/dashboard/")}>
           <img src={url("/shots/dashboard-light.webp")} alt="Saffron Row operations dashboard with revenue stats and recent orders" width="1440" height="900" loading="lazy" />
@@ -205,7 +339,7 @@ const snippets = [
     const frame = thumb.querySelector("iframe")!;
     const sync = () => {
       const root = document.documentElement;
-      frame.contentWindow?.postMessage({ type: "mi-block-scope", theme: root.dataset.miTheme === "dark" ? "dark" : "light", brand: root.dataset.miBrand || "motif" }, location.origin);
+      frame.contentWindow?.postMessage({ type: "mi-block-scope", theme: root.dataset.miTheme === "dark" ? "dark" : "light", brand: root.dataset.miBrand || "mitena" }, location.origin);
     };
     frame.addEventListener("load", sync);
     new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["data-mi-theme", "data-mi-brand"] });
@@ -216,18 +350,22 @@ const snippets = [
   @layer mitena.utilities {
     .home-hero { position: relative; overflow: hidden; border-block-end: 1px solid var(--mi-border);
       background:
-        radial-gradient(50rem 28rem at 85% 10%, color-mix(in oklab, var(--mi-accent) 18%, transparent), transparent 60%),
-        radial-gradient(40rem 30rem at 0% 100%, color-mix(in oklab, var(--mi-action) 14%, transparent), transparent 60%); }
-    .home-hero::before { content: ""; position: absolute; inset: 0; opacity: 0.35; pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23999' stroke-opacity='.25'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");
-      mask-image: linear-gradient(to bottom, black, transparent 85%); }
+        radial-gradient(60rem 30rem at 50% -8rem, color-mix(in oklab, var(--mi-action) 16%, transparent), transparent 70%),
+        radial-gradient(36rem 24rem at 100% 100%, color-mix(in oklab, var(--mi-action) 8%, transparent), transparent 70%); }
+    /* A fine square grid that fades out toward the edges. */
+    .home-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right, color-mix(in oklab, var(--mi-border) 70%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in oklab, var(--mi-border) 70%, transparent) 1px, transparent 1px);
+      background-size: 48px 48px; background-position: center top;
+      mask-image: radial-gradient(70% 60% at 50% 0%, black, transparent 80%); }
     .home-hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--mi-space-10); align-items: center; max-inline-size: 84rem; margin-inline: auto; padding: clamp(3rem, 8vw, 6rem) clamp(var(--mi-space-4), 4vw, var(--mi-space-10)); }
     @media (max-width: 60em) { .home-hero-inner { grid-template-columns: minmax(0, 1fr); } }
     .home-hero h1 { font-size: clamp(2.8rem, 6.5vw, 5.2rem); line-height: 1; letter-spacing: -0.03em; margin: var(--mi-space-4) 0; }
     .home-hero h1 em { font-style: normal; color: var(--mi-action); }
     .home-hero .lead { max-inline-size: 36rem; font-size: var(--mi-font-size-lg); line-height: 1.6; }
     .home-pill { display: inline-flex; align-items: center; gap: var(--mi-space-2); margin: 0; padding: 4px 12px 4px 4px; border-radius: var(--mi-radius-full); border: 1px solid var(--mi-border); background: var(--mi-surface); font-size: var(--mi-font-size-sm); color: var(--mi-text-muted); }
-    .home-pill span { padding: 2px 8px; border-radius: var(--mi-radius-full); background: var(--mi-accent-subtle); color: var(--mi-accent-text); font-weight: var(--mi-font-weight-semibold); }
+    .home-pill span { padding: 2px 8px; border-radius: var(--mi-radius-full); background: var(--mi-action-subtle); color: var(--mi-action-subtle-text); font-weight: var(--mi-font-weight-semibold); }
     .home-actions { display: flex; flex-wrap: wrap; gap: var(--mi-space-3); margin-block-start: var(--mi-space-6); }
     .home-stats { display: flex; flex-wrap: wrap; gap: var(--mi-space-8); margin: var(--mi-space-8) 0 0; }
     .home-stats dt { font-size: var(--mi-font-size-sm); color: var(--mi-text-muted); }
@@ -237,8 +375,28 @@ const snippets = [
     .home-window-bar { display: flex; gap: 6px; padding: 10px 14px; border-block-end: 1px solid var(--mi-border); background: var(--mi-surface-sunken); }
     .home-window-bar span { inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--mi-border-strong); }
     .home-window-body { display: grid; gap: var(--mi-space-5); padding: var(--mi-space-6); }
-    .home-window-dark { background: var(--mi-surface); margin-inline-start: 18%; }
-    .home-note { margin: 0; color: var(--mi-text-muted); font-size: var(--mi-font-size-sm); }
+    .home-window-form { margin-inline-start: 18%; }
+    .home-window-form .home-window-body { gap: var(--mi-space-4); padding: var(--mi-space-5) var(--mi-space-6); }
+    .home-form-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--mi-space-3); }
+    .home-flip { flex: none; }
+    [dir="rtl"] .home-flip { transform: scaleX(-1); }
+    .home-rtl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mi-space-6); }
+    @media (max-width: 60em) { .home-rtl-grid { grid-template-columns: minmax(0, 1fr); } }
+    .home-rtl-pane { margin: 0; display: grid; gap: var(--mi-space-3); align-content: start; }
+    .home-rtl-caption { display: flex; align-items: center; gap: var(--mi-space-2); font-size: var(--mi-font-size-sm); font-weight: var(--mi-font-weight-semibold); color: var(--mi-text-muted); }
+    .home-rtl-body { gap: var(--mi-space-5); }
+    .home-rtl-head { display: flex; flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; gap: var(--mi-space-4); }
+    .home-rtl-head h3 { margin: 0 0 var(--mi-space-1); font-family: var(--mi-font-heading); font-size: var(--mi-font-size-xl); }
+    .home-rtl-head > div:first-child { min-inline-size: 0; }
+    .home-rtl-head .mi-avatar-group { flex: none; }
+    .home-rtl-head p { margin: 0; color: var(--mi-text-muted); font-size: var(--mi-font-size-sm); max-inline-size: 24rem; }
+    .home-rtl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--mi-space-3); }
+    .home-rtl-seats { display: grid; gap: var(--mi-space-2); }
+    .home-rtl-seats-label { display: flex; justify-content: space-between; font-size: var(--mi-font-size-sm); color: var(--mi-text-muted); }
+    .home-rtl-seats-label span:last-child { color: var(--mi-text); font-weight: var(--mi-font-weight-semibold); }
+    .home-rtl-points { list-style: none; margin: var(--mi-space-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--mi-space-4); }
+    .home-rtl-points li { display: flex; align-items: flex-start; gap: var(--mi-space-3); color: var(--mi-text-muted); line-height: 1.55; }
+    .home-rtl-points svg { flex: none; margin-block-start: 3px; color: var(--mi-action); }
     .home-section { padding-block: clamp(3rem, 7vw, 5.5rem); }
     .home-section-inner { max-inline-size: 72rem; margin-inline: auto; padding-inline: clamp(var(--mi-space-4), 4vw, var(--mi-space-10)); }
     .home-section h2 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); margin: 0 0 var(--mi-space-3); letter-spacing: -0.02em; }

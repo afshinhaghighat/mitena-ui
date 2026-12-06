@@ -1,6 +1,6 @@
 # @acme/mitena-extension
 
-A complete, working example of extending [Mitena UI](https://afshinhaghighat.github.io/mitena-ui/) from a fork or add-on package. It adds one fork-owned component, **Order Summary** (`acme/order-summary`), built only from public Mitena exports, and ships it with its own registry, tests, story, docs example and release cycle.
+A complete, working example of extending [Mitena UI](https://afshinhaghighat.github.io/mitena-ui/) from a fork or add-on package. It adds one fork-owned component, **Order Summary** (`acme/order-summary`), built only from public Mitena UI exports, and ships it with its own registry, tests, story, docs example and release cycle.
 
 `@acme` is an example scope and this package is not published. Copy the folder as the starting point for your own extension.
 
@@ -14,7 +14,7 @@ A complete, working example of extending [Mitena UI](https://afshinhaghighat.git
 | --- | --- |
 | `src/OrderSummary.tsx` | The component: Card, Badge, Button, Callout and Skeleton from `@mitena-ui/react` |
 | `src/labels.ts` | English, German and Persian labels; every string can be overridden |
-| `src/order-summary.css` | Layout only, using Mitena tokens, so every theme and brand applies |
+| `src/order-summary.css` | Layout only, using Mitena UI tokens, so every theme and brand applies |
 | `registry.json` | The fork registry: ID, Figma mapping, dependencies, states, adapters, upstream range |
 | `examples/order-summary/react.tsx` | The documented example used by the docs site |
 | `stories/OrderSummary.stories.tsx` | Storybook stories for every state |
@@ -63,7 +63,7 @@ The consumer test packs the upstream packages and this extension as tarballs, in
 
 ## Using it with the Figma MCP server
 
-Pass the fork registry first so `acme/*` resolves to this package and everything else to Mitena:
+Pass the fork registry first so `acme/*` resolves to this package and everything else to Mitena UI:
 
 ```sh
 pnpm mitena-registry resolve frame.json --framework react \

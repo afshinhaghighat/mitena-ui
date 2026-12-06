@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Reference Astro storefront built with native Mitena components (mostly zero JavaScript).",
+  "description": "Reference Astro storefront built with native Mitena UI components (mostly zero JavaScript).",
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
