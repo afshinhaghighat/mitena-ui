@@ -742,7 +742,7 @@ export function DatePicker({ value, defaultValue, onChange, label, name, placeho
     >
       <div className="mi-input-group">
         <input id={inputId} className="mi-input" readOnly value={text} placeholder={placeholder} aria-label={label} onClick={() => setOpen(true)} />
-        <button ref={button} type="button" className="mi-icon-button" data-variant="ghost" aria-label={messages?.open ?? "Choose date"} aria-haspopup="dialog" aria-expanded={open} aria-controls={popId} onClick={() => setOpen(!open)}>
+        <button ref={button} type="button" className="mi-icon-button" aria-label={messages?.open ?? "Choose date"} aria-haspopup="dialog" aria-expanded={open} aria-controls={popId} onClick={() => setOpen(!open)}>
           <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
             <rect x="3" y="4.5" width="14" height="12.5" rx="2" />
             <path d="M3 8.5h14M7 2.75v3.5M13 2.75v3.5" strokeLinecap="round" />
