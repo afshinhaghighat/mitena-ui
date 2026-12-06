@@ -1,0 +1,10 @@
+---
+/** Registry: mitena/kbd. Pass `keys` for a combo such as ["⌘", "K"], or put one key in the slot. */
+interface Props { keys?: string[]; label?: string; size?: "md" | "lg"; class?: string }
+const { keys, label, size = "md", class: className } = Astro.props;
+---
+{keys ? (
+  <kbd class:list={["mi-kbd-combo", className]} aria-label={label}>{keys.map((k, i) => <>{i > 0 && <span data-part="plus" aria-hidden="true">+</span>}<kbd class="mi-kbd" data-size={size === "lg" ? "lg" : undefined}>{k}</kbd></>)}</kbd>
+) : (
+  <kbd class:list={["mi-kbd", className]} data-size={size === "lg" ? "lg" : undefined}><slot /></kbd>
+)}

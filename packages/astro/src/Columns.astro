@@ -1,0 +1,6 @@
+---
+/** Registry: mitena/columns */
+interface Props { cols?: 2 | 3 | 4; split?: "1-2" | "2-1" | "1-3"; gap?: 2 | 4 | 6 | 8; align?: "start" | "center"; divided?: boolean; nowrap?: boolean; class?: string }
+const { cols = 2, split, gap, align, divided, nowrap, class: className } = Astro.props;
+---
+<div class:list={["mi-columns", className]} data-cols={split || cols === 2 ? undefined : cols} data-split={split} data-gap={gap === 6 ? undefined : gap} data-align={align === "center" ? "center" : undefined} data-divided={divided ? "" : undefined} data-nowrap={nowrap ? "" : undefined}><slot /></div>

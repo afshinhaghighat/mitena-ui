@@ -1,0 +1,11 @@
+---
+/** Registry: mitena/splitter. Fill the `start` and `end` slots; behavior comes from the @mitena-ui/dom splitter controller. */
+interface Props { size?: number; min?: number; max?: number; orientation?: "horizontal" | "vertical"; label?: string; class?: string }
+const { size = 50, min = 15, max = 85, orientation = "horizontal", label = "Resize panes", class: className } = Astro.props;
+---
+<div class:list={["mi-splitter", className]} data-mi-splitter data-orientation={orientation === "vertical" ? "vertical" : undefined} data-min={min} data-max={max} style={`--mi-split:${size}%`}>
+  <div data-part="pane"><slot name="start" /></div>
+  <div data-part="handle" role="separator" tabindex="0" aria-label={label} aria-orientation={orientation === "vertical" ? "horizontal" : "vertical"} aria-valuenow={size} aria-valuemin={min} aria-valuemax={max}></div>
+  <div data-part="pane"><slot name="end" /></div>
+</div>
+<script>import "./content-client.ts";</script>
