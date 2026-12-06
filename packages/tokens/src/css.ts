@@ -76,7 +76,9 @@ export function buildCss(sources: TokenSources): string {
     `  @media (prefers-color-scheme: dark) {\n${block(AUTO_DARK_SCOPE, `      color-scheme: dark;\n${declarations(dark, "      ")}`, "    ")}\n  }`,
   );
 
-  const scoped = [":root", "[data-mi-theme]", "[data-mi-brand]"];
+  // [data-mi-tokens] lets any element re-resolve system roles and component
+  // tokens, so primitives or system roles set on it reach its components.
+  const scoped = [":root", "[data-mi-theme]", "[data-mi-brand]", "[data-mi-tokens]"];
   parts.push(block(scoped, `    /* System roles: control sizing, borders, shadows, focus. */\n${declarations(flatten(sources.system))}`));
   parts.push(block(scoped, `    /* Component tokens. */\n${declarations(flatten(sources.components))}`));
   parts.push("}");
@@ -165,7 +167,7 @@ export function buildOverrideCss(override: ThemeOverride, options: OverrideCssOp
   }
   const components = [...overrideDecls(override.system, i), ...overrideDecls(override.components, i)];
   if (components.length) {
-    const s = sel === ":root" ? [":root", "[data-mi-theme]", "[data-mi-brand]"] : [sel, `${sel} [data-mi-theme]`];
+    const s = sel === ":root" ? [":root", "[data-mi-theme]", "[data-mi-brand]", "[data-mi-tokens]"] : [sel, `${sel} :is([data-mi-theme], [data-mi-tokens])`];
     out.push(block(s, components.join("\n")));
   }
   out.push("}");
