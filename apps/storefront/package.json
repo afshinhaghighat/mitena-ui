@@ -10,9 +10,9 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@mitena/astro": "workspace:^",
-    "@mitena/core": "workspace:^",
-    "@mitena/styles": "workspace:^",
+    "@mitena-ui/astro": "workspace:^",
+    "@mitena-ui/core": "workspace:^",
+    "@mitena-ui/styles": "workspace:^",
     "astro": "^7.4.14"
   },
   "devDependencies": {

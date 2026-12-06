@@ -1,5 +1,5 @@
 {
-  "name": "@mitena/tokens",
+  "name": "@mitena-ui/tokens",
   "version": "0.1.0",
   "description": "Validated design tokens for Mitena UI: primitives, semantic roles, component aliases and brand overrides, with generated CSS and JSON.",
   "type": "module",

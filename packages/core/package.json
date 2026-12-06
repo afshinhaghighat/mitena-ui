@@ -1,5 +1,5 @@
 {
-  "name": "@mitena/core",
+  "name": "@mitena-ui/core",
   "version": "0.1.0",
   "description": "SSR-safe TypeScript contracts and behavior for Mitena UI: variants, controllable state, keyboard rules, sorting, i18n.",
   "type": "module",

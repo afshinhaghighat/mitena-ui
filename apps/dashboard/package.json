@@ -10,10 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@mitena/core": "workspace:^",
-    "@mitena/dom": "workspace:^",
-    "@mitena/react": "workspace:^",
-    "@mitena/styles": "workspace:^",
+    "@mitena-ui/core": "workspace:^",
+    "@mitena-ui/dom": "workspace:^",
+    "@mitena-ui/react": "workspace:^",
+    "@mitena-ui/styles": "workspace:^",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

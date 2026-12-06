@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": { "check": "vite build && node check.mjs" },
   "dependencies": {
-    "@mitena/styles": "*",
-    "@mitena/vue": "*",
+    "@mitena-ui/styles": "*",
+    "@mitena-ui/vue": "*",
     "vue": "^3.5.0"
   },
   "devDependencies": { "vite": "^8.0.0", "@vitejs/plugin-vue": "^6.0.0" }

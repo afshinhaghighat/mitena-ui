@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": { "check": "vite build && node check.mjs" },
   "dependencies": {
-    "@mitena/react": "*",
-    "@mitena/styles": "*",
+    "@mitena-ui/react": "*",
+    "@mitena-ui/styles": "*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

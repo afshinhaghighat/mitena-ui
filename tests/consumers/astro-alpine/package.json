@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": { "check": "astro build && node check.mjs" },
   "dependencies": {
-    "@mitena/alpine": "*",
-    "@mitena/styles": "*",
+    "@mitena-ui/alpine": "*",
+    "@mitena-ui/styles": "*",
     "@astrojs/alpinejs": "*",
     "alpinejs": "^3.14.0",
     "astro": "^7.0.0"

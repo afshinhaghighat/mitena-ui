@@ -1,5 +1,5 @@
 {
-  "name": "@mitena/dom",
+  "name": "@mitena-ui/dom",
   "version": "0.1.0",
   "description": "Opt-in browser controllers for Mitena UI in plain HTML and Astro: dialog, disclosure, tabs and menu, with safe re-initialization and teardown.",
   "type": "module",
@@ -35,7 +35,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@mitena/core": "workspace:^"
+    "@mitena-ui/core": "workspace:^"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

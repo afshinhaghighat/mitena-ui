@@ -1,5 +1,5 @@
 {
-  "name": "@mitena/react",
+  "name": "@mitena-ui/react",
   "version": "0.1.0",
   "description": "Typed React components for Mitena UI: accessible buttons, dialogs, forms, navigation and data tables with controlled and uncontrolled modes.",
   "type": "module",
@@ -43,9 +43,9 @@
     "build-storybook": "storybook build -o storybook-static --quiet"
   },
   "dependencies": {
-    "@mitena/core": "workspace:^",
-    "@mitena/dom": "workspace:^",
-    "@mitena/styles": "workspace:^"
+    "@mitena-ui/core": "workspace:^",
+    "@mitena-ui/dom": "workspace:^",
+    "@mitena-ui/styles": "workspace:^"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0",

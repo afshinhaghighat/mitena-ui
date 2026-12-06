@@ -1,5 +1,5 @@
 {
-  "name": "@mitena/styles",
+  "name": "@mitena-ui/styles",
   "version": "0.1.0",
   "description": "Compiled, namespaced component CSS and themes for Mitena UI. Works with or without Tailwind CSS v4: one-line Tailwind entry with theme utilities and custom variants, plus an opt-in reset.",
   "type": "module",
@@ -78,8 +78,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
-    "@mitena/core": "workspace:^",
-    "@mitena/tokens": "workspace:^",
+    "@mitena-ui/core": "workspace:^",
+    "@mitena-ui/tokens": "workspace:^",
     "@types/node": "^24.0.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
