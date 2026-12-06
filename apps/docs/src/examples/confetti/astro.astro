@@ -1,0 +1,10 @@
+---
+import ConfettiButton from "@mitena-ui/integrations/astro/ConfettiButton.astro";
+import { PartyPopper } from "@lucide/astro";
+---
+<div class="mi-card" style="max-width:420px;display:grid;gap:12px;justify-items:start">
+  <PartyPopper size={28} aria-hidden="true" style="color:var(--mi-action)" />
+  <h3 style="margin:0">Version 2.4 is ready</h3>
+  <p class="mi-text-muted" style="margin:0">All 128 checks passed. Publishing takes about a minute.</p>
+  <ConfettiButton particleCount={120}>Publish release</ConfettiButton>
+</div>
