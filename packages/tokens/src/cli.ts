@@ -7,7 +7,7 @@
  *   mitena-tokens override theme.json [--selector ":root"] [--out theme.css]
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { buildOverrideCss, OVERRIDE_FORMAT_VERSION, type ThemeOverride } from "./css.ts";
+import { buildOverrideCss, isSupportedOverride, SUPPORTED_OVERRIDE_FORMATS, type ThemeOverride } from "./css.ts";
 import { formatDiagnostic, validateTokens } from "./validate.ts";
 import { sources } from "./sources.ts";
 
@@ -28,8 +28,8 @@ if (command === "validate") {
     process.exit(2);
   }
   const override = JSON.parse(readFileSync(file, "utf8")) as ThemeOverride;
-  if (override.mitena !== OVERRIDE_FORMAT_VERSION) {
-    console.error(`Unsupported override format "${override.mitena}". This version reads format ${OVERRIDE_FORMAT_VERSION}.`);
+  if (!isSupportedOverride(override)) {
+    console.error(`Unsupported override format "${override.mitena}". This version reads formats ${SUPPORTED_OVERRIDE_FORMATS.join(", ")}.`);
     process.exit(1);
   }
   const selector = flag("--selector");

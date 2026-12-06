@@ -85,17 +85,25 @@ export function buildCss(sources: TokenSources): string {
 
 // --- Theme overrides -------------------------------------------------------
 
-export const OVERRIDE_FORMAT_VERSION = "0.1";
+export const OVERRIDE_FORMAT_VERSION = "0.2";
+/** Formats this version reads. 0.2 adds `primitives` and `system`; 0.1 files work unchanged. */
+export const SUPPORTED_OVERRIDE_FORMATS = ["0.1", "0.2"] as const;
+
+export function isSupportedOverride(value: unknown): value is ThemeOverride {
+  return typeof value === "object" && value !== null && SUPPORTED_OVERRIDE_FORMATS.includes((value as ThemeOverride).mitena);
+}
 
 /**
  * Versioned override exported by the theme editor. `shared` holds brand-wide
- * roles (radius, fonts), `light`/`dark` hold semantic colors per theme and
- * `components` holds component-specific aliases, kept apart on purpose so
- * consumers can tell a brand-wide change from a single-component change.
+ * roles (radius, fonts), `light`/`dark` hold semantic colors per theme,
+ * `system` holds theme-independent roles (control sizing, borders, shadows),
+ * `primitives` holds raw scale values, and `components` holds component
+ * tokens. They are kept apart on purpose so a reviewer can tell a rebrand
+ * from a density change or a single-component tweak.
  */
 export interface ThemeOverride {
   $schema?: string;
-  mitena: typeof OVERRIDE_FORMAT_VERSION;
+  mitena: (typeof SUPPORTED_OVERRIDE_FORMATS)[number];
   name: string;
   description?: string;
   /** A hex seed (an 11-step ramp is generated) or explicit steps. */
@@ -103,6 +111,10 @@ export interface ThemeOverride {
   shared?: Record<string, string>;
   light?: Record<string, string>;
   dark?: Record<string, string>;
+  /** Raw scale values such as `space.4` or `radius.md` (format 0.2). */
+  primitives?: Record<string, string>;
+  /** System roles such as `control.height-md` or `shadow.lg` (format 0.2). */
+  system?: Record<string, string>;
   components?: Record<string, string>;
 }
 
@@ -135,6 +147,7 @@ export function buildOverrideCss(override: ThemeOverride, options: OverrideCssOp
     const value = override.ramps?.[kind];
     if (value) brandDecls.push(...overrideDecls(rampSteps(value), i, kind));
   }
+  brandDecls.push(...overrideDecls(override.primitives, i));
   brandDecls.push(...overrideDecls(override.shared, i));
   if (brandDecls.length) out.push(block([sel], brandDecls.join("\n")));
 
@@ -150,7 +163,7 @@ export function buildOverrideCss(override: ThemeOverride, options: OverrideCssOp
       : [`${sel}[data-mi-theme="dark"]`, `[data-mi-theme="dark"] ${sel}:not([data-mi-theme])`, `${sel} [data-mi-theme="dark"]`];
     out.push(block(s, dark.join("\n")));
   }
-  const components = overrideDecls(override.components, i);
+  const components = [...overrideDecls(override.system, i), ...overrideDecls(override.components, i)];
   if (components.length) {
     const s = sel === ":root" ? [":root", "[data-mi-theme]", "[data-mi-brand]"] : [sel, `${sel} [data-mi-theme]`];
     out.push(block(s, components.join("\n")));
