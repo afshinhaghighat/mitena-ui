@@ -1,0 +1,14 @@
+---
+/** Registry: mitena/divider. Slot text becomes the label. */
+interface Props { labelPosition?: "center" | "start" | "end"; orientation?: "horizontal" | "vertical"; variant?: "solid" | "dashed"; class?: string }
+const { labelPosition = "center", orientation = "horizontal", variant = "solid", class: className } = Astro.props;
+const dashed = variant === "dashed" ? "dashed" : undefined;
+const hasLabel = Astro.slots.has("default");
+---
+{orientation === "vertical" ? (
+  <span role="separator" aria-orientation="vertical" class:list={["mi-divider", className]} data-orientation="vertical" data-variant={dashed}></span>
+) : hasLabel ? (
+  <div role="separator" class:list={["mi-divider", className]} data-label={labelPosition} data-variant={dashed}><slot /></div>
+) : (
+  <hr class:list={["mi-divider", className]} data-variant={dashed} />
+)}

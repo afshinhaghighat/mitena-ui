@@ -1,0 +1,6 @@
+---
+/** Registry: mitena/prose. Wrap Markdown output or CMS rich text. */
+interface Props { size?: "sm" | "md" | "lg"; as?: "div" | "article" | "section"; class?: string }
+const { size = "md", as: Tag = "div", class: className } = Astro.props;
+---
+<Tag class:list={["mi-prose", className]} data-size={size === "md" ? undefined : size}><slot /></Tag>

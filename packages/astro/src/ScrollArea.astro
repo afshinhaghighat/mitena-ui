@@ -1,0 +1,6 @@
+---
+/** Registry: mitena/scroll-area. A label makes the region focusable for keyboard scrolling. */
+interface Props { label?: string; scrollbar?: "thin" | "brand" | "hidden"; axis?: "x" | "y" | "both"; fade?: boolean; maxHeight?: string; style?: string; class?: string }
+const { label, scrollbar = "thin", axis = "both", fade, maxHeight, style, class: className } = Astro.props;
+---
+<div class:list={["mi-scroll", className]} data-scrollbar={scrollbar === "thin" ? undefined : scrollbar} data-axis={axis === "both" ? undefined : axis} data-fade={fade ? "" : undefined} role={label ? "region" : undefined} aria-label={label} tabindex={label ? 0 : undefined} style={[maxHeight && `max-height:${maxHeight}`, style].filter(Boolean).join(";") || undefined}><slot /></div>

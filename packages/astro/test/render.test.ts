@@ -206,3 +206,38 @@ describe("content components", async () => {
     expect(html).toContain("--mi-legend-color:#7c3aed");
   });
 });
+
+describe("layout and typography components", async () => {
+  const [{ default: Splitter }, { default: Divider }, { default: Kbd }, { default: Link }, { default: Figure }] = await Promise.all([
+    import("../src/Splitter.astro"),
+    import("../src/Divider.astro"),
+    import("../src/Kbd.astro"),
+    import("../src/Link.astro"),
+    import("../src/Figure.astro"),
+  ]);
+
+  it("renders a splitter separator wired to the dom controller", async () => {
+    const html = await render(Splitter, { size: 30, label: "Resize sidebar" }, { start: "A", end: "B" });
+    expect(html).toContain("data-mi-splitter");
+    expect(html).toContain('role="separator"');
+    expect(html).toContain('aria-valuenow="30"');
+    expect(html).toContain("--mi-split:30%");
+  });
+
+  it("renders plain, labelled and vertical dividers", async () => {
+    expect(await render(Divider)).toContain("<hr");
+    expect(await render(Divider, {}, { default: "or" })).toContain('data-label="center"');
+    expect(await render(Divider, { orientation: "vertical" })).toContain('aria-orientation="vertical"');
+  });
+
+  it("renders key combos, external links and lazy figures", async () => {
+    const combo = await render(Kbd, { keys: ["Ctrl", "K"], label: "Control K" });
+    expect(combo.match(/class="mi-kbd"/g)).toHaveLength(2);
+    const link = await render(Link, { href: "https://example.com", external: true }, { default: "Docs" });
+    expect(link).toContain('rel="noopener noreferrer"');
+    expect(link).toContain("opens in a new tab");
+    const fig = await render(Figure, { src: "/a.jpg", alt: "Harbour", caption: "Kiel" });
+    expect(fig).toContain('loading="lazy"');
+    expect(fig).toContain("<figcaption>Kiel</figcaption>");
+  });
+});

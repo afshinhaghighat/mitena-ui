@@ -4,8 +4,8 @@
  *
  * Static components render HTML only. Dialog, Tabs, Menu and Header (drawer)
  * carry Alpine directives and load the shared Alpine + HTMX client layer
- * (`@mitena-ui/astro/client`) from one hoisted script. Carousel, Calendar and
- * DatePicker load the framework-free @mitena-ui/dom controllers instead.
+ * (`@mitena-ui/astro/client`) from one hoisted script. Carousel, Calendar,
+ * DatePicker and Splitter load the framework-free @mitena-ui/dom controllers instead.
  */
 export { default as Accordion } from "./src/Accordion.astro";
 export { default as Avatar } from "./src/Avatar.astro";
@@ -21,12 +21,15 @@ export { default as Carousel } from "./src/Carousel.astro";
 export { default as ChatMessage } from "./src/ChatMessage.astro";
 export { default as Checkbox } from "./src/Checkbox.astro";
 export { default as Collapse } from "./src/Collapse.astro";
+export { default as Columns } from "./src/Columns.astro";
 export { default as Container } from "./src/Container.astro";
 export { default as DatePicker } from "./src/DatePicker.astro";
 export { default as Device } from "./src/Device.astro";
 export { default as Dialog } from "./src/Dialog.astro";
+export { default as Divider } from "./src/Divider.astro";
 export { default as EmptyState } from "./src/EmptyState.astro";
 export { default as Field } from "./src/Field.astro";
+export { default as Figure } from "./src/Figure.astro";
 export { default as Footer } from "./src/Footer.astro";
 export { default as Grid } from "./src/Grid.astro";
 export { default as Header } from "./src/Header.astro";
@@ -35,14 +38,19 @@ export { default as IconButton } from "./src/IconButton.astro";
 export { default as IconTile } from "./src/IconTile.astro";
 export { default as Inline } from "./src/Inline.astro";
 export { default as Input } from "./src/Input.astro";
+export { default as Kbd } from "./src/Kbd.astro";
 export { default as Legend } from "./src/Legend.astro";
+export { default as Link } from "./src/Link.astro";
 export { default as Marquee } from "./src/Marquee.astro";
 export { default as Menu } from "./src/Menu.astro";
+export { default as Prose } from "./src/Prose.astro";
 export { default as RadioGroup } from "./src/RadioGroup.astro";
 export { default as Rating } from "./src/Rating.astro";
+export { default as ScrollArea } from "./src/ScrollArea.astro";
 export { default as Section } from "./src/Section.astro";
 export { default as Select } from "./src/Select.astro";
 export { default as Skeleton } from "./src/Skeleton.astro";
+export { default as Splitter } from "./src/Splitter.astro";
 export { default as Stack } from "./src/Stack.astro";
 export { default as Tabs } from "./src/Tabs.astro";
 export { default as Textarea } from "./src/Textarea.astro";

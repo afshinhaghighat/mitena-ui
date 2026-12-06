@@ -1,0 +1,9 @@
+---
+/** Registry: mitena/figure */
+interface Props { src: string; alt: string; caption?: string; captionPlacement?: "below" | "overlay"; ratio?: "1/1" | "4/3" | "16/9" | "21/9"; shape?: "rounded" | "square" | "circle"; frame?: boolean; zoom?: boolean; width?: number; height?: number; loading?: "lazy" | "eager"; class?: string }
+const { src, alt, caption, captionPlacement = "below", ratio, shape = "rounded", frame, zoom, width, height, loading = "lazy", class: className } = Astro.props;
+---
+<figure class:list={["mi-figure", className]} data-ratio={ratio} data-shape={shape === "rounded" ? undefined : shape} data-frame={frame ? "" : undefined} data-zoom={zoom ? "" : undefined} data-caption={caption && captionPlacement === "overlay" ? "overlay" : undefined}>
+  <img src={src} alt={alt} width={width} height={height} loading={loading} decoding="async" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
