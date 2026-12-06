@@ -25,7 +25,7 @@ Four collections mirror the token layers, so a Figma file themes exactly like th
 | Collection | Modes | Contents |
 | --- | --- | --- |
 | Mitena UI · Primitives | Value | Raw palette (hidden from pickers), spacing, radii, type sizes and weights |
-| Mitena UI · Brand | Motif, Pomegranate | Brand, accent and neutral ramps (hidden) plus shared roles such as fonts and control radius |
+| Mitena UI · Brand | Mitena, Pomegranate | Brand, accent and neutral ramps (hidden) plus shared roles such as fonts and control radius |
 | Mitena UI · Theme | Light, Dark | Semantic roles: surfaces, text, borders, actions, status colors |
 | Mitena UI · Components | Value | Component aliases such as `ms/button/radius` |
 
