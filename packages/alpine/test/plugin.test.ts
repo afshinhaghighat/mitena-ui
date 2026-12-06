@@ -1,12 +1,12 @@
 import Alpine from "alpinejs";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import motifspan from "../src/index.ts";
+import mitena from "../src/index.ts";
 
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
 beforeAll(() => {
   (window as any).Alpine = Alpine;
-  Alpine.plugin(motifspan);
+  Alpine.plugin(mitena);
   Alpine.start();
 });
 
@@ -23,10 +23,10 @@ async function mount(html: string) {
   return host;
 }
 
-describe("msDialog", () => {
+describe("miDialog", () => {
   it("opens from show(), closes from hide() and restores focus", async () => {
     const host = await mount(`
-      <div x-data="msDialog()">
+      <div x-data="miDialog()">
         <button id="open" @click="show()">Open</button>
         <dialog x-ref="dialog"><input id="name"><button id="close" @click="hide()">Close</button></dialog>
       </div>`);
@@ -36,7 +36,7 @@ describe("msDialog", () => {
     opener.click();
     await tick();
     expect(dialog.open).toBe(true);
-    expect(dialog.classList.contains("ms-dialog")).toBe(true);
+    expect(dialog.classList.contains("mi-dialog")).toBe(true);
     expect(document.activeElement?.id).toBe("name");
     host.querySelector<HTMLButtonElement>("#close")!.click();
     await tick();
@@ -44,10 +44,10 @@ describe("msDialog", () => {
     expect(document.activeElement).toBe(opener);
   });
 
-  it("can sit on the <dialog> itself and opens from a data-ms-open trigger elsewhere", async () => {
+  it("can sit on the <dialog> itself and opens from a data-mi-open trigger elsewhere", async () => {
     const host = await mount(`
-      <button id="trigger" data-ms-open="standalone">Open</button>
-      <dialog id="standalone" x-data="msDialog()"><input id="field"><button data-ms-close>Close</button></dialog>`);
+      <button id="trigger" data-mi-open="standalone">Open</button>
+      <dialog id="standalone" x-data="miDialog()"><input id="field"><button data-mi-close>Close</button></dialog>`);
     const trigger = host.querySelector<HTMLButtonElement>("#trigger")!;
     const dialog = host.querySelector("dialog")!;
     trigger.focus();
@@ -55,14 +55,14 @@ describe("msDialog", () => {
     await tick();
     expect(dialog.open).toBe(true);
     expect(document.activeElement?.id).toBe("field");
-    host.querySelector<HTMLButtonElement>("[data-ms-close]")!.click();
+    host.querySelector<HTMLButtonElement>("[data-mi-close]")!.click();
     await tick();
     expect(dialog.open).toBe(false);
     expect(document.activeElement).toBe(trigger);
   });
 
   it("syncs state when the dialog is dismissed with Escape", async () => {
-    const host = await mount(`<div x-data="msDialog({ open: true })"><span x-text="open"></span><dialog x-ref="dialog"><button>x</button></dialog></div>`);
+    const host = await mount(`<div x-data="miDialog({ open: true })"><span x-text="open"></span><dialog x-ref="dialog"><button>x</button></dialog></div>`);
     await tick();
     const dialog = host.querySelector("dialog")!;
     expect(dialog.open).toBe(true);
@@ -73,7 +73,7 @@ describe("msDialog", () => {
   });
 
   it("keeps the dialog open on Escape when closeOnEscape is false", async () => {
-    const host = await mount(`<div x-data="msDialog({ open: true, closeOnEscape: false })"><dialog x-ref="dialog"><button>x</button></dialog></div>`);
+    const host = await mount(`<div x-data="miDialog({ open: true, closeOnEscape: false })"><dialog x-ref="dialog"><button>x</button></dialog></div>`);
     await tick();
     const dialog = host.querySelector("dialog")!;
     dialog.dispatchEvent(new Event("cancel", { cancelable: true }));
@@ -82,9 +82,9 @@ describe("msDialog", () => {
   });
 });
 
-describe("msTabs", () => {
+describe("miTabs", () => {
   const markup = `
-    <div x-data="msTabs()">
+    <div x-data="miTabs()">
       <div x-bind="tablist('Account')">
         <button x-bind="tab('profile')">Profile</button>
         <button x-bind="tab('team')" disabled>Team</button>
@@ -117,19 +117,19 @@ describe("msTabs", () => {
     expect(host.querySelectorAll<HTMLElement>('[role="tabpanel"]')[2]!.hidden).toBe(false);
   });
 
-  it("dispatches ms-change", async () => {
+  it("dispatches mi-change", async () => {
     const host = await mount(markup);
     let value: string | undefined;
-    host.addEventListener("ms-change", (e) => (value = (e as CustomEvent).detail.value));
+    host.addEventListener("mi-change", (e) => (value = (e as CustomEvent).detail.value));
     host.querySelectorAll<HTMLElement>('[role="tab"]')[2]!.click();
     await tick();
     expect(value).toBe("billing");
   });
 });
 
-describe("msDisclosure", () => {
+describe("miDisclosure", () => {
   it("toggles the panel and aria-expanded", async () => {
-    const host = await mount(`<div x-data="msDisclosure()"><button x-bind="trigger">More</button><div x-bind="panel">Hidden</div></div>`);
+    const host = await mount(`<div x-data="miDisclosure()"><button x-bind="trigger">More</button><div x-bind="panel">Hidden</div></div>`);
     const button = host.querySelector("button")!;
     const panel = host.querySelector<HTMLElement>("[x-data] > div")!;
     expect(button.getAttribute("aria-expanded")).toBe("false");
@@ -142,9 +142,9 @@ describe("msDisclosure", () => {
   });
 });
 
-describe("msMenu", () => {
+describe("miMenu", () => {
   const markup = `
-    <div x-data="msMenu()">
+    <div x-data="miMenu()">
       <button x-bind="button">Actions</button>
       <div x-bind="menu">
         <button x-bind="item('edit')">Edit</button>
@@ -164,10 +164,10 @@ describe("msMenu", () => {
     expect(document.activeElement).toBe(items[1]);
   });
 
-  it("selects an item, dispatches ms-select and returns focus", async () => {
+  it("selects an item, dispatches mi-select and returns focus", async () => {
     const host = await mount(markup);
     let value: string | undefined;
-    host.addEventListener("ms-select", (e) => (value = (e as CustomEvent).detail.value));
+    host.addEventListener("mi-select", (e) => (value = (e as CustomEvent).detail.value));
     const button = host.querySelector<HTMLElement>('[aria-haspopup="menu"]')!;
     button.click();
     await tick();

@@ -1,19 +1,19 @@
-import { bindDialogDismiss, closeDialog, openDialog } from "@motifspan/dom";
+import { bindDialogDismiss, closeDialog, openDialog } from "@mitena/dom";
 import type { Magics } from "./types.ts";
 
-/** Event a `[data-ms-open]` trigger sends to its dialog. */
-export const OPEN_REQUEST = "ms:request-open";
+/** Event a `[data-mi-open]` trigger sends to its dialog. */
+export const OPEN_REQUEST = "mi:request-open";
 
 /**
- * Lets any element with `data-ms-open="<dialog id>"` open an Alpine dialog,
+ * Lets any element with `data-mi-open="<dialog id>"` open an Alpine dialog,
  * even when it sits outside the dialog's x-data scope. One delegated listener
  * per document; returns a teardown.
  */
 export function bindDialogTriggers(doc: Document): () => void {
   const onClick = (event: MouseEvent) => {
-    const trigger = (event.target as Element | null)?.closest?.<HTMLElement>("[data-ms-open]");
+    const trigger = (event.target as Element | null)?.closest?.<HTMLElement>("[data-mi-open]");
     if (!trigger) return;
-    const dialog = doc.getElementById(trigger.dataset.msOpen ?? "");
+    const dialog = doc.getElementById(trigger.dataset.miOpen ?? "");
     if (dialog instanceof HTMLDialogElement) dialog.dispatchEvent(new CustomEvent(OPEN_REQUEST, { detail: { trigger } }));
   };
   doc.addEventListener("click", onClick);
@@ -28,21 +28,21 @@ export interface DialogOptions {
 }
 
 /**
- * `x-data="msDialog()"` on a native `<dialog>`, or on a wrapper with a
+ * `x-data="miDialog()"` on a native `<dialog>`, or on a wrapper with a
  * `<dialog x-ref="dialog">` inside. `open` is reactive: set it, or call
  * show() / hide() / toggle().
  */
-export function msDialog(options: DialogOptions = {}) {
+export function miDialog(options: DialogOptions = {}) {
   let teardown: (() => void) | undefined;
   return {
     open: options.open ?? false,
     init(this: Magics & { open: boolean }) {
       const dialog = this.$el instanceof HTMLDialogElement ? this.$el : this.$refs.dialog;
       if (!(dialog instanceof HTMLDialogElement)) {
-        console.warn("[motifspan] msDialog goes on a <dialog>, or needs a <dialog x-ref=\"dialog\"> inside it.");
+        console.warn("[mitena] miDialog goes on a <dialog>, or needs a <dialog x-ref=\"dialog\"> inside it.");
         return;
       }
-      dialog.classList.add("ms-dialog");
+      dialog.classList.add("mi-dialog");
       const unbind = bindDialogDismiss(dialog, {
         closeOnEscape: options.closeOnEscape ?? true,
         closeOnOutsideClick: options.closeOnOutsideClick ?? true,
@@ -50,7 +50,7 @@ export function msDialog(options: DialogOptions = {}) {
       const onClose = () => {
         this.open = false;
       };
-      // `[data-ms-open="<id>"]` triggers anywhere on the page (see bindDialogTriggers).
+      // `[data-mi-open="<id>"]` triggers anywhere on the page (see bindDialogTriggers).
       const onRequest = () => {
         this.open = true;
       };
@@ -65,7 +65,7 @@ export function msDialog(options: DialogOptions = {}) {
       const sync = (open: boolean) => {
         if (open) openDialog(dialog, { lockScroll: options.lockScroll ?? true });
         else closeDialog(dialog);
-        this.$dispatch(open ? "ms-open" : "ms-close");
+        this.$dispatch(open ? "mi-open" : "mi-close");
       };
       this.$watch("open", sync);
       if (this.open) queueMicrotask(() => sync(true));
