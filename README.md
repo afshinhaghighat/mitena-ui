@@ -303,6 +303,12 @@ pnpm build:site      # docs, both apps and Storybook, as deployed to Pages
 
 CI runs all of this on Node 22 and 24, plus the extension's clean-install and upgrade test. Nothing needs a Figma login or an API key. See [Contributing](https://afshinhaghighat.github.io/motifspan-ui/contributing/) and [Releasing](RELEASING.md).
 
+## Credits
+
+Persian text on the docs site, the reference apps and Storybook is set in [Lahzeh](https://fontiran.com)
+by Hossein Heidari, a variable Persian-Latin typeface used under license and self-hosted in
+`apps/shared/fonts/lahzeh/`. The font ships with the demo sites only, not with any `@motifspan/*` package.
+
 ## License
 
 [MIT](LICENSE) © [Afshin Haghighatnia](https://afshin.dev)
