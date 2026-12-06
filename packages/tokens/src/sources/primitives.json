@@ -459,9 +459,6 @@
       "dm-sans": {
         "$value": "\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
       },
-      "playfair": {
-        "$value": "\"Playfair Display\", ui-serif, Georgia, serif"
-      },
       "poppins": {
         "$value": "Poppins, ui-sans-serif, system-ui, sans-serif"
       },

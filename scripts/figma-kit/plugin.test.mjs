@@ -10,7 +10,7 @@ import vm from "node:vm";
 const code = readFileSync(new URL("../../design-kit/plugin/code.js", import.meta.url), "utf8");
 const registry = JSON.parse(readFileSync(new URL("../../packages/registry/src/data/registry.json", import.meta.url), "utf8"));
 
-function fakeFigma({ fontsAvailable = ["DM Sans", "Playfair Display", "Inter"] } = {}) {
+function fakeFigma({ fontsAvailable = ["DM Sans", "Montserrat", "Inter"] } = {}) {
   let ids = 0;
   const state = { closed: null, collections: [], variables: [], pages: [] };
 

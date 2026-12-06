@@ -25,7 +25,7 @@
   <a href="https://afshinhaghighat.github.io/motifspan-ui/storybook/">Storybook</a>
 </p>
 
-![Motifspan docs: live React components next to an RTL, dark, pomegranate-branded preview](.github/assets/docs-home.webp)
+![Motifspan docs: live React components next to an RTL, dark, pomegranate-branded preview](.github/assets/docs-home-montserrat.webp)
 
 ## What it is
 
@@ -234,11 +234,11 @@ To make your own brand, open the [theme editor](https://afshinhaghighat.github.i
 npx motifspan-tokens override theme.json --out theme.css
 ```
 
-![Theme editor with the Caspian night preset applied to live components](.github/assets/theme-editor.webp)
+![Theme editor with the Caspian night preset applied to live components](.github/assets/theme-editor-montserrat.webp)
 
 ## UI blocks
 
-![UI blocks gallery with responsive previews, a code tab and theme, brand and direction switches](.github/assets/blocks.webp)
+![UI blocks gallery with responsive previews, a code tab and theme, brand and direction switches](.github/assets/blocks-montserrat.webp)
 
 The [blocks gallery](https://afshinhaghighat.github.io/motifspan-ui/blocks/) previews every block at desktop, tablet and mobile widths, in light or dark, either brand and either text direction. Copy the HTML and paste it into any Tailwind CSS v4 project that imports the Motifspan entry.
 
@@ -258,9 +258,9 @@ The resolver never guesses: unmapped components, invalid variants and unknown va
 
 | | |
 | --- | --- |
-| ![Saffron Row dashboard](.github/assets/dashboard.webp) | ![Orders in dark mode with the pomegranate brand](.github/assets/dashboard-dark.webp) |
+| ![Saffron Row dashboard](.github/assets/dashboard-montserrat.webp) | ![Orders in dark mode with the pomegranate brand](.github/assets/dashboard-dark.webp) |
 | **Saffron Row** · React dashboard with sortable tables, filters, settings and English, German and Persian | The same app in dark mode with another brand: only tokens change |
-| ![Anar Studio storefront in Persian](.github/assets/storefront-fa.webp) | ![Dialog component page with the Astro example](.github/assets/component-page.webp) |
+| ![Anar Studio storefront in Persian](.github/assets/storefront-fa.webp) | ![Dialog component page with the Astro example](.github/assets/component-page-montserrat.webp) |
 | **Anar Studio** · Astro storefront in English and right-to-left Persian, nearly zero JavaScript | Component docs with a framework switch, live preview and source |
 
 ## Packages

@@ -1668,19 +1668,6 @@
     },
     {
       "action": "CREATE",
-      "id": "var:font.family.playfair",
-      "name": "ms/font/family/playfair",
-      "variableCollectionId": "col:primitives",
-      "resolvedType": "STRING",
-      "scopes": [
-        "FONT_FAMILY"
-      ],
-      "codeSyntax": {
-        "WEB": "var(--ms-font-family-playfair)"
-      }
-    },
-    {
-      "action": "CREATE",
       "id": "var:font.family.poppins",
       "name": "ms/font/family/poppins",
       "variableCollectionId": "col:primitives",
@@ -4523,11 +4510,6 @@
       "value": "DM Sans"
     },
     {
-      "variableId": "var:font.family.playfair",
-      "modeId": "mode:primitives:value",
-      "value": "Playfair Display"
-    },
-    {
       "variableId": "var:font.family.poppins",
       "modeId": "mode:primitives:value",
       "value": "Poppins"
@@ -4939,7 +4921,7 @@
       "modeId": "mode:brand:motif",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:font.family.playfair"
+        "id": "var:font.family.montserrat"
       }
     },
     {
