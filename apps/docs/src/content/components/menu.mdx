@@ -7,7 +7,7 @@ avoid: "Use a Select for choosing a value in a form, and NavList for navigation.
 ## How it works
 
 - The button has `aria-haspopup="menu"` and `aria-expanded`. ArrowDown and ArrowUp open the menu and move through it, and Escape closes it and returns focus to the button.
-- Tab or a click outside closes it. Choosing an item fires `onSelect` in React, `ms:select` from the DOM controller and `ms-select` in Alpine.
+- Tab or a click outside closes it. Choosing an item fires `onSelect` in React, `ms:select` from the DOM controller and `ms-select` (an Alpine event) in Astro.
 
 ## Accessibility
 

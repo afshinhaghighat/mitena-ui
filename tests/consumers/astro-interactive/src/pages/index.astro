@@ -1,0 +1,15 @@
+---
+import "@motifspan/styles";
+import { Button, Dialog, Tabs } from "@motifspan/astro";
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Astro interactive consumer</title></head>
+  <body class="ms-root">
+    <Tabs label="Account" items={[{ value: "profile", label: "Profile" }, { value: "activity", label: "Activity" }]}>
+      <p slot="profile">Profile panel</p>
+      <div slot="activity" hx-get="/activity.html" hx-trigger="intersect once">Loading…</div>
+    </Tabs>
+    <Button data-ms-open="invite">Invite</Button>
+    <Dialog id="invite" title="Invite a teammate">Body</Dialog>
+  </body>
+</html>

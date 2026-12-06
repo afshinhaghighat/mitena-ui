@@ -10,26 +10,25 @@ const featuredBlocks = ["hero-split", "pricing", "stats-cards", "sign-in", "test
 const tailwindSetup = `@import "tailwindcss";\n\n/* Motifspan UI */\n@import "@motifspan/styles/tailwind.css";`;
 const tailwindMarkup = `<button\n  class="ms-button rounded-full ms-open:ring-2"\n  data-intent="primary">\n  Track order\n</button>\n<p class="text-ms-text-muted ms-dark:opacity-80">\n  Ships tomorrow\n</p>`;
 
-const adaptersCount = 6;
+const adaptersCount = 5;
 const snippets = [
   { id: "react", label: "React", lang: "tsx", code: sources["button/react"]!.split("\n").slice(0, 12).join("\n") },
   { id: "vue", label: "Vue", lang: "vue", code: sources["switch/vue"]! },
-  { id: "angular", label: "Angular", lang: "ts", code: sources["switch/angular"]! },
+  { id: "angular", label: "Angular", lang: "angular-ts", code: sources["switch/angular"]! },
   { id: "astro", label: "Astro", lang: "astro", code: sources["dialog/astro"]! },
-  { id: "alpine", label: "Alpine", lang: "html", code: sources["tabs/alpine"]! },
   { id: "html", label: "HTML", lang: "html", code: sources["menu/html"]! },
 ];
 ---
-<Docs title="Motifspan UI" description="A free, open-source alternative to Tailwind Plus: accessible components for React, Vue, Angular, Astro, Alpine and plain HTML, Tailwind CSS v4 utilities and variants, copy-paste UI blocks, templates and a Figma kit." wide>
+<Docs title="Motifspan UI" description="A free, open-source alternative to Tailwind Plus: accessible components for React, Vue, Angular, Astro (with Alpine.js and HTMX) and plain HTML, Tailwind CSS v4 utilities and variants, copy-paste UI blocks, templates and a Figma kit." wide>
   <section class="home-hero">
     <div class="home-hero-inner">
       <div class="home-hero-copy">
         <p class="home-pill"><span>Free and MIT</span> An open-source alternative to Tailwind Plus</p>
         <h1>One design system.<br /><em>Every</em> framework.</h1>
-        <p class="lead">Motifspan is an open-source component library and design system for Tailwind CSS and beyond. React, Vue and Angular apps, Astro sites, Alpine pages and plain HTML get the same accessible components, copy-paste UI blocks and templates, all driven by one set of design tokens.</p>
+        <p class="lead">Motifspan is an open-source component library and design system for Tailwind CSS and beyond. React, Vue and Angular apps, Astro sites (hydrated with Alpine.js and HTMX) and plain HTML get the same accessible components, copy-paste UI blocks and templates, all driven by one set of design tokens.</p>
         <div class="home-built" aria-label="Works with">
           <span class="home-built-label">Works with</span>
-          <span>Tailwind v4</span><span>React</span><span>Vue</span><span>Angular</span><span>Astro</span><span>Alpine</span><span>HTML</span>
+          <span>Tailwind v4</span><span>React</span><span>Vue</span><span>Angular</span><span>Astro</span><span>Alpine + HTMX</span><span>HTML</span>
         </div>
         <div class="home-actions">
           <a class="ms-button" data-intent="primary" data-size="lg" href={url("/getting-started/")}>Get started</a>
@@ -78,7 +77,7 @@ const snippets = [
           <li><a href={url("/components/")}><strong>{components.length} components</strong><span>Forms, overlays, navigation and data display with keyboard and focus handling built in.</span></a></li>
           <li><a href={url("/blocks/")}><strong>{blocks.length} UI blocks</strong><span>Heroes, pricing, dashboards, sign-in, settings and shop sections. Copy, paste, done.</span></a></li>
           <li><a href={url("/apps/dashboard/")}><strong>2 templates</strong><span>A React operations dashboard and an Astro storefront you can start a project from.</span></a></li>
-          <li><a href={url("/guides/alpine/")}><strong>Plugins</strong><span>An Alpine.js plugin, tiny DOM controllers for plain HTML and Tailwind variants.</span></a></li>
+          <li><a href={url("/guides/astro/#alpine-and-htmx")}><strong>Plugins</strong><span>An Alpine.js plugin that powers interactive Astro components, tiny DOM controllers for plain HTML and Tailwind variants.</span></a></li>
           <li><a href={url("/theme-editor/")}><strong>Theme editor</strong><span>Pick colors, fonts and radii, check contrast and export JSON and CSS.</span></a></li>
           <li><a href={url("/figma/")}><strong>Figma kit</strong><span>Variables and a registry that map every Figma component to a real import.</span></a></li>
         </ul>

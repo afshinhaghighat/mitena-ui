@@ -17,11 +17,16 @@ const isOn = (f: FrameworkId) => {
   const a = entry.adapters[f];
   return !!a && a.status !== "unavailable";
 };
-const install = { react: "pnpm add @motifspan/react @motifspan/styles", astro: "pnpm add @motifspan/astro @motifspan/styles", alpine: "pnpm add @motifspan/alpine @motifspan/styles alpinejs", html: "pnpm add @motifspan/styles @motifspan/dom" } as Record<string, string>;
+const install = {
+  react: "pnpm add @motifspan/react @motifspan/styles",
+  astro: "pnpm add @motifspan/astro @motifspan/styles",
+  vue: "pnpm add @motifspan/vue @motifspan/styles",
+  angular: "pnpm add @motifspan/angular @motifspan/styles",
+  html: "pnpm add @motifspan/styles @motifspan/dom",
+} as Record<string, string>;
 const importLine = adapter && adapter.status !== "unavailable"
-  ? framework === "react" ? `import { ${adapter.export} } from "${adapter.package}";`
+  ? framework === "react" || framework === "vue" || framework === "angular" ? `import { ${adapter.export} } from "${adapter.package}";`
   : framework === "astro" ? `import { ${adapter.export} } from "@motifspan/astro";`
-  : framework === "alpine" ? `import motifspan from "@motifspan/alpine"; // registers ${adapter.export}`
   : `import "@motifspan/styles"; // ${adapter.export}`
   : null;
 const deps = (entry.dependencies ?? []).map((id) => components.find((c) => c.id === id)).filter(Boolean) as ComponentEntry[];

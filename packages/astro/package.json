@@ -1,7 +1,7 @@
 {
   "name": "@motifspan/astro",
   "version": "0.1.0",
-  "description": "Native Astro components for Motifspan UI. Static components ship zero JavaScript; dialogs, tabs and menus hydrate with a tiny DOM controller instead of a framework runtime.",
+  "description": "Native Astro components for Motifspan UI. Static components ship zero JavaScript; dialogs, tabs, menus and the header drawer hydrate with Alpine.js and HTMX instead of a framework runtime.",
   "type": "module",
   "license": "MIT",
   "author": {
@@ -16,11 +16,12 @@
     "directory": "packages/astro"
   },
   "bugs": "https://github.com/afshinhaghighat/motifspan-ui/issues",
-  "keywords": ["astro", "astro-component", "withastro", "components", "design-system", "zero-js", "motifspan"],
-  "sideEffects": ["*.astro"],
+  "keywords": ["astro", "astro-component", "withastro", "alpinejs", "htmx", "components", "design-system", "zero-js", "motifspan"],
+  "sideEffects": ["*.astro", "./src/client.ts"],
   "exports": {
     ".": "./index.ts",
     "./*.astro": "./src/*.astro",
+    "./client": "./src/client.ts",
     "./package.json": "./package.json"
   },
   "files": ["index.ts", "src", "README.md"],
@@ -30,15 +31,18 @@
     "typecheck": "astro check --root . --minimumFailingSeverity warning"
   },
   "dependencies": {
+    "@motifspan/alpine": "workspace:^",
     "@motifspan/core": "workspace:^",
-    "@motifspan/dom": "workspace:^",
-    "@motifspan/styles": "workspace:^"
+    "@motifspan/styles": "workspace:^",
+    "alpinejs": "^3.17.6",
+    "htmx.org": "^2.0.11"
   },
   "peerDependencies": {
     "astro": "^5.0.0 || ^6.0.0 || ^7.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/alpinejs": "^3.17.0",
     "astro": "^7.4.14",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"

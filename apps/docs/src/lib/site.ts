@@ -9,7 +9,6 @@ export const REPO = "https://github.com/afshinhaghighat/motifspan-ui";
 export const FRAMEWORKS = [
   { id: "react", label: "React" },
   { id: "astro", label: "Astro" },
-  { id: "alpine", label: "Alpine" },
   { id: "html", label: "HTML" },
   { id: "vue", label: "Vue" },
   { id: "angular", label: "Angular" },
@@ -27,7 +26,7 @@ export function byCategory() {
 
 /** The framework a component page opens with: React when available, else the first supported adapter. */
 export function defaultFramework(entry: ComponentEntry): FrameworkId {
-  const order: FrameworkId[] = ["react", "astro", "html", "alpine"];
+  const order: FrameworkId[] = ["react", "astro", "html"];
   return order.find((f) => entry.adapters[f]?.status === "supported" || entry.adapters[f]?.status === "experimental") ?? "html";
 }
 
@@ -41,7 +40,6 @@ export const nav = [
       { label: "Astro", href: "/guides/astro/" },
       { label: "Vue", href: "/guides/vue/" },
       { label: "Angular", href: "/guides/angular/" },
-      { label: "Alpine", href: "/guides/alpine/" },
       { label: "Plain HTML", href: "/guides/html/" },
       { label: "Tailwind CSS", href: "/tailwind/" },
       { label: "UI blocks", href: "/blocks/" },

@@ -21,9 +21,12 @@ const { items, label, value, orientation = "horizontal", idPrefix, class: classN
 const prefix = idPrefix ?? `ms-tabs-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 const selected = value ?? items.find((i) => !i.disabled)?.value;
 const panels = await Promise.all(items.map((item) => Astro.slots.render(item.value)));
+// Server-rendered ARIA works before Alpine starts; msTabs then takes over state and keys.
+const js = (value: unknown) => JSON.stringify(value);
+const alpine = `msTabs(${JSON.stringify({ value: selected, orientation })})`;
 ---
-<div class:list={["ms-tabs", className]} data-ms-tabs {...rest}>
-  <div role="tablist" aria-label={label} aria-orientation={orientation === "vertical" ? "vertical" : undefined}>
+<div class:list={["ms-tabs", className]} x-data={alpine} {...rest}>
+  <div role="tablist" aria-label={label} aria-orientation={orientation === "vertical" ? "vertical" : undefined} x-bind={`tablist(${js(label)})`}>
     {items.map((item) => (
       <button
         type="button"
@@ -34,18 +37,17 @@ const panels = await Promise.all(items.map((item) => Astro.slots.render(item.val
         tabindex={item.value === selected ? 0 : -1}
         data-value={item.value}
         disabled={item.disabled}
+        x-bind={`tab(${js(item.value)})`}
       >{item.label}</button>
     ))}
   </div>
   {items.map((item, i) => (
-    <div role="tabpanel" id={`${prefix}-panel-${item.value}`} aria-labelledby={`${prefix}-tab-${item.value}`} tabindex="0" hidden={item.value !== selected}>
+    <div role="tabpanel" id={`${prefix}-panel-${item.value}`} aria-labelledby={`${prefix}-tab-${item.value}`} tabindex="0" hidden={item.value !== selected} x-bind={`panel(${js(item.value)})`}>
       <Fragment set:html={panels[i]} />
     </div>
   ))}
 </div>
 
 <script>
-  import { initTabs } from "@motifspan/dom";
-  initTabs(document);
-  document.addEventListener("astro:page-load", () => initTabs(document));
+  import "./client.ts";
 </script>

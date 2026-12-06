@@ -6,7 +6,7 @@
 
 <p align="center">
   A free, open-source alternative to Tailwind Plus.<br />
-  Accessible components, UI blocks and templates for <strong>Tailwind CSS v4</strong>, <strong>React</strong>, <strong>Vue</strong>, <strong>Angular</strong>, <strong>Astro</strong>, <strong>Alpine.js</strong> and <strong>plain HTML</strong>,<br />
+  Accessible components, UI blocks and templates for <strong>Tailwind CSS v4</strong>, <strong>React</strong>, <strong>Vue</strong>, <strong>Angular</strong>, <strong>Astro</strong> (with <strong>Alpine.js</strong> and <strong>HTMX</strong>) and <strong>plain HTML</strong>,<br />
   driven by layered design tokens and mirrored in a Figma kit.
 </p>
 
@@ -33,11 +33,11 @@ Motifspan is a free, open-source Tailwind CSS component library and design syste
 
 - **Tailwind CSS v4 in one line.** `@import "@motifspan/styles/tailwind.css"` adds every component in Tailwind's `components` layer (utilities always win), theme utilities such as `bg-ms-action` and `bg-ms-brand-600`, and variants such as `ms-dark:`, `ms-open:`, `ms-selected:` and `ms-rtl:`.
 - **14 UI blocks** to copy and paste: heroes, pricing, testimonials, FAQ, footers, dashboards, tables, settings, sign-in, dialogs and shop sections. Each one follows your brand, dark mode and RTL.
-- **Templates and plugins**: a React operations dashboard and an Astro storefront to start from, an Alpine.js plugin and tiny DOM controllers for plain HTML.
+- **Templates and plugins**: a React operations dashboard and an Astro storefront to start from, the Alpine.js plugin behind interactive Astro components, and tiny DOM controllers for plain HTML.
 - **38 components** for forms, navigation, overlays, data display and layout, with the same names, variants and behavior in every adapter.
 - **Tokens first.** W3C design-token JSON in four layers: primitives, brand ramps, semantic roles and component aliases. Light, dark and per-brand themes nest anywhere on the page.
 - **Accessible by default.** Native elements, managed focus, shared keyboard models, RTL support and a token build that fails on low contrast. Tested with axe in Chromium, Firefox and WebKit.
-- **Zero JavaScript where possible.** Static Astro pages ship no client code. Interactive pieces add small, opt-in controllers.
+- **Zero JavaScript where possible.** Static Astro pages ship no client code. Interactive Astro components hydrate with Alpine.js and HTMX, loaded once and only where they are used.
 - **Design to code.** A versioned registry gives every component a stable ID. It maps Figma components to real imports, generates Code Connect files, and lets agents using the Figma MCP server build screens without guessing.
 - **Built to be extended.** Teams add their own components in a separate package with their own registry and releases. A full example ships in [`examples/acme-extension`](examples/acme-extension).
 
@@ -51,13 +51,13 @@ Motifspan is a free, open-source Tailwind CSS component library and design syste
                                    │
      ┌──────────┬───────────┬──────┴─────┬────────────┬──────────┐
      ▼          ▼           ▼            ▼            ▼          ▼
-   react       vue       angular       astro       alpine       dom (plain HTML)    (all @motifspan/*)
+   react       vue       angular       astro ◄─ alpine + htmx   dom (plain HTML)    (all @motifspan/*)
      └───── shared contracts, ids and keyboard logic (core) ─────┘
 
  @motifspan/registry  stable IDs ▸ imports per framework ▸ Figma mappings ▸ examples ▸ diagnostics
 ```
 
-Every adapter renders the same markup contract: a stable class such as `.ms-button`, variants as `data-intent` and `data-size`, and named parts as `data-part`. Styling lives in `@motifspan/styles` and reads only CSS variables, so a theme override restyles React, Vue, Angular, Astro, Alpine and HTML at once.
+Every adapter renders the same markup contract: a stable class such as `.ms-button`, variants as `data-intent` and `data-size`, and named parts as `data-part`. Styling lives in `@motifspan/styles` and reads only CSS variables, so a theme override restyles React, Vue, Angular, Astro and HTML at once.
 
 ## Install
 
@@ -96,11 +96,8 @@ pnpm add @motifspan/vue @motifspan/styles
 # Angular (standalone, signal-based; same slice as Vue)
 pnpm add @motifspan/angular @motifspan/styles
 
-# Astro (add @motifspan/react too if you use React islands)
+# Astro (Alpine.js and HTMX come with it; add @motifspan/react for React islands)
 pnpm add @motifspan/astro @motifspan/styles
-
-# Alpine.js
-pnpm add @motifspan/alpine @motifspan/styles alpinejs
 
 # Plain HTML with a bundler
 pnpm add @motifspan/dom @motifspan/styles
@@ -171,36 +168,34 @@ export class Invite {
 }
 ```
 
-**Astro** (static components render HTML only)
+**Astro** (static components render HTML only; interactive ones hydrate with Alpine.js and HTMX)
 
 ```astro
 ---
 import "@motifspan/styles";
-import { Button, Card, Badge } from "@motifspan/astro";
+import { Badge, Button, Card, Dialog, Tabs } from "@motifspan/astro";
 ---
 <Card>
   <Badge tone="success">Paid</Badge>
-  <Button intent="primary">Track order</Button>
+  <Button intent="primary" data-ms-open="track">Track order</Button>
 </Card>
-```
 
-**Alpine.js**
+<Dialog id="track" title="Tracking">
+  <!-- HTMX loads the latest status when the form is sent -->
+  <form hx-get="/orders/1042/status" hx-target="#status"><button class="ms-button">Refresh</button></form>
+  <p id="status"></p>
+</Dialog>
 
-```js
-import Alpine from "alpinejs";
-import motifspan from "@motifspan/alpine";
-import "@motifspan/styles";
-
-Alpine.plugin(motifspan);
-Alpine.start();
-```
-
-```html
-<div x-data="msDialog()">
-  <button class="ms-button" @click="show()">Open</button>
-  <dialog x-ref="dialog" class="ms-dialog">…</dialog>
+<!-- Alpine reacts to component events with plain directives -->
+<div x-data="{ tab: 'items' }" x-on:ms-change="tab = $event.detail.value">
+  <Tabs label="Order" items={[{ value: "items", label: "Items" }, { value: "history", label: "History" }]}>
+    <p slot="items">2 items</p>
+    <div slot="history" hx-get="/orders/1042/history" hx-trigger="intersect once">Loading…</div>
+  </Tabs>
 </div>
 ```
+
+Dialog, Tabs, Menu and the header drawer carry Alpine directives and import one client module (`@motifspan/astro/client`) that starts Alpine with the `@motifspan/alpine` plugin and loads HTMX. Pages built only from static components ship no JavaScript.
 
 **Plain HTML** (no build step)
 
@@ -260,7 +255,7 @@ The resolver never guesses: unmapped components, invalid variants and unknown va
 | --- | --- |
 | ![Saffron Row dashboard](.github/assets/dashboard-bold.webp) | ![Orders in dark mode with the pomegranate brand](.github/assets/dashboard-dark.webp) |
 | **Saffron Row** · React dashboard with sortable tables, filters, settings and English, German and Persian | The same app in dark mode with another brand: only tokens change |
-| ![Anar Studio storefront in Persian](.github/assets/storefront-fa.webp) | ![Dialog component page with the Astro example](.github/assets/component-page-sidebar.webp) |
+| ![Anar Studio storefront in Persian](.github/assets/storefront-fa.webp) | ![Dialog component page: the Astro example in the Code view, with tinted frontmatter and template regions](.github/assets/component-page-sidebar.webp) |
 | **Anar Studio** · Astro storefront in English and right-to-left Persian, nearly zero JavaScript | Component docs with a framework switch, live preview and source |
 
 ## Packages
@@ -275,7 +270,7 @@ The resolver never guesses: unmapped components, invalid variants and unknown va
 | [`@motifspan/vue`](packages/vue) | Vue 3 components for forms, navigation and overlays, with `v-model` and SSR |
 | [`@motifspan/angular`](packages/angular) | Standalone, signal-based Angular components for forms, navigation and overlays |
 | [`@motifspan/astro`](packages/astro) | Native Astro components |
-| [`@motifspan/alpine`](packages/alpine) | Alpine.js plugin with `msDialog`, `msTabs`, `msMenu` and `msDisclosure` |
+| [`@motifspan/alpine`](packages/alpine) | The Alpine.js plugin behind interactive Astro components: `msDialog`, `msTabs`, `msMenu` and `msDisclosure`; also works in any server-rendered stack |
 | [`@motifspan/registry`](packages/registry) | Component registry, validation, Figma resolution and Code Connect generation |
 
 ## Repository

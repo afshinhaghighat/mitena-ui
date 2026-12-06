@@ -6,6 +6,7 @@
  *   tailwind-vite Tailwind CSS v4 entry: theme utilities, ms-* variants, layered components
  *   astro-static  Astro components with zero client JavaScript
  *   astro-react   Astro components next to a hydrated React island
+ *   astro-interactive  Dialog and Tabs hydrated by the Alpine + HTMX client layer
  *   astro-alpine  The Alpine plugin through Astro's Alpine integration
  *   plain-html    @motifspan/dom + styles bundled, plus the no-build CDN files
  *   vue-vite      Vue SFC app bundled with Vite, plus Vue server rendering

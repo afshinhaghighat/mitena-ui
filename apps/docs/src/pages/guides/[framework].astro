@@ -33,7 +33,7 @@ export function App() {
   },
   astro: {
     title: "Astro",
-    lead: "Native .astro components. Static ones render plain HTML with no client JavaScript. Dialog, tabs, menu and the header drawer hoist one small DOM controller.",
+    lead: "Native .astro components. Static ones render plain HTML with no client JavaScript. Dialog, tabs, menu and the header drawer hydrate with Alpine.js and HTMX, loaded once and only on pages that use them.",
     install: "pnpm add @motifspan/astro @motifspan/styles",
     code: `---
 import "@motifspan/styles";
@@ -52,29 +52,11 @@ import { Header, Section, Card, Button, Dialog, Input } from "@motifspan/astro";
     lang: "astro",
     notes: [
       "Static pages built only from static components ship zero bytes of Motifspan JavaScript. The consumer fixtures in CI assert this.",
-      "Controllers re-bind on astro:page-load and skip elements that are already bound, so components keep working with the ClientRouter.",
+      "Interactive components render Alpine directives (x-data=\"msDialog()\", x-bind=\"tab('billing')\") on server-rendered, accessible HTML, so they read correctly before any script runs.",
+      "Alpine watches the DOM, so components keep working after HTMX swaps and with the ClientRouter, with no re-init calls.",
       "Need app state? Drop @motifspan/react islands into the same page. They read the same tokens and classes.",
-      "Prefer Alpine? Install @astrojs/alpinejs and call Alpine.plugin(motifspan) in its entrypoint.",
     ],
     adapter: "astro",
-  },
-  alpine: {
-    title: "Alpine",
-    lead: "An Alpine.js plugin that registers msDialog, msTabs, msDisclosure and msMenu. Behavior matches the other adapters because it uses the same core helpers.",
-    install: "pnpm add @motifspan/alpine @motifspan/styles alpinejs",
-    code: `import Alpine from "alpinejs";
-import motifspan from "@motifspan/alpine";
-import "@motifspan/styles";
-
-Alpine.plugin(motifspan);
-Alpine.start();`,
-    lang: "ts",
-    notes: [
-      "Components return x-bind objects, so markup stays short (x-bind=\"tab('profile')\") and ids and ARIA attributes are wired for you.",
-      "State is reactive: open, value and so on. Events are dispatched as ms-open, ms-close, ms-change, ms-toggle and ms-select.",
-      "Static components need no Alpine at all. Use the HTML markup from any component page.",
-    ],
-    adapter: "alpine",
   },
   html: {
     title: "Plain HTML",
@@ -163,7 +145,7 @@ export class Invite {
 
 // main.ts: bootstrapApplication(App, { providers: [provideMotifspan({ locale: "de" })] });
 // styles.css: @import "@motifspan/styles";`,
-    lang: "ts",
+    lang: "angular-ts",
     notes: [
       "Components are standalone and signal-based (input, model, output), so they work zoneless or with zone.js. Classes carry an Ms prefix (MsButton, MsInput) so they never clash with Angular's own names.",
       "Native elements stay native: msButton, msInput, msTextarea and msSelect are attribute selectors on real button, input, textarea and select elements, so ngModel, reactive forms and your own attributes work as usual. MsCheckbox and MsSwitch are form controls with [(checked)] and a ControlValueAccessor.",
@@ -176,9 +158,23 @@ export class Invite {
 } as const;
 
 export function getStaticPaths() {
-  return (["react", "astro", "vue", "angular", "alpine", "html"] as const).map((framework) => ({ params: { framework } }));
+  return (["react", "astro", "vue", "angular", "html"] as const).map((framework) => ({ params: { framework } }));
 }
 const { framework } = Astro.params as { framework: keyof typeof guides };
+const astroInteractive = `---
+import { Menu, Tabs } from "@motifspan/astro";
+---
+<!-- HTMX: load a panel's HTML the first time it is shown -->
+<Tabs label="Project" items={[{ value: "overview", label: "Overview" }, { value: "activity", label: "Activity" }]}>
+  <p slot="overview">Status, owners and milestones.</p>
+  <div slot="activity" hx-get="/fragments/activity.html" hx-trigger="intersect once">Loading…</div>
+</Tabs>
+
+<!-- Alpine: react to component events with plain directives -->
+<div x-data="{ picked: '' }" x-on:ms-select="picked = $event.detail.value">
+  <Menu label="Actions" items={[{ label: "Rename" }, { label: "Archive", tone: "danger" }]} />
+  <p x-show="picked" x-text="'Picked: ' + picked"></p>
+</div>`;
 const g = guides[framework];
 const supported = components.filter((c) => c.adapters[g.adapter]?.status === "supported");
 ---
@@ -193,6 +189,19 @@ const supported = components.filter((c) => c.adapters[g.adapter]?.status === "su
     <Code code={g.code} lang={g.lang} themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
     <h2>Good to know</h2>
     <ul>{g.notes.map((n) => <li>{n}</li>)}</ul>
+    {framework === "astro" && (
+      <>
+        <h2 id="alpine-and-htmx">Interactivity: Alpine and HTMX</h2>
+        <p>Components that need JavaScript use <a href="https://alpinejs.dev">Alpine.js</a> as their hydration layer, with the <code>@motifspan/alpine</code> plugin for focus, keyboard and dismissal behavior, and ship <a href="https://htmx.org">HTMX</a> next to it for server-driven HTML. The client layer is one module, <code>@motifspan/astro/client</code>, which the components import for you. Static pages load none of it.</p>
+        <Code code={astroInteractive} lang="astro" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
+        <ul>
+          <li>Every component passes extra attributes to its root, so <code>hx-get</code>, <code>hx-post</code>, <code>hx-trigger</code> and <code>x-on</code> work on <code>Dialog</code>, <code>Tabs</code> and <code>Menu</code> as on any element.</li>
+          <li>Components dispatch Alpine events: <code>ms-open</code> and <code>ms-close</code> from dialogs, <code>ms-change</code> from tabs and <code>ms-select</code> from menus.</li>
+          <li>Already using Alpine through <code>@astrojs/alpinejs</code>? Call <code>Alpine.plugin(motifspan)</code> from <code>@motifspan/alpine</code> in its entrypoint. The client layer then reuses your <code>window.Alpine</code> (and <code>window.htmx</code>) instead of starting a second copy.</li>
+          <li>The plugin also works without Astro in any server-rendered stack: Rails, Laravel, Django or plain HTML. See the <a href={`${REPO}/tree/main/packages/alpine`}>@motifspan/alpine README</a>.</li>
+        </ul>
+      </>
+    )}
     {(framework === "vue" || framework === "angular") && (
       <>
         <h2>Reference screen</h2>
