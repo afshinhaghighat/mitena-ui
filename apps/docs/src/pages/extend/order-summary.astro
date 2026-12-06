@@ -13,7 +13,7 @@ const diagnostics = validateRegistry(registry, { upstream });
 const byId = new Map(upstream.components.map((c) => [c.id, c]));
 const base = `${REPO}/tree/main/examples/acme-extension`;
 ---
-<Docs title="Order Summary (extension example)" description="A fork-owned component registered as acme/order-summary and built from public Mitena exports. It shows how an extension appears in the docs and the framework switch.">
+<Docs title="Order Summary (extension example)" description="A fork-owned component registered as acme/order-summary and built from public Mitena UI exports. It shows how an extension appears in the docs and the framework switch.">
   <article class="prose" style="max-inline-size: 64rem">
     <p class="mi-eyebrow page-eyebrow">Extension example · {registry.name}</p>
     <h1>{entry.name}</h1>

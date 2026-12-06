@@ -24,7 +24,7 @@ import "@mitena-ui/styles";
 ---
 import { Button, Card, Dialog, Input, Stack, ThemeScope } from "@mitena-ui/astro";
 ---
-<ThemeScope theme="auto" brand="motif" root>
+<ThemeScope theme="auto" brand="mitena" root>
   <Card title="Invite your team">
     <p>Teammates get access to every project.</p>
     <Button slot="footer" data-mi-open="invite">Invite</Button>

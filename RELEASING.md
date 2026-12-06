@@ -1,6 +1,6 @@
 # Releasing
 
-Mitena uses [Changesets](https://github.com/changesets/changesets). All `@mitena-ui/*` packages share one version.
+Mitena UI uses [Changesets](https://github.com/changesets/changesets). All `@mitena-ui/*` packages share one version.
 
 ## Day to day
 

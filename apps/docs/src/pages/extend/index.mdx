@@ -1,11 +1,11 @@
 ---
 layout: ../../layouts/Prose.astro
 title: Extend and fork
-description: Build your own components on top of Mitena, register them with stable IDs, and release them independently of upstream.
+description: Build your own components on top of Mitena UI, register them with stable IDs, and release them independently of upstream.
 eyebrow: Design to code
 ---
 
-Mitena supports two ways to grow it. Both use the same registry format and both consume components through public exports only.
+Mitena UI supports two ways to grow it. Both use the same registry format and both consume components through public exports only.
 
 | | Add-on package | Fork of the monorepo |
 | --- | --- | --- |
@@ -18,11 +18,11 @@ Start with an add-on. Move to a fork only when you need to change something an o
 
 ## The worked example: Order Summary
 
-The repository ships a complete add-on, [running live here](./order-summary/), in [`examples/acme-extension`](https://github.com/afshinhaghighat/mitena-ui/tree/main/examples/acme-extension). A designer composed an *Order Summary* in Figma from Mitena Card, Badge, Button and Skeleton instances, with Ready, Loading and Error variants. The developer then registered it, built it with Mitena's React exports and released it on its own.
+The repository ships a complete add-on, [running live here](./order-summary/), in [`examples/acme-extension`](https://github.com/afshinhaghighat/mitena-ui/tree/main/examples/acme-extension). A designer composed an *Order Summary* in Figma from Mitena UI Card, Badge, Button and Skeleton instances, with Ready, Loading and Error variants. The developer then registered it, built it with Mitena UI's React exports and released it on its own.
 
 ### 1. Start from the kit
 
-Duplicate the Figma kit, or enable the Mitena library in your team file. Build the new main component from **linked** Mitena instances and put `miid:acme/order-summary` in its description. If you copied the library instead of linking it, regenerate `figma-links.json` for your copy and review anything the resolver reports.
+Duplicate the Figma kit, or enable the Mitena UI library in your team file. Build the new main component from **linked** Mitena UI instances and put `miid:acme/order-summary` in its description. If you copied the library instead of linking it, regenerate `figma-links.json` for your copy and review anything the resolver reports.
 
 ### 2. Register the component
 
@@ -114,7 +114,7 @@ If you build something every product needs, such as a new primitive, open a pull
 
 ## With the Figma MCP server
 
-Once the fork registry is installed, pass it to the resolver. The agent then gets your imports for `acme/*` and Mitena's for everything else, and a list of anything that still needs a decision. See [Figma kit and MCP](../../figma/).
+Once the fork registry is installed, pass it to the resolver. The agent then gets your imports for `acme/*` and Mitena UI's for everything else, and a list of anything that still needs a decision. See [Figma kit and MCP](../../figma/).
 
 ```sh
 pnpm mitena-registry resolve frame.json --framework react \

@@ -1,5 +1,5 @@
 {
-  "$comment": "What the Mitena Figma kit contains, generated from the registry and tokens. Use it to build or audit a copy of the kit. Do not edit.",
+  "$comment": "What the Mitena UI Figma kit contains, generated from the registry and tokens. Use it to build or audit a copy of the kit. Do not edit.",
   "kit": "Mitena UI",
   "version": "0.1.0",
   "pages": [
@@ -35,22 +35,22 @@
   },
   "variableCollections": [
     {
-      "name": "Mitena · Primitives",
+      "name": "Mitena UI · Primitives",
       "modes": [
         "Value"
       ],
       "variables": 160
     },
     {
-      "name": "Mitena · Brand",
+      "name": "Mitena UI · Brand",
       "modes": [
-        "Motif",
+        "Mitena",
         "Pomegranate"
       ],
       "variables": 42
     },
     {
-      "name": "Mitena · Theme",
+      "name": "Mitena UI · Theme",
       "modes": [
         "Light",
         "Dark"
@@ -58,7 +58,7 @@
       "variables": 39
     },
     {
-      "name": "Mitena · Components",
+      "name": "Mitena UI · Components",
       "modes": [
         "Value"
       ],

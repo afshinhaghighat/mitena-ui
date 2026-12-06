@@ -9,7 +9,7 @@ import type { FlatToken, TokenSources } from "./types.ts";
 export const LAYER_ORDER =
   "@layer mitena.reset, mitena.tokens, mitena.overrides, mitena.base, mitena.components, mitena.utilities;";
 
-export const DEFAULT_BRAND = "motif";
+export const DEFAULT_BRAND = "mitena";
 
 function cssValue(value: string | number): string {
   const ref = referenceOf(value);

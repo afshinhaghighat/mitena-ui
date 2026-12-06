@@ -5,7 +5,7 @@ description: Install the package for your stack, load one stylesheet and render 
 eyebrow: Start
 ---
 
-Mitena is a set of small packages. Every setup uses **`@mitena-ui/styles`**, which holds the tokens and component CSS. You then add the adapter for your framework, or none at all for plain HTML.
+Mitena UI is a set of small packages. Every setup uses **`@mitena-ui/styles`**, which holds the tokens and component CSS. You then add the adapter for your framework, or none at all for plain HTML.
 
 | Package | What it is |
 | --- | --- |
@@ -59,7 +59,7 @@ Using Tailwind CSS v4? Import the Tailwind entry instead, right after Tailwind. 
 Any element can carry a theme and a brand, and they nest:
 
 ```html
-<html data-mi-theme="auto" data-mi-brand="motif">
+<html data-mi-theme="auto" data-mi-brand="mitena">
   …
   <section data-mi-theme="dark" data-mi-brand="pomegranate" dir="rtl">…</section>
 </html>
@@ -85,7 +85,7 @@ Each [component page](../components/) has a live example and source for every fr
 
 ## Fonts
 
-The brands use Google Fonts: DM Sans and Montserrat for Motif, and Poppins and Montserrat for Pomegranate. Load them yourself, or override `font-body` and `font-heading` in a theme. Code samples use the system monospace stack.
+The brands use Google Fonts: DM Sans and Montserrat for Mitena, and Poppins and Montserrat for Pomegranate. Load them yourself, or override `font-body` and `font-heading` in a theme. Code samples use the system monospace stack.
 
 ## Browser support
 

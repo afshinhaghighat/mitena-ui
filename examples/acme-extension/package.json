@@ -2,7 +2,7 @@
   "name": "@acme/mitena-extension",
   "version": "0.1.0",
   "private": true,
-  "description": "Example Mitena add-on: a fork-owned Order Summary built from public Mitena components, with its own registry, tests and releases.",
+  "description": "Example Mitena UI add-on: a fork-owned Order Summary built from public Mitena UI components, with its own registry, tests and releases.",
   "type": "module",
   "license": "MIT",
   "author": {

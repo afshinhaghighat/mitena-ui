@@ -211,7 +211,7 @@ const componentsPage = (figma) => figma.root.children.find((p) => p.name === "Co
 test("imports the variables and builds Button and Dialog from the registry", async () => {
   const fake = fakeFigma();
   const message = await run(fake);
-  assert.match(message, /^Mitena: \d+ variables in 4 collections, 12 Button and 9 Dialog variants are up to date\.$/, message);
+  assert.match(message, /^Mitena UI: \d+ variables in 4 collections, 12 Button and 9 Dialog variants are up to date\.$/, message);
 
   const page = componentsPage(fake.figma);
   const sets = page.children.filter((n) => n.type === "COMPONENT_SET");

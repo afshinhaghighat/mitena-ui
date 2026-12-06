@@ -24,7 +24,7 @@ interface State {
 }
 
 const PRESETS: Record<string, State> = {
-  Motif: { name: "motif-blue", brand: "#155dfc", accent: "#f9a21f", neutral: "#6a7282", bodyFont: "DM Sans", headingFont: "Montserrat", radiusControl: 8, radiusSurface: 16, buttonRadius: null, buttonHeight: 40, cardRadius: null, cardPadding: 20, inputRadius: null, dialogRadius: null, badgeRadius: null },
+  Mitena: { name: "mitena-blue", brand: "#155dfc", accent: "#f9a21f", neutral: "#6a7282", bodyFont: "DM Sans", headingFont: "Montserrat", radiusControl: 8, radiusSurface: 16, buttonRadius: null, buttonHeight: 40, cardRadius: null, cardPadding: 20, inputRadius: null, dialogRadius: null, badgeRadius: null },
   "Ink & saffron": { name: "saffron", brand: "#3f35a8", accent: "#e8a33d", neutral: "#6f6a62", bodyFont: "DM Sans", headingFont: "Montserrat", radiusControl: 8, radiusSurface: 16, buttonRadius: null, buttonHeight: 40, cardRadius: null, cardPadding: 20, inputRadius: null, dialogRadius: null, badgeRadius: null },
   Pomegranate: { name: "anar", brand: "#c2334d", accent: "#2f9e7a", neutral: "#5d6470", bodyFont: "Poppins", headingFont: "Montserrat", radiusControl: 4, radiusSurface: 8, buttonRadius: null, buttonHeight: 40, cardRadius: null, cardPadding: 20, inputRadius: null, dialogRadius: null, badgeRadius: null },
   "Caspian night": { name: "caspian", brand: "#0f7c8c", accent: "#d9534f", neutral: "#56606b", bodyFont: "Inter", headingFont: "Inter", radiusControl: 12, radiusSurface: 20, buttonRadius: 999, buttonHeight: 44, cardRadius: 24, cardPadding: 24, inputRadius: null, dialogRadius: 28, badgeRadius: null },
@@ -43,7 +43,7 @@ function toOverride(s: State): ThemeOverride {
     $schema: "https://afshinhaghighat.github.io/mitena-ui/theme-override.schema.json",
     mitena: OVERRIDE_FORMAT_VERSION,
     name: s.name,
-    description: "Made with the Mitena theme editor.",
+    description: "Made with the Mitena UI theme editor.",
     ramps: { brand: s.brand, accent: s.accent, neutral: s.neutral },
     shared: { "radius-control": px(s.radiusControl), "radius-surface": px(s.radiusSurface), "font-body": fontValue(s.bodyFont), "font-heading": fontValue(s.headingFont) },
     components,
@@ -192,7 +192,7 @@ function SamplePreview() {
 
 function Editor() {
   const toast = useToast();
-  const [s, setS] = useState<State>(PRESETS.Motif!);
+  const [s, setS] = useState<State>(PRESETS.Mitena!);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [view, setView] = useState<"components" | "dashboard" | "storefront">("components");
   const [importText, setImportText] = useState("");
