@@ -8,7 +8,7 @@ import { url } from "../lib/site.ts";
 type Theme = Record<string, string>;
 const t = tokens as unknown as { brands: Record<string, { light: Theme; dark: Theme }> };
 const brands = Object.keys(t.brands);
-const roles = Object.keys(t.brands.motif!.light).filter((k) => /^#/.test(String(t.brands.motif!.light[k])));
+const roles = Object.keys(t.brands.mitena!.light).filter((k) => /^#/.test(String(t.brands.mitena!.light[k])));
 const groups = [
   { title: "Surfaces", match: (k: string) => k.startsWith("surface") || k === "backdrop" },
   { title: "Text and borders", match: (k: string) => k.startsWith("text") || k.startsWith("border") || k === "link" || k === "focus-ring" || k === "selection" },
@@ -52,7 +52,7 @@ const example = `{
     </div>
 
     <h2>Semantic roles</h2>
-    <p>Values for the Motif brand. Every role is a CSS custom property: <code>var(--mi-surface)</code>, <code>var(--mi-action)</code> and so on.</p>
+    <p>Values for the Mitena brand. Every role is a CSS custom property: <code>var(--mi-surface)</code>, <code>var(--mi-action)</code> and so on.</p>
     {groups.map((g) => (
       <>
         <h3>{g.title}</h3>
@@ -63,7 +63,7 @@ const example = `{
               <tr>
                 <td><code>--mi-{k}</code></td>
                 {(["light", "dark"] as const).map((th) => {
-                  const v = String(t.brands.motif![th][k]);
+                  const v = String(t.brands.mitena![th][k]);
                   return <td><span class="swatch" style={`background:${v}`}></span><code>{v}</code></td>;
                 })}
               </tr>

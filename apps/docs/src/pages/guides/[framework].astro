@@ -14,7 +14,7 @@ import { MitenaProvider, ThemeScope, ToastProvider, Button, DataTable } from "@m
 export function App() {
   return (
     <MitenaProvider locale="de">
-      <ThemeScope theme="auto" brand="motif" root>
+      <ThemeScope theme="auto" brand="mitena" root>
         <ToastProvider>
           <Button>Speichern</Button>
         </ToastProvider>
@@ -93,7 +93,7 @@ const email = ref("");
 
 <template>
   <MitenaProvider locale="de">
-    <ThemeScope theme="auto" brand="motif" root>
+    <ThemeScope theme="auto" brand="mitena" root>
       <Dialog title="Teammitglied einladen">
         <template #trigger="{ open, expanded }">
           <Button :aria-expanded="expanded" @click="open">Einladen</Button>
@@ -127,7 +127,7 @@ import { MiButton, MiDialog, MiDialogFooter, MiField, MiInput, MiThemeScope } fr
   selector: "app-invite",
   imports: [FormsModule, MiButton, MiDialog, MiDialogFooter, MiField, MiInput, MiThemeScope],
   template: \`
-    <section miThemeScope theme="auto" brand="motif" root>
+    <section miThemeScope theme="auto" brand="mitena" root>
       <button miButton (click)="invite.show()" [attr.aria-expanded]="invite.open()">Invite</button>
       <mi-dialog #invite title="Invite a teammate" [(open)]="inviting">
         <mi-field label="Email" required>

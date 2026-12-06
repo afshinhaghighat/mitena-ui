@@ -117,7 +117,7 @@ import { Button, Dialog, MitenaProvider, ThemeScope } from "@mitena-ui/react";
 export function App() {
   return (
     <MitenaProvider locale="en">
-      <ThemeScope root theme="auto" brand="motif">
+      <ThemeScope root theme="auto" brand="mitena">
         <Dialog title="Invite a teammate" trigger={<Button>Invite</Button>}>
           They will get an email with a link to join.
         </Dialog>
@@ -218,7 +218,7 @@ The [guides](https://afshinhaghighat.github.io/mitena-ui/getting-started/) cover
 Set the theme and brand with attributes, anywhere in the tree:
 
 ```html
-<html data-mi-theme="auto" data-mi-brand="motif">
+<html data-mi-theme="auto" data-mi-brand="mitena">
   …
   <section data-mi-theme="dark" data-mi-brand="pomegranate" dir="rtl" lang="fa">…</section>
 </html>
