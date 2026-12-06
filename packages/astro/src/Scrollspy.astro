@@ -1,0 +1,18 @@
+---
+/** Registry: mitena/scrollspy. Highlighting comes from the @mitena-ui/dom scrollspy controller. */
+interface Item { id: string; label: string; children?: Item[] }
+interface Props { items: Item[]; title?: string; label?: string; variant?: "line" | "pills"; offset?: number; root?: string; class?: string }
+const { items, title, label = "On this page", variant = "line", offset = 96, root, class: className } = Astro.props;
+---
+<nav aria-label={label} class:list={["mi-scrollspy", className]} data-mi-scrollspy data-offset={offset} data-root={root} data-variant={variant === "pills" ? "pills" : undefined}>
+  {title && <p data-part="title">{title}</p>}
+  <ul>
+    {items.map((item) => (
+      <li>
+        <a href={`#${item.id}`}>{item.label}</a>
+        {item.children?.length && <ul>{item.children.map((c) => <li><a href={`#${c.id}`}>{c.label}</a></li>)}</ul>}
+      </li>
+    ))}
+  </ul>
+</nav>
+<script>import "./content-client.ts";</script>

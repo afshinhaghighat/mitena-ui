@@ -88,3 +88,35 @@ describe("splitter controller", () => {
     expect(handle.getAttribute("aria-valuenow")).toBe("20");
   });
 });
+
+describe("scrollspy and mega menu controllers", () => {
+  it("marks the link for the section past the offset", () => {
+    document.body.innerHTML = `
+      <nav data-mi-scrollspy data-offset="96"><ul><li><a href="#a">A</a></li><li><a href="#b">B</a></li></ul></nav>
+      <section id="a"></section><section id="b"></section>`;
+    document.getElementById("a")!.getBoundingClientRect = () => ({ top: -300 }) as DOMRect;
+    document.getElementById("b")!.getBoundingClientRect = () => ({ top: 20 }) as DOMRect;
+    init();
+    expect(document.querySelector('a[href="#b"]')!.getAttribute("aria-current")).toBe("location");
+    expect(document.querySelector('a[href="#a"]')!.hasAttribute("aria-current")).toBe(false);
+  });
+
+  it("opens one panel at a time and closes on Escape", () => {
+    document.body.innerHTML = `
+      <nav data-mi-megamenu>
+        <div data-part="item"><button data-part="trigger" aria-controls="p1">One</button><div id="p1" data-part="panel"><a href="#x">X</a></div></div>
+        <div data-part="item"><button data-part="trigger" aria-controls="p2">Two</button><div id="p2" data-part="panel"><a href="#y">Y</a></div></div>
+      </nav>`;
+    init();
+    const [one, two] = document.querySelectorAll<HTMLButtonElement>("[data-part=trigger]");
+    expect(document.getElementById("p1")!.hidden).toBe(true);
+    one!.click();
+    expect(one!.getAttribute("aria-expanded")).toBe("true");
+    two!.click();
+    expect(document.getElementById("p1")!.hidden).toBe(true);
+    expect(document.getElementById("p2")!.hidden).toBe(false);
+    key(document.querySelector('a[href="#y"]')!, "Escape");
+    expect(two!.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(two);
+  });
+});

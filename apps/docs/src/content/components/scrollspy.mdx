@@ -1,0 +1,10 @@
+---
+id: mitena/scrollspy
+use: 'Docs and long articles with a table of contents, settings pages with many sections.'
+---
+
+## How it works
+
+- The link for the section in view gets `aria-current="location"`; when the reader hits the bottom, the last section wins.
+- Works for the page or a scrolling container (`root`), with an `offset` for sticky headers.
+- In React, `useScrollspy(ids)` gives you the active id for custom navigation.

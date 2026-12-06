@@ -1,0 +1,10 @@
+---
+id: mitena/stepper
+use: 'Checkout, onboarding, setup wizards and long forms split into steps.'
+---
+
+## How it works
+
+- An ordered list; the current step has `aria-current="step"` and each step announces its status ("completed", "current step").
+- Steps before `current` are complete. Pass `onStepClick` (or an `href` per step) to let people go back to finished steps, never forward.
+- `error` flags a step that needs attention. On small screens only the current label stays visible.
