@@ -1,0 +1,10 @@
+---
+id: mitena/mega-menu
+use: 'Marketing sites and docs with many products or sections under each top-level item.'
+---
+
+## How it works
+
+- Built on the disclosure pattern: each top-level item is a `<button aria-expanded>` that shows a panel of normal links, so links keep link semantics (no ARIA menu roles).
+- One panel opens at a time. Escape closes it and returns focus to its button; clicking outside or tabbing away also closes it.
+- Groups become columns, an optional featured card sits at the end, and on small screens the panels stack inline.

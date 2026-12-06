@@ -2936,6 +2936,135 @@
       },
       "docs": "apps/docs/src/content/components/scroll-area.mdx",
       "since": "0.2.0"
+    },
+    {
+      "id": "mitena/stepper",
+      "name": "Stepper",
+      "status": "beta",
+      "category": "Navigation",
+      "description": "Progress through a multi-step flow, horizontal or vertical.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "Stepper",
+          "example": "apps/docs/src/examples/stepper/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "Stepper",
+          "importPath": "@mitena-ui/astro/Stepper.astro",
+          "example": "apps/docs/src/examples/stepper/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/styles",
+          "export": ".mi-stepper",
+          "importPath": "@mitena-ui/styles/mitena.css",
+          "example": "apps/docs/src/examples/stepper/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/stepper.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/scrollspy",
+      "name": "Scrollspy",
+      "status": "beta",
+      "category": "Navigation",
+      "description": "\"On this page\" navigation that follows the section being read.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "Scrollspy, useScrollspy",
+          "example": "apps/docs/src/examples/scrollspy/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "Scrollspy",
+          "importPath": "@mitena-ui/astro/Scrollspy.astro",
+          "example": "apps/docs/src/examples/scrollspy/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": "[data-mi-scrollspy]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/scrollspy/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/scrollspy.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/mega-menu",
+      "name": "Mega menu",
+      "status": "beta",
+      "category": "Navigation",
+      "description": "Site navigation with wide, multi-column dropdown panels.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "MegaMenu",
+          "example": "apps/docs/src/examples/mega-menu/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "MegaMenu",
+          "importPath": "@mitena-ui/astro/MegaMenu.astro",
+          "example": "apps/docs/src/examples/mega-menu/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": "[data-mi-megamenu]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/mega-menu/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/mega-menu.mdx",
+      "since": "0.2.0"
     }
   ]
 }
