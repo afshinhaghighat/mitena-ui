@@ -1,11 +1,11 @@
-import { ContextMenu } from "@mitena-ui/react";
+import { ContextMenu, type ContextMenuEntry } from "@mitena-ui/react";
 import { Copy, ExternalLink, FileImage, Link, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 
 export default function Example() {
   const [last, setLast] = useState<string | null>(null);
   const [grid, setGrid] = useState(true);
-  const items = [
+  const items: ContextMenuEntry[] = [
     { label: "Open", value: "open", icon: <ExternalLink size={16} />, onSelect: () => setLast("Open") },
     { label: "Rename", value: "rename", icon: <Pencil size={16} />, shortcut: "F2", onSelect: () => setLast("Rename") },
     { label: "Duplicate", value: "duplicate", icon: <Copy size={16} />, shortcut: "Ctrl D", onSelect: () => setLast("Duplicate") },

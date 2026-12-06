@@ -13,11 +13,11 @@ const items = [
   { label: "Rename", value: "rename", icon: icons.pencil, shortcut: "F2" },
   { label: "Duplicate", value: "duplicate", icon: icons.copy, shortcut: "Ctrl D" },
   { label: "Copy link", value: "link", icon: icons.link },
-  { type: "separator" },
-  { type: "label", label: "View" },
-  { type: "checkbox", label: "Show grid", value: "grid", checked: true },
-  { type: "separator" },
-  { label: "Move to trash", value: "trash", icon: icons.trash_2, shortcut: "Del", intent: "danger" },
+  { type: "separator" as const },
+  { type: "label" as const, label: "View" },
+  { type: "checkbox" as const, label: "Show grid", value: "grid", checked: true },
+  { type: "separator" as const },
+  { label: "Move to trash", value: "trash", icon: icons.trash_2, shortcut: "Del", intent: "danger" as const },
 ];
 ---
 <ContextMenu label="File actions" items={items} style="border-radius:16px">
