@@ -1,5 +1,5 @@
 import { defineComponent, h, type PropType } from "vue";
-import { buttonContract, iconButtonContract, resolveVariants } from "@motifspan/core";
+import { buttonContract, iconButtonContract, resolveVariants } from "@mitena/core";
 import { useMessages } from "./provider.ts";
 
 export type ButtonIntent = (typeof buttonContract.variants.intent)[number];
@@ -7,7 +7,7 @@ export type ButtonSize = (typeof buttonContract.variants.size)[number];
 
 /** Triggers an action. `intent` sets emphasis; `danger` is for destructive actions. */
 export const Button = defineComponent({
-  name: "MsButton",
+  name: "MiButton",
   props: {
     intent: { type: String as PropType<ButtonIntent>, default: undefined },
     size: { type: String as PropType<ButtonSize>, default: undefined },
@@ -27,7 +27,7 @@ export const Button = defineComponent({
         "button",
         {
           type: props.type,
-          class: "ms-button",
+          class: "mi-button",
           "data-intent": v.intent,
           "data-size": v.size,
           "data-loading": props.loading ? "" : undefined,
@@ -38,9 +38,9 @@ export const Button = defineComponent({
           onClick: (event: MouseEvent) => (props.loading ? event.preventDefault() : emit("click", event)),
         },
         [
-          props.loading ? h("span", { class: "ms-spinner", "data-part": "spinner", "aria-hidden": "true" }) : slots.iconStart && h("span", { "data-part": "icon", "aria-hidden": "true" }, slots.iconStart()),
+          props.loading ? h("span", { class: "mi-spinner", "data-part": "spinner", "aria-hidden": "true" }) : slots.iconStart && h("span", { "data-part": "icon", "aria-hidden": "true" }, slots.iconStart()),
           h("span", { "data-part": "label" }, slots.default?.()),
-          props.loading && h("span", { class: "ms-visually-hidden" }, props.loadingLabel ?? messages.value.loading),
+          props.loading && h("span", { class: "mi-visually-hidden" }, props.loadingLabel ?? messages.value.loading),
           !props.loading && slots.iconEnd && h("span", { "data-part": "icon", "aria-hidden": "true" }, slots.iconEnd()),
         ],
       );
@@ -50,7 +50,7 @@ export const Button = defineComponent({
 
 /** Icon-only button. `label` is required because there is no visible text. */
 export const IconButton = defineComponent({
-  name: "MsIconButton",
+  name: "MiIconButton",
   props: {
     label: { type: String, required: true },
     intent: { type: String as PropType<(typeof iconButtonContract.variants.intent)[number]>, default: undefined },
@@ -60,7 +60,7 @@ export const IconButton = defineComponent({
   setup(props, { slots }) {
     return () => {
       const v = resolveVariants(iconButtonContract, { intent: props.intent, size: props.size });
-      return h("button", { type: props.type, class: "ms-icon-button", "aria-label": props.label, title: props.label, "data-intent": v.intent, "data-size": v.size }, [
+      return h("button", { type: props.type, class: "mi-icon-button", "aria-label": props.label, title: props.label, "data-intent": v.intent, "data-size": v.size }, [
         h("span", { "data-part": "icon", "aria-hidden": "true", style: { display: "contents" } }, slots.default?.()),
       ]);
     };

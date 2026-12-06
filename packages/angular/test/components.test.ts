@@ -2,7 +2,7 @@ import { Component, provideZonelessChangeDetection, signal, type Type } from "@a
 import { TestBed, type ComponentFixture } from "@angular/core/testing";
 import { FormsModule } from "@angular/forms";
 import { describe, expect, it } from "vitest";
-import { MsBadge, MsBreadcrumb, MsButton, MsCallout, MsCard, MsCardFooter, MsCheckbox, MsDialog, MsDialogFooter, MsField, MsInput, MsSwitch, MsTabPanel, MsTabs, MsThemeScope, provideMotifspan } from "../dist/index.js";
+import { MiBadge, MiBreadcrumb, MiButton, MiCallout, MiCard, MiCardFooter, MiCheckbox, MiDialog, MiDialogFooter, MiField, MiInput, MiSwitch, MiTabPanel, MiTabs, MiThemeScope, provideMitena } from "../dist/index.js";
 
 async function render<T>(component: Type<T>, providers: unknown[] = []): Promise<ComponentFixture<T>> {
   TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), ...(providers as never[])] });
@@ -12,10 +12,10 @@ async function render<T>(component: Type<T>, providers: unknown[] = []): Promise
 }
 const q = <E extends Element = HTMLElement>(f: ComponentFixture<unknown>, s: string) => (f.nativeElement as HTMLElement).querySelector<E>(s)!;
 
-describe("MsButton", () => {
+describe("MiButton", () => {
   it("renders contract variants and loading state", async () => {
     let clicks = 0;
-    @Component({ imports: [MsButton], template: `<button msButton intent="danger" size="lg" [loading]="loading()" (click)="hit()">Delete</button>` })
+    @Component({ imports: [MiButton], template: `<button miButton intent="danger" size="lg" [loading]="loading()" (click)="hit()">Delete</button>` })
     class Host {
       loading = signal(false);
       hit() {
@@ -24,7 +24,7 @@ describe("MsButton", () => {
     }
     const f = await render(Host);
     const button = q<HTMLButtonElement>(f, "button");
-    expect(button.className).toBe("ms-button");
+    expect(button.className).toBe("mi-button");
     expect(button.dataset.intent).toBe("danger");
     expect(button.dataset.size).toBe("lg");
     expect(button.getAttribute("type")).toBe("button");
@@ -33,44 +33,44 @@ describe("MsButton", () => {
     f.componentInstance.loading.set(true);
     await f.whenStable();
     expect(button.getAttribute("aria-busy")).toBe("true");
-    expect(button.querySelector(".ms-visually-hidden")!.textContent).toBe("Loading");
+    expect(button.querySelector(".mi-visually-hidden")!.textContent).toBe("Loading");
     button.click();
     expect(clicks).toBe(1);
   });
 
   it("falls back to contract defaults", async () => {
-    @Component({ imports: [MsButton, MsBadge], template: `<button msButton>Save</button><ms-badge tone="success" dot>Paid</ms-badge>` })
+    @Component({ imports: [MiButton, MiBadge], template: `<button miButton>Save</button><mi-badge tone="success" dot>Paid</mi-badge>` })
     class Host {}
     const f = await render(Host);
     expect(q(f, "button").dataset.intent).toBe("primary");
     expect(q(f, "button").dataset.size).toBe("md");
-    expect(q(f, "ms-badge").dataset.tone).toBe("success");
-    expect(q(f, "ms-badge [data-part=dot]")).not.toBeNull();
+    expect(q(f, "mi-badge").dataset.tone).toBe("success");
+    expect(q(f, "mi-badge [data-part=dot]")).not.toBeNull();
   });
 });
 
-describe("MsCard and MsCallout", () => {
+describe("MiCard and MiCallout", () => {
   it("renders parts and live roles", async () => {
     @Component({
-      imports: [MsCard, MsCardFooter, MsCallout, MsButton],
-      template: `<ms-card title="Starter" [headingLevel]="2">Body<div msCardFooter><button msButton>Go</button></div></ms-card>
-        <ms-callout tone="danger" title="Build failed" live>Two tokens are missing.</ms-callout>`,
+      imports: [MiCard, MiCardFooter, MiCallout, MiButton],
+      template: `<mi-card title="Starter" [headingLevel]="2">Body<div miCardFooter><button miButton>Go</button></div></mi-card>
+        <mi-callout tone="danger" title="Build failed" live>Two tokens are missing.</mi-callout>`,
     })
     class Host {}
     const f = await render(Host);
-    expect(q(f, "ms-card h2[data-part=title]").textContent).toBe("Starter");
-    expect(q(f, "ms-card [data-part=body]").textContent).toBe("Body");
-    expect(q(f, "ms-card [data-part=footer] button")).not.toBeNull();
-    expect(q(f, "ms-callout").getAttribute("role")).toBe("alert");
-    expect(q(f, "ms-callout [data-part=title]").textContent).toBe("Build failed");
+    expect(q(f, "mi-card h2[data-part=title]").textContent).toBe("Starter");
+    expect(q(f, "mi-card [data-part=body]").textContent).toBe("Body");
+    expect(q(f, "mi-card [data-part=footer] button")).not.toBeNull();
+    expect(q(f, "mi-callout").getAttribute("role")).toBe("alert");
+    expect(q(f, "mi-callout [data-part=title]").textContent).toBe("Build failed");
   });
 });
 
-describe("MsField", () => {
+describe("MiField", () => {
   it("wires label, hint and error to the control and works with ngModel", async () => {
     @Component({
-      imports: [MsField, MsInput, FormsModule],
-      template: `<ms-field label="Email" hint="Work address" [error]="error()" required><input msInput type="email" [(ngModel)]="email" /></ms-field>`,
+      imports: [MiField, MiInput, FormsModule],
+      template: `<mi-field label="Email" hint="Work address" [error]="error()" required><input miInput type="email" [(ngModel)]="email" /></mi-field>`,
     })
     class Host {
       email = "leila@example.com";
@@ -80,7 +80,7 @@ describe("MsField", () => {
     await f.whenStable();
     const input = q<HTMLInputElement>(f, "input");
     const label = q<HTMLLabelElement>(f, "label");
-    expect(input.className).toContain("ms-input");
+    expect(input.className).toContain("mi-input");
     expect(label.htmlFor).toBe(input.id);
     expect(input.getAttribute("aria-describedby")).toBe(`${input.id}-hint`);
     expect(input.hasAttribute("required")).toBe(true);
@@ -92,13 +92,13 @@ describe("MsField", () => {
     await f.whenStable();
     expect(input.getAttribute("aria-invalid")).toBe("true");
     expect(input.getAttribute("aria-describedby")).toBe(`${input.id}-error ${input.id}-hint`);
-    expect(q(f, ".ms-field").hasAttribute("data-invalid")).toBe(true);
+    expect(q(f, ".mi-field").hasAttribute("data-invalid")).toBe(true);
   });
 
-  it("binds MsCheckbox and MsSwitch two-way and through forms", async () => {
+  it("binds MiCheckbox and MiSwitch two-way and through forms", async () => {
     @Component({
-      imports: [MsCheckbox, MsSwitch, FormsModule],
-      template: `<ms-checkbox label="Select all" [(checked)]="all" indeterminate /><ms-switch label="Compact" [(ngModel)]="compact" />`,
+      imports: [MiCheckbox, MiSwitch, FormsModule],
+      template: `<mi-checkbox label="Select all" [(checked)]="all" indeterminate /><mi-switch label="Compact" [(ngModel)]="compact" />`,
     })
     class Host {
       all = signal(false);
@@ -118,15 +118,15 @@ describe("MsField", () => {
   });
 });
 
-describe("MsTabs", () => {
+describe("MiTabs", () => {
   it("moves with the keyboard, skips disabled tabs and shows the projected panel", async () => {
     @Component({
-      imports: [MsTabs, MsTabPanel],
-      template: `<ms-tabs label="Settings" [items]="items" [(value)]="tab">
-        <ng-template msTabPanel="profile">Profile panel</ng-template>
-        <ng-template msTabPanel="team">Team panel</ng-template>
-        <ng-template msTabPanel="billing">Billing panel</ng-template>
-      </ms-tabs>`,
+      imports: [MiTabs, MiTabPanel],
+      template: `<mi-tabs label="Settings" [items]="items" [(value)]="tab">
+        <ng-template miTabPanel="profile">Profile panel</ng-template>
+        <ng-template miTabPanel="team">Team panel</ng-template>
+        <ng-template miTabPanel="billing">Billing panel</ng-template>
+      </mi-tabs>`,
     })
     class Host {
       tab = signal<string | undefined>(undefined);
@@ -152,42 +152,42 @@ describe("MsTabs", () => {
   });
 });
 
-describe("MsBreadcrumb and MsThemeScope", () => {
+describe("MiBreadcrumb and MiThemeScope", () => {
   it("localizes from the scope and marks the current page", async () => {
     @Component({
-      imports: [MsBreadcrumb, MsThemeScope],
-      template: `<div msThemeScope theme="dark" brand="pomegranate" locale="fa" root><ms-breadcrumb [items]="[{ label: 'خانه', href: '/' }, { label: 'تنظیمات' }]" /></div>`,
+      imports: [MiBreadcrumb, MiThemeScope],
+      template: `<div miThemeScope theme="dark" brand="pomegranate" locale="fa" root><mi-breadcrumb [items]="[{ label: 'خانه', href: '/' }, { label: 'تنظیمات' }]" /></div>`,
     })
     class Host {}
     const f = await render(Host);
-    const scope = q(f, "[msThemeScope]");
-    expect(scope.dataset.msTheme).toBe("dark");
-    expect(scope.dataset.msBrand).toBe("pomegranate");
+    const scope = q(f, "[miThemeScope]");
+    expect(scope.dataset.miTheme).toBe("dark");
+    expect(scope.dataset.miBrand).toBe("pomegranate");
     expect(scope.getAttribute("dir")).toBe("rtl");
     expect(scope.getAttribute("lang")).toBe("fa");
-    expect(scope.classList.contains("ms-root")).toBe(true);
+    expect(scope.classList.contains("mi-root")).toBe(true);
     expect(q(f, "nav").getAttribute("aria-label")).not.toBe("Breadcrumb");
     expect(q(f, "[aria-current=page]").textContent).toBe("تنظیمات");
   });
 
-  it("uses app-wide strings from provideMotifspan", async () => {
-    @Component({ imports: [MsBreadcrumb], template: `<ms-breadcrumb [items]="[{ label: 'Start' }]" />` })
+  it("uses app-wide strings from provideMitena", async () => {
+    @Component({ imports: [MiBreadcrumb], template: `<mi-breadcrumb [items]="[{ label: 'Start' }]" />` })
     class Host {}
-    const f = await render(Host, [provideMotifspan({ locale: "de" })]);
+    const f = await render(Host, [provideMitena({ locale: "de" })]);
     expect(q(f, "nav").getAttribute("aria-label")).toBe("Brotkrümelnavigation");
   });
 });
 
-describe("MsDialog", () => {
+describe("MiDialog", () => {
   it("opens, closes with the close button and reports why", async () => {
     const reasons: string[] = [];
     @Component({
-      imports: [MsDialog, MsDialogFooter, MsButton],
-      template: `<button msButton id="trigger" (click)="dlg.show()" [attr.aria-expanded]="dlg.open()">Invite</button>
-        <ms-dialog #dlg title="Invite a teammate" description="They get an email." (dismissed)="reasons.push($event)">
+      imports: [MiDialog, MiDialogFooter, MiButton],
+      template: `<button miButton id="trigger" (click)="dlg.show()" [attr.aria-expanded]="dlg.open()">Invite</button>
+        <mi-dialog #dlg title="Invite a teammate" description="They get an email." (dismissed)="reasons.push($event)">
           <p>Body</p>
-          <div msDialogFooter><button msButton (click)="dlg.close()">Done</button></div>
-        </ms-dialog>`,
+          <div miDialogFooter><button miButton (click)="dlg.close()">Done</button></div>
+        </mi-dialog>`,
     })
     class Host {
       reasons = reasons;
@@ -208,7 +208,7 @@ describe("MsDialog", () => {
   });
 
   it("follows a two-way open binding and treats Escape as a dismissal", async () => {
-    @Component({ imports: [MsDialog], template: `<ms-dialog title="Confirm" [(open)]="open" [closeOnEscape]="true">Sure?</ms-dialog>` })
+    @Component({ imports: [MiDialog], template: `<mi-dialog title="Confirm" [(open)]="open" [closeOnEscape]="true">Sure?</mi-dialog>` })
     class Host {
       open = signal(true);
     }

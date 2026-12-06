@@ -3,15 +3,15 @@ import { h, nextTick, ref } from "vue";
 import { mount } from "@vue/test-utils";
 import { renderToString } from "vue/server-renderer";
 import { createSSRApp } from "vue";
-import { buttonContract, badgeContract } from "@motifspan/core";
-import { Badge, Breadcrumb, Button, Callout, Card, Checkbox, Dialog, Field, Input, MotifspanProvider, Select, Switch, Tabs, ThemeScope } from "../src/index.ts";
+import { buttonContract, badgeContract } from "@mitena/core";
+import { Badge, Breadcrumb, Button, Callout, Card, Checkbox, Dialog, Field, Input, MitenaProvider, Select, Switch, Tabs, ThemeScope } from "../src/index.ts";
 
 describe("shared markup contract", () => {
   it("renders every button variant as data attributes", () => {
     for (const intent of buttonContract.variants.intent) {
       for (const size of buttonContract.variants.size) {
         const el = mount(Button, { props: { intent, size }, slots: { default: () => "Go" } }).find("button");
-        expect(el.classes()).toContain("ms-button");
+        expect(el.classes()).toContain("mi-button");
         expect(el.attributes("data-intent")).toBe(intent);
         expect(el.attributes("data-size")).toBe(size);
       }
@@ -94,7 +94,7 @@ describe("navigation", () => {
   });
 
   it("marks the last breadcrumb as the current page, localized", () => {
-    const wrapper = mount(MotifspanProvider, { props: { locale: "de" }, slots: { default: () => h(Breadcrumb, { items: [{ label: "Start", href: "/" }, { label: "Bestellungen" }] }) } });
+    const wrapper = mount(MitenaProvider, { props: { locale: "de" }, slots: { default: () => h(Breadcrumb, { items: [{ label: "Start", href: "/" }, { label: "Bestellungen" }] }) } });
     expect(wrapper.find("nav").attributes("aria-label")).not.toBe("Breadcrumb");
     expect(wrapper.find('[aria-current="page"]').text()).toBe("Bestellungen");
   });
@@ -138,8 +138,8 @@ describe("server rendering", () => {
       render: () => h(ThemeScope, { theme: "dark", brand: "pomegranate", locale: "fa" }, () => [h(Field, { label: "نام" }, () => h(Input)), h(Button, null, () => "ذخیره")]),
     });
     const html = await renderToString(app);
-    expect(html).toContain('data-ms-theme="dark"');
+    expect(html).toContain('data-mi-theme="dark"');
     expect(html).toContain('dir="rtl"');
-    expect(html).toContain('class="ms-input"');
+    expect(html).toContain('class="mi-input"');
   });
 });

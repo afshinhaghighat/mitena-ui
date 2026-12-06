@@ -1,7 +1,7 @@
 {
-  "name": "@motifspan/vue",
+  "name": "@mitena/vue",
   "version": "0.1.0",
-  "description": "Vue 3 components for Motifspan UI: forms, navigation and overlays with the same markup, variants and keyboard behavior as every other Motifspan adapter.",
+  "description": "Vue 3 components for Mitena UI: forms, navigation and overlays with the same markup, variants and keyboard behavior as every other Mitena adapter.",
   "type": "module",
   "license": "MIT",
   "author": {
@@ -9,14 +9,14 @@
     "email": "afshin.hagigat@gmail.com",
     "url": "https://afshin.dev"
   },
-  "homepage": "https://afshinhaghighat.github.io/motifspan-ui/guides/vue/",
+  "homepage": "https://afshinhaghighat.github.io/mitena-ui/guides/vue/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/afshinhaghighat/motifspan-ui.git",
+    "url": "git+https://github.com/afshinhaghighat/mitena-ui.git",
     "directory": "packages/vue"
   },
-  "bugs": "https://github.com/afshinhaghighat/motifspan-ui/issues",
-  "keywords": ["vue", "vue3", "components", "design-system", "accessibility", "tailwindcss", "motifspan"],
+  "bugs": "https://github.com/afshinhaghighat/mitena-ui/issues",
+  "keywords": ["vue", "vue3", "components", "design-system", "accessibility", "tailwindcss", "mitena"],
   "sideEffects": false,
   "exports": {
     ".": {
@@ -32,9 +32,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@motifspan/core": "workspace:^",
-    "@motifspan/dom": "workspace:^",
-    "@motifspan/styles": "workspace:^"
+    "@mitena/core": "workspace:^",
+    "@mitena/dom": "workspace:^",
+    "@mitena/styles": "workspace:^"
   },
   "peerDependencies": {
     "vue": "^3.4.0"

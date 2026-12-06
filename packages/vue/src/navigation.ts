@@ -1,5 +1,5 @@
 import { computed, defineComponent, h, ref, type PropType } from "vue";
-import { rovingIndex, type Direction } from "@motifspan/core";
+import { rovingIndex, type Direction } from "@mitena/core";
 import { useId } from "./id.ts";
 import { useMessages } from "./provider.ts";
 
@@ -19,7 +19,7 @@ function dirOf(el: Element | null): Direction {
  * Supports `v-model` for the selected value.
  */
 export const Tabs = defineComponent({
-  name: "MsTabs",
+  name: "MiTabs",
   props: {
     items: { type: Array as PropType<TabItem[]>, required: true },
     /** Accessible name for the tab list. */
@@ -30,7 +30,7 @@ export const Tabs = defineComponent({
   },
   emits: { "update:modelValue": (_value: string) => true },
   setup(props, { slots, emit }) {
-    const base = useId("ms-tabs");
+    const base = useId("mi-tabs");
     const inner = ref(props.defaultValue ?? props.items.find((i) => !i.disabled)?.value);
     const selected = computed(() => props.modelValue ?? inner.value);
     const list = ref<HTMLElement | null>(null);
@@ -47,7 +47,7 @@ export const Tabs = defineComponent({
       list.value?.querySelectorAll<HTMLElement>('[role="tab"]')[next]?.focus();
     };
     return () =>
-      h("div", { class: "ms-tabs" }, [
+      h("div", { class: "mi-tabs" }, [
         h(
           "div",
           { role: "tablist", "aria-label": props.label, "aria-orientation": props.orientation === "vertical" ? "vertical" : undefined, ref: list, onKeydown },
@@ -83,12 +83,12 @@ export interface BreadcrumbItem {
 
 /** Where the current page sits. The last item is marked as the current page. */
 export const Breadcrumb = defineComponent({
-  name: "MsBreadcrumb",
+  name: "MiBreadcrumb",
   props: { items: { type: Array as PropType<BreadcrumbItem[]>, required: true } },
   setup(props) {
     const messages = useMessages();
     return () =>
-      h("nav", { class: "ms-breadcrumb", "aria-label": messages.value.breadcrumb }, [
+      h("nav", { class: "mi-breadcrumb", "aria-label": messages.value.breadcrumb }, [
         h(
           "ol",
           null,

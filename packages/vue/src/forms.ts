@@ -10,7 +10,7 @@ interface FieldContext {
   disabled: boolean;
 }
 
-const FieldKey: InjectionKey<ComputedRef<FieldContext>> = Symbol("motifspan-field");
+const FieldKey: InjectionKey<ComputedRef<FieldContext>> = Symbol("mitena-field");
 
 /** Attributes a control receives from the Field around it. Exported for custom controls. */
 export function useFieldControl(own: { id?: string | undefined; describedBy?: string | undefined } = {}) {
@@ -30,7 +30,7 @@ export function useFieldControl(own: { id?: string | undefined; describedBy?: st
 
 /** Label, hint and error wired to the control inside it with ids and aria attributes. */
 export const Field = defineComponent({
-  name: "MsField",
+  name: "MiField",
   props: {
     label: { type: String, required: true },
     hint: { type: String, default: undefined },
@@ -58,7 +58,7 @@ export const Field = defineComponent({
       })),
     );
     return () =>
-      h("div", { class: "ms-field", "data-invalid": props.error ? "" : undefined }, [
+      h("div", { class: "mi-field", "data-invalid": props.error ? "" : undefined }, [
         h("label", { for: controlId.value, "data-part": "label" }, [
           props.label,
           props.required && h("span", { "data-part": "required", "aria-hidden": "true" }, "*"),
@@ -78,24 +78,24 @@ const textProps = {
 
 /** Text input. Supports `v-model` and picks up label, hint and error from a surrounding Field. */
 export const Input = defineComponent({
-  name: "MsInput",
+  name: "MiInput",
   inheritAttrs: false,
   props: textProps,
   emits: { "update:modelValue": (_value: string) => true },
   setup(props, { attrs, emit }) {
     const control = useFieldControl({ id: props.id });
-    return () => h("input", { ...attrs, ...control.value, class: ["ms-input", attrs.class], value: props.modelValue, onInput: (e: Event) => emit("update:modelValue", (e.target as HTMLInputElement).value) });
+    return () => h("input", { ...attrs, ...control.value, class: ["mi-input", attrs.class], value: props.modelValue, onInput: (e: Event) => emit("update:modelValue", (e.target as HTMLInputElement).value) });
   },
 });
 
 export const Textarea = defineComponent({
-  name: "MsTextarea",
+  name: "MiTextarea",
   inheritAttrs: false,
   props: textProps,
   emits: { "update:modelValue": (_value: string) => true },
   setup(props, { attrs, emit }) {
     const control = useFieldControl({ id: props.id });
-    return () => h("textarea", { ...attrs, ...control.value, class: ["ms-textarea", attrs.class], value: props.modelValue, onInput: (e: Event) => emit("update:modelValue", (e.target as HTMLTextAreaElement).value) });
+    return () => h("textarea", { ...attrs, ...control.value, class: ["mi-textarea", attrs.class], value: props.modelValue, onInput: (e: Event) => emit("update:modelValue", (e.target as HTMLTextAreaElement).value) });
   },
 });
 
@@ -107,7 +107,7 @@ export interface SelectOption {
 
 /** Native select with an optional placeholder option. */
 export const Select = defineComponent({
-  name: "MsSelect",
+  name: "MiSelect",
   inheritAttrs: false,
   props: {
     ...textProps,
@@ -120,7 +120,7 @@ export const Select = defineComponent({
     return () =>
       h(
         "select",
-        { ...attrs, ...control.value, class: ["ms-select", attrs.class], value: props.modelValue, onChange: (e: Event) => emit("update:modelValue", (e.target as HTMLSelectElement).value) },
+        { ...attrs, ...control.value, class: ["mi-select", attrs.class], value: props.modelValue, onChange: (e: Event) => emit("update:modelValue", (e.target as HTMLSelectElement).value) },
         [
           props.placeholder && h("option", { value: "" }, props.placeholder),
           ...props.options.map((o) => h("option", { key: o.value, value: o.value, disabled: o.disabled, selected: o.value === props.modelValue }, o.label)),
@@ -138,7 +138,7 @@ const choiceProps = {
 
 /** Checkbox with its label. `indeterminate` shows the mixed state. */
 export const Checkbox = defineComponent({
-  name: "MsCheckbox",
+  name: "MiCheckbox",
   inheritAttrs: false,
   props: { ...choiceProps, indeterminate: { type: Boolean, default: false } },
   emits: { "update:modelValue": (_value: boolean) => true },
@@ -148,8 +148,8 @@ export const Checkbox = defineComponent({
       if (input.value) input.value.indeterminate = props.indeterminate;
     });
     return () =>
-      h("label", { class: ["ms-choice", attrs.class] }, [
-        h("input", { ...attrs, class: "ms-checkbox", ref: input, type: "checkbox", checked: props.modelValue, "aria-checked": props.indeterminate ? "mixed" : undefined, onChange: (e: Event) => emit("update:modelValue", (e.target as HTMLInputElement).checked) }),
+      h("label", { class: ["mi-choice", attrs.class] }, [
+        h("input", { ...attrs, class: "mi-checkbox", ref: input, type: "checkbox", checked: props.modelValue, "aria-checked": props.indeterminate ? "mixed" : undefined, onChange: (e: Event) => emit("update:modelValue", (e.target as HTMLInputElement).checked) }),
         h("span", null, [props.label, props.description && h("span", { "data-part": "description" }, props.description)]),
       ]);
   },
@@ -157,14 +157,14 @@ export const Checkbox = defineComponent({
 
 /** On/off switch for settings that apply immediately. */
 export const Switch = defineComponent({
-  name: "MsSwitch",
+  name: "MiSwitch",
   inheritAttrs: false,
   props: choiceProps,
   emits: { "update:modelValue": (_value: boolean) => true },
   setup(props, { attrs, emit }) {
     return () =>
-      h("label", { class: ["ms-choice", attrs.class], style: { alignItems: "center" } }, [
-        h("input", { ...attrs, class: "ms-switch", type: "checkbox", role: "switch", checked: props.modelValue, onChange: (e: Event) => emit("update:modelValue", (e.target as HTMLInputElement).checked) }),
+      h("label", { class: ["mi-choice", attrs.class], style: { alignItems: "center" } }, [
+        h("input", { ...attrs, class: "mi-switch", type: "checkbox", role: "switch", checked: props.modelValue, onChange: (e: Event) => emit("update:modelValue", (e.target as HTMLInputElement).checked) }),
         h("span", null, [props.label, props.description && h("span", { "data-part": "description" }, props.description)]),
       ]);
   },
