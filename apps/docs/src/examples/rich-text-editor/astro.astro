@@ -1,0 +1,8 @@
+---
+import RichTextEditor from "@mitena-ui/integrations/astro/RichTextEditor.astro";
+
+const notes = "<h2>Release 2.4</h2><p>This release brings <strong>faster search</strong> and a calmer dark theme.</p><ul><li>Search results stream in as you type</li><li>Saved filters sync across devices</li></ul><blockquote>Thanks to everyone who reported issues on the forum.</blockquote>";
+---
+<div style="max-width:640px">
+  <RichTextEditor label="Release notes" name="notes" value={notes} placeholder="What changed in this release?" />
+</div>

@@ -3,6 +3,7 @@ import { bindDialogDismiss, closeDialog, openDialog } from "./dialog.ts";
 import { getFocusable } from "./focus.ts";
 import { bindOnce } from "./registry.ts";
 import { initCalendars, initCarousels, initDatePickers, initMegaMenus, initScrollspies, initSplitters } from "./content.ts";
+import { initContextMenus, initPopovers } from "./floating.ts";
 import { initCharacterCounts, initColorPickers, initComboboxes, initFileInputs, initNumberInputs, initPasswordToggles, initPinInputs, initRangeSliders, initRepeaters, initSearchBoxes, initStrongPasswords } from "./inputs.ts";
 
 type Teardown = () => void;
@@ -221,6 +222,8 @@ export interface InitOptions {
   megaMenus?: boolean;
   /** File inputs, range sliders, color pickers, number inputs, password toggles, strong passwords, character counts, PIN inputs, repeaters, search boxes and comboboxes. */
   formControls?: boolean;
+  /** Context menus and popovers. */
+  floating?: boolean;
 }
 
 /**
@@ -240,6 +243,7 @@ export function init(root: ParentNode = document, options: InitOptions = {}): Te
     ...(options.splitters === false ? [] : initSplitters(root)),
     ...(options.scrollspies === false ? [] : initScrollspies(root)),
     ...(options.megaMenus === false ? [] : initMegaMenus(root)),
+    ...(options.floating === false ? [] : [...initContextMenus(root), ...initPopovers(root)]),
     ...(options.formControls === false
       ? []
       : [initFileInputs, initRangeSliders, initColorPickers, initNumberInputs, initPasswordToggles, initStrongPasswords, initCharacterCounts, initPinInputs, initRepeaters, initSearchBoxes, initComboboxes].flatMap((fn) => fn(root))),

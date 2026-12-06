@@ -1,0 +1,12 @@
+---
+id: mitena/map
+use: 'Store locators, office and event venues, delivery areas and any page that shows a handful of places on a map.'
+---
+
+## How it works
+
+- Wraps [Leaflet](https://leafletjs.com/) with brand-colored pin markers, themed popups, zoom controls and attribution, and a dimmed tile filter in dark mode.
+- Every marker also gets a button in the places row under the map. It pans to the marker and opens its popup, which gives keyboard and screen reader users a direct, labelled way to each place. Markers themselves are focusable and open on Enter.
+- Scroll-wheel zoom only turns on after the map is focused or clicked, so the page keeps scrolling past it.
+- The map region needs a `label`. Popups show the marker's `label` and optional `description`, escaped as text.
+- Tiles default to OpenStreetMap's public servers, which suit demos but not production traffic. Pass `tiles` and `attribution` for your own provider, and load `leaflet/dist/leaflet.css` once.

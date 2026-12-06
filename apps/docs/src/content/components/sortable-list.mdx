@@ -1,0 +1,12 @@
+---
+id: mitena/sortable-list
+use: 'Checklists, priorities, playlists, kanban columns, form field order: any list people rearrange.'
+---
+
+## How it works
+
+- Pointer and touch dragging come from [SortableJS](https://sortablejs.github.io/Sortable/), started from each item's handle so text inside items stays selectable.
+- The handle is a real button labelled with "Reorder" and the item name. Space or Enter picks the item up, the arrow keys move it, Space or Enter drops it and Escape puts it back where it started. Alt plus an arrow moves an item one step without picking it up.
+- Each step is announced in a live region ("Design review, position 3 of 5"), and the picked-up item is highlighted.
+- In React the list stays controlled: `onReorder` gets the items in their new order and you store them. In Astro and HTML, listen for the bubbling `mi:reorder` event, whose `detail` has `order`, `from` and `to`.
+- Lists with the same `group` share items. Dragging uses no animation when reduced motion is preferred.

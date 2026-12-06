@@ -1,0 +1,43 @@
+---
+/**
+ * Registry: mitena/context-menu. Right-click menu for an area; behavior from
+ * the @mitena-ui/dom context menu controller. Item `icon` is trusted HTML.
+ */
+interface Item {
+  /** Default "item". */
+  type?: "item" | "checkbox" | "radio" | "label" | "separator";
+  label?: string;
+  value?: string;
+  icon?: string;
+  shortcut?: string;
+  href?: string;
+  intent?: "danger";
+  disabled?: boolean;
+  /** For checkbox and radio items. */
+  checked?: boolean;
+}
+interface Props { items: Item[]; label: string; class?: string; style?: string }
+const { items, label, class: className, style } = Astro.props;
+---
+<div class:list={["mi-context-target", className]} style={style} tabindex="0" data-mi-context-menu>
+  <slot />
+  <div class="mi-context-menu" role="menu" aria-label={label} hidden>
+    {items.map((item) => {
+      if (item.type === "separator") return <div role="separator"></div>;
+      if (item.type === "label") return <p role="presentation" data-part="group-label">{item.label}</p>;
+      if (item.type === "checkbox" || item.type === "radio")
+        return (
+          <button type="button" role={item.type === "checkbox" ? "menuitemcheckbox" : "menuitemradio"} aria-checked={item.checked ? "true" : "false"} aria-disabled={item.disabled ? "true" : undefined} data-value={item.value}>
+            <span data-part="icon" aria-hidden="true"></span><span data-part="label">{item.label}</span>{item.shortcut && <kbd data-part="shortcut" aria-hidden="true">{item.shortcut}</kbd>}
+          </button>
+        );
+      const inner = <Fragment><span data-part="icon" aria-hidden="true" set:html={item.icon ?? ""} /><span data-part="label">{item.label}</span>{item.shortcut && <kbd data-part="shortcut" aria-hidden="true">{item.shortcut}</kbd>}</Fragment>;
+      return item.href ? (
+        <a role="menuitem" href={item.href} data-intent={item.intent} aria-disabled={item.disabled ? "true" : undefined} data-value={item.value}>{inner}</a>
+      ) : (
+        <button type="button" role="menuitem" data-intent={item.intent} aria-disabled={item.disabled ? "true" : undefined} data-value={item.value} aria-keyshortcuts={item.shortcut?.replace(/\s+/g, "+")}>{inner}</button>
+      );
+    })}
+  </div>
+</div>
+<script>import "./floating-client.ts";</script>

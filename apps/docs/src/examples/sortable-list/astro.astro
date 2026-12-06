@@ -1,0 +1,15 @@
+---
+import SortableList from "@mitena-ui/integrations/astro/SortableList.astro";
+
+const tasks = [
+  { id: "design", label: "Design review", meta: "· Ana" },
+  { id: "qa", label: "QA pass", meta: "· Ben" },
+  { id: "docs", label: "Update docs", meta: "· Chloé" },
+  { id: "changelog", label: "Write changelog", meta: "· Dev" },
+  { id: "release", label: "Tag the release", meta: "· Ana" },
+];
+---
+<div style="display:grid;gap:12px;max-width:420px">
+  <SortableList label="Release checklist" items={tasks} />
+  <p class="mi-text-muted" style="margin:0;font-size:13px">Drag a handle, or focus it and press Space, the arrow keys, then Space again.</p>
+</div>

@@ -1,0 +1,13 @@
+---
+id: mitena/chart
+use: 'Dashboards, KPI tiles, reports and analytics views that need line, bar, area, doughnut or any other Chart.js chart.'
+---
+
+## How it works
+
+- Wraps [Chart.js](https://www.chartjs.org/) and fills in colors, fonts, grid lines, ticks, legend and tooltip from the `--mi-*` tokens around the chart. The first series uses the brand color, then jade, saffron, pomegranate, azure and ink.
+- Switching `data-mi-theme` or `data-mi-brand` on any ancestor, or the OS color scheme, re-themes the chart in place without recreating it.
+- Anything you set in the config wins, so you can still give a dataset its own color or turn the legend off.
+- The canvas is `role="img"` with the `label` you pass, so write a short summary of what the chart shows. For data people need to read exactly, put a table inside (`children`) or next to the chart.
+- Animations are off when the user prefers reduced motion. Chart.js is loaded with a dynamic import only when a chart is on the page.
+- In React, keep the `config` object stable (a module constant, `useMemo` or state); a new object recreates the chart. In Astro and HTML the config is JSON, so it can't hold callbacks.

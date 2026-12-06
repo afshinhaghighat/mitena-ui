@@ -5,7 +5,7 @@
  * Static components render HTML only. Dialog, Tabs, Menu and Header (drawer)
  * carry Alpine directives and load the shared Alpine + HTMX client layer
  * (`@mitena-ui/astro/client`) from one hoisted script. Carousel, Calendar,
- * DatePicker, Splitter, Scrollspy, MegaMenu and the form controls (FileInput,
+ * DatePicker, Splitter, Scrollspy, MegaMenu, ContextMenu, Popover and the form controls (FileInput,
  * RangeSlider, ColorPicker, NumberInput, StrongPassword, CharacterCount,
  * PinInput, Repeater, SearchBox, Combobox, TimePicker) load the framework-free
  * @mitena-ui/dom controllers instead.
@@ -29,6 +29,7 @@ export { default as ColorPicker } from "./src/ColorPicker.astro";
 export { default as Columns } from "./src/Columns.astro";
 export { default as Combobox } from "./src/Combobox.astro";
 export { default as Container } from "./src/Container.astro";
+export { default as ContextMenu } from "./src/ContextMenu.astro";
 export { default as DatePicker } from "./src/DatePicker.astro";
 export { default as Device } from "./src/Device.astro";
 export { default as Dialog } from "./src/Dialog.astro";
@@ -54,6 +55,7 @@ export { default as MegaMenu } from "./src/MegaMenu.astro";
 export { default as Menu } from "./src/Menu.astro";
 export { default as NumberInput } from "./src/NumberInput.astro";
 export { default as PinInput } from "./src/PinInput.astro";
+export { default as Popover } from "./src/Popover.astro";
 export { default as Prose } from "./src/Prose.astro";
 export { default as RadioGroup } from "./src/RadioGroup.astro";
 export { default as RangeSlider } from "./src/RangeSlider.astro";

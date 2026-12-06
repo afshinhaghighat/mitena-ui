@@ -359,3 +359,27 @@ describe("form controls", async () => {
     expect(time).toMatch(/data-value="09:30"[^>]*aria-selected="true"/);
   });
 });
+
+describe("floating components", async () => {
+  const [{ default: ContextMenu }, { default: Popover }] = await Promise.all([import("../src/ContextMenu.astro"), import("../src/Popover.astro")]);
+
+  it("renders a hidden context menu inside a focusable target", async () => {
+    const html = await render(ContextMenu, { label: "File actions", items: [{ label: "Open", shortcut: "Ctrl O" }, { type: "separator" }, { type: "checkbox", label: "Grid", checked: true }, { label: "Delete", intent: "danger" }] }, { default: "<p>File</p>" });
+    expect(html).toContain("data-mi-context-menu");
+    expect(html).toContain('tabindex="0"');
+    expect(html).toMatch(/role="menu" aria-label="File actions" hidden/);
+    expect(html).toContain('aria-keyshortcuts="Ctrl+O"');
+    expect(html).toContain('role="menuitemcheckbox" aria-checked="true"');
+    expect(html).toContain('data-intent="danger"');
+  });
+
+  it("renders a native popover with its trigger", async () => {
+    const html = await render(Popover, { id: "share", title: "Share", triggerLabel: "Share", placement: "top-end" }, { default: "<input>" });
+    expect(html).toContain('popovertarget="share"');
+    expect(html).toContain('aria-haspopup="dialog"');
+    expect(html).toContain('popover="auto"');
+    expect(html).toContain('aria-labelledby="share-title"');
+    expect(html).toContain('data-placement="top-end"');
+    expect(html).toContain('popovertargetaction="hide"');
+  });
+});

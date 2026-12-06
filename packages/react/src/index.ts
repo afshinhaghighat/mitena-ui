@@ -11,3 +11,4 @@ export * from "./content.tsx";
 export * from "./typography.tsx";
 export * from "./wayfinding.tsx";
 export * from "./inputs.tsx";
+export * from "./floating.tsx";

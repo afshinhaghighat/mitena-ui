@@ -1,0 +1,21 @@
+---
+import { Popover } from "@mitena-ui/astro";
+import { Settings2, Share2 } from "@lucide/astro";
+---
+<div style="display:flex;flex-wrap:wrap;gap:12px;min-height:300px;align-items:flex-start">
+  <Popover id="share-astro" title="Share this board" triggerIntent="primary">
+    <Fragment slot="trigger"><Share2 size={16} aria-hidden="true" /> Share</Fragment>
+    <div class="mi-stack" data-gap="3" style="min-width:280px">
+      <div class="mi-field"><label for="share-email-astro" data-part="label">Email</label><input id="share-email-astro" type="email" class="mi-input" placeholder="name@company.com" /></div>
+      <div class="mi-field"><label for="share-perm-astro" data-part="label">Permission</label><select id="share-perm-astro" class="mi-select"><option>Can view</option><option>Can edit</option></select></div>
+    </div>
+    <Fragment slot="footer"><button type="button" class="mi-button" data-intent="secondary" data-size="sm" popovertarget="share-astro" popovertargetaction="hide">Cancel</button><button type="button" class="mi-button" data-size="sm" popovertarget="share-astro" popovertargetaction="hide">Send invite</button></Fragment>
+  </Popover>
+  <Popover id="display-astro" title="Display" placement="bottom-end" width="16rem">
+    <Fragment slot="trigger"><Settings2 size={16} aria-label="Display settings" /></Fragment>
+    <div class="mi-stack" data-gap="3">
+      <label class="mi-choice" style="align-items:center"><input type="checkbox" role="switch" class="mi-switch" checked /><span>Compact rows</span></label>
+      <label class="mi-choice" style="align-items:center"><input type="checkbox" role="switch" class="mi-switch" /><span>Show avatars</span></label>
+    </div>
+  </Popover>
+</div>

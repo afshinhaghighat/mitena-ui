@@ -1,5 +1,7 @@
 ---
 import "@mitena-ui/styles";
+import "@mitena-ui/integrations/integrations.css";
+import "leaflet/dist/leaflet.css";
 import "../styles/docs.css";
 import "../../../shared/fonts/lahzeh/lahzeh.css";
 import Logo from "../components/Logo.astro";
@@ -129,6 +131,8 @@ const fullTitle = title === "Mitena UI" ? "Mitena UI · Free Tailwind CSS compon
       import { init } from "@mitena-ui/dom";
       // Binds dialogs, tabs, menus and disclosures in plain-HTML examples and site chrome.
       init(document);
+      // Charts, maps, sortable lists, editors and confetti in plain-HTML examples.
+      import "@mitena-ui/integrations/auto";
     </script>
   </body>
 </html>

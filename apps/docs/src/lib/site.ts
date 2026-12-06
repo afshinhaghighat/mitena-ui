@@ -18,7 +18,7 @@ export type FrameworkId = (typeof FRAMEWORKS)[number]["id"];
 export const components: ComponentEntry[] = [...registry.components].sort((a, b) => a.name.localeCompare(b.name));
 export const slugOf = (entry: ComponentEntry) => entry.id.split("/")[1]!;
 
-export const CATEGORIES = ["Actions and forms", "Overlays", "Navigation", "Feedback and display", "Content and media", "Data and rich interactions", "Foundations and layout"];
+export const CATEGORIES = ["Actions and forms", "Overlays", "Navigation", "Feedback and display", "Content and media", "Data and rich interactions", "Integrations", "Foundations and layout"];
 
 export function byCategory() {
   return CATEGORIES.map((c) => ({ category: c, items: components.filter((e) => e.category === c) })).filter((g) => g.items.length);
