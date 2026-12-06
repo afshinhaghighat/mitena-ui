@@ -1,0 +1,8 @@
+---
+import WavyText from "@mitena-ui/motion/astro/WavyText.astro";
+---
+<div style="display:grid;gap:20px;padding:24px 0">
+  <WavyText as="h2" text="Weekend mode" class="te-wave" />
+  <p role="status" style="margin:0"><WavyText text="Loading your dashboard…" height={0.15} duration={1.1} /></p>
+</div>
+<style is:global>.te-wave { font-family:var(--mi-font-heading); font-weight:700; letter-spacing:-0.02em; line-height:1.1; margin:0; font-size: clamp(2rem, 5vw, 3rem); color: var(--mi-action); }</style>

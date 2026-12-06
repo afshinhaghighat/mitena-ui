@@ -25,6 +25,7 @@ const install = {
   html: "pnpm add @mitena-ui/styles @mitena-ui/dom",
 } as Record<string, string>;
 const isIntegration = adapter?.package === "@mitena-ui/integrations";
+const isMotion = adapter?.package === "@mitena-ui/motion";
 const PEERS: Record<string, string> = {
   chart: "chart.js",
   map: "leaflet",
@@ -34,8 +35,14 @@ const PEERS: Record<string, string> = {
 };
 if (isIntegration) install[framework] = `pnpm add @mitena-ui/integrations @mitena-ui/styles ${PEERS[slug] ?? ""}`.trim();
 const integrationCss = `import "@mitena-ui/integrations/integrations.css";${slug === "map" ? `\nimport "leaflet/dist/leaflet.css";` : ""}`;
+if (isMotion) install[framework] = "pnpm add @mitena-ui/motion @mitena-ui/styles";
+const motionCss = `import "@mitena-ui/motion/text-effects.css";`;
 const importLine = adapter && adapter.status !== "unavailable"
-  ? isIntegration
+  ? isMotion
+    ? framework === "astro" ? `import ${adapter.export} from "${adapter.importPath}";\n${motionCss}`
+    : framework === "html" ? `import "@mitena-ui/motion/auto";\n${motionCss}`
+    : `import { ${adapter.export} } from "${adapter.importPath}";\n${motionCss}`
+  : isIntegration
     ? framework === "astro" ? `import ${adapter.export} from "${adapter.importPath}";\n${integrationCss}`
     : framework === "html" ? `import "@mitena-ui/integrations/auto";\n${integrationCss}`
     : `import { ${adapter.export} } from "${adapter.importPath ?? adapter.package}";\n${integrationCss}`

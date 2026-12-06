@@ -1,0 +1,16 @@
+---
+/** A band of light sweeps across muted text, for loading or thinking states. */
+type Tag = "span" | "p" | "h1" | "h2" | "h3" | "h4" | "div" | "strong" | "em";
+interface Props {
+  /** The text to animate. */
+  text: string;
+  /** Element to render. Default span. */
+  as?: Tag;
+  class?: string;
+}
+const { text, as: Tag = "span", class: className } = Astro.props;
+---
+<Tag class:list={["mi-text-effect", className]} data-mi-text-effect="shimmer">{text}</Tag>
+<script>
+  import "../dist/auto.js";
+</script>

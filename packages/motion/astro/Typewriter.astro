@@ -1,0 +1,20 @@
+---
+/** Types each word, pauses, deletes it and moves on, with a blinking caret. */
+type Tag = "span" | "p" | "h1" | "h2" | "h3" | "h4" | "div" | "strong" | "em";
+interface Props {
+  words: string[];
+  /** Milliseconds per character. */
+  speed?: number;
+  /** Milliseconds a finished word stays. */
+  pause?: number;
+  loop?: boolean;
+  /** Element to render. Default span. */
+  as?: Tag;
+  class?: string;
+}
+const { words, speed, pause, loop, as: Tag = "span", class: className } = Astro.props;
+---
+<Tag class:list={["mi-text-effect", className]} data-mi-text-effect="typewriter" data-words={words.join("|")} data-speed={speed} data-pause={pause} data-loop={loop === false ? "false" : undefined}>{words.join(", ")}</Tag>
+<script>
+  import "../dist/auto.js";
+</script>

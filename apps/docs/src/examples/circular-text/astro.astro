@@ -1,0 +1,13 @@
+---
+import CircularText from "@mitena-ui/motion/astro/CircularText.astro";
+import { ArrowDown, Sparkles } from "@lucide/astro";
+---
+<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding:16px 0">
+  <CircularText text="Mitena UI · Open source · Free forever · " size="10rem">
+    <span class="mi-icon-tile" data-tone="action" data-size="lg" data-shape="circle"><Sparkles size={28} aria-hidden="true" /></span>
+  </CircularText>
+  <CircularText text="Scroll to explore · Scroll to explore · " size="7rem" duration={12} class="te-muted">
+    <ArrowDown size={20} aria-hidden="true" />
+  </CircularText>
+</div>
+<style is:global>.te-muted { color: var(--mi-text-muted); }</style>

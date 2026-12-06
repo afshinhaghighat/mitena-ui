@@ -26,6 +26,7 @@
     "@mitena-ui/core": "workspace:^",
     "@mitena-ui/dom": "workspace:^",
     "@mitena-ui/integrations": "workspace:^",
+    "@mitena-ui/motion": "workspace:^",
     "@mitena-ui/react": "workspace:^",
     "@mitena-ui/registry": "workspace:^",
     "@mitena-ui/styles": "workspace:^",

@@ -3,6 +3,7 @@ import { Menu, X } from "@lucide/astro";
 import "@mitena-ui/styles";
 import "@mitena-ui/integrations/integrations.css";
 import "leaflet/dist/leaflet.css";
+import "@mitena-ui/motion/text-effects.css";
 import "../styles/docs.css";
 import "../../../shared/fonts/lahzeh/lahzeh.css";
 import Logo from "../components/Logo.astro";
@@ -134,6 +135,8 @@ const fullTitle = title === "Mitena UI" ? "Mitena UI · Free Tailwind CSS compon
       init(document);
       // Charts, maps, sortable lists, editors and confetti in plain-HTML examples.
       import "@mitena-ui/integrations/auto";
+      // Text effects in plain-HTML and Astro examples.
+      import "@mitena-ui/motion/auto";
     </script>
   </body>
 </html>
