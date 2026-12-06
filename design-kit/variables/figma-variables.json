@@ -5,25 +5,25 @@
     {
       "action": "CREATE",
       "id": "col:primitives",
-      "name": "Mitena · Primitives",
+      "name": "Mitena UI · Primitives",
       "initialModeId": "mode:primitives:value"
     },
     {
       "action": "CREATE",
       "id": "col:brand",
-      "name": "Mitena · Brand",
+      "name": "Mitena UI · Brand",
       "initialModeId": "mode:brand:motif"
     },
     {
       "action": "CREATE",
       "id": "col:theme",
-      "name": "Mitena · Theme",
+      "name": "Mitena UI · Theme",
       "initialModeId": "mode:theme:light"
     },
     {
       "action": "CREATE",
       "id": "col:components",
-      "name": "Mitena · Components",
+      "name": "Mitena UI · Components",
       "initialModeId": "mode:components:value"
     }
   ],

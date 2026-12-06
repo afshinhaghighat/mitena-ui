@@ -1,6 +1,6 @@
-# Mitena design kit
+# Mitena UI design kit
 
-Everything needed to build, check and connect the Mitena Figma kit, generated from the same token sources and registry as the code. Nothing in this folder needs a Figma account to generate or test.
+Everything needed to build, check and connect the Mitena UI Figma kit, generated from the same token sources and registry as the code. Nothing in this folder needs a Figma account to generate or test.
 
 | Path | What it is |
 | --- | --- |
@@ -24,10 +24,10 @@ Four collections mirror the token layers, so a Figma file themes exactly like th
 
 | Collection | Modes | Contents |
 | --- | --- | --- |
-| Mitena · Primitives | Value | Raw palette (hidden from pickers), spacing, radii, type sizes and weights |
-| Mitena · Brand | Motif, Pomegranate | Brand, accent and neutral ramps (hidden) plus shared roles such as fonts and control radius |
-| Mitena · Theme | Light, Dark | Semantic roles: surfaces, text, borders, actions, status colors |
-| Mitena · Components | Value | Component aliases such as `ms/button/radius` |
+| Mitena UI · Primitives | Value | Raw palette (hidden from pickers), spacing, radii, type sizes and weights |
+| Mitena UI · Brand | Motif, Pomegranate | Brand, accent and neutral ramps (hidden) plus shared roles such as fonts and control radius |
+| Mitena UI · Theme | Light, Dark | Semantic roles: surfaces, text, borders, actions, status colors |
+| Mitena UI · Components | Value | Component aliases such as `ms/button/radius` |
 
 Variable names follow the CSS variables: `ms/surface-raised` is `--mi-surface-raised`, and Dev Mode shows `var(--mi-surface-raised)`. Switching a frame's Brand or Theme mode is the same as setting `data-mi-brand` or `data-mi-theme` in code. Easing curves and the fluid dialog width have no Figma variable type; they are listed under `skipped` in the payload.
 
@@ -35,7 +35,7 @@ Variable names follow the CSS variables: `ms/surface-raised` is `--mi-surface-ra
 
 1. In the Figma desktop app, open the kit file and choose **Plugins → Development → Import plugin from manifest…**.
 2. Select `design-kit/plugin/manifest.json`.
-3. Run **Mitena kit**. It creates the collections the first time and updates values by name after that. Then it builds the components described below.
+3. Run **Mitena UI kit**. It creates the collections the first time and updates values by name after that. Then it builds the components described below.
 
 ### Components the plugin builds
 
