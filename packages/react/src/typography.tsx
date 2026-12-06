@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState, type AnchorHTMLAttributes, type CSSProperties, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { forwardRef, useCallback, useRef, useState, type AnchorHTMLAttributes, type CSSProperties, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { cx } from "@mitena-ui/core";
 
 /* ------------------------------------------------------------------ Columns */
@@ -261,9 +261,10 @@ export interface ScrollAreaProps extends HTMLAttributes<HTMLDivElement> {
   maxHeight?: CSSProperties["maxHeight"];
 }
 
-export function ScrollArea({ label, scrollbar = "thin", axis = "both", fade, maxHeight, className, style, ...rest }: ScrollAreaProps) {
+export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function ScrollArea({ label, scrollbar = "thin", axis = "both", fade, maxHeight, className, style, ...rest }, ref) {
   return (
     <div
+      ref={ref}
       className={cx("mi-scroll", className)}
       data-scrollbar={scrollbar === "thin" ? undefined : scrollbar}
       data-axis={axis === "both" ? undefined : axis}
@@ -275,4 +276,4 @@ export function ScrollArea({ label, scrollbar = "thin", axis = "both", fade, max
       {...rest}
     />
   );
-}
+});
