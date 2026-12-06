@@ -1,13 +1,18 @@
 name: Release
 
-# Opens a "Version Packages" pull request from pending changesets and, once it
-# is merged, publishes to npm. Enable by setting the repository variable
-# NPM_PUBLISH=true and the secret NPM_TOKEN (an npm automation token with
-# publish rights on the @mitena-ui scope).
+# Every merge to main runs this workflow.
+#
+# - While changesets are pending, it keeps a "Version packages" pull request up
+#   to date: versions bumped, package changelogs and CHANGELOG.md written.
+# - When that pull request is merged (no changesets left), it tags v<version>
+#   and publishes a GitHub Release with the notes from CHANGELOG.md. With the
+#   repository variable NPM_PUBLISH=true and the NPM_TOKEN secret it also
+#   publishes the @mitena-ui/* packages to npm.
 
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 concurrency: release-${{ github.ref }}
 
@@ -18,7 +23,6 @@ permissions:
 
 jobs:
   release:
-    if: vars.NPM_PUBLISH == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,13 +33,18 @@ jobs:
           cache: pnpm
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
-      - uses: changesets/action@v1
+      - id: changesets
+        uses: changesets/action@v1
         with:
           version: pnpm version-packages
-          publish: pnpm release
           title: Version packages
           commit: Version packages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - if: steps.changesets.outputs.hasChangesets == 'false'
+        run: pnpm release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_PUBLISH: ${{ vars.NPM_PUBLISH }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: "true"
