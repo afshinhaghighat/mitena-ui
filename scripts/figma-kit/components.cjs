@@ -173,7 +173,7 @@ async function buildComponents(figma, KIT, variablesByName) {
       heading.layoutMode = "VERTICAL";
       heading.fills = [];
       bind(heading, "itemSpacing", "ms/space/1");
-      heading.appendChild(await text("Invite a teammate", { family: "Playfair Display", style: "SemiBold", size: "ms/font/size/xl", color: "ms/text", name: "Title" }));
+      heading.appendChild(await text("Invite a teammate", { family: "Montserrat", style: "SemiBold", size: "ms/font/size/xl", color: "ms/text", name: "Title" }));
       heading.appendChild(await text("They get an email with a link to join.", { family: "DM Sans", style: "Regular", size: "ms/font/size/sm", color: "ms/text-muted", name: "Description" }));
       header.appendChild(heading);
       heading.layoutGrow = 1;

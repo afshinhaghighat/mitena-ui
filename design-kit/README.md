@@ -46,7 +46,7 @@ On a **Components** page, the plugin creates two component sets whose variants, 
 | Button | Intent (Primary, Secondary, Ghost, Danger) × Size (Small, Medium, Large) | Label (text), Loading (boolean), Disabled (boolean) | `msid:motifspan/button` |
 | Dialog | Size (Small, Medium, Large) × Placement (Center, End, Start) | Title, Description (text) | `msid:motifspan/dialog` |
 
-Every fill, stroke, radius, gap, padding and height is bound to an `ms/*` variable, so switching a frame's Brand or Theme mode restyles them like `data-ms-brand` and `data-ms-theme` do in code. Dialog footers use real Button instances. Behavior notes sit next to each set as text. Running the plugin again replaces only these two sets, matched by their `msid`, so hand-built components elsewhere in the file are left alone. Fonts fall back to Inter when DM Sans or Playfair Display is not installed.
+Every fill, stroke, radius, gap, padding and height is bound to an `ms/*` variable, so switching a frame's Brand or Theme mode restyles them like `data-ms-brand` and `data-ms-theme` do in code. Dialog footers use real Button instances. Behavior notes sit next to each set as text. Running the plugin again replaces only these two sets, matched by their `msid`, so hand-built components elsewhere in the file are left alone. Fonts fall back to Inter when DM Sans or Montserrat is not installed.
 
 ### Import with the REST API
 
