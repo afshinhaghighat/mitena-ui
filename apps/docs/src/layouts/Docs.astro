@@ -1,5 +1,5 @@
 ---
-import { Menu, X } from "@lucide/astro";
+import { Menu, SquarePen, X } from "@lucide/astro";
 import "@mitena-ui/styles";
 import "@mitena-ui/integrations/integrations.css";
 import "leaflet/dist/leaflet.css";
@@ -20,6 +20,18 @@ interface Props {
 const { title, description, wide = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/+$/, "/");
 const isCurrent = (href: string) => path === url(href) || (href !== "/" && path.startsWith(url(href)) && !href.includes("apps"));
+// "Edit this page" points at the file the page is built from.
+const pageFiles = Object.keys(import.meta.glob("../pages/**/*.{astro,mdx}")).map((f) => f.replace("../pages/", ""));
+const componentDocs = Object.keys(import.meta.glob("../content/components/*.mdx")).map((f) => f.replace("../content/components/", ""));
+const route = path.slice(url("/").length).replace(/\/$/, "");
+function sourceOf(r: string): string {
+  const [first, second] = r.split("/");
+  if (first === "components" && second) return componentDocs.includes(`${second}.mdx`) ? `src/content/components/${second}.mdx` : "src/components/ComponentPage.astro";
+  if (first === "guides" && second) return "src/pages/guides/[framework].astro";
+  const found = [`${r}.mdx`, `${r}.astro`, `${r}/index.mdx`, `${r}/index.astro`].find((f) => pageFiles.includes(f.replace(/^\//, "")));
+  return `src/pages/${found ?? "index.astro"}`;
+}
+const editUrl = `${REPO}/edit/main/apps/docs/${sourceOf(route)}`;
 const fullTitle = title === "Mitena UI" ? "Mitena UI · Free Tailwind CSS components, UI blocks and design system" : `${title} · Mitena UI`;
 ---
 <!doctype html>
@@ -106,6 +118,15 @@ const fullTitle = title === "Mitena UI" ? "Mitena UI · Free Tailwind CSS compon
           </p>
         </footer>
       </main>
+      {!wide && (
+        <aside class="docs-toc" aria-labelledby="docs-toc-title">
+          <div class="docs-toc-inner">
+            <p class="docs-toc-title" id="docs-toc-title">On this page</p>
+            <nav aria-labelledby="docs-toc-title"><ul class="docs-toc-list" data-docs-toc></ul></nav>
+            <a class="docs-toc-edit" href={editUrl}><SquarePen size={16} aria-hidden="true" /> Edit this page</a>
+          </div>
+        </aside>
+      )}
     </div>
 
     <dialog id="docs-nav-drawer" class="mi-dialog" data-mi-dialog data-placement="start" data-size="sm" aria-labelledby="docs-nav-drawer-title">
@@ -137,6 +158,8 @@ const fullTitle = title === "Mitena UI" ? "Mitena UI · Free Tailwind CSS compon
       import "@mitena-ui/integrations/auto";
       // Text effects in plain-HTML and Astro examples.
       import "@mitena-ui/motion/auto";
+      import { initToc } from "../lib/toc.ts";
+      initToc();
     </script>
   </body>
 </html>
