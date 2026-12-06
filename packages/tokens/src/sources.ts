@@ -6,7 +6,7 @@ import motif from "./sources/brands/motif.json" with { type: "json" };
 import pomegranate from "./sources/brands/pomegranate.json" with { type: "json" };
 import type { BrandSource, TokenGroup, TokenSources } from "./types.ts";
 
-/** The committed, versioned token sources that ship with Motifspan. */
+/** The committed, versioned token sources that ship with Mitena. */
 export const sources: TokenSources = {
   primitives: primitives as unknown as TokenGroup,
   components: components as unknown as TokenGroup,

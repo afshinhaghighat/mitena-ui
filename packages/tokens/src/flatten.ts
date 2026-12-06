@@ -31,7 +31,7 @@ export function referenceOf(value: string | number): string | null {
   return match ? match[1]! : null;
 }
 
-/** `color.ink.600` → `--ms-color-ink-600` */
+/** `color.ink.600` → `--mi-color-ink-600` */
 export function cssVar(path: string): string {
-  return `--ms-${path.replace(/\./g, "-")}`;
+  return `--mi-${path.replace(/\./g, "-")}`;
 }

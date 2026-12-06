@@ -22,7 +22,7 @@ export interface ContrastPair {
   label: string;
 }
 
-/** Pairs that Motifspan components actually render together. */
+/** Pairs that Mitena components actually render together. */
 export const CONTRAST_PAIRS: ContrastPair[] = [
   { foreground: "text", background: "surface", min: 4.5, label: "Body text on page" },
   { foreground: "text", background: "surface-raised", min: 4.5, label: "Body text on cards" },
@@ -92,14 +92,14 @@ export function validateTokens(sources: TokenSources): TokenDiagnostic[] {
   for (const [layer, tokens] of Object.entries(layers)) {
     for (const t of tokens) {
       const problem = typeError(t.type, t.value);
-      if (problem) push({ level: "error", code: "MST001", path: `${layer}:${t.path}`, message: `Invalid ${t.type} value: ${problem}.` });
+      if (problem) push({ level: "error", code: "MIT001", path: `${layer}:${t.path}`, message: `Invalid ${t.type} value: ${problem}.` });
     }
   }
 
   const lightKeys = new Set(layers.light.map((t) => t.path));
   const darkKeys = new Set(layers.dark.map((t) => t.path));
-  for (const k of lightKeys) if (!darkKeys.has(k)) push({ level: "error", code: "MST002", path: k, theme: "dark", message: `Semantic role "${k}" is defined in light but missing in dark.` });
-  for (const k of darkKeys) if (!lightKeys.has(k)) push({ level: "error", code: "MST002", path: k, theme: "light", message: `Semantic role "${k}" is defined in dark but missing in light.` });
+  for (const k of lightKeys) if (!darkKeys.has(k)) push({ level: "error", code: "MIT002", path: k, theme: "dark", message: `Semantic role "${k}" is defined in light but missing in dark.` });
+  for (const k of darkKeys) if (!lightKeys.has(k)) push({ level: "error", code: "MIT002", path: k, theme: "light", message: `Semantic role "${k}" is defined in dark but missing in light.` });
 
   const brandNames = Object.keys(sources.brands);
   const shape = (name: string) => {
@@ -114,7 +114,7 @@ export function validateTokens(sources: TokenSources): TokenDiagnostic[] {
   const reference = new Set(shape(brandNames[0]!));
   for (const name of brandNames.slice(1)) {
     const keys = new Set(shape(name));
-    for (const k of reference) if (!keys.has(k)) push({ level: "error", code: "MST003", brand: name, path: k, message: `Brand "${name}" is missing "${k}", which "${brandNames[0]}" defines.` });
+    for (const k of reference) if (!keys.has(k)) push({ level: "error", code: "MIT003", brand: name, path: k, message: `Brand "${name}" is missing "${k}", which "${brandNames[0]}" defines.` });
   }
 
   for (const brand of brandNames) {
@@ -124,7 +124,7 @@ export function validateTokens(sources: TokenSources): TokenDiagnostic[] {
         resolved = resolveTokens(sources, brand, theme);
       } catch (error) {
         if (error instanceof TokenResolutionError) {
-          push({ level: "error", code: "MST004", brand, theme, path: error.path, message: error.message });
+          push({ level: "error", code: "MIT004", brand, theme, path: error.path, message: error.message });
           continue;
         }
         throw error;
@@ -135,7 +135,7 @@ export function validateTokens(sources: TokenSources): TokenDiagnostic[] {
         if (!result.pass) {
           push({
             level: "error",
-            code: "MST005",
+            code: "MIT005",
             brand,
             theme,
             path: `${result.foreground} on ${result.background}`,

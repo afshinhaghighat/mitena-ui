@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * motifspan-tokens: validate the bundled tokens or turn a theme-editor JSON
+ * mitena-tokens: validate the bundled tokens or turn a theme-editor JSON
  * override into CSS.
  *
- *   motifspan-tokens validate
- *   motifspan-tokens override theme.json [--selector ":root"] [--out theme.css]
+ *   mitena-tokens validate
+ *   mitena-tokens override theme.json [--selector ":root"] [--out theme.css]
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { buildOverrideCss, OVERRIDE_FORMAT_VERSION, type ThemeOverride } from "./css.ts";
@@ -24,12 +24,12 @@ if (command === "validate") {
 } else if (command === "override") {
   const file = rest.find((a) => !a.startsWith("--") && a !== flag("--selector") && a !== flag("--out"));
   if (!file) {
-    console.error("Usage: motifspan-tokens override <theme.json> [--selector <css>] [--out <file.css>]");
+    console.error("Usage: mitena-tokens override <theme.json> [--selector <css>] [--out <file.css>]");
     process.exit(2);
   }
   const override = JSON.parse(readFileSync(file, "utf8")) as ThemeOverride;
-  if (override.motifspan !== OVERRIDE_FORMAT_VERSION) {
-    console.error(`Unsupported override format "${override.motifspan}". This version reads format ${OVERRIDE_FORMAT_VERSION}.`);
+  if (override.mitena !== OVERRIDE_FORMAT_VERSION) {
+    console.error(`Unsupported override format "${override.mitena}". This version reads format ${OVERRIDE_FORMAT_VERSION}.`);
     process.exit(1);
   }
   const selector = flag("--selector");
@@ -38,6 +38,6 @@ if (command === "validate") {
   if (out) writeFileSync(out, css);
   else process.stdout.write(css);
 } else {
-  console.log("motifspan-tokens <validate | override <theme.json> [--selector <css>] [--out <file>]>");
+  console.log("mitena-tokens <validate | override <theme.json> [--selector <css>] [--out <file>]>");
   process.exit(command ? 2 : 0);
 }

@@ -1,7 +1,7 @@
 {
-  "name": "@motifspan/styles",
+  "name": "@mitena/styles",
   "version": "0.1.0",
-  "description": "Compiled, namespaced component CSS and themes for Motifspan UI. Works with or without Tailwind CSS v4: one-line Tailwind entry with theme utilities and custom variants, plus an opt-in reset.",
+  "description": "Compiled, namespaced component CSS and themes for Mitena UI. Works with or without Tailwind CSS v4: one-line Tailwind entry with theme utilities and custom variants, plus an opt-in reset.",
   "type": "module",
   "license": "MIT",
   "author": {
@@ -9,20 +9,20 @@
     "email": "afshin.hagigat@gmail.com",
     "url": "https://afshin.dev"
   },
-  "homepage": "https://afshinhaghighat.github.io/motifspan-ui/theming/",
+  "homepage": "https://afshinhaghighat.github.io/mitena-ui/theming/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/afshinhaghighat/motifspan-ui.git",
+    "url": "git+https://github.com/afshinhaghighat/mitena-ui.git",
     "directory": "packages/styles"
   },
-  "bugs": "https://github.com/afshinhaghighat/motifspan-ui/issues",
+  "bugs": "https://github.com/afshinhaghighat/mitena-ui/issues",
   "keywords": [
     "css",
     "design-system",
     "components",
     "tailwindcss",
     "theming",
-    "motifspan"
+    "mitena"
   ],
   "sideEffects": [
     "*.css"
@@ -30,11 +30,11 @@
   "exports": {
     ".": {
       "types": "./css.d.ts",
-      "default": "./dist/motifspan.css"
+      "default": "./dist/mitena.css"
     },
-    "./motifspan.css": {
+    "./mitena.css": {
       "types": "./css.d.ts",
-      "default": "./dist/motifspan.css"
+      "default": "./dist/mitena.css"
     },
     "./tokens.css": {
       "types": "./css.d.ts",
@@ -66,7 +66,7 @@
     },
     "./package.json": "./package.json"
   },
-  "style": "./dist/motifspan.css",
+  "style": "./dist/mitena.css",
   "files": [
     "README.md",
     "css.d.ts",
@@ -78,8 +78,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
-    "@motifspan/core": "workspace:^",
-    "@motifspan/tokens": "workspace:^",
+    "@mitena/core": "workspace:^",
+    "@mitena/tokens": "workspace:^",
     "@types/node": "^24.0.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
