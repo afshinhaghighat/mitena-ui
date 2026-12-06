@@ -2592,6 +2592,350 @@
       },
       "docs": "apps/docs/src/content/components/datepicker.mdx",
       "since": "0.2.0"
+    },
+    {
+      "id": "mitena/columns",
+      "name": "Columns",
+      "status": "beta",
+      "category": "Foundations and layout",
+      "description": "Equal or weighted columns that stack on small screens.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "Columns",
+          "example": "apps/docs/src/examples/columns/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "Columns",
+          "importPath": "@mitena-ui/astro/Columns.astro",
+          "example": "apps/docs/src/examples/columns/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/styles",
+          "export": ".mi-columns",
+          "importPath": "@mitena-ui/styles/mitena.css",
+          "example": "apps/docs/src/examples/columns/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/columns.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/splitter",
+      "name": "Layout splitter",
+      "status": "beta",
+      "category": "Foundations and layout",
+      "description": "Two resizable panes with a draggable, keyboard-operable handle.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "Splitter",
+          "example": "apps/docs/src/examples/splitter/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "Splitter",
+          "importPath": "@mitena-ui/astro/Splitter.astro",
+          "example": "apps/docs/src/examples/splitter/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": "[data-mi-splitter]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/splitter/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/splitter.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/prose",
+      "name": "Typography",
+      "status": "beta",
+      "category": "Content and media",
+      "description": "Styles plain HTML content such as Markdown output and CMS rich text.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "Prose",
+          "example": "apps/docs/src/examples/prose/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "Prose",
+          "importPath": "@mitena-ui/astro/Prose.astro",
+          "example": "apps/docs/src/examples/prose/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/styles",
+          "export": ".mi-prose",
+          "importPath": "@mitena-ui/styles/mitena.css",
+          "example": "apps/docs/src/examples/prose/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/prose.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/figure",
+      "name": "Images",
+      "status": "beta",
+      "category": "Content and media",
+      "description": "Responsive images with captions, aspect ratios, frames and hover zoom.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "Figure",
+          "example": "apps/docs/src/examples/figure/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "Figure",
+          "importPath": "@mitena-ui/astro/Figure.astro",
+          "example": "apps/docs/src/examples/figure/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/styles",
+          "export": ".mi-figure",
+          "importPath": "@mitena-ui/styles/mitena.css",
+          "example": "apps/docs/src/examples/figure/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/figure.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/link",
+      "name": "Links",
+      "status": "beta",
+      "category": "Navigation",
+      "description": "Inline and call-to-action links with external and arrow variants.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "Link",
+          "example": "apps/docs/src/examples/link/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "Link",
+          "importPath": "@mitena-ui/astro/Link.astro",
+          "example": "apps/docs/src/examples/link/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/styles",
+          "export": ".mi-link",
+          "importPath": "@mitena-ui/styles/mitena.css",
+          "example": "apps/docs/src/examples/link/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/link.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/divider",
+      "name": "Divider",
+      "status": "beta",
+      "category": "Foundations and layout",
+      "description": "Horizontal, labelled and vertical separators.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "Divider",
+          "example": "apps/docs/src/examples/divider/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "Divider",
+          "importPath": "@mitena-ui/astro/Divider.astro",
+          "example": "apps/docs/src/examples/divider/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/styles",
+          "export": ".mi-divider",
+          "importPath": "@mitena-ui/styles/mitena.css",
+          "example": "apps/docs/src/examples/divider/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/divider.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/kbd",
+      "name": "Kbd",
+      "status": "beta",
+      "category": "Content and media",
+      "description": "Keyboard keys and shortcuts.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "Kbd, KbdCombo",
+          "example": "apps/docs/src/examples/kbd/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "Kbd",
+          "importPath": "@mitena-ui/astro/Kbd.astro",
+          "example": "apps/docs/src/examples/kbd/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/styles",
+          "export": ".mi-kbd",
+          "importPath": "@mitena-ui/styles/mitena.css",
+          "example": "apps/docs/src/examples/kbd/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/kbd.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/scroll-area",
+      "name": "Custom scrollbar",
+      "status": "beta",
+      "category": "Foundations and layout",
+      "description": "Scroll regions with thin, brand or hidden themed scrollbars.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "ScrollArea",
+          "example": "apps/docs/src/examples/scroll-area/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "ScrollArea",
+          "importPath": "@mitena-ui/astro/ScrollArea.astro",
+          "example": "apps/docs/src/examples/scroll-area/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Static component: no Alpine behavior needed. Use the plain HTML markup."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/styles",
+          "export": ".mi-scroll",
+          "importPath": "@mitena-ui/styles/mitena.css",
+          "example": "apps/docs/src/examples/scroll-area/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/scroll-area.mdx",
+      "since": "0.2.0"
     }
   ]
 }
