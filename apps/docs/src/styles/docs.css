@@ -51,7 +51,7 @@
   /* Group headings lead each section: strong text, heading face and an accent
      bar, with a hairline between groups. Links stay a step quieter. */
   .docs-nav-group + .docs-nav-group { margin-block-start: var(--ms-space-5); padding-block-start: var(--ms-space-5); border-block-start: 1px solid var(--ms-border); }
-  .docs-nav-title { display: flex; align-items: center; gap: var(--ms-space-2); margin: 0 0 var(--ms-space-2); padding-inline: var(--ms-space-3); font-family: var(--ms-font-heading); font-size: 0.8125rem; font-weight: 800; line-height: 1.3; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ms-text); }
+  .docs-nav-title { display: flex; align-items: center; gap: var(--ms-space-2); margin: 0 0 var(--ms-space-2); padding-inline: var(--ms-space-3); font-family: var(--ms-font-heading); font-size: 0.8125rem; font-weight: var(--ms-font-weight-bold); line-height: 1.3; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ms-text); }
   .docs-nav-title::before { content: ""; flex: none; inline-size: 3px; block-size: 0.95em; border-radius: 2px; background: var(--ms-action); }
   :is(.docs-sidebar, #docs-nav-drawer) .ms-nav-list a { padding-block: 6px; font-size: var(--ms-font-size-sm); font-weight: var(--ms-font-weight-regular); }
   :is(.docs-sidebar, #docs-nav-drawer) .ms-nav-list [aria-current="page"] { font-weight: var(--ms-font-weight-semibold); }
