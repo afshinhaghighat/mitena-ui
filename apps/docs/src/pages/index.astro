@@ -1,5 +1,6 @@
 ---
 import { Code } from "astro:components";
+import { ArrowLeftRight, CircleCheck, Layers, PenTool, Puzzle, Shapes, Sparkles, Wind } from "@lucide/astro";
 import Docs from "../layouts/Docs.astro";
 import ReactExample from "../components/ReactExample.tsx";
 import { components, url, REPO } from "../lib/site.ts";
@@ -129,12 +130,12 @@ const snippets = [
     <div class="home-section-inner">
       <h2>Built for teams that ship to more than one place</h2>
       <ul class="home-feature-grid">
-        <li><span class="home-icon" aria-hidden="true">◐</span><h3>Layered tokens</h3><p>Primitives, brand ramps, semantic light and dark roles, then component aliases. Change a brand without touching a single component.</p></li>
-        <li><span class="home-icon" aria-hidden="true">⇄</span><h3>RTL and locales</h3><p>Logical properties everywhere, direction-aware keyboard handling and built-in strings for English, German and Persian.</p></li>
-        <li><span class="home-icon" aria-hidden="true">≋</span><h3>Tailwind CSS v4 ready</h3><p>Components sit in Tailwind's components layer, so utilities always win. Tokens become utilities and states become variants.</p></li>
-        <li><span class="home-icon" aria-hidden="true">✓</span><h3>Tested for real</h3><p>Unit tests per package, plus Playwright and axe runs in Chromium, Firefox and WebKit on every pull request.</p></li>
-        <li><span class="home-icon" aria-hidden="true">✎</span><h3>Design to code</h3><p>A registry maps Figma components and variants to code. Fixtures let you walk through the MCP handoff offline.</p></li>
-        <li><span class="home-icon" aria-hidden="true">⊕</span><h3>Extend safely</h3><p>Fork the registry under your own scope, add components like an order summary, and upgrade upstream without collisions.</p></li>
+        <li><span class="home-icon" aria-hidden="true"><Layers size={20} /></span><h3>Layered tokens</h3><p>Primitives, brand ramps, semantic light and dark roles, then component aliases. Change a brand without touching a single component.</p></li>
+        <li><span class="home-icon" aria-hidden="true"><ArrowLeftRight size={20} /></span><h3>RTL and locales</h3><p>Logical properties everywhere, direction-aware keyboard handling and built-in strings for English, German and Persian.</p></li>
+        <li><span class="home-icon" aria-hidden="true"><Wind size={20} /></span><h3>Tailwind CSS v4 ready</h3><p>Components sit in Tailwind's components layer, so utilities always win. Tokens become utilities and states become variants.</p></li>
+        <li><span class="home-icon" aria-hidden="true"><CircleCheck size={20} /></span><h3>Tested for real</h3><p>Unit tests per package, plus Playwright and axe runs in Chromium, Firefox and WebKit on every pull request.</p></li>
+        <li><span class="home-icon" aria-hidden="true"><PenTool size={20} /></span><h3>Design to code</h3><p>A registry maps Figma components and variants to code. Fixtures let you walk through the MCP handoff offline.</p></li>
+        <li><span class="home-icon" aria-hidden="true"><Puzzle size={20} /></span><h3>Extend safely</h3><p>Fork the registry under your own scope, add components like an order summary, and upgrade upstream without collisions.</p></li>
       </ul>
     </div>
   </section>
@@ -153,6 +154,30 @@ const snippets = [
           <span><strong>Ceramics storefront</strong><small>Astro · products, workshops, FAQ and contact form, bilingual</small></span>
         </a>
       </div>
+    </div>
+  </section>
+
+  <section class="home-section home-credits" aria-labelledby="credits-title">
+    <div class="home-section-inner">
+      <h2 id="credits-title">Built on great open source</h2>
+      <p class="lead">Mitena UI stands on three projects we love. Thank you to their authors and communities.</p>
+      <ul class="home-credit-grid">
+        <li>
+          <span class="home-icon" aria-hidden="true"><Wind size={20} /></span>
+          <h3><a href="https://tailwindcss.com">Tailwind CSS</a></h3>
+          <p>Mitena UI plugs into Tailwind CSS v4: tokens become utilities, states become variants, and components sit in its components layer.</p>
+        </li>
+        <li>
+          <span class="home-icon" aria-hidden="true"><Shapes size={20} /></span>
+          <h3><a href="https://lucide.dev">Lucide</a></h3>
+          <p>Every icon in the components, the docs and the examples is a Lucide icon, so your own Lucide icons match out of the box.</p>
+        </li>
+        <li>
+          <span class="home-icon" aria-hidden="true"><Sparkles size={20} /></span>
+          <h3><a href="https://motion.dev">Motion</a></h3>
+          <p>The text effects, from blur and split text to the typewriter and circular text, are animated with Motion and respect reduced motion.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -224,6 +249,12 @@ const snippets = [
     .home-feature-grid li { padding: var(--mi-space-6); border-radius: var(--mi-radius-xl); background: var(--mi-surface); border: 1px solid var(--mi-border); }
     .home-feature-grid h3 { margin: var(--mi-space-3) 0 var(--mi-space-2); font-family: var(--mi-font-heading); font-size: var(--mi-font-size-xl); }
     .home-feature-grid p { margin: 0; color: var(--mi-text-muted); line-height: 1.6; }
+    .home-credit-grid { list-style: none; margin: var(--mi-space-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--mi-space-6); }
+    .home-credit-grid li { padding: var(--mi-space-6); border-radius: var(--mi-radius-xl); background: var(--mi-surface); border: 1px solid var(--mi-border); }
+    .home-credit-grid h3 { margin: var(--mi-space-3) 0 var(--mi-space-2); font-family: var(--mi-font-heading); font-size: var(--mi-font-size-xl); }
+    .home-credit-grid h3 a { color: inherit; text-decoration: none; }
+    .home-credit-grid h3 a:hover { color: var(--mi-link); text-decoration: underline; }
+    .home-credit-grid p { margin: 0; color: var(--mi-text-muted); line-height: 1.6; }
     .home-icon { display: inline-grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 12px; background: var(--mi-action-subtle); color: var(--mi-action-subtle-text); font-size: 20px; }
     .home-demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--mi-space-6); }
     .home-demo { display: grid; gap: var(--mi-space-3); color: var(--mi-text); text-decoration: none; }
