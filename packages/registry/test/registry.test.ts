@@ -9,7 +9,7 @@ const codes = (r: Registry, upstream?: Registry) => validateRegistry(r, upstream
 const extension: Registry = {
   name: "@acme/mitena-extension",
   version: "1.0.0",
-  extends: { registry: "@mitena-ui/registry", range: "^0.1.0" },
+  extends: { registry: "@mitena-ui/registry", range: `^${registry.version}` },
   components: [
     {
       id: "acme/order-summary",
@@ -57,13 +57,13 @@ describe("validateRegistry", () => {
 
   it("reports missing dependencies, bad adapters and incompatible versions", () => {
     const r = structuredClone(extension);
-    r.extends!.range = "^0.3.0";
+    r.extends!.range = "^99.0.0";
     r.components[0]!.dependencies!.push("mitena/sparkline");
     (r.components[0]!.adapters as Record<string, unknown>).svelte = { status: "supported" };
     r.components[0]!.adapters.react = { status: "supported" };
     const diagnostics = validateRegistry(r, { upstream: registry });
     const byCode = (code: string) => diagnostics.filter((d) => d.code === code);
-    expect(byCode("MIR004")[0]!.message).toContain("0.1.0 is installed");
+    expect(byCode("MIR004")[0]!.message).toContain(`${registry.version} is installed`);
     expect(byCode("MIR002")[0]!.message).toContain("mitena/sparkline");
     expect(byCode("MIR005").length).toBe(2);
     for (const d of diagnostics) expect(d.hint, d.code).toBeTruthy();
