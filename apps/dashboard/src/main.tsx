@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@motifspan/styles";
 import "./app.css";
+import "../../shared/fonts/lahzeh/lahzeh.css";
 import { applyThemePreview, listenForThemePreview, themeFromSearch } from "@motifspan/dom";
 import { App } from "./App.tsx";
 

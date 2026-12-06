@@ -1,6 +1,7 @@
 import type { Preview } from "@storybook/react-vite";
 import "@motifspan/styles";
 import "./fonts.css";
+import "../../../apps/shared/fonts/lahzeh/lahzeh.css";
 import { ThemeScope } from "../src/index.ts";
 
 const preview: Preview = {
