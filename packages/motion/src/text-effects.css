@@ -1,0 +1,114 @@
+/* Mitena UI text effects. Motion drives blur, split, wavy, circular, dynamic
+   and typewriter; glitch, gradient, shimmer and focus are CSS. Everything
+   settles to plain, readable text under prefers-reduced-motion. */
+@layer mitena.components {
+  .mi-text-effect { display: inline-block; }
+  .mi-text-effect [data-part="piece"] { display: inline-block; white-space: pre; will-change: transform, opacity, filter; }
+  .mi-text-effect [data-part="visual"] { display: inline; }
+
+  /* Focus on hover: the hovered word stays sharp, the rest soften. */
+  .mi-text-effect[data-mi-text-effect="focus"] [data-part="piece"] { transition: filter var(--mi-duration-base) ease, opacity var(--mi-duration-base) ease; }
+  .mi-text-effect[data-mi-text-effect="focus"]:hover [data-part="piece"]:not(:hover) { filter: blur(var(--mi-focus-blur, 3px)); opacity: 0.45; }
+
+  /* Gradient: a brand gradient that drifts across the letters. */
+  .mi-text-effect[data-mi-text-effect="gradient"] {
+    background: linear-gradient(100deg, var(--mi-brand-600), var(--mi-accent-500), var(--mi-brand-400), var(--mi-brand-600));
+    background-size: 300% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: mi-text-gradient var(--mi-gradient-duration, 6s) linear infinite;
+  }
+  @keyframes mi-text-gradient { to { background-position: 300% 0; } }
+
+  /* Shimmer: a band of light sweeps over muted text. */
+  .mi-text-effect[data-mi-text-effect="shimmer"] {
+    --_base: var(--mi-text-muted);
+    --_shine: var(--mi-text);
+    background: linear-gradient(110deg, var(--_base) 35%, var(--_shine) 50%, var(--_base) 65%) 0 0 / 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: mi-text-shimmer var(--mi-shimmer-duration, 2.4s) linear infinite;
+  }
+  @keyframes mi-text-shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+
+  /* Glitch: two offset, color-split slices jitter over the text. */
+  .mi-text-effect[data-mi-text-effect="glitch"] { position: relative; }
+  .mi-text-effect[data-mi-text-effect="glitch"]::before,
+  .mi-text-effect[data-mi-text-effect="glitch"]::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .mi-text-effect[data-mi-text-effect="glitch"]::before { color: var(--mi-accent-500); }
+  .mi-text-effect[data-mi-text-effect="glitch"]::after { color: var(--mi-brand-400); }
+  .mi-text-effect[data-mi-text-effect="glitch"]:is(:hover, [data-trigger="always"])::before { opacity: 0.85; animation: mi-glitch-a 1.6s steps(1) infinite; }
+  .mi-text-effect[data-mi-text-effect="glitch"]:is(:hover, [data-trigger="always"])::after { opacity: 0.85; animation: mi-glitch-b 1.3s steps(1) infinite; }
+  @keyframes mi-glitch-a {
+    0% { clip-path: inset(10% 0 70% 0); transform: translate(-3px, -1px); }
+    20% { clip-path: inset(55% 0 20% 0); transform: translate(3px, 1px); }
+    40% { clip-path: inset(30% 0 50% 0); transform: translate(-2px, 0); }
+    60% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -1px); }
+    80% { clip-path: inset(0 0 85% 0); transform: translate(-1px, 1px); }
+    100% { clip-path: inset(45% 0 40% 0); transform: translate(0); }
+  }
+  @keyframes mi-glitch-b {
+    0% { clip-path: inset(65% 0 10% 0); transform: translate(3px, 1px); }
+    25% { clip-path: inset(15% 0 65% 0); transform: translate(-3px, 0); }
+    50% { clip-path: inset(40% 0 35% 0); transform: translate(2px, -1px); }
+    75% { clip-path: inset(85% 0 0 0); transform: translate(-2px, 1px); }
+    100% { clip-path: inset(5% 0 80% 0); transform: translate(0); }
+  }
+
+  /* Circular: letters around a ring. */
+  .mi-text-effect[data-mi-text-effect="circular"] {
+    --_size: var(--mi-circular-size, 10rem);
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    font-size: var(--mi-circular-font-size, 0.8rem);
+    font-weight: var(--mi-font-weight-semibold, 600);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .mi-text-effect[data-mi-text-effect="circular"] [data-part="visual"] { position: absolute; inset: 0; display: block; }
+  .mi-text-effect[data-mi-text-effect="circular"] [data-part="piece"] {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    block-size: 50%;
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(var(--_angle));
+  }
+  .mi-text-effect[data-mi-text-effect="circular"] > [data-part="center"] { position: relative; z-index: 1; display: grid; place-items: center; }
+
+  /* Dynamic: words swap in place; the sizer holds the width of the longest. */
+  .mi-text-effect[data-mi-text-effect="dynamic"] { display: inline-grid; vertical-align: bottom; }
+  .mi-text-effect[data-mi-text-effect="dynamic"] > :is([data-part="word"], [data-part="sizer"]) { grid-area: 1 / 1; white-space: nowrap; }
+  .mi-text-effect[data-mi-text-effect="dynamic"] > [data-part="sizer"] { visibility: hidden; }
+  .mi-text-effect[data-mi-text-effect="dynamic"] > [data-part="word"] { display: inline-block; color: var(--mi-dynamic-color, var(--mi-action)); }
+
+  /* Typewriter caret. */
+  .mi-text-effect[data-mi-text-effect="typewriter"] [data-part="caret"] {
+    display: inline-block;
+    inline-size: 0.08em;
+    min-inline-size: 2px;
+    block-size: 1em;
+    margin-inline-start: 0.06em;
+    vertical-align: -0.1em;
+    background: var(--mi-typewriter-caret, var(--mi-action));
+    animation: mi-caret 1s steps(1) infinite;
+  }
+  @keyframes mi-caret { 50% { opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mi-text-effect, .mi-text-effect::before, .mi-text-effect::after, .mi-text-effect * { animation: none !important; transition: none !important; }
+    .mi-text-effect[data-mi-text-effect="glitch"]::before, .mi-text-effect[data-mi-text-effect="glitch"]::after { display: none; }
+    .mi-text-effect[data-mi-text-effect="focus"]:hover [data-part="piece"]:not(:hover) { filter: none; opacity: 1; }
+  }
+}
