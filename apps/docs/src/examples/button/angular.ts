@@ -1,17 +1,17 @@
 import { Component } from "@angular/core";
-import { MsButton } from "@motifspan/angular";
+import { MiButton } from "@mitena/angular";
 
 @Component({
   selector: "example-button",
-  imports: [MsButton],
+  imports: [MiButton],
   template: `
-    <div class="ms-inline" data-gap="3">
-      <button msButton>Save changes</button>
-      <button msButton intent="secondary">Preview</button>
-      <button msButton intent="ghost">Cancel</button>
-      <button msButton intent="danger">Delete</button>
-      <button msButton loading>Publishing</button>
-      <button msButton size="sm" disabled>Disabled</button>
+    <div class="mi-inline" data-gap="3">
+      <button miButton>Save changes</button>
+      <button miButton intent="secondary">Preview</button>
+      <button miButton intent="ghost">Cancel</button>
+      <button miButton intent="danger">Delete</button>
+      <button miButton loading>Publishing</button>
+      <button miButton size="sm" disabled>Disabled</button>
     </div>
   `,
 })

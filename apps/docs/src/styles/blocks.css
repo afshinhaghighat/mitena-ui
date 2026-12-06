@@ -1,6 +1,6 @@
-/* UI block previews: Tailwind CSS v4 plus the Motifspan entry, exactly as a consumer sets it up. */
+/* UI block previews: Tailwind CSS v4 plus the Mitena entry, exactly as a consumer sets it up. */
 @import "tailwindcss" source(none);
 @source "../blocks";
-@import "@motifspan/styles/tailwind.css";
+@import "@mitena/styles/tailwind.css";
 
 html, body { margin: 0; }

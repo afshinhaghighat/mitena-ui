@@ -1,4 +1,4 @@
-import { Breadcrumb } from "@motifspan/react";
+import { Breadcrumb } from "@mitena/react";
 
 export default function Example() {
   return (

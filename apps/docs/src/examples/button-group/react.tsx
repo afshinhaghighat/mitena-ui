@@ -1,4 +1,4 @@
-import { Button, ButtonGroup } from "@motifspan/react";
+import { Button, ButtonGroup } from "@mitena/react";
 
 export default function Example() {
   return (

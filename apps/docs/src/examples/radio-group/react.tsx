@@ -1,4 +1,4 @@
-import { RadioGroup } from "@motifspan/react";
+import { RadioGroup } from "@mitena/react";
 
 export default function Example() {
   return (

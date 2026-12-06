@@ -1,10 +1,10 @@
-import { Spinner } from "@motifspan/react";
+import { Spinner } from "@mitena/react";
 
 export default function Example() {
   return (
-    <div className="ms-inline" data-gap="3">
+    <div className="mi-inline" data-gap="3">
       <Spinner label="Loading orders" />
-      <span className="ms-text-muted">Loading orders…</span>
+      <span className="mi-text-muted">Loading orders…</span>
     </div>
   );
 }

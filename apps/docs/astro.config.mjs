@@ -4,7 +4,7 @@ import react from "@astrojs/react";
 import vue from "@astrojs/vue";
 import tailwindcss from "@tailwindcss/vite";
 
-const base = process.env.DOCS_BASE ?? "/motifspan-ui";
+const base = process.env.DOCS_BASE ?? "/mitena-ui";
 
 export default defineConfig({
   site: "https://afshinhaghighat.github.io",

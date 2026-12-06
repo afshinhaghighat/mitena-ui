@@ -89,7 +89,7 @@ export function findRegions(code: string, language: string): RegionLine[] {
 export function regionTransformer(code: string, lang: string): ShikiTransformer {
   const regions = findRegions(code, lang);
   return {
-    name: "motifspan:regions",
+    name: "mitena:regions",
     line(node, line) {
       const r = regions[line - 1];
       if (!r) return;

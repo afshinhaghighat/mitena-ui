@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Button, Dialog, Field, Input } from "@motifspan/vue";
+import { Button, Dialog, Field, Input } from "@mitena/vue";
 
 const open = ref(false);
 const email = ref("");

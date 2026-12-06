@@ -1,4 +1,4 @@
-import { Stack, Switch } from "@motifspan/react";
+import { Stack, Switch } from "@mitena/react";
 
 export default function Example() {
   return (

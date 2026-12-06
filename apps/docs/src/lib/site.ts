@@ -1,10 +1,10 @@
-import { registry, type ComponentEntry } from "@motifspan/registry";
+import { registry, type ComponentEntry } from "@mitena/registry";
 
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 /** Prefixes an internal path with the deploy base. */
 export const url = (path: string) => `${BASE}${path.startsWith("/") ? path : `/${path}`}`;
 
-export const REPO = "https://github.com/afshinhaghighat/motifspan-ui";
+export const REPO = "https://github.com/afshinhaghighat/mitena-ui";
 
 export const FRAMEWORKS = [
   { id: "react", label: "React" },

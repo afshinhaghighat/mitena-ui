@@ -1,15 +1,15 @@
 ---
 /**
  * Mounts one Angular example on the client. The examples use the published,
- * partial-compiled @motifspan/angular build; the JIT compiler links it in the
+ * partial-compiled @mitena/angular build; the JIT compiler links it in the
  * browser, so it loads only when an Angular preview scrolls into view.
  */
 interface Props { slug: string }
 const { slug } = Astro.props;
 ---
-<ms-angular-example data-slug={slug}>
-  <p class="ms-text-muted angular-loading">Loading the Angular example…</p>
-</ms-angular-example>
+<mi-angular-example data-slug={slug}>
+  <p class="mi-text-muted angular-loading">Loading the Angular example…</p>
+</mi-angular-example>
 
 <script>
   class AngularExampleElement extends HTMLElement {
@@ -26,9 +26,9 @@ const { slug } = Astro.props;
       this.#observer?.disconnect();
     }
   }
-  if (!customElements.get("ms-angular-example")) customElements.define("ms-angular-example", AngularExampleElement);
+  if (!customElements.get("mi-angular-example")) customElements.define("mi-angular-example", AngularExampleElement);
 </script>
 
 <style>
-  ms-angular-example { display: block; }
+  mi-angular-example { display: block; }
 </style>

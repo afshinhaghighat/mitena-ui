@@ -1,4 +1,4 @@
-import { Menu } from "@motifspan/react";
+import { Menu } from "@mitena/react";
 
 export default function Example() {
   return (

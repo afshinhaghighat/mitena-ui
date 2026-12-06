@@ -1,4 +1,4 @@
-import { Progress, Stack } from "@motifspan/react";
+import { Progress, Stack } from "@mitena/react";
 
 export default function Example() {
   return (

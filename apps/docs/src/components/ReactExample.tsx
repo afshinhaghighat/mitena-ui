@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { MotifspanProvider } from "@motifspan/react";
+import { MitenaProvider } from "@mitena/react";
 
 const modules = import.meta.glob<{ default: ComponentType }>("../examples/*/react.tsx", { eager: true });
 
@@ -8,8 +8,8 @@ export default function ReactExample({ slug }: { slug: string }) {
   const Example = modules[`../examples/${slug}/react.tsx`]?.default;
   if (!Example) return <p>Missing example: {slug}</p>;
   return (
-    <MotifspanProvider>
+    <MitenaProvider>
       <Example />
-    </MotifspanProvider>
+    </MitenaProvider>
   );
 }

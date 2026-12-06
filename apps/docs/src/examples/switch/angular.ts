@@ -1,13 +1,13 @@
 import { Component, signal } from "@angular/core";
-import { MsSwitch } from "@motifspan/angular";
+import { MiSwitch } from "@mitena/angular";
 
 @Component({
   selector: "example-switch",
-  imports: [MsSwitch],
+  imports: [MiSwitch],
   template: `
-    <div class="ms-stack" data-gap="3">
-      <ms-switch label="Dark mode follows the system" [(checked)]="system" />
-      <ms-switch label="Compact tables" description="Shows more rows on small screens." [(checked)]="compact" />
+    <div class="mi-stack" data-gap="3">
+      <mi-switch label="Dark mode follows the system" [(checked)]="system" />
+      <mi-switch label="Compact tables" description="Shows more rows on small screens." [(checked)]="compact" />
     </div>
   `,
 })

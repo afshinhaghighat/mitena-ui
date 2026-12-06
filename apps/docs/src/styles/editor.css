@@ -1,42 +1,42 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600;700&family=Lato:wght@400;700&display=swap");
 
-@layer motifspan.utilities {
-  .te-intro { max-inline-size: 96rem; margin-inline: auto; padding: var(--ms-space-8) clamp(var(--ms-space-4), 4vw, var(--ms-space-10)) var(--ms-space-4); }
+@layer mitena.utilities {
+  .te-intro { max-inline-size: 96rem; margin-inline: auto; padding: var(--mi-space-8) clamp(var(--mi-space-4), 4vw, var(--mi-space-10)) var(--mi-space-4); }
   .te-intro h1 { margin: 0; font-size: clamp(2.2rem, 4vw, 3rem); }
   .te-intro .lead { max-inline-size: 44rem; }
-  .te { display: grid; grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr); gap: var(--ms-space-6); max-inline-size: 96rem; margin-inline: auto; padding-inline: clamp(var(--ms-space-4), 4vw, var(--ms-space-10)); align-items: start; }
+  .te { display: grid; grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr); gap: var(--mi-space-6); max-inline-size: 96rem; margin-inline: auto; padding-inline: clamp(var(--mi-space-4), 4vw, var(--mi-space-10)); align-items: start; }
   @media (max-width: 60em) { .te { grid-template-columns: minmax(0, 1fr); } }
-  .te-controls { position: sticky; inset-block-start: 80px; max-block-size: calc(100dvh - 96px); overflow: auto; border: 1px solid var(--ms-border); border-radius: var(--ms-radius-xl); background: var(--ms-surface); padding: var(--ms-space-2) var(--ms-space-5) var(--ms-space-5); scrollbar-width: thin; }
+  .te-controls { position: sticky; inset-block-start: 80px; max-block-size: calc(100dvh - 96px); overflow: auto; border: 1px solid var(--mi-border); border-radius: var(--mi-radius-xl); background: var(--mi-surface); padding: var(--mi-space-2) var(--mi-space-5) var(--mi-space-5); scrollbar-width: thin; }
   @media (max-width: 60em) { .te-controls { position: static; max-block-size: none; } }
   .te-ramps-scope { background: transparent; }
-  .te-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ms-space-2); }
-  .te-preset { display: flex; align-items: center; gap: var(--ms-space-2); padding: var(--ms-space-2); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-md); background: var(--ms-surface); color: var(--ms-text); font: inherit; font-size: var(--ms-font-size-sm); cursor: pointer; text-align: start; }
+  .te-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mi-space-2); }
+  .te-preset { display: flex; align-items: center; gap: var(--mi-space-2); padding: var(--mi-space-2); border: 1px solid var(--mi-border); border-radius: var(--mi-radius-md); background: var(--mi-surface); color: var(--mi-text); font: inherit; font-size: var(--mi-font-size-sm); cursor: pointer; text-align: start; }
   .te-preset span { inline-size: 22px; block-size: 22px; border-radius: 6px; flex: none; }
-  .te-preset[aria-pressed="true"] { border-color: var(--ms-action); box-shadow: 0 0 0 1px var(--ms-action); }
-  .te-preset:focus-visible { outline: 2px solid var(--ms-focus-ring); outline-offset: 2px; }
-  .te-fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: var(--ms-space-3); }
-  .te-fieldset legend { font-family: var(--ms-font-heading); font-weight: var(--ms-heading-weight); font-size: var(--ms-font-size-lg); margin-block-end: var(--ms-space-1); padding: 0; }
-  .te-fieldset > p { margin: 0; font-size: var(--ms-font-size-sm); }
-  .te-color { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: var(--ms-space-3); }
-  .te-color input { inline-size: 44px; block-size: 44px; padding: 0; border: 1px solid var(--ms-border-strong); border-radius: var(--ms-radius-md); background: none; cursor: pointer; }
+  .te-preset[aria-pressed="true"] { border-color: var(--mi-action); box-shadow: 0 0 0 1px var(--mi-action); }
+  .te-preset:focus-visible { outline: 2px solid var(--mi-focus-ring); outline-offset: 2px; }
+  .te-fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: var(--mi-space-3); }
+  .te-fieldset legend { font-family: var(--mi-font-heading); font-weight: var(--mi-heading-weight); font-size: var(--mi-font-size-lg); margin-block-end: var(--mi-space-1); padding: 0; }
+  .te-fieldset > p { margin: 0; font-size: var(--mi-font-size-sm); }
+  .te-color { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: var(--mi-space-3); }
+  .te-color input { inline-size: 44px; block-size: 44px; padding: 0; border: 1px solid var(--mi-border-strong); border-radius: var(--mi-radius-md); background: none; cursor: pointer; }
   .te-color input::-webkit-color-swatch-wrapper { padding: 3px; }
   .te-color input::-webkit-color-swatch { border: 0; border-radius: 6px; }
-  .te-color label { display: grid; font-size: var(--ms-font-size-sm); }
-  .te-color label span { color: var(--ms-text-muted); font-size: var(--ms-font-size-xs); }
-  .te-color code { font-size: var(--ms-font-size-xs); }
-  .te-ramp { display: grid; grid-template-columns: repeat(11, 1fr); block-size: 18px; border-radius: 6px; overflow: hidden; border: 1px solid var(--ms-border); }
-  .te-slider label { display: flex; justify-content: space-between; font-size: var(--ms-font-size-sm); font-weight: var(--ms-font-weight-medium); }
-  .te-slider output { color: var(--ms-text-muted); font-family: var(--ms-font-mono); font-size: var(--ms-font-size-xs); }
-  .te-slider-row { display: flex; align-items: center; gap: var(--ms-space-2); }
-  .te-slider input[type="range"] { flex: 1; accent-color: var(--ms-action); }
-  .te-export pre { max-block-size: 14rem; margin-block-start: var(--ms-space-2); font-size: 12px; }
-  .te-stage { display: grid; gap: var(--ms-space-3); min-inline-size: 0; }
-  .te-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ms-space-3); }
-  .te-contrast { min-block-size: 28px; font-size: var(--ms-font-size-sm); }
+  .te-color label { display: grid; font-size: var(--mi-font-size-sm); }
+  .te-color label span { color: var(--mi-text-muted); font-size: var(--mi-font-size-xs); }
+  .te-color code { font-size: var(--mi-font-size-xs); }
+  .te-ramp { display: grid; grid-template-columns: repeat(11, 1fr); block-size: 18px; border-radius: 6px; overflow: hidden; border: 1px solid var(--mi-border); }
+  .te-slider label { display: flex; justify-content: space-between; font-size: var(--mi-font-size-sm); font-weight: var(--mi-font-weight-medium); }
+  .te-slider output { color: var(--mi-text-muted); font-family: var(--mi-font-mono); font-size: var(--mi-font-size-xs); }
+  .te-slider-row { display: flex; align-items: center; gap: var(--mi-space-2); }
+  .te-slider input[type="range"] { flex: 1; accent-color: var(--mi-action); }
+  .te-export pre { max-block-size: 14rem; margin-block-start: var(--mi-space-2); font-size: 12px; }
+  .te-stage { display: grid; gap: var(--mi-space-3); min-inline-size: 0; }
+  .te-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--mi-space-3); }
+  .te-contrast { min-block-size: 28px; font-size: var(--mi-font-size-sm); }
   .te-contrast summary { cursor: pointer; list-style: none; }
-  .te-contrast ul { margin: var(--ms-space-2) 0 0; padding-inline-start: var(--ms-space-5); }
-  .te-canvas { padding: var(--ms-space-6); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-xl); background: var(--ms-surface-sunken); }
-  .te-sample-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--ms-space-4); align-items: start; }
-  .te-price { font-family: var(--ms-font-heading); font-size: var(--ms-font-size-3xl); margin: 0; }
-  .te-frame { inline-size: 100%; block-size: min(78vh, 760px); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-xl); background: var(--ms-surface); }
+  .te-contrast ul { margin: var(--mi-space-2) 0 0; padding-inline-start: var(--mi-space-5); }
+  .te-canvas { padding: var(--mi-space-6); border: 1px solid var(--mi-border); border-radius: var(--mi-radius-xl); background: var(--mi-surface-sunken); }
+  .te-sample-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--mi-space-4); align-items: start; }
+  .te-price { font-family: var(--mi-font-heading); font-size: var(--mi-font-size-3xl); margin: 0; }
+  .te-frame { inline-size: 100%; block-size: min(78vh, 760px); border: 1px solid var(--mi-border); border-radius: var(--mi-radius-xl); background: var(--mi-surface); }
 }

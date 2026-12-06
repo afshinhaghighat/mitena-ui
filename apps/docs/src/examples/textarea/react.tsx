@@ -1,4 +1,4 @@
-import { Field, Textarea } from "@motifspan/react";
+import { Field, Textarea } from "@mitena/react";
 
 export default function Example() {
   return (

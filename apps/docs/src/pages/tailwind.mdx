@@ -1,42 +1,42 @@
 ---
 layout: ../layouts/Prose.astro
 title: Tailwind CSS
-description: Use Motifspan as a free, open-source component layer for Tailwind CSS v4, with theme utilities, custom variants and copy-paste blocks.
+description: Use Mitena as a free, open-source component layer for Tailwind CSS v4, with theme utilities, custom variants and copy-paste blocks.
 eyebrow: Start
 ---
 
-Motifspan works with or without Tailwind. With Tailwind CSS v4 it becomes a free, open-source alternative to paid kits such as Tailwind Plus: accessible components with real behavior, theme-aware utilities, custom variants and a growing set of [UI blocks](../blocks/) you can paste into any page.
+Mitena works with or without Tailwind. With Tailwind CSS v4 it becomes a free, open-source alternative to paid kits such as Tailwind Plus: accessible components with real behavior, theme-aware utilities, custom variants and a growing set of [UI blocks](../blocks/) you can paste into any page.
 
 ## 1. Install
 
 You need a working Tailwind CSS v4 project and Node 22 or newer.
 
 ```sh
-npm i @motifspan/styles
+npm i @mitena/styles
 # Optional: behavior for dialogs, tabs, menus and disclosures in plain HTML or Astro
-npm i @motifspan/dom
+npm i @mitena/dom
 # Or the adapter for your framework
-npm i @motifspan/react    # or @motifspan/vue, @motifspan/angular, @motifspan/astro
+npm i @mitena/react    # or @mitena/vue, @mitena/angular, @mitena/astro
 ```
 
-## 2. Add the Motifspan entry to your CSS
+## 2. Add the Mitena entry to your CSS
 
 Import it once, right after Tailwind:
 
 ```css title="main.css"
 @import "tailwindcss";
 
-/* Motifspan UI */
-@import "@motifspan/styles/tailwind.css";
+/* Mitena UI */
+@import "@mitena/styles/tailwind.css";
 ```
 
 That single line brings in three files:
 
 | File | What it adds |
 | --- | --- |
-| `@motifspan/styles/motifspan.css` | Every component, imported into Tailwind's `components` layer, so a utility such as `rounded-full` on an `.ms-button` always wins |
-| `@motifspan/styles/tailwind-theme.css` | An `@theme` block that turns the tokens into utilities: `bg-ms-action`, `text-ms-text-muted`, `border-ms-border`, `bg-ms-brand-600`, `rounded-ms-surface`, `font-ms-heading` |
-| `@motifspan/styles/variants.css` | Custom variants that follow the markup contract: `ms-dark:`, `ms-open:`, `ms-selected:`, `ms-rtl:` and more |
+| `@mitena/styles/mitena.css` | Every component, imported into Tailwind's `components` layer, so a utility such as `rounded-full` on an `.mi-button` always wins |
+| `@mitena/styles/tailwind-theme.css` | An `@theme` block that turns the tokens into utilities: `bg-mi-action`, `text-mi-text-muted`, `border-mi-border`, `bg-mi-brand-600`, `rounded-mi-surface`, `font-mi-heading` |
+| `@mitena/styles/variants.css` | Custom variants that follow the markup contract: `mi-dark:`, `mi-open:`, `mi-selected:`, `mi-rtl:` and more |
 
 You can import the pieces one by one if you only want the theme or only the variants.
 
@@ -45,55 +45,55 @@ You can import the pieces one by one if you only want the theme or only the vari
 Components keep their stable classes and `data-*` variants. Utilities handle layout and one-off tweaks.
 
 ```html
-<div class="mx-auto max-w-md rounded-ms-surface border border-ms-border bg-ms-surface-raised p-6 shadow-sm">
-  <span class="ms-badge" data-tone="success">Paid</span>
-  <h2 class="mt-3 font-ms-heading text-2xl text-ms-text">Order #1042</h2>
-  <p class="mt-1 text-sm text-ms-text-muted">Two items, shipping tomorrow.</p>
-  <button class="ms-button mt-6 w-full" data-intent="primary">Track order</button>
+<div class="mx-auto max-w-md rounded-mi-surface border border-mi-border bg-mi-surface-raised p-6 shadow-sm">
+  <span class="mi-badge" data-tone="success">Paid</span>
+  <h2 class="mt-3 font-mi-heading text-2xl text-mi-text">Order #1042</h2>
+  <p class="mt-1 text-sm text-mi-text-muted">Two items, shipping tomorrow.</p>
+  <button class="mi-button mt-6 w-full" data-intent="primary">Track order</button>
 </div>
 ```
 
-Every `ms-*` utility reads a live CSS variable, so the same markup follows `data-ms-theme` and `data-ms-brand` wherever it sits, including nested scopes.
+Every `mi-*` utility reads a live CSS variable, so the same markup follows `data-mi-theme` and `data-mi-brand` wherever it sits, including nested scopes.
 
 ## Theme utilities
 
 | Utility family | Examples |
 | --- | --- |
-| Semantic colors | `bg-ms-surface`, `bg-ms-surface-raised`, `text-ms-text`, `text-ms-text-muted`, `border-ms-border`, `bg-ms-action`, `text-ms-action-text`, `bg-ms-danger-subtle`, `ring-ms-focus-ring` |
-| Brand ramps | `bg-ms-brand-50` … `bg-ms-brand-950`, `text-ms-accent-500`, `bg-ms-neutral-100` |
-| Radii | `rounded-ms-control`, `rounded-ms-surface`, `rounded-ms-lg`, `rounded-ms-full` |
-| Fonts | `font-ms-body`, `font-ms-heading`, `font-ms-mono` |
+| Semantic colors | `bg-mi-surface`, `bg-mi-surface-raised`, `text-mi-text`, `text-mi-text-muted`, `border-mi-border`, `bg-mi-action`, `text-mi-action-text`, `bg-mi-danger-subtle`, `ring-mi-focus-ring` |
+| Brand ramps | `bg-mi-brand-50` … `bg-mi-brand-950`, `text-mi-accent-500`, `bg-mi-neutral-100` |
+| Radii | `rounded-mi-control`, `rounded-mi-surface`, `rounded-mi-lg`, `rounded-mi-full` |
+| Fonts | `font-mi-body`, `font-mi-heading`, `font-mi-mono` |
 
-The default brand uses a bright blue (`ms-brand-600` is `#155dfc`). Change it with the [theme editor](../theme-editor/) or a JSON override and every utility follows.
+The default brand uses a bright blue (`mi-brand-600` is `#155dfc`). Change it with the [theme editor](../theme-editor/) or a JSON override and every utility follows.
 
 ## Variants
 
 | Variant | Matches |
 | --- | --- |
-| `ms-dark:` / `ms-light:` | Inside `data-ms-theme="dark"` or `"light"`, and inside `"auto"` when the system preference matches |
-| `ms-rtl:` / `ms-ltr:` | Inside a `dir="rtl"` or `dir="ltr"` scope |
-| `ms-open:` / `ms-closed:` | An element that is `[open]`, `[data-open]`, `[data-state=open]` or `[aria-expanded=true]` (dialog triggers, disclosures, menus) |
-| `ms-group-open:` | Anything inside an open dialog, disclosure or menu |
-| `ms-expanded:` | `aria-expanded="true"` |
-| `ms-selected:` | Selected tabs, current navigation links and pressed toggles |
-| `ms-checked:` | Checked inputs and `aria-checked` controls |
-| `ms-invalid:` | `:user-invalid` fields and `aria-invalid="true"` |
-| `ms-disabled:` | Disabled controls, including `aria-disabled` |
-| `ms-busy:` | `aria-busy="true"` regions such as loading cards |
-| `ms-brand-motif:` / `ms-brand-pomegranate:` | Inside a brand scope |
+| `mi-dark:` / `mi-light:` | Inside `data-mi-theme="dark"` or `"light"`, and inside `"auto"` when the system preference matches |
+| `mi-rtl:` / `mi-ltr:` | Inside a `dir="rtl"` or `dir="ltr"` scope |
+| `mi-open:` / `mi-closed:` | An element that is `[open]`, `[data-open]`, `[data-state=open]` or `[aria-expanded=true]` (dialog triggers, disclosures, menus) |
+| `mi-group-open:` | Anything inside an open dialog, disclosure or menu |
+| `mi-expanded:` | `aria-expanded="true"` |
+| `mi-selected:` | Selected tabs, current navigation links and pressed toggles |
+| `mi-checked:` | Checked inputs and `aria-checked` controls |
+| `mi-invalid:` | `:user-invalid` fields and `aria-invalid="true"` |
+| `mi-disabled:` | Disabled controls, including `aria-disabled` |
+| `mi-busy:` | `aria-busy="true"` regions such as loading cards |
+| `mi-brand-motif:` / `mi-brand-pomegranate:` | Inside a brand scope |
 
 ```html
-<button class="ms-button ms-open:ring-2 ms-open:ring-ms-focus-ring" data-ms-open="filters" aria-expanded="false">Filters</button>
-<a class="px-3 py-2 text-ms-text-muted ms-selected:bg-ms-action-subtle ms-selected:text-ms-action-subtle-text" aria-current="page" href="/">Overview</a>
-<span class="ms-rtl:rotate-180">→</span>
+<button class="mi-button mi-open:ring-2 mi-open:ring-mi-focus-ring" data-mi-open="filters" aria-expanded="false">Filters</button>
+<a class="px-3 py-2 text-mi-text-muted mi-selected:bg-mi-action-subtle mi-selected:text-mi-action-subtle-text" aria-current="page" href="/">Overview</a>
+<span class="mi-rtl:rotate-180">→</span>
 ```
 
 ## Behavior without a framework
 
-Interactive pieces in plain HTML get their behavior from `@motifspan/dom`. Load it once and it wires up every `data-ms-*` hook on the page:
+Interactive pieces in plain HTML get their behavior from `@mitena/dom`. Load it once and it wires up every `data-mi-*` hook on the page:
 
 ```js
-import { init } from "@motifspan/dom";
+import { init } from "@mitena/dom";
 init();
 ```
 
@@ -101,7 +101,7 @@ Its controllers only set attributes such as `aria-expanded`, `aria-selected` and
 
 ## Why use it instead of a paid kit
 
-| | Motifspan UI |
+| | Mitena UI |
 | --- | --- |
 | License | Free and MIT licensed, for client work and products alike |
 | Behavior | Dialog, drawer, menu, tabs, accordion, toast and data table ship with keyboard and focus handling, shared by every adapter |
@@ -113,4 +113,4 @@ Its controllers only set attributes such as `aria-expanded`, `aria-selected` and
 
 ## Without Tailwind
 
-Everything above is optional. Import `@motifspan/styles` and use the components with their own classes. See [Getting started](../getting-started/).
+Everything above is optional. Import `@mitena/styles` and use the components with their own classes. See [Getting started](../getting-started/).

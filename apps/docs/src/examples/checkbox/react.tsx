@@ -1,4 +1,4 @@
-import { Checkbox, Stack } from "@motifspan/react";
+import { Checkbox, Stack } from "@mitena/react";
 
 export default function Example() {
   return (

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Breadcrumb } from "@motifspan/vue";
+import { Breadcrumb } from "@mitena/vue";
 </script>
 
 <template>

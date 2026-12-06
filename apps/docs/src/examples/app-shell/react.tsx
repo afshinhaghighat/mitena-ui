@@ -1,8 +1,8 @@
-import { AppShell, Heading, NavList } from "@motifspan/react";
+import { AppShell, Heading, NavList } from "@mitena/react";
 
 export default function Example() {
   return (
-    <div style={{ height: 360, overflow: "auto", border: "1px solid var(--ms-border)", borderRadius: "var(--ms-radius-lg)" }}>
+    <div style={{ height: 360, overflow: "auto", border: "1px solid var(--mi-border)", borderRadius: "var(--mi-radius-lg)" }}>
       <AppShell
         sidebar={<NavList label="Main" items={[{ label: "Overview", href: "#", current: true }, { label: "Orders", href: "#", count: 4 }, { label: "Settings", href: "#" }]} />}
         header={<strong>Acme Ops</strong>}

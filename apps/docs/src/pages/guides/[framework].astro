@@ -7,43 +7,43 @@ const guides = {
   react: {
     title: "React",
     lead: "Typed components for React 18 and 19, server-render safe, with controlled and uncontrolled modes.",
-    install: "pnpm add @motifspan/react @motifspan/styles",
-    code: `import "@motifspan/styles";
-import { MotifspanProvider, ThemeScope, ToastProvider, Button, DataTable } from "@motifspan/react";
+    install: "pnpm add @mitena/react @mitena/styles",
+    code: `import "@mitena/styles";
+import { MitenaProvider, ThemeScope, ToastProvider, Button, DataTable } from "@mitena/react";
 
 export function App() {
   return (
-    <MotifspanProvider locale="de">
+    <MitenaProvider locale="de">
       <ThemeScope theme="auto" brand="motif" root>
         <ToastProvider>
           <Button>Speichern</Button>
         </ToastProvider>
       </ThemeScope>
-    </MotifspanProvider>
+    </MitenaProvider>
   );
 }`,
     lang: "tsx",
     notes: [
-      "MotifspanProvider sets the locale for built-in strings (close, loading, sort announcements) and number and date formatting. English, German and Persian ship in the box, and you can override any string.",
+      "MitenaProvider sets the locale for built-in strings (close, loading, sort announcements) and number and date formatting. English, German and Persian ship in the box, and you can override any string.",
       "ThemeScope applies theme, brand, dir and lang to a subtree. Toasts portal into the nearest scope, and dialogs render in place on the top layer.",
       "Interactive components carry \"use client\", so they work in the Next.js App Router. Static ones also render in server components.",
-      "Every component forwards native props and refs, and variants come from the shared contracts in @motifspan/core.",
+      "Every component forwards native props and refs, and variants come from the shared contracts in @mitena/core.",
     ],
     adapter: "react",
   },
   astro: {
     title: "Astro",
     lead: "Native .astro components. Static ones render plain HTML with no client JavaScript. Dialog, tabs, menu and the header drawer hydrate with Alpine.js and HTMX, loaded once and only on pages that use them.",
-    install: "pnpm add @motifspan/astro @motifspan/styles",
+    install: "pnpm add @mitena/astro @mitena/styles",
     code: `---
-import "@motifspan/styles";
-import { Header, Section, Card, Button, Dialog, Input } from "@motifspan/astro";
+import "@mitena/styles";
+import { Header, Section, Card, Button, Dialog, Input } from "@mitena/astro";
 ---
 <Header brand="Anar Studio" links={[{ label: "Shop", href: "/shop/" }]} />
 <Section>
   <Card title="Workshops">
     Two-hour sessions for up to six people.
-    <Button slot="footer" data-ms-open="book">Book a seat</Button>
+    <Button slot="footer" data-mi-open="book">Book a seat</Button>
   </Card>
 </Section>
 <Dialog id="book" title="Book a workshop">
@@ -51,30 +51,30 @@ import { Header, Section, Card, Button, Dialog, Input } from "@motifspan/astro";
 </Dialog>`,
     lang: "astro",
     notes: [
-      "Static pages built only from static components ship zero bytes of Motifspan JavaScript. The consumer fixtures in CI assert this.",
-      "Interactive components render Alpine directives (x-data=\"msDialog()\", x-bind=\"tab('billing')\") on server-rendered, accessible HTML, so they read correctly before any script runs.",
+      "Static pages built only from static components ship zero bytes of Mitena JavaScript. The consumer fixtures in CI assert this.",
+      "Interactive components render Alpine directives (x-data=\"miDialog()\", x-bind=\"tab('billing')\") on server-rendered, accessible HTML, so they read correctly before any script runs.",
       "Alpine watches the DOM, so components keep working after HTMX swaps and with the ClientRouter, with no re-init calls.",
-      "Need app state? Drop @motifspan/react islands into the same page. They read the same tokens and classes.",
+      "Need app state? Drop @mitena/react islands into the same page. They read the same tokens and classes.",
     ],
     adapter: "astro",
   },
   html: {
     title: "Plain HTML",
-    lead: "No framework required: the stylesheet plus a 3 kB controller script that binds data-ms-* attributes.",
-    install: "pnpm add @motifspan/styles @motifspan/dom",
-    code: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@motifspan/styles/dist/motifspan.css">
-<script src="https://cdn.jsdelivr.net/npm/@motifspan/dom/dist/motifspan-dom.iife.js" defer></script>
+    lead: "No framework required: the stylesheet plus a 3 kB controller script that binds data-mi-* attributes.",
+    install: "pnpm add @mitena/styles @mitena/dom",
+    code: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mitena/styles/dist/mitena.css">
+<script src="https://cdn.jsdelivr.net/npm/@mitena/dom/dist/mitena-dom.iife.js" defer></script>
 
-<button class="ms-button" data-intent="primary" data-size="md" data-ms-open="hello">Open</button>
-<dialog id="hello" class="ms-dialog" data-ms-dialog aria-labelledby="hello-title">
+<button class="mi-button" data-intent="primary" data-size="md" data-mi-open="hello">Open</button>
+<dialog id="hello" class="mi-dialog" data-mi-dialog aria-labelledby="hello-title">
   <div data-part="header"><h2 data-part="title" id="hello-title">Hello</h2></div>
   <div data-part="body"><p>Plain HTML, real focus management.</p></div>
-  <div data-part="footer"><button class="ms-button" data-intent="secondary" data-size="md" data-ms-close>Close</button></div>
+  <div data-part="footer"><button class="mi-button" data-intent="secondary" data-size="md" data-mi-close>Close</button></div>
 </dialog>`,
     lang: "html",
     notes: [
-      "The script exposes window.Motifspan and initializes once the DOM is ready. Add data-manual to the script tag to call Motifspan.init(root) yourself.",
-      "Supported controllers: dialogs ([data-ms-open], dialog[data-ms-dialog], [data-ms-close]), disclosures ([data-ms-disclosure]), tabs ([data-ms-tabs]) and menus ([data-ms-menu]).",
+      "The script exposes window.Mitena and initializes once the DOM is ready. Add data-manual to the script tag to call Mitena.init(root) yourself.",
+      "Supported controllers: dialogs ([data-mi-open], dialog[data-mi-dialog], [data-mi-close]), disclosures ([data-mi-disclosure]), tabs ([data-mi-tabs]) and menus ([data-mi-menu]).",
       "init() returns a teardown function, and calling it again is safe because elements that are already bound are skipped.",
     ],
     adapter: "html",
@@ -82,17 +82,17 @@ import { Header, Section, Card, Button, Dialog, Input } from "@motifspan/astro";
   vue: {
     title: "Vue",
     lead: "Vue 3 components for the forms, navigation and overlays slice, with v-model, slots and the same markup and keyboard behavior as every other adapter.",
-    install: "pnpm add @motifspan/vue @motifspan/styles",
+    install: "pnpm add @mitena/vue @mitena/styles",
     code: `<script setup lang="ts">
-import "@motifspan/styles";
+import "@mitena/styles";
 import { ref } from "vue";
-import { MotifspanProvider, ThemeScope, Dialog, Button, Field, Input } from "@motifspan/vue";
+import { MitenaProvider, ThemeScope, Dialog, Button, Field, Input } from "@mitena/vue";
 
 const email = ref("");
 </script>
 
 <template>
-  <MotifspanProvider locale="de">
+  <MitenaProvider locale="de">
     <ThemeScope theme="auto" brand="motif" root>
       <Dialog title="Teammitglied einladen">
         <template #trigger="{ open, expanded }">
@@ -103,38 +103,38 @@ const email = ref("");
         </Field>
       </Dialog>
     </ThemeScope>
-  </MotifspanProvider>
+  </MitenaProvider>
 </template>`,
     lang: "vue",
     notes: [
       "Form controls support v-model: Input, Textarea and Select bind a string, Checkbox and Switch bind a boolean, Tabs binds the active value and Dialog binds v-model:open.",
-      "Dialog and Drawer use the native <dialog> through @motifspan/dom, the same code the HTML and Astro adapters run. Focus moves in on open and back to the trigger on close, and openChange tells you why it closed.",
+      "Dialog and Drawer use the native <dialog> through @mitena/dom, the same code the HTML and Astro adapters run. Focus moves in on open and back to the trigger on close, and openChange tells you why it closed.",
       "Field provides ids and aria wiring to the control inside it. Call useFieldControl() in your own controls to join in.",
       "Server rendering works with vue/server-renderer and Nuxt, and ids come from Vue's useId so they match after hydration. The live previews on this site are Vue islands rendered that way.",
-      "Components outside this first slice still work in Vue templates as plain HTML with the ms-* classes. Switch any component page to HTML for the markup.",
+      "Components outside this first slice still work in Vue templates as plain HTML with the mi-* classes. Switch any component page to HTML for the markup.",
     ],
     adapter: "vue",
   },
   angular: {
     title: "Angular",
     lead: "Standalone, signal-based Angular components for the forms, navigation and overlays slice. They work with ngModel and reactive forms, render on the server and share their behavior with every other adapter.",
-    install: "pnpm add @motifspan/angular @motifspan/styles",
+    install: "pnpm add @mitena/angular @mitena/styles",
     code: `import { Component, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { MsButton, MsDialog, MsDialogFooter, MsField, MsInput, MsThemeScope } from "@motifspan/angular";
+import { MiButton, MiDialog, MiDialogFooter, MiField, MiInput, MiThemeScope } from "@mitena/angular";
 
 @Component({
   selector: "app-invite",
-  imports: [FormsModule, MsButton, MsDialog, MsDialogFooter, MsField, MsInput, MsThemeScope],
+  imports: [FormsModule, MiButton, MiDialog, MiDialogFooter, MiField, MiInput, MiThemeScope],
   template: \`
-    <section msThemeScope theme="auto" brand="motif" root>
-      <button msButton (click)="invite.show()" [attr.aria-expanded]="invite.open()">Invite</button>
-      <ms-dialog #invite title="Invite a teammate" [(open)]="inviting">
-        <ms-field label="Email" required>
-          <input msInput type="email" [(ngModel)]="email" />
-        </ms-field>
-        <div msDialogFooter><button msButton (click)="invite.close()">Send invite</button></div>
-      </ms-dialog>
+    <section miThemeScope theme="auto" brand="motif" root>
+      <button miButton (click)="invite.show()" [attr.aria-expanded]="invite.open()">Invite</button>
+      <mi-dialog #invite title="Invite a teammate" [(open)]="inviting">
+        <mi-field label="Email" required>
+          <input miInput type="email" [(ngModel)]="email" />
+        </mi-field>
+        <div miDialogFooter><button miButton (click)="invite.close()">Send invite</button></div>
+      </mi-dialog>
     </section>
   \`,
 })
@@ -143,14 +143,14 @@ export class Invite {
   email = "";
 }
 
-// main.ts: bootstrapApplication(App, { providers: [provideMotifspan({ locale: "de" })] });
-// styles.css: @import "@motifspan/styles";`,
+// main.ts: bootstrapApplication(App, { providers: [provideMitena({ locale: "de" })] });
+// styles.css: @import "@mitena/styles";`,
     lang: "angular-ts",
     notes: [
-      "Components are standalone and signal-based (input, model, output), so they work zoneless or with zone.js. Classes carry an Ms prefix (MsButton, MsInput) so they never clash with Angular's own names.",
-      "Native elements stay native: msButton, msInput, msTextarea and msSelect are attribute selectors on real button, input, textarea and select elements, so ngModel, reactive forms and your own attributes work as usual. MsCheckbox and MsSwitch are form controls with [(checked)] and a ControlValueAccessor.",
-      "MsDialog and MsDrawer use the native <dialog> through @motifspan/dom. Bind [(open)], call show() and close() on a template ref, and listen to (dismissed) to learn whether Escape, the backdrop or the close button closed it.",
-      "provideMotifspan({ locale }) sets built-in strings app-wide, and msThemeScope with a locale switches them for one subtree, along with theme, brand and direction.",
+      "Components are standalone and signal-based (input, model, output), so they work zoneless or with zone.js. Classes carry an Ms prefix (MiButton, MiInput) so they never clash with Angular's own names.",
+      "Native elements stay native: miButton, miInput, miTextarea and miSelect are attribute selectors on real button, input, textarea and select elements, so ngModel, reactive forms and your own attributes work as usual. MiCheckbox and MiSwitch are form controls with [(checked)] and a ControlValueAccessor.",
+      "MiDialog and MiDrawer use the native <dialog> through @mitena/dom. Bind [(open)], call show() and close() on a template ref, and listen to (dismissed) to learn whether Escape, the backdrop or the close button closed it.",
+      "provideMitena({ locale }) sets built-in strings app-wide, and miThemeScope with a locale switches them for one subtree, along with theme, brand and direction.",
       "The package ships partial-compiled (Angular Package Format style) code, so the Angular CLI links it at build time. The live previews on this page link it in the browser with the JIT compiler instead.",
     ],
     adapter: "angular",
@@ -162,7 +162,7 @@ export function getStaticPaths() {
 }
 const { framework } = Astro.params as { framework: keyof typeof guides };
 const astroInteractive = `---
-import { Menu, Tabs } from "@motifspan/astro";
+import { Menu, Tabs } from "@mitena/astro";
 ---
 <!-- HTMX: load a panel's HTML the first time it is shown -->
 <Tabs label="Project" items={[{ value: "overview", label: "Overview" }, { value: "activity", label: "Activity" }]}>
@@ -171,7 +171,7 @@ import { Menu, Tabs } from "@motifspan/astro";
 </Tabs>
 
 <!-- Alpine: react to component events with plain directives -->
-<div x-data="{ picked: '' }" x-on:ms-select="picked = $event.detail.value">
+<div x-data="{ picked: '' }" x-on:mi-select="picked = $event.detail.value">
   <Menu label="Actions" items={[{ label: "Rename" }, { label: "Archive", tone: "danger" }]} />
   <p x-show="picked" x-text="'Picked: ' + picked"></p>
 </div>`;
@@ -180,7 +180,7 @@ const supported = components.filter((c) => c.adapters[g.adapter]?.status === "su
 ---
 <Docs title={`${g.title} guide`} description={g.lead}>
   <article class="prose">
-    <p class="ms-eyebrow page-eyebrow">Guide</p>
+    <p class="mi-eyebrow page-eyebrow">Guide</p>
     <h1>{g.title}</h1>
     <p class="lead">{g.lead}</p>
     <h2>Install</h2>
@@ -192,13 +192,13 @@ const supported = components.filter((c) => c.adapters[g.adapter]?.status === "su
     {framework === "astro" && (
       <>
         <h2 id="alpine-and-htmx">Interactivity: Alpine and HTMX</h2>
-        <p>Components that need JavaScript use <a href="https://alpinejs.dev">Alpine.js</a> as their hydration layer, with the <code>@motifspan/alpine</code> plugin for focus, keyboard and dismissal behavior, and ship <a href="https://htmx.org">HTMX</a> next to it for server-driven HTML. The client layer is one module, <code>@motifspan/astro/client</code>, which the components import for you. Static pages load none of it.</p>
+        <p>Components that need JavaScript use <a href="https://alpinejs.dev">Alpine.js</a> as their hydration layer, with the <code>@mitena/alpine</code> plugin for focus, keyboard and dismissal behavior, and ship <a href="https://htmx.org">HTMX</a> next to it for server-driven HTML. The client layer is one module, <code>@mitena/astro/client</code>, which the components import for you. Static pages load none of it.</p>
         <Code code={astroInteractive} lang="astro" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
         <ul>
           <li>Every component passes extra attributes to its root, so <code>hx-get</code>, <code>hx-post</code>, <code>hx-trigger</code> and <code>x-on</code> work on <code>Dialog</code>, <code>Tabs</code> and <code>Menu</code> as on any element.</li>
-          <li>Components dispatch Alpine events: <code>ms-open</code> and <code>ms-close</code> from dialogs, <code>ms-change</code> from tabs and <code>ms-select</code> from menus.</li>
-          <li>Already using Alpine through <code>@astrojs/alpinejs</code>? Call <code>Alpine.plugin(motifspan)</code> from <code>@motifspan/alpine</code> in its entrypoint. The client layer then reuses your <code>window.Alpine</code> (and <code>window.htmx</code>) instead of starting a second copy.</li>
-          <li>The plugin also works without Astro in any server-rendered stack: Rails, Laravel, Django or plain HTML. See the <a href={`${REPO}/tree/main/packages/alpine`}>@motifspan/alpine README</a>.</li>
+          <li>Components dispatch Alpine events: <code>mi-open</code> and <code>mi-close</code> from dialogs, <code>mi-change</code> from tabs and <code>mi-select</code> from menus.</li>
+          <li>Already using Alpine through <code>@astrojs/alpinejs</code>? Call <code>Alpine.plugin(mitena)</code> from <code>@mitena/alpine</code> in its entrypoint. The client layer then reuses your <code>window.Alpine</code> (and <code>window.htmx</code>) instead of starting a second copy.</li>
+          <li>The plugin also works without Astro in any server-rendered stack: Rails, Laravel, Django or plain HTML. See the <a href={`${REPO}/tree/main/packages/alpine`}>@mitena/alpine README</a>.</li>
         </ul>
       </>
     )}

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { buildOverrideCss, contrastRatio, CONTRAST_PAIRS, OVERRIDE_FORMAT_VERSION, type ThemeOverride } from "@motifspan/tokens";
-import { Badge, Button, Callout, Card, CardBody, CardFooter, CardHeader, CardTitle, Checkbox, Dialog, Field, Input, MotifspanProvider, SegmentedControl, Select, Stack, Switch, Tabs, ThemeScope, useToast, ToastProvider } from "@motifspan/react";
+import { buildOverrideCss, contrastRatio, CONTRAST_PAIRS, OVERRIDE_FORMAT_VERSION, type ThemeOverride } from "@mitena/tokens";
+import { Badge, Button, Callout, Card, CardBody, CardFooter, CardHeader, CardTitle, Checkbox, Dialog, Field, Input, MitenaProvider, SegmentedControl, Select, Stack, Switch, Tabs, ThemeScope, useToast, ToastProvider } from "@mitena/react";
 
 const FONTS = ["DM Sans", "Inter", "Roboto", "Open Sans", "Lato", "Poppins", "Montserrat"];
 const fontValue = (f: string) => `'${f}', system-ui, sans-serif`;
@@ -40,10 +40,10 @@ function toOverride(s: State): ThemeOverride {
   if (s.dialogRadius !== null) components["dialog.radius"] = px(s.dialogRadius);
   if (s.badgeRadius !== null) components["badge.radius"] = px(s.badgeRadius);
   return {
-    $schema: "https://afshinhaghighat.github.io/motifspan-ui/theme-override.schema.json",
-    motifspan: OVERRIDE_FORMAT_VERSION,
+    $schema: "https://afshinhaghighat.github.io/mitena-ui/theme-override.schema.json",
+    mitena: OVERRIDE_FORMAT_VERSION,
     name: s.name,
-    description: "Made with the Motifspan theme editor.",
+    description: "Made with the Mitena theme editor.",
     ramps: { brand: s.brand, accent: s.accent, neutral: s.neutral },
     shared: { "radius-control": px(s.radiusControl), "radius-surface": px(s.radiusSurface), "font-body": fontValue(s.bodyFont), "font-heading": fontValue(s.headingFont) },
     components,
@@ -86,7 +86,7 @@ function Slider({ label, value, min, max, onChange, inherit }: { label: string; 
       <div className="te-slider-row">
         <input id={id} type="range" min={min} max={max} value={value === null || value >= 999 ? (value === null ? min : max) : value} onChange={(e) => onChange(Number(e.currentTarget.value))} />
         {inherit && (
-          <button type="button" className="ms-button" data-intent="ghost" data-size="sm" onClick={() => onChange(null)} disabled={value === null} aria-label={`Reset ${label} to ${inherit}`}>Reset</button>
+          <button type="button" className="mi-button" data-intent="ghost" data-size="sm" onClick={() => onChange(null)} disabled={value === null} aria-label={`Reset ${label} to ${inherit}`}>Reset</button>
         )}
       </div>
     </div>
@@ -111,7 +111,7 @@ function Ramp({ prefix }: { prefix: string }) {
   const steps = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
   return (
     <div className="te-ramp" aria-hidden="true">
-      {steps.map((s) => <span key={s} style={{ background: `var(--ms-${prefix}-${s})` }} title={`${prefix}-${s}`} />)}
+      {steps.map((s) => <span key={s} style={{ background: `var(--mi-${prefix}-${s})` }} title={`${prefix}-${s}`} />)}
     </div>
   );
 }
@@ -128,12 +128,12 @@ function useContrast(name: string, css: string): ContrastResult[] {
       const out: ContrastResult[] = [];
       for (const el of Array.from(host.children) as HTMLElement[]) {
         const cs = getComputedStyle(el);
-        const get = (k: string) => cs.getPropertyValue(`--ms-${k}`).trim();
+        const get = (k: string) => cs.getPropertyValue(`--mi-${k}`).trim();
         for (const pair of CONTRAST_PAIRS) {
           const fg = get(pair.foreground);
           const bg = get(pair.background);
           if (!/^#/.test(fg) || !/^#/.test(bg)) continue;
-          out.push({ label: pair.label, ratio: contrastRatio(fg, bg), min: pair.min, theme: el.dataset.msTheme! });
+          out.push({ label: pair.label, ratio: contrastRatio(fg, bg), min: pair.min, theme: el.dataset.miTheme! });
         }
       }
       setResults(out);
@@ -159,8 +159,8 @@ function SamplePreview() {
         <Card>
           <CardHeader><CardTitle>Starter plan</CardTitle><Badge tone="brand">Popular</Badge></CardHeader>
           <CardBody>
-            <p className="te-price">€12<span className="ms-text-muted"> / month</span></p>
-            <p className="ms-text-muted">Five projects, shared themes and Figma sync.</p>
+            <p className="te-price">€12<span className="mi-text-muted"> / month</span></p>
+            <p className="mi-text-muted">Five projects, shared themes and Figma sync.</p>
           </CardBody>
           <CardFooter><Button onClick={() => setOpen(true)}>Choose plan</Button><Button intent="ghost">Compare</Button></CardFooter>
         </Card>
@@ -176,11 +176,11 @@ function SamplePreview() {
         </Card>
       </div>
       <SegmentedControl label="Range" name="te-range" defaultValue="week" options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]} />
-      <div className="ms-inline" data-gap="2">
+      <div className="mi-inline" data-gap="2">
         <Badge tone="success" dot>Shipped</Badge><Badge tone="warning" dot>Pending</Badge><Badge tone="danger" dot>Failed</Badge><Badge tone="accent">Beta</Badge><Badge tone="info">Info</Badge>
       </div>
       <Callout tone="info" title="Live preview">Everything here, and both demo apps, use the override CSS from the Export tab.</Callout>
-      <div className="ms-inline" data-gap="2">
+      <div className="mi-inline" data-gap="2">
         <Button>Primary</Button><Button intent="secondary">Secondary</Button><Button intent="ghost">Ghost</Button><Button intent="danger">Danger</Button>
       </div>
       <Dialog open={open} onOpenChange={setOpen} title="Upgrade to Starter?" description="You can switch plans at any time." footer={<><Button intent="secondary" onClick={() => setOpen(false)}>Not now</Button><Button onClick={() => setOpen(false)}>Upgrade</Button></>}>
@@ -207,7 +207,7 @@ function Editor() {
   const base = (document.querySelector("meta[name=docs-base]") as HTMLMetaElement | null)?.content ?? "";
 
   useEffect(() => {
-    frame.current?.contentWindow?.postMessage({ type: "motifspan:theme", css, brand: s.name, theme }, location.origin);
+    frame.current?.contentWindow?.postMessage({ type: "mitena:theme", css, brand: s.name, theme }, location.origin);
   }, [css, theme, s.name, view]);
 
   const copy = async (text: string, what: string) => {
@@ -225,12 +225,12 @@ function Editor() {
           </button>
         ))}
       </div>
-      <Field label="Theme name" hint="Becomes the data-ms-brand value: lowercase letters, digits and dashes.">
+      <Field label="Theme name" hint="Becomes the data-mi-brand value: lowercase letters, digits and dashes.">
         <Input value={s.name} onChange={(e) => set("name")(e.currentTarget.value.toLowerCase().replace(/[^a-z0-9-]/g, "") || "custom")} />
       </Field>
       <fieldset className="te-fieldset">
         <legend>Color ramps</legend>
-        <p className="ms-text-muted">Each seed generates an 11-step OKLCH ramp. Semantic roles (action, surfaces, text) pick steps from it in light and dark.</p>
+        <p className="mi-text-muted">Each seed generates an 11-step OKLCH ramp. Semantic roles (action, surfaces, text) pick steps from it in light and dark.</p>
         <Color label="Brand" value={s.brand} onChange={set("brand")} hint="Primary actions, links, focus" />
         <Ramp prefix="brand" />
         <Color label="Accent" value={s.accent} onChange={set("accent")} hint="Highlights and accent badges" />
@@ -263,23 +263,23 @@ function Editor() {
 
   const exportPanel = (
     <Stack gap={4}>
-      <p className="ms-text-muted">Load the CSS after <code>@motifspan/styles</code> and set <code>data-ms-brand="{s.name}"</code> on any element. Keep the JSON in your repo to edit it later, or run <code>motifspan-tokens override theme.json</code> in CI.</p>
+      <p className="mi-text-muted">Load the CSS after <code>@mitena/styles</code> and set <code>data-mi-brand="{s.name}"</code> on any element. Keep the JSON in your repo to edit it later, or run <code>mitena-tokens override theme.json</code> in CI.</p>
       <div className="te-export">
-        <div className="ms-inline" data-justify="between"><strong>CSS</strong><span className="ms-inline" data-gap="2"><Button size="sm" intent="secondary" onClick={() => copy(css, "CSS")}>Copy</Button><Button size="sm" intent="ghost" onClick={() => download(`${s.name}.css`, css, "text/css")}>Download</Button></span></div>
+        <div className="mi-inline" data-justify="between"><strong>CSS</strong><span className="mi-inline" data-gap="2"><Button size="sm" intent="secondary" onClick={() => copy(css, "CSS")}>Copy</Button><Button size="sm" intent="ghost" onClick={() => download(`${s.name}.css`, css, "text/css")}>Download</Button></span></div>
         <pre tabIndex={0} aria-label="Override CSS"><code>{css}</code></pre>
       </div>
       <div className="te-export">
-        <div className="ms-inline" data-justify="between"><strong>JSON (format {OVERRIDE_FORMAT_VERSION})</strong><span className="ms-inline" data-gap="2"><Button size="sm" intent="secondary" onClick={() => copy(json, "JSON")}>Copy</Button><Button size="sm" intent="ghost" onClick={() => download(`${s.name}.theme.json`, json, "application/json")}>Download</Button></span></div>
+        <div className="mi-inline" data-justify="between"><strong>JSON (format {OVERRIDE_FORMAT_VERSION})</strong><span className="mi-inline" data-gap="2"><Button size="sm" intent="secondary" onClick={() => copy(json, "JSON")}>Copy</Button><Button size="sm" intent="ghost" onClick={() => download(`${s.name}.theme.json`, json, "application/json")}>Download</Button></span></div>
         <pre tabIndex={0} aria-label="Override JSON"><code>{json}</code></pre>
       </div>
       <Field label="Import a theme JSON" error={importError || undefined} hint="Paste a file exported from this editor.">
-        <textarea className="ms-textarea" rows={3} value={importText} onChange={(e) => setImportText(e.currentTarget.value)} />
+        <textarea className="mi-textarea" rows={3} value={importText} onChange={(e) => setImportText(e.currentTarget.value)} />
       </Field>
       <div>
         <Button intent="secondary" disabled={!importText.trim()} onClick={() => {
           try {
             const parsed = JSON.parse(importText) as ThemeOverride;
-            if (parsed.motifspan !== OVERRIDE_FORMAT_VERSION) throw new Error(`Expected "motifspan": "${OVERRIDE_FORMAT_VERSION}".`);
+            if (parsed.mitena !== OVERRIDE_FORMAT_VERSION) throw new Error(`Expected "mitena": "${OVERRIDE_FORMAT_VERSION}".`);
             setS(fromOverride(parsed, s));
             setImportError("");
             setImportText("");
@@ -296,8 +296,8 @@ function Editor() {
     <div className="te">
       <style>{css}</style>
       <div id="te-probes" hidden>
-        <div data-ms-theme="light" data-ms-brand={s.name} />
-        <div data-ms-theme="dark" data-ms-brand={s.name} />
+        <div data-mi-theme="light" data-mi-brand={s.name} />
+        <div data-mi-theme="dark" data-mi-brand={s.name} />
       </div>
       <aside className="te-controls" aria-label="Theme settings">
         <ThemeScope theme="light" brand={s.name} className="te-ramps-scope">
@@ -330,7 +330,7 @@ function Editor() {
             className="te-frame"
             title={view === "dashboard" ? "Dashboard reference app preview" : "Storefront reference app preview"}
             src={`${base}/apps/${view}/?theme=${theme}&brand=${s.name}`}
-            onLoad={() => frame.current?.contentWindow?.postMessage({ type: "motifspan:theme", css, brand: s.name, theme }, location.origin)}
+            onLoad={() => frame.current?.contentWindow?.postMessage({ type: "mitena:theme", css, brand: s.name, theme }, location.origin)}
           />
         )}
       </section>
@@ -340,10 +340,10 @@ function Editor() {
 
 export default function ThemeEditor(): ReactNode {
   return (
-    <MotifspanProvider>
+    <MitenaProvider>
       <ToastProvider>
         <Editor />
       </ToastProvider>
-    </MotifspanProvider>
+    </MitenaProvider>
   );
 }

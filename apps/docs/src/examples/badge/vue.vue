@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { Badge } from "@motifspan/vue";
+import { Badge } from "@mitena/vue";
 </script>
 
 <template>
-  <div class="ms-inline" data-gap="2">
+  <div class="mi-inline" data-gap="2">
     <Badge>Draft</Badge>
     <Badge tone="brand">New</Badge>
     <Badge tone="accent">Beta</Badge>

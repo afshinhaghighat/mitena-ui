@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Tabs } from "@motifspan/vue";
+import { Tabs } from "@mitena/vue";
 
 const tab = ref("profile");
 const items = [

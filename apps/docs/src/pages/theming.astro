@@ -1,8 +1,8 @@
 ---
 import { Code } from "astro:components";
 import Docs from "../layouts/Docs.astro";
-import tokens from "@motifspan/tokens/tokens.json";
-import { CONTRAST_PAIRS, contrastRatio } from "@motifspan/tokens";
+import tokens from "@mitena/tokens/tokens.json";
+import { CONTRAST_PAIRS, contrastRatio } from "@mitena/tokens";
 import { url } from "../lib/site.ts";
 
 type Theme = Record<string, string>;
@@ -16,8 +16,8 @@ const groups = [
   { title: "Status", match: (k: string) => /^(success|warning|danger|info)/.test(k) },
 ];
 const example = `{
-  "$schema": "https://afshinhaghighat.github.io/motifspan-ui/theme-override.schema.json",
-  "motifspan": "0.1",
+  "$schema": "https://afshinhaghighat.github.io/mitena-ui/theme-override.schema.json",
+  "mitena": "0.1",
   "name": "acme",
   "ramps": { "brand": "#0f7c8c", "accent": "#d9534f" },
   "shared": { "radius-control": "12px", "font-heading": "'Inter', system-ui, sans-serif" },
@@ -26,9 +26,9 @@ const example = `{
   "components": { "button.radius": "999px" }
 }`;
 ---
-<Docs title="Theming and tokens" description="How Motifspan's layered design tokens work, every semantic role in light and dark, and how to ship your own brand with a versioned override.">
+<Docs title="Theming and tokens" description="How Mitena's layered design tokens work, every semantic role in light and dark, and how to ship your own brand with a versioned override.">
   <article class="prose" style="max-inline-size: 64rem">
-    <p class="ms-eyebrow page-eyebrow">Foundations</p>
+    <p class="mi-eyebrow page-eyebrow">Foundations</p>
     <h1>Theming and tokens</h1>
     <p class="lead">Tokens are W3C design-token (DTCG) JSON in four layers. Components only read the top two layers, which is why a rebrand never needs component changes.</p>
 
@@ -40,19 +40,19 @@ const example = `{
     </ol>
 
     <h2>Scopes</h2>
-    <p>Set <code>data-ms-theme</code> (<code>light</code>, <code>dark</code> or <code>auto</code>) and <code>data-ms-brand</code> on any element. Scopes nest, and a dialog opened inside one keeps its palette.</p>
+    <p>Set <code>data-mi-theme</code> (<code>light</code>, <code>dark</code> or <code>auto</code>) and <code>data-mi-brand</code> on any element. Scopes nest, and a dialog opened inside one keeps its palette.</p>
     <div class="scope-demo">
       {brands.flatMap((b) => (["light", "dark"] as const).map((th) => (
-        <div class="scope-tile" data-ms-brand={b} data-ms-theme={th}>
+        <div class="scope-tile" data-mi-brand={b} data-mi-theme={th}>
           <span class="scope-name">{b} · {th}</span>
-          <span class="ms-button" data-intent="primary" data-size="sm">Action</span>
-          <span class="ms-badge" data-tone="accent">Accent</span>
+          <span class="mi-button" data-intent="primary" data-size="sm">Action</span>
+          <span class="mi-badge" data-tone="accent">Accent</span>
         </div>
       )))}
     </div>
 
     <h2>Semantic roles</h2>
-    <p>Values for the Motif brand. Every role is a CSS custom property: <code>var(--ms-surface)</code>, <code>var(--ms-action)</code> and so on.</p>
+    <p>Values for the Motif brand. Every role is a CSS custom property: <code>var(--mi-surface)</code>, <code>var(--mi-action)</code> and so on.</p>
     {groups.map((g) => (
       <>
         <h3>{g.title}</h3>
@@ -61,7 +61,7 @@ const example = `{
           <tbody>
             {roles.filter(g.match).map((k) => (
               <tr>
-                <td><code>--ms-{k}</code></td>
+                <td><code>--mi-{k}</code></td>
                 {(["light", "dark"] as const).map((th) => {
                   const v = String(t.brands.motif![th][k]);
                   return <td><span class="swatch" style={`background:${v}`}></span><code>{v}</code></td>;
@@ -96,21 +96,21 @@ const example = `{
     <h2>Your own brand</h2>
     <p>A theme override is a small, versioned JSON file. The <a href={url("/theme-editor/")}>theme editor</a> writes it for you. Ramps can be a single hex seed, from which an 11-step OKLCH ramp is generated, or explicit steps. <code>shared</code> holds brand-wide roles, <code>light</code> and <code>dark</code> hold semantic colors, and <code>components</code> holds component aliases. They are kept apart so a reviewer can tell a rebrand from a single-component tweak.</p>
     <Code code={example} lang="json" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
-    <p>Turn it into CSS in CI or by hand. The output goes into the <code>motifspan.overrides</code> layer:</p>
-    <Code code={`npx motifspan-tokens override acme.theme.json > acme.css\nnpx motifspan-tokens validate   # contrast and reference checks`} lang="sh" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
-    <p>Then load <code>acme.css</code> after <code>@motifspan/styles</code> and set <code>data-ms-brand="acme"</code>. Pass <code>selector: ":root"</code> to <code>buildOverrideCss()</code> to rebrand a whole page without an attribute.</p>
+    <p>Turn it into CSS in CI or by hand. The output goes into the <code>mitena.overrides</code> layer:</p>
+    <Code code={`npx mitena-tokens override acme.theme.json > acme.css\nnpx mitena-tokens validate   # contrast and reference checks`} lang="sh" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
+    <p>Then load <code>acme.css</code> after <code>@mitena/styles</code> and set <code>data-mi-brand="acme"</code>. Pass <code>selector: ":root"</code> to <code>buildOverrideCss()</code> to rebrand a whole page without an attribute.</p>
 
     <h2>Tailwind CSS 4</h2>
-    <p>Add <code>@import "@motifspan/styles/tailwind.css";</code> after <code>@import "tailwindcss";</code>. Tokens become utilities such as <code>bg-ms-surface</code>, <code>bg-ms-brand-600</code> and <code>text-ms-action</code> that follow themes and brands, components land in Tailwind's components layer, and variants such as <code>ms-dark:</code>, <code>ms-open:</code> and <code>ms-rtl:</code> are ready to use. See the <a href={url("/tailwind/")}>Tailwind CSS guide</a>.</p>
+    <p>Add <code>@import "@mitena/styles/tailwind.css";</code> after <code>@import "tailwindcss";</code>. Tokens become utilities such as <code>bg-mi-surface</code>, <code>bg-mi-brand-600</code> and <code>text-mi-action</code> that follow themes and brands, components land in Tailwind's components layer, and variants such as <code>mi-dark:</code>, <code>mi-open:</code> and <code>mi-rtl:</code> are ready to use. See the <a href={url("/tailwind/")}>Tailwind CSS guide</a>.</p>
   </article>
 </Docs>
 
 <style is:global>
-  @layer motifspan.utilities {
-    .scope-demo { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--ms-space-3); }
-    .scope-tile { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ms-space-2); padding: var(--ms-space-4); border-radius: var(--ms-radius-surface); background: var(--ms-surface); color: var(--ms-text); border: 1px solid var(--ms-border); font-family: var(--ms-font-body); }
-    .scope-name { inline-size: 100%; font-size: var(--ms-font-size-sm); color: var(--ms-text-muted); }
+  @layer mitena.utilities {
+    .scope-demo { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--mi-space-3); }
+    .scope-tile { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mi-space-2); padding: var(--mi-space-4); border-radius: var(--mi-radius-surface); background: var(--mi-surface); color: var(--mi-text); border: 1px solid var(--mi-border); font-family: var(--mi-font-body); }
+    .scope-name { inline-size: 100%; font-size: var(--mi-font-size-sm); color: var(--mi-text-muted); }
     .token-table td { white-space: nowrap; }
-    .swatch { display: inline-block; inline-size: 1.1rem; block-size: 1.1rem; border-radius: 4px; border: 1px solid var(--ms-border); vertical-align: middle; margin-inline-end: 6px; }
+    .swatch { display: inline-block; inline-size: 1.1rem; block-size: 1.1rem; border-radius: 4px; border: 1px solid var(--mi-border); vertical-align: middle; margin-inline-end: 6px; }
   }
 </style>

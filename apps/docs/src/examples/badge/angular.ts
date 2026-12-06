@@ -1,18 +1,18 @@
 import { Component } from "@angular/core";
-import { MsBadge } from "@motifspan/angular";
+import { MiBadge } from "@mitena/angular";
 
 @Component({
   selector: "example-badge",
-  imports: [MsBadge],
+  imports: [MiBadge],
   template: `
-    <div class="ms-inline" data-gap="2">
-      <ms-badge>Draft</ms-badge>
-      <ms-badge tone="brand">New</ms-badge>
-      <ms-badge tone="accent">Beta</ms-badge>
-      <ms-badge tone="success" dot>Paid</ms-badge>
-      <ms-badge tone="warning" dot>Pending</ms-badge>
-      <ms-badge tone="danger" dot>Failed</ms-badge>
-      <ms-badge tone="info">Info</ms-badge>
+    <div class="mi-inline" data-gap="2">
+      <mi-badge>Draft</mi-badge>
+      <mi-badge tone="brand">New</mi-badge>
+      <mi-badge tone="accent">Beta</mi-badge>
+      <mi-badge tone="success" dot>Paid</mi-badge>
+      <mi-badge tone="warning" dot>Pending</mi-badge>
+      <mi-badge tone="danger" dot>Failed</mi-badge>
+      <mi-badge tone="info">Info</mi-badge>
     </div>
   `,
 })

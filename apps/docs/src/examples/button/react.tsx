@@ -1,8 +1,8 @@
-import { Button } from "@motifspan/react";
+import { Button } from "@mitena/react";
 
 export default function Example() {
   return (
-    <div className="ms-inline" data-gap="3">
+    <div className="mi-inline" data-gap="3">
       <Button>Save changes</Button>
       <Button intent="secondary">Preview</Button>
       <Button intent="ghost">Cancel</Button>

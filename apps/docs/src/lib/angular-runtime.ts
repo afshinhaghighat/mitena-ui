@@ -1,6 +1,6 @@
 /**
  * Loads the JIT compiler before any Angular code is evaluated: partial
- * declarations in @motifspan/angular and @angular/common are linked the moment
+ * declarations in @mitena/angular and @angular/common are linked the moment
  * their modules run, so the compiler must already be registered.
  */
 export async function mountAngularExample(host: HTMLElement, slug: string): Promise<void> {

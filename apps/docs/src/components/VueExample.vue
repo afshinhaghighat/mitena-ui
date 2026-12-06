@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Component } from "vue";
-import { MotifspanProvider } from "@motifspan/vue";
+import { MitenaProvider } from "@mitena/vue";
 
 const props = defineProps<{ slug: string }>();
 const modules = import.meta.glob<{ default: Component }>("../examples/*/vue.vue", { eager: true });
@@ -9,8 +9,8 @@ const Example = modules[`../examples/${props.slug}/vue.vue`]?.default;
 
 <!-- Renders one Vue example as an island: server-rendered, then hydrated. -->
 <template>
-  <MotifspanProvider>
+  <MitenaProvider>
     <component :is="Example" v-if="Example" />
     <p v-else>Missing example: {{ slug }}</p>
-  </MotifspanProvider>
+  </MitenaProvider>
 </template>

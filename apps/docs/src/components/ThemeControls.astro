@@ -2,12 +2,12 @@
 /** Theme (light/dark/auto) and brand switches; remembered per visitor. */
 ---
 <div class="theme-controls">
-  <label class="ms-visually-hidden" for="brand-switch">Brand</label>
-  <select id="brand-switch" class="ms-select" data-size="sm">
+  <label class="mi-visually-hidden" for="brand-switch">Brand</label>
+  <select id="brand-switch" class="mi-select" data-size="sm">
     <option value="motif">Motif</option>
     <option value="pomegranate">Pomegranate</option>
   </select>
-  <button type="button" class="ms-icon-button" data-intent="ghost" data-size="md" id="theme-switch" aria-label="Toggle dark mode" aria-pressed="false">
+  <button type="button" class="mi-icon-button" data-intent="ghost" data-size="md" id="theme-switch" aria-label="Toggle dark mode" aria-pressed="false">
     <svg class="icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z" /></svg>
     <svg class="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="3.4" /><path d="M10 2v1.6M10 16.4V18M2 10h1.6M16.4 10H18M4.3 4.3l1.1 1.1M14.6 14.6l1.1 1.1M4.3 15.7l1.1-1.1M14.6 5.4l1.1-1.1" /></svg>
   </button>
@@ -18,10 +18,10 @@
     var set = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
     (function () {
       var t = document.getElementById("theme-switch"), b = document.getElementById("brand-switch");
-      var sync = function () { t.setAttribute("aria-pressed", String(h.dataset.msTheme === "dark")); };
-      b.value = h.dataset.msBrand; sync();
-      t.addEventListener("click", function () { h.dataset.msTheme = h.dataset.msTheme === "dark" ? "light" : "dark"; set("ms-docs-theme", h.dataset.msTheme); sync(); });
-      b.addEventListener("change", function () { h.dataset.msBrand = b.value; set("ms-docs-brand", b.value); });
+      var sync = function () { t.setAttribute("aria-pressed", String(h.dataset.miTheme === "dark")); };
+      b.value = h.dataset.miBrand; sync();
+      t.addEventListener("click", function () { h.dataset.miTheme = h.dataset.miTheme === "dark" ? "light" : "dark"; set("mi-docs-theme", h.dataset.miTheme); sync(); });
+      b.addEventListener("change", function () { h.dataset.miBrand = b.value; set("mi-docs-brand", b.value); });
     })();
   })();
 </script>

@@ -1,4 +1,4 @@
-import { Button, EmptyState } from "@motifspan/react";
+import { Button, EmptyState } from "@mitena/react";
 
 export default function Example() {
   return (

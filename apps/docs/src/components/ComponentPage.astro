@@ -1,7 +1,7 @@
 ---
 import { getEntry, render } from "astro:content";
-import { contracts } from "@motifspan/core";
-import type { ComponentEntry } from "@motifspan/registry";
+import { contracts } from "@mitena/core";
+import type { ComponentEntry } from "@mitena/registry";
 import Docs from "../layouts/Docs.astro";
 import Example from "./Example.astro";
 import { FRAMEWORKS, components, slugOf, url, type FrameworkId } from "../lib/site.ts";
@@ -18,25 +18,25 @@ const isOn = (f: FrameworkId) => {
   return !!a && a.status !== "unavailable";
 };
 const install = {
-  react: "pnpm add @motifspan/react @motifspan/styles",
-  astro: "pnpm add @motifspan/astro @motifspan/styles",
-  vue: "pnpm add @motifspan/vue @motifspan/styles",
-  angular: "pnpm add @motifspan/angular @motifspan/styles",
-  html: "pnpm add @motifspan/styles @motifspan/dom",
+  react: "pnpm add @mitena/react @mitena/styles",
+  astro: "pnpm add @mitena/astro @mitena/styles",
+  vue: "pnpm add @mitena/vue @mitena/styles",
+  angular: "pnpm add @mitena/angular @mitena/styles",
+  html: "pnpm add @mitena/styles @mitena/dom",
 } as Record<string, string>;
 const importLine = adapter && adapter.status !== "unavailable"
   ? framework === "react" || framework === "vue" || framework === "angular" ? `import { ${adapter.export} } from "${adapter.package}";`
-  : framework === "astro" ? `import { ${adapter.export} } from "@motifspan/astro";`
-  : `import "@motifspan/styles"; // ${adapter.export}`
+  : framework === "astro" ? `import { ${adapter.export} } from "@mitena/astro";`
+  : `import "@mitena/styles"; // ${adapter.export}`
   : null;
 const deps = (entry.dependencies ?? []).map((id) => components.find((c) => c.id === id)).filter(Boolean) as ComponentEntry[];
 ---
 <Docs title={`${entry.name}${framework !== "react" ? ` (${FRAMEWORKS.find((f) => f.id === framework)!.label})` : ""}`} description={entry.description}>
   <article class="prose" style="max-inline-size: 60rem">
-    <p class="ms-eyebrow page-eyebrow">{entry.category}</p>
+    <p class="mi-eyebrow page-eyebrow">{entry.category}</p>
     <h1>{entry.name}</h1>
     <p class="lead">{entry.description}</p>
-    {doc && <p><strong>Use it for:</strong> {doc.data.use}{doc.data.avoid && <> <span class="ms-text-muted">{doc.data.avoid}</span></>}</p>}
+    {doc && <p><strong>Use it for:</strong> {doc.data.use}{doc.data.avoid && <> <span class="mi-text-muted">{doc.data.avoid}</span></>}</p>}
 
     <nav class="fw-switch" aria-label="Framework">
       {FRAMEWORKS.map((f) => (
@@ -58,7 +58,7 @@ const deps = (entry.dependencies ?? []).map((id) => components.find((c) => c.id 
     {contract && (
       <>
         <h2>Variants</h2>
-        <p>From the <code>{contract.id}</code> contract in <code>@motifspan/core</code>. Every adapter, the CSS tests and the Figma mapping validate against it, and unknown values fall back to the default.</p>
+        <p>From the <code>{contract.id}</code> contract in <code>@mitena/core</code>. Every adapter, the CSS tests and the Figma mapping validate against it, and unknown values fall back to the default.</p>
         <table class="variant-table">
           <thead><tr><th>Prop</th><th>Values</th></tr></thead>
           <tbody>

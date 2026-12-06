@@ -1,4 +1,4 @@
-import { Grid, Stat } from "@motifspan/react";
+import { Grid, Stat } from "@mitena/react";
 
 export default function Example() {
   return (

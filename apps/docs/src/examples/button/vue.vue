@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { Button } from "@motifspan/vue";
+import { Button } from "@mitena/vue";
 </script>
 
 <template>
-  <div class="ms-inline" data-gap="3">
+  <div class="mi-inline" data-gap="3">
     <Button>Save changes</Button>
     <Button intent="secondary">Preview</Button>
     <Button intent="ghost">Cancel</Button>

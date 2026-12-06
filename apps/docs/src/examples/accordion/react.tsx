@@ -1,4 +1,4 @@
-import { Accordion } from "@motifspan/react";
+import { Accordion } from "@mitena/react";
 
 export default function Example() {
   return (

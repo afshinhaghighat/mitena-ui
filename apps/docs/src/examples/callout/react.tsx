@@ -1,4 +1,4 @@
-import { Callout, Stack } from "@motifspan/react";
+import { Callout, Stack } from "@mitena/react";
 
 export default function Example() {
   return (

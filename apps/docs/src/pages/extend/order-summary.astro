@@ -2,7 +2,7 @@
 import { Code } from "astro:components";
 import Docs from "../../layouts/Docs.astro";
 import OrderSummaryDemo from "../../components/extension/OrderSummaryDemo.tsx";
-import { registry as upstream, validateRegistry, type Registry } from "@motifspan/registry";
+import { registry as upstream, validateRegistry, type Registry } from "@mitena/registry";
 import fork from "../../../../../examples/acme-extension/registry.json";
 import source from "../../../../../examples/acme-extension/examples/order-summary/react.tsx?raw";
 import { FRAMEWORKS, REPO, url } from "../../lib/site.ts";
@@ -13,18 +13,18 @@ const diagnostics = validateRegistry(registry, { upstream });
 const byId = new Map(upstream.components.map((c) => [c.id, c]));
 const base = `${REPO}/tree/main/examples/acme-extension`;
 ---
-<Docs title="Order Summary (extension example)" description="A fork-owned component registered as acme/order-summary and built from public Motifspan exports. It shows how an extension appears in the docs and the framework switch.">
+<Docs title="Order Summary (extension example)" description="A fork-owned component registered as acme/order-summary and built from public Mitena exports. It shows how an extension appears in the docs and the framework switch.">
   <article class="prose" style="max-inline-size: 64rem">
-    <p class="ms-eyebrow page-eyebrow">Extension example · {registry.name}</p>
+    <p class="mi-eyebrow page-eyebrow">Extension example · {registry.name}</p>
     <h1>{entry.name}</h1>
     <p class="lead">{entry.description} It lives in its own package with its own registry, tests and releases. Read the full walkthrough in <a href={url("/extend/")}>Extend and fork</a>.</p>
 
     <div class="ext-meta">
       <div><span>ID</span><code>{entry.id}</code></div>
-      <div><span>Status</span><span class="ms-badge" data-tone="warning">{entry.status}</span></div>
+      <div><span>Status</span><span class="mi-badge" data-tone="warning">{entry.status}</span></div>
       <div><span>Package</span><code>{entry.adapters.react?.package}</code></div>
       <div><span>Upstream range</span><code>{registry.extends?.registry}@{registry.extends?.range}</code></div>
-      <div><span>Registry check</span><span class="ms-badge" data-tone={diagnostics.length ? "danger" : "success"}>{diagnostics.length ? `${diagnostics.length} issue(s)` : `Valid against ${upstream.version}`}</span></div>
+      <div><span>Registry check</span><span class="mi-badge" data-tone={diagnostics.length ? "danger" : "success"}>{diagnostics.length ? `${diagnostics.length} issue(s)` : `Valid against ${upstream.version}`}</span></div>
     </div>
 
     <h2>Framework support</h2>
@@ -43,7 +43,7 @@ const base = `${REPO}/tree/main/examples/acme-extension`;
     <h2 id="live-example">Live example</h2>
     <div class="example">
       <div class="example-preview"><OrderSummaryDemo client:visible /></div>
-      <div class="example-bar"><span>React · <code>{entry.adapters.react?.example}</code></span><a class="ms-link" href={`${base}/${entry.adapters.react?.example}`}>View on GitHub</a></div>
+      <div class="example-bar"><span>React · <code>{entry.adapters.react?.example}</code></span><a class="mi-link" href={`${base}/${entry.adapters.react?.example}`}>View on GitHub</a></div>
       <Code code={source.trimEnd()} lang="tsx" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
     </div>
   </section>
@@ -61,23 +61,23 @@ const base = `${REPO}/tree/main/examples/acme-extension`;
     <ul>{entry.figma?.behaviorNotes?.map((n) => <li>{n}</li>)}</ul>
 
     <h2>Install</h2>
-    <Code code={`pnpm add @acme/motifspan-extension @motifspan/react @motifspan/styles`} lang="sh" themes={{ light: "github-light", dark: "github-dark" }} />
-    <Code code={`import "@motifspan/styles";\nimport "@acme/motifspan-extension/styles.css";\nimport { OrderSummary } from "@acme/motifspan-extension";\n\n<OrderSummary status="ready" order={order} onRetry={reload} />`} lang="tsx" themes={{ light: "github-light", dark: "github-dark" }} />
-    <p><code>@acme/motifspan-extension</code> is an example scope and is not published. Copy <a href={base}>examples/acme-extension</a> as the starting point for your own.</p>
+    <Code code={`pnpm add @acme/mitena-extension @mitena/react @mitena/styles`} lang="sh" themes={{ light: "github-light", dark: "github-dark" }} />
+    <Code code={`import "@mitena/styles";\nimport "@acme/mitena-extension/styles.css";\nimport { OrderSummary } from "@acme/mitena-extension";\n\n<OrderSummary status="ready" order={order} onRetry={reload} />`} lang="tsx" themes={{ light: "github-light", dark: "github-dark" }} />
+    <p><code>@acme/mitena-extension</code> is an example scope and is not published. Copy <a href={base}>examples/acme-extension</a> as the starting point for your own.</p>
   </article>
 </Docs>
 
 <style>
-  .ext-meta { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--ms-space-3); }
-  .ext-meta > div { display: grid; gap: var(--ms-space-1); padding: var(--ms-space-3) var(--ms-space-4); border: 1px solid var(--ms-border); border-radius: var(--ms-radius-lg); background: var(--ms-surface-raised); }
-  .ext-meta > div > span:first-child { color: var(--ms-text-muted); font-size: var(--ms-font-size-xs); text-transform: uppercase; letter-spacing: 0.08em; }
-  .ext-meta .ms-badge { justify-self: start; align-self: start; }
+  .ext-meta { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--mi-space-3); }
+  .ext-meta > div { display: grid; gap: var(--mi-space-1); padding: var(--mi-space-3) var(--mi-space-4); border: 1px solid var(--mi-border); border-radius: var(--mi-radius-lg); background: var(--mi-surface-raised); }
+  .ext-meta > div > span:first-child { color: var(--mi-text-muted); font-size: var(--mi-font-size-xs); text-transform: uppercase; letter-spacing: 0.08em; }
+  .ext-meta .mi-badge { justify-self: start; align-self: start; }
   .ext-meta code { overflow-wrap: anywhere; }
-  .ext-live { max-inline-size: 64rem; margin-block-start: var(--ms-space-10); }
-  .ext-live h2 { font-family: var(--ms-font-heading); font-weight: var(--ms-heading-weight); font-size: var(--ms-font-size-2xl); margin: 0 0 var(--ms-space-4); }
-  .ext-live + .prose > h2:first-child { margin-block-start: var(--ms-space-10); }
-  .ext-frameworks { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--ms-space-2); }
-  .ext-frameworks li { margin: 0; display: grid; gap: var(--ms-space-1); padding: var(--ms-space-3) var(--ms-space-4); border: 1px dashed var(--ms-border); border-radius: var(--ms-radius-lg); color: var(--ms-text-muted); font-size: var(--ms-font-size-sm); }
-  .ext-frameworks li[data-ok] { border-style: solid; border-color: var(--ms-success-subtle-text); background: var(--ms-success-subtle); }
-  .ext-frameworks strong { color: var(--ms-text); }
+  .ext-live { max-inline-size: 64rem; margin-block-start: var(--mi-space-10); }
+  .ext-live h2 { font-family: var(--mi-font-heading); font-weight: var(--mi-heading-weight); font-size: var(--mi-font-size-2xl); margin: 0 0 var(--mi-space-4); }
+  .ext-live + .prose > h2:first-child { margin-block-start: var(--mi-space-10); }
+  .ext-frameworks { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--mi-space-2); }
+  .ext-frameworks li { margin: 0; display: grid; gap: var(--mi-space-1); padding: var(--mi-space-3) var(--mi-space-4); border: 1px dashed var(--mi-border); border-radius: var(--mi-radius-lg); color: var(--mi-text-muted); font-size: var(--mi-font-size-sm); }
+  .ext-frameworks li[data-ok] { border-style: solid; border-color: var(--mi-success-subtle-text); background: var(--mi-success-subtle); }
+  .ext-frameworks strong { color: var(--mi-text); }
 </style>

@@ -1,13 +1,13 @@
 ---
-import { Menu } from "@motifspan/astro";
+import { Menu } from "@mitena/astro";
 ---
-<!-- Menu dispatches an ms-select event; plain Alpine directives pick it up -->
-<div class="ms-inline" data-gap="3" x-data="{ last: '' }" x-on:ms-select="last = $event.detail.value">
+<!-- Menu dispatches an mi-select event; plain Alpine directives pick it up -->
+<div class="mi-inline" data-gap="3" x-data="{ last: '' }" x-on:mi-select="last = $event.detail.value">
   <Menu label="Actions" items={[
     { label: "Rename" },
     { label: "Duplicate" },
     { separator: true },
     { label: "Archive", tone: "danger" },
   ]} />
-  <p class="ms-text-muted" aria-live="polite" data-menu-result x-text="last ? `Last action: ${last}` : 'Pick an action'">Pick an action</p>
+  <p class="mi-text-muted" aria-live="polite" data-menu-result x-text="last ? `Last action: ${last}` : 'Pick an action'">Pick an action</p>
 </div>

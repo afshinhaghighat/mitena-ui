@@ -1,11 +1,11 @@
 ---
 layout: ../layouts/Prose.astro
 title: Releases and versioning
-description: How Motifspan packages are versioned, what counts as breaking, and how releases are published.
+description: How Mitena packages are versioned, what counts as breaking, and how releases are published.
 eyebrow: Project
 ---
 
-All `@motifspan/*` packages are versioned together with [Changesets](https://github.com/changesets/changesets) and follow semantic versioning. While the version is `0.x`, minor releases may contain breaking changes, which are always called out in the changelog.
+All `@mitena/*` packages are versioned together with [Changesets](https://github.com/changesets/changesets) and follow semantic versioning. While the version is `0.x`, minor releases may contain breaking changes, which are always called out in the changelog.
 
 ## What counts as breaking
 
@@ -20,9 +20,9 @@ Adding a variant, token, component or adapter is a minor change. Visual tuning t
 
 | Package | Works with |
 | --- | --- |
-| `@motifspan/react` | React 18.2 or 19 |
-| `@motifspan/astro` | Astro 5 or newer |
-| `@motifspan/alpine` | Alpine.js 3 |
+| `@mitena/react` | React 18.2 or 19 |
+| `@mitena/astro` | Astro 5 or newer |
+| `@mitena/alpine` | Alpine.js 3 |
 | Tooling | Node 22 or newer |
 
 The registry records the version in which each component appeared (`since`). Extensions declare the upstream range they support with `extends.range`, and the validator fails when the installed version is outside it.
@@ -33,4 +33,4 @@ The registry records the version in which each component appeared (`since`). Ext
 2. On `main`, the release workflow opens a "Version packages" pull request that bumps versions and writes changelogs.
 3. Merging it publishes the packages to npm with provenance and creates GitHub releases.
 
-See [RELEASING.md](https://github.com/afshinhaghighat/motifspan-ui/blob/main/RELEASING.md) for the maintainer checklist and [the changelog on GitHub](https://github.com/afshinhaghighat/motifspan-ui/releases) for what changed.
+See [RELEASING.md](https://github.com/afshinhaghighat/mitena-ui/blob/main/RELEASING.md) for the maintainer checklist and [the changelog on GitHub](https://github.com/afshinhaghighat/mitena-ui/releases) for what changed.

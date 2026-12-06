@@ -1,4 +1,4 @@
-import { Button, Drawer, NavList } from "@motifspan/react";
+import { Button, Drawer, NavList } from "@mitena/react";
 
 export default function Example() {
   return (

@@ -1,4 +1,4 @@
-import { Button, ToastProvider, useToast } from "@motifspan/react";
+import { Button, ToastProvider, useToast } from "@mitena/react";
 
 function SaveButton() {
   const toast = useToast();

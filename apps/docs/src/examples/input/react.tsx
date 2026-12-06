@@ -1,4 +1,4 @@
-import { Field, Input, PasswordInput, SearchInput, Stack } from "@motifspan/react";
+import { Field, Input, PasswordInput, SearchInput, Stack } from "@mitena/react";
 
 export default function Example() {
   return (

@@ -1,10 +1,10 @@
 ---
 import { Code } from "astro:components";
 import Docs from "../layouts/Docs.astro";
-import { flatten, sources } from "@motifspan/tokens";
-import { registry, formatReport, resolveFigma, generateCodeConnect, figmaLinks, type FigmaFixture, type Registry } from "@motifspan/registry";
-import checkout from "@motifspan/registry/fixtures/checkout-confirmation.figma.json";
-import broken from "@motifspan/registry/fixtures/broken.figma.json";
+import { flatten, sources } from "@mitena/tokens";
+import { registry, formatReport, resolveFigma, generateCodeConnect, figmaLinks, type FigmaFixture, type Registry } from "@mitena/registry";
+import checkout from "@mitena/registry/fixtures/checkout-confirmation.figma.json";
+import broken from "@mitena/registry/fixtures/broken.figma.json";
 import { url, REPO } from "../lib/site.ts";
 
 // The extension example ships its own fork registry. When it is present the
@@ -31,34 +31,34 @@ const mcpConfig = `{
     "figma": { "type": "http", "url": "https://mcp.figma.com/mcp" }
   }
 }`;
-const prompt = `Build the selected Figma frame with Motifspan.
+const prompt = `Build the selected Figma frame with Mitena.
 1. Call get_design_context for the selection.
-2. Run: pnpm motifspan-registry resolve <saved-context.json> --framework react
+2. Run: pnpm mitena-registry resolve <saved-context.json> --framework react
 3. Use only the imports and props from the report. Do not invent
    components for anything listed under "Needs review".`;
 
 const diagnostics = [
-  ["MSR101", "Unmapped or unknown component", "No registry defines the instance's msid or component name, often a pasted component from another library. Nothing is guessed: install the owning registry, add an override, or define the component first."],
-  ["MSR102", "Variant outside the contract", "A Figma variant value has no valid code value, such as Intent=Tertiary on Button. Fix the kit, or add the variant to the contract and styles."],
-  ["MSR103", "No adapter for the framework", "The component exists but not for the chosen framework. Pick a supported framework or implement the adapter."],
-  ["MSR104", "Unmapped property", "A Figma property has no code mapping in the registry entry. Map it or remove it from the component."],
-  ["MSR105", "Unknown variable", "A bound variable has no matching token. Rename the Figma variable or add the token to the sources."],
+  ["MIR101", "Unmapped or unknown component", "No registry defines the instance's miid or component name, often a pasted component from another library. Nothing is guessed: install the owning registry, add an override, or define the component first."],
+  ["MIR102", "Variant outside the contract", "A Figma variant value has no valid code value, such as Intent=Tertiary on Button. Fix the kit, or add the variant to the contract and styles."],
+  ["MIR103", "No adapter for the framework", "The component exists but not for the chosen framework. Pick a supported framework or implement the adapter."],
+  ["MIR104", "Unmapped property", "A Figma property has no code mapping in the registry entry. Map it or remove it from the component."],
+  ["MIR105", "Unknown variable", "A bound variable has no matching token. Rename the Figma variable or add the token to the sources."],
 ];
 ---
-<Docs title="Figma kit and MCP" description="How Motifspan maps Figma components to code through a versioned registry, works with the Figma MCP server and Code Connect, and catches drift offline.">
+<Docs title="Figma kit and MCP" description="How Mitena maps Figma components to code through a versioned registry, works with the Figma MCP server and Code Connect, and catches drift offline.">
   <article class="prose" style="max-inline-size: 64rem">
-    <p class="ms-eyebrow page-eyebrow">Design to code</p>
+    <p class="mi-eyebrow page-eyebrow">Design to code</p>
     <h1>Figma kit and MCP</h1>
-    <p class="lead">The registry is the contract between design and code. Every component has a stable ID such as <code>motifspan/button</code> that survives file copies, so an agent reading Figma through MCP gets real imports instead of look-alike markup.</p>
+    <p class="lead">The registry is the contract between design and code. Every component has a stable ID such as <code>mitena/button</code> that survives file copies, so an agent reading Figma through MCP gets real imports instead of look-alike markup.</p>
 
-    <div class="ms-callout" data-tone="info" role="note">
+    <div class="mi-callout" data-tone="info" role="note">
       <div data-part="body"><p data-part="title">Status</p>The registry, resolver, Code Connect generator, the recorded fixtures below and a Figma plugin that builds the variables plus the Button and Dialog component sets ship today, and all of them are tested offline. The published Figma community kit and live Code Connect publishing are on the way: they need the maintainer's Figma account, and <code>figma-links.json</code> stays <code>null</code> until then.</div>
     </div>
 
     <h2>How the pieces fit</h2>
     <ol class="layer-steps">
-      <li><strong>Figma kit</strong><span>Components carry <code>msid:motifspan/&lt;name&gt;</code> in their description and use variables named after tokens, such as <code>ms/surface-raised</code>.</span></li>
-      <li><strong>Registry</strong><span><code>@motifspan/registry</code> lists each ID with its package, export per framework, variant contract, Figma property map, docs and examples.</span></li>
+      <li><strong>Figma kit</strong><span>Components carry <code>miid:mitena/&lt;name&gt;</code> in their description and use variables named after tokens, such as <code>ms/surface-raised</code>.</span></li>
+      <li><strong>Registry</strong><span><code>@mitena/registry</code> lists each ID with its package, export per framework, variant contract, Figma property map, docs and examples.</span></li>
       <li><strong>Resolver</strong><span>Turns a frame from the Figma MCP server (or REST API) into imports, props and token references, and reports anything it cannot map.</span></li>
       <li><strong>Code Connect</strong><span>Generated from the same registry, so Dev Mode snippets and agent output never disagree.</span></li>
     </ol>
@@ -71,14 +71,14 @@ const diagnostics = [
 
     <h2>Walkthrough: a checkout screen</h2>
     <p>This frame mixes upstream components with a team's own <em>Order Summary</em>. The design context was recorded from the MCP server and checked in at <a href={`${REPO}/blob/main/packages/registry/fixtures/checkout-confirmation.figma.json`}>fixtures/checkout-confirmation.figma.json</a>. This report was produced while building this page:</p>
-    <Code code={`$ pnpm motifspan-registry resolve fixtures/checkout-confirmation.figma.json --framework react${forks.length ? " --registry acme-registry.json" : ""}\n\n${checkoutReport}`} lang="txt" themes={{ light: "github-light", dark: "github-dark" }} />
+    <Code code={`$ pnpm mitena-registry resolve fixtures/checkout-confirmation.figma.json --framework react${forks.length ? " --registry acme-registry.json" : ""}\n\n${checkoutReport}`} lang="txt" themes={{ light: "github-light", dark: "github-dark" }} />
     {forks.length
-      ? <p>The fork registry declares the <code>acme</code> namespace, so <code>acme/order-summary</code> resolves to the extension package while buttons and badges still come from Motifspan. See <a href={url("/extend/")}>Extend and fork</a>.</p>
+      ? <p>The fork registry declares the <code>acme</code> namespace, so <code>acme/order-summary</code> resolves to the extension package while buttons and badges still come from Mitena. See <a href={url("/extend/")}>Extend and fork</a>.</p>
       : <p>Without the fork registry, <code>acme/order-summary</code> is flagged instead of being replaced by a similar component. Passing <code>--registry</code> fixes it; see <a href={url("/extend/")}>Extend and fork</a>.</p>}
 
     <h2>Walkthrough: what drift looks like</h2>
     <p><a href={`${REPO}/blob/main/packages/registry/fixtures/broken.figma.json`}>fixtures/broken.figma.json</a> is broken on purpose. Every problem is reported with a code and a fix, and the command exits non-zero so CI can catch it.</p>
-    <Code code={`$ pnpm motifspan-registry resolve fixtures/broken.figma.json --framework react\n\n${brokenReport}`} lang="txt" themes={{ light: "github-light", dark: "github-dark" }} />
+    <Code code={`$ pnpm mitena-registry resolve fixtures/broken.figma.json --framework react\n\n${brokenReport}`} lang="txt" themes={{ light: "github-light", dark: "github-dark" }} />
 
     <div class="table-wrap">
       <table>
@@ -90,16 +90,16 @@ const diagnostics = [
     </div>
 
     <h2>Code Connect</h2>
-    <p><code>motifspan-registry codeconnect --out figma/</code> writes one <code>.figma.ts</code> file per mapped component. Property names and enum values come from the registry, so a contract change regenerates them. Here is the generated Button file:</p>
+    <p><code>mitena-registry codeconnect --out figma/</code> writes one <code>.figma.ts</code> file per mapped component. Property names and enum values come from the registry, so a contract change regenerates them. Here is the generated Button file:</p>
     <Code code={buttonCC} lang="tsx" themes={{ light: "github-light", dark: "github-dark" }} />
     <p>Node URLs are read from <code>figma-links.json</code>. If you duplicate the kit, the IDs still match but the node IDs change: regenerate the links file for your copy, then publish with <code>npx figma connect publish</code>.</p>
 
     <h2>Build the kit with the plugin</h2>
-    <p>The plugin in <a href={`${REPO}/tree/main/design-kit/plugin`}>design-kit/plugin</a> runs on any Figma plan. Import <code>manifest.json</code> under <strong>Plugins → Development</strong> and run <strong>Motifspan kit</strong> in an empty file. It creates all four variable collections, then a Components page with a Button set (Intent × Size, plus Label, Loading and Disabled properties) and a Dialog set (Size × Placement, plus Title and Description). Variant options come from the registry, every style is bound to an <code>ms/*</code> variable, and each set's description holds its <code>msid</code>, so the resolver and Code Connect recognize them right away. CI runs the generated plugin against a fake Figma API to keep it working.</p>
+    <p>The plugin in <a href={`${REPO}/tree/main/design-kit/plugin`}>design-kit/plugin</a> runs on any Figma plan. Import <code>manifest.json</code> under <strong>Plugins → Development</strong> and run <strong>Mitena kit</strong> in an empty file. It creates all four variable collections, then a Components page with a Button set (Intent × Size, plus Label, Loading and Disabled properties) and a Dialog set (Size × Placement, plus Title and Description). Variant options come from the registry, every style is bound to an <code>ms/*</code> variable, and each set's description holds its <code>miid</code>, so the resolver and Code Connect recognize them right away. CI runs the generated plugin against a fake Figma API to keep it working.</p>
     <h2>Variables and tokens</h2>
-    <p>Figma variables mirror semantic roles one to one: <code>ms/text-muted</code> is <code>--ms-text-muted</code>. Light and dark are variable modes, and brands are collections. The resolver checks every bound variable against the token list, so a renamed variable is reported as <code>MSR105</code> instead of silently becoming a hard-coded hex value.</p>
+    <p>Figma variables mirror semantic roles one to one: <code>ms/text-muted</code> is <code>--mi-text-muted</code>. Light and dark are variable modes, and brands are collections. The resolver checks every bound variable against the token list, so a renamed variable is reported as <code>MIR105</code> instead of silently becoming a hard-coded hex value.</p>
 
     <h2>Commands</h2>
-    <Code code={`pnpm motifspan-registry validate --root .          # schema, IDs, contracts, example files\npnpm motifspan-registry info motifspan/dialog --framework astro\npnpm motifspan-registry resolve frame.json --framework react --registry fork.json\npnpm motifspan-registry codeconnect --out figma/`} lang="sh" themes={{ light: "github-light", dark: "github-dark" }} />
+    <Code code={`pnpm mitena-registry validate --root .          # schema, IDs, contracts, example files\npnpm mitena-registry info mitena/dialog --framework astro\npnpm mitena-registry resolve frame.json --framework react --registry fork.json\npnpm mitena-registry codeconnect --out figma/`} lang="sh" themes={{ light: "github-light", dark: "github-dark" }} />
   </article>
 </Docs>

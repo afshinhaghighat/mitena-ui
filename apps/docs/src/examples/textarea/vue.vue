@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Field, Textarea } from "@motifspan/vue";
+import { Field, Textarea } from "@mitena/vue";
 
 const notes = ref("Adds the pomegranate brand and RTL-aware tabs.");
 </script>
