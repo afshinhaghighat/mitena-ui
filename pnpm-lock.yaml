@@ -368,6 +368,9 @@ importers:
 
   packages/astro:
     dependencies:
+      '@motifspan/alpine':
+        specifier: workspace:^
+        version: link:../alpine
       '@motifspan/core':
         specifier: workspace:^
         version: link:../core
@@ -377,10 +380,19 @@ importers:
       '@motifspan/styles':
         specifier: workspace:^
         version: link:../styles
+      alpinejs:
+        specifier: ^3.17.6
+        version: 3.17.6
+      htmx.org:
+        specifier: ^2.0.11
+        version: 2.0.11
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.12
         version: 0.9.12(prettier@3.10.2)(typescript@6.0.3)
+      '@types/alpinejs':
+        specifier: ^3.17.0
+        version: 3.17.0
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -2784,6 +2796,9 @@ packages:
 
   html-void-elements@3.0.0:
     resolution: {integrity: sha512-bEqo66MRXsUGxWHV5IP0PUiAWwoEjba4VCzg0LjFJBpchPaTfyfCKTG6bc5F8ucKec3q5y6qOdGyYTSBEvhCrg==}
+
+  htmx.org@2.0.11:
+    resolution: {integrity: sha512-Thx/WtpeOQqSrqBCw/A1cwGJGg4UrVa3+sW0GmrM3p4gJgO89ecH4qtbnyzDDWFvBTqjnIMCgELTNt636dtamA==}
 
   http-cache-semantics@4.3.0:
     resolution: {integrity: sha512-M5t5LlJpS1UHMjvwRQVdFHvPISGeLAxNcrWuJkeGh0KxsqCHZ1O3NXZU/8x7cD0BDcGW8kapxMKTvwlqrNkHkA==}
@@ -6078,6 +6093,8 @@ snapshots:
   html-escaper@3.0.3: {}
 
   html-void-elements@3.0.0: {}
+
+  htmx.org@2.0.11: {}
 
   http-cache-semantics@4.3.0: {}
 
