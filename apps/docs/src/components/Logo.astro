@@ -1,12 +1,14 @@
 ---
+/**
+ * The Mitena UI mark: an M with a crescent rising in its valley
+ * ("Mitena" is given as "born under a new moon"). It follows the active
+ * brand through the action tokens, so other brands recolour it too.
+ */
 interface Props { size?: number }
 const { size = 28 } = Astro.props;
 ---
-<svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" class="logo">
-  <rect width="32" height="32" rx="9" fill="var(--mi-action)" />
-  <g transform="translate(16 16)" fill="none" stroke="var(--mi-action-text)" stroke-width="2">
-    <rect x="-7" y="-7" width="14" height="14" />
-    <rect x="-7" y="-7" width="14" height="14" transform="rotate(45)" />
-  </g>
-  <circle cx="16" cy="16" r="3" fill="var(--mi-accent)" />
+<svg width={size} height={size} viewBox="0 0 512 512" aria-hidden="true" class="logo">
+  <rect width="512" height="512" rx="120" fill="var(--mi-action)" />
+  <path d="M120 384V170q0-18 14-8l122 104 122-104q14-10 14 8v214" fill="none" stroke="var(--mi-action-text)" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M253.24 98.08A50 50 0 1 0 302.64 166.01A42 42 0 0 1 253.24 98.08z" fill="var(--mi-action-text)" />
 </svg>

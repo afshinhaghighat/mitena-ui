@@ -15,8 +15,8 @@
   /* Header */
   .docs-header { position: sticky; inset-block-start: 0; z-index: 30; background: color-mix(in oklab, var(--mi-surface) 85%, transparent); backdrop-filter: saturate(1.5) blur(12px); border-block-end: 1px solid var(--mi-border); }
   .docs-header-inner { display: flex; align-items: center; gap: var(--mi-space-5); min-block-size: 64px; padding-inline: var(--mi-space-5); max-inline-size: 96rem; margin-inline: auto; }
-  .docs-brand { display: inline-flex; align-items: center; gap: var(--mi-space-2); color: var(--mi-text); text-decoration: none; font-family: var(--mi-font-heading); font-size: var(--mi-font-size-xl); font-weight: var(--mi-heading-weight); }
-  .docs-brand-tag { font-family: var(--mi-font-body); font-size: var(--mi-font-size-xs); font-weight: var(--mi-font-weight-bold); letter-spacing: 0.08em; padding: 2px 6px; border-radius: var(--mi-radius-full); background: var(--mi-accent-subtle); color: var(--mi-accent-text); }
+  .docs-brand { display: inline-flex; align-items: center; gap: var(--mi-space-2); color: var(--mi-text); text-decoration: none; font-family: var(--mi-font-heading); font-size: var(--mi-font-size-xl); font-weight: var(--mi-heading-weight); letter-spacing: -0.01em; }
+  .docs-brand-ui { color: var(--mi-action); }
   .docs-top-nav { display: flex; gap: var(--mi-space-1); }
   .docs-top-nav a { padding: var(--mi-space-2) var(--mi-space-3); border-radius: var(--mi-radius-control); color: var(--mi-text-muted); text-decoration: none; font-size: var(--mi-font-size-sm); font-weight: var(--mi-font-weight-medium); }
   .docs-top-nav a:hover { color: var(--mi-text); background: var(--mi-surface-hover); }
