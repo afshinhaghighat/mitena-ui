@@ -1,0 +1,35 @@
+---
+/**
+ * A Chart.js chart themed by Mitena UI tokens. The config is serialized into
+ * the page, so keep it to plain data (no callbacks).
+ */
+interface Props {
+  config: { type: string; data: unknown; options?: unknown };
+  /** Text alternative for the canvas. */
+  label: string;
+  title?: string;
+  value?: string;
+  meta?: string;
+  height?: string;
+  class?: string;
+}
+const { config, label, title, value, meta, height, class: className } = Astro.props;
+const json = JSON.stringify(config).replace(/</g, "\\u003c");
+const hasHeader = title || value || meta || Astro.slots.has("header");
+---
+<figure class:list={["mi-chart", className]} data-mi-chart style={height ? `--mi-chart-height:${height}` : undefined}>
+  {hasHeader && (
+    <figcaption>
+      <span>
+        {title && <span data-part="title">{title}</span>}
+        {meta && <><br /><span data-part="meta">{meta}</span></>}
+      </span>
+      {value && <span data-part="value">{value}</span>}
+    </figcaption>
+  )}
+  <div data-part="plot"><canvas role="img" aria-label={label}><slot /></canvas></div>
+  <script type="application/json" data-part="config" set:html={json} />
+</figure>
+<script>
+  import "../dist/auto.js";
+</script>

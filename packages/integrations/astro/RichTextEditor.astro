@@ -1,0 +1,47 @@
+---
+/** A Tiptap editor with a keyboard-friendly toolbar and a hidden input for forms. */
+import { iconSvg } from "../dist/icons.js";
+type Command = "bold" | "italic" | "strike" | "code" | "heading-2" | "heading-3" | "bullet-list" | "ordered-list" | "blockquote" | "undo" | "redo";
+interface Props {
+  /** Accessible name of the editing area. */
+  label: string;
+  /** Initial HTML. */
+  value?: string;
+  name?: string;
+  placeholder?: string;
+  toolbar?: (Command | "|")[];
+  labels?: Partial<Record<Command, string>>;
+  height?: string;
+  class?: string;
+}
+const LABELS: Record<Command, string> = {
+  bold: "Bold", italic: "Italic", strike: "Strikethrough", code: "Inline code", "heading-2": "Heading 2", "heading-3": "Heading 3",
+  "bullet-list": "Bulleted list", "ordered-list": "Numbered list", blockquote: "Quote", undo: "Undo", redo: "Redo",
+};
+const TOGGLES = new Set<string>(["bold", "italic", "strike", "code", "heading-2", "heading-3", "bullet-list", "ordered-list", "blockquote"]);
+const DEFAULT: (Command | "|")[] = ["bold", "italic", "strike", "code", "|", "heading-2", "heading-3", "|", "bullet-list", "ordered-list", "blockquote", "|", "undo", "redo"];
+const { label, value = "", name, placeholder, toolbar = DEFAULT, labels = {}, height, class: className } = Astro.props;
+let first = true;
+const buttons = toolbar.map((cmd) => {
+  if (cmd === "|") return { sep: true as const };
+  const tab = first ? "0" : "-1";
+  first = false;
+  return { sep: false as const, cmd, text: labels[cmd] ?? LABELS[cmd], tab, pressed: TOGGLES.has(cmd) ? "false" : undefined };
+});
+---
+<div class:list={["mi-editor", className]} data-mi-editor data-label={label} data-placeholder={placeholder} style={height ? `--mi-editor-height:${height}` : undefined}>
+  <div data-part="toolbar" role="toolbar" aria-label={`${label} formatting`}>
+    {buttons.map((b) =>
+      b.sep ? (
+        <span role="separator" aria-orientation="vertical" />
+      ) : (
+        <button type="button" data-command={b.cmd} aria-label={b.text} title={b.text} tabindex={b.tab} aria-pressed={b.pressed} set:html={iconSvg(b.cmd)} />
+      ),
+    )}
+  </div>
+  <div data-part="content" set:html={value} />
+  {name && <input type="hidden" name={name} value={value} />}
+</div>
+<script>
+  import "../dist/auto.js";
+</script>

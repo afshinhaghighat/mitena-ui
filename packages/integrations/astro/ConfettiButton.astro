@@ -1,0 +1,14 @@
+---
+/** A Mitena UI button that bursts brand-colored confetti; skipped under reduced motion. */
+interface Props {
+  intent?: "primary" | "secondary" | "ghost" | "danger";
+  particleCount?: number;
+  class?: string;
+  id?: string;
+}
+const { intent = "primary", particleCount, class: className, id } = Astro.props;
+---
+<button type="button" id={id} class:list={["mi-button", className]} data-intent={intent} data-mi-confetti data-count={particleCount}><span data-part="label"><slot /></span></button>
+<script>
+  import "../dist/auto.js";
+</script>

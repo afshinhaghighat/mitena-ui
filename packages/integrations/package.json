@@ -28,7 +28,8 @@
   ],
   "sideEffects": [
     "*.css",
-    "./dist/auto.js"
+    "./dist/auto.js",
+    "./astro/*.astro"
   ],
   "exports": {
     ".": {
@@ -44,10 +45,12 @@
       "import": "./dist/auto.js"
     },
     "./integrations.css": "./src/integrations.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./astro/*": "./astro/*"
   },
   "files": [
     "dist",
+    "astro",
     "src/integrations.css",
     "README.md"
   ],
@@ -68,7 +71,8 @@
     "chart.js": "^4.4.0",
     "leaflet": "^1.9.0",
     "react": "^18.2.0 || ^19.0.0",
-    "sortablejs": "^1.15.0"
+    "sortablejs": "^1.15.0",
+    "astro": ">=5.0.0"
   },
   "peerDependenciesMeta": {
     "@tiptap/core": {
@@ -96,6 +100,9 @@
       "optional": true
     },
     "sortablejs": {
+      "optional": true
+    },
+    "astro": {
       "optional": true
     }
   },

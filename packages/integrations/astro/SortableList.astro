@@ -1,0 +1,27 @@
+---
+/** A list reordered by dragging the handle or from the keyboard (Space, arrows, Space). */
+import { iconSvg } from "../dist/icons.js";
+interface Item { id: string; label: string; meta?: string }
+interface Props {
+  items: Item[];
+  /** Accessible name of the list. */
+  label: string;
+  /** Handle label prefix. Default "Reorder". */
+  handleLabel?: string;
+  group?: string;
+  class?: string;
+}
+const { items, label, handleLabel = "Reorder", group, class: className } = Astro.props;
+const grip = iconSvg("handle");
+---
+<ul class:list={["mi-sortable", className]} data-mi-sortable data-group={group} aria-label={label}>
+  {items.map((item) => (
+    <li data-id={item.id} data-label={item.label}>
+      <button type="button" data-part="handle" aria-label={`${handleLabel} ${item.label}`} aria-pressed="false" set:html={grip} />
+      <span data-part="label">{item.label}{item.meta && <span data-part="meta"> {item.meta}</span>}</span>
+    </li>
+  ))}
+</ul>
+<script>
+  import "../dist/auto.js";
+</script>
