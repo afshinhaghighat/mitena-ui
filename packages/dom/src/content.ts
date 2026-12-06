@@ -360,3 +360,112 @@ export function initSplitters(root: ParentNode): Teardown[] {
   });
   return teardowns;
 }
+
+/**
+ * Scrollspy navigation. Markup:
+ *   <nav class="mi-scrollspy" data-mi-scrollspy data-offset="96" aria-label="On this page">
+ *     <ul><li><a href="#intro">Intro</a></li>…</ul>
+ *   </nav>
+ * Add data-root="#scroller" when the sections scroll inside an element.
+ * Marks the link of the section in view with aria-current="location".
+ */
+export function initScrollspies(root: ParentNode): Teardown[] {
+  const teardowns: Teardown[] = [];
+  root.querySelectorAll<HTMLElement>("[data-mi-scrollspy]").forEach((nav) => {
+    const t = bindOnce(nav, "scrollspy", () => {
+      const doc = nav.ownerDocument;
+      const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
+      const pairs = links.map((a) => [a, doc.getElementById(decodeURIComponent(a.hash.slice(1)))] as const).filter((p): p is readonly [HTMLAnchorElement, HTMLElement] => !!p[1]);
+      if (!pairs.length) return () => {};
+      const offset = Number(nav.dataset.offset ?? 96);
+      const scroller = nav.dataset.root ? doc.querySelector<HTMLElement>(nav.dataset.root) : null;
+      const pick = () => {
+        const top = scroller ? scroller.getBoundingClientRect().top : 0;
+        const de = doc.documentElement;
+        const atEnd = scroller
+          ? scroller.scrollHeight > scroller.clientHeight && scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2
+          : de.scrollHeight > window.innerHeight && window.innerHeight + window.scrollY >= de.scrollHeight - 2;
+        let current = pairs[0]![0];
+        for (const [a, section] of pairs) if (section.getBoundingClientRect().top - top <= offset) current = a;
+        if (atEnd) current = pairs[pairs.length - 1]![0];
+        for (const [a] of pairs) (a === current ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current"));
+      };
+      const target: HTMLElement | Window = scroller ?? window;
+      pick();
+      target.addEventListener("scroll", pick, { passive: true });
+      window.addEventListener("resize", pick);
+      return () => {
+        target.removeEventListener("scroll", pick);
+        window.removeEventListener("resize", pick);
+      };
+    });
+    if (t) teardowns.push(t);
+  });
+  return teardowns;
+}
+
+/**
+ * Mega menus. Markup:
+ *   <nav class="mi-megamenu" data-mi-megamenu aria-label="Main">
+ *     <div data-part="item">
+ *       <button type="button" data-part="trigger" aria-expanded="false" aria-controls="products">Products</button>
+ *       <div id="products" data-part="panel" hidden>…links…</div>
+ *     </div>
+ *   </nav>
+ * One panel opens at a time; Escape, outside clicks and focus leaving close it.
+ */
+export function initMegaMenus(root: ParentNode): Teardown[] {
+  const teardowns: Teardown[] = [];
+  root.querySelectorAll<HTMLElement>("[data-mi-megamenu]").forEach((nav) => {
+    const t = bindOnce(nav, "megamenu", () => {
+      const doc = nav.ownerDocument;
+      const triggers = Array.from(nav.querySelectorAll<HTMLButtonElement>('[data-part="trigger"]'));
+      const panelOf = (b: HTMLElement) => doc.getElementById(b.getAttribute("aria-controls") ?? "");
+      const close = (returnFocus?: HTMLElement) => {
+        for (const b of triggers) {
+          b.setAttribute("aria-expanded", "false");
+          const p = panelOf(b);
+          if (p) p.hidden = true;
+        }
+        returnFocus?.focus();
+      };
+      const open = (b: HTMLButtonElement) => {
+        close();
+        b.setAttribute("aria-expanded", "true");
+        const p = panelOf(b);
+        if (p) p.hidden = false;
+      };
+      close();
+      const onClick = (event: Event) => {
+        const b = (event.target as Element).closest<HTMLButtonElement>('[data-part="trigger"]');
+        if (b && nav.contains(b)) return b.getAttribute("aria-expanded") === "true" ? close() : open(b);
+        if ((event.target as Element).closest('[data-part="panel"] a')) close();
+      };
+      const onKey = (event: KeyboardEvent) => {
+        if (event.key !== "Escape") return;
+        const b = triggers.find((x) => x.getAttribute("aria-expanded") === "true");
+        if (!b) return;
+        event.stopPropagation();
+        close(b);
+      };
+      const onDown = (event: PointerEvent) => {
+        if (!nav.contains(event.target as Node)) close();
+      };
+      const onFocus = (event: FocusEvent) => {
+        if (event.target instanceof Node && !nav.contains(event.target)) close();
+      };
+      nav.addEventListener("click", onClick);
+      nav.addEventListener("keydown", onKey);
+      doc.addEventListener("pointerdown", onDown);
+      doc.addEventListener("focusin", onFocus);
+      return () => {
+        nav.removeEventListener("click", onClick);
+        nav.removeEventListener("keydown", onKey);
+        doc.removeEventListener("pointerdown", onDown);
+        doc.removeEventListener("focusin", onFocus);
+      };
+    });
+    if (t) teardowns.push(t);
+  });
+  return teardowns;
+}
