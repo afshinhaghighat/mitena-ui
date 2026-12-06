@@ -2,6 +2,7 @@ import { rovingIndex, type Direction } from "@mitena-ui/core";
 import { bindDialogDismiss, closeDialog, openDialog } from "./dialog.ts";
 import { getFocusable } from "./focus.ts";
 import { bindOnce } from "./registry.ts";
+import { initCalendars, initCarousels, initDatePickers } from "./content.ts";
 
 type Teardown = () => void;
 
@@ -211,6 +212,9 @@ export interface InitOptions {
   disclosures?: boolean;
   tabs?: boolean;
   menus?: boolean;
+  carousels?: boolean;
+  calendars?: boolean;
+  datePickers?: boolean;
 }
 
 /**
@@ -224,6 +228,9 @@ export function init(root: ParentNode = document, options: InitOptions = {}): Te
     ...(options.disclosures === false ? [] : initDisclosures(root)),
     ...(options.tabs === false ? [] : initTabs(root)),
     ...(options.menus === false ? [] : initMenus(root)),
+    ...(options.carousels === false ? [] : initCarousels(root)),
+    ...(options.calendars === false ? [] : initCalendars(root)),
+    ...(options.datePickers === false ? [] : initDatePickers(root)),
   ];
   return () => teardowns.splice(0).forEach((t) => t());
 }

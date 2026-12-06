@@ -156,7 +156,7 @@ export function Carousel({ label, perView = 1, dots = true, arrows = true, onCha
     const onScroll = () => {
       const width = (el.children[0] as HTMLElement | undefined)?.offsetWidth ?? 1;
       const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-      const i = Math.round(Math.abs(el.scrollLeft) / (width + gap));
+      const i = Math.round(Math.abs(el.scrollLeft) / (width + gap || 1));
       setIndex((prev) => (prev === i ? prev : i));
     };
     el.addEventListener("scroll", onScroll, { passive: true });
