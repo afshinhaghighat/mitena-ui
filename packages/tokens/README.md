@@ -39,6 +39,12 @@ Most apps import `@mitena-ui/styles`, which already includes the tokens.
 
 Every scope element re-declares the semantic roles, so nested themes and brands resolve correctly, and a native `<dialog>` opened inside a scope keeps its palette and direction.
 
+System roles (`--mi-control-height-md`, `--mi-shadow-md`, …) feed the component tokens. To change one for a single section, put `data-mi-tokens` on that element so the dependent tokens re-resolve there:
+
+```html
+<section class="checkout" data-mi-tokens style="--mi-control-height-md: 48px">…</section>
+```
+
 ## Overrides
 
 The theme editor exports a versioned JSON override. Turn it into CSS with the CLI or the API:
