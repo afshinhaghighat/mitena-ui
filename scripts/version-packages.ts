@@ -3,8 +3,9 @@
  *
  * 1. Runs `changeset version`, which bumps every @mitena-ui/* package and the
  *    docs site to the same new version and writes each package's CHANGELOG.md.
- * 2. Keeps version-coupled data in step: the registry's own version and the
- *    supported range in the extension example's registry.
+ * 2. Keeps version-coupled data in step: the registry's own version, the
+ *    Figma kit manifest and variables, and the supported range in the
+ *    extension example's registry.
  * 3. Merges the new per-package sections into one entry at the top of the
  *    root CHANGELOG.md.
  *
@@ -39,6 +40,8 @@ function replaceOnce(path: string, pattern: RegExp, value: string) {
   writeFileSync(file, text.replace(pattern, value));
 }
 replaceOnce("packages/registry/src/data/registry.json", /"version": "[^"]+"/, `"version": "${after}"`);
+replaceOnce("design-kit/kit.manifest.json", /"version": "[^"]+"/, `"version": "${after}"`);
+replaceOnce("design-kit/variables/figma-variables.json", /"tokensVersion": "[^"]+"/, `"tokensVersion": "${after}"`);
 replaceOnce("examples/acme-extension/registry.json", /("registry": "@mitena-ui\/registry", "range": )"[^"]+"/, `$1"^${after}"`);
 
 const dirs = [...readdirSync(join(repo, "packages")).map((name) => `packages/${name}`), "apps/docs"];
