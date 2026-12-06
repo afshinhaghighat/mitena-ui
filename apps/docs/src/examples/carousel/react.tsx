@@ -6,7 +6,7 @@ const slide: CSSProperties = { aspectRatio: "16 / 10", display: "grid", alignCon
 export default function Example() {
   return (
     <Stack gap={8}>
-      <Carousel label="Featured trips">
+      <Carousel label="Featured trips" style={{ maxWidth: 640 }}>
         <div style={{ ...slide, background: "linear-gradient(135deg, #155dfc, #7c3aed)" }}><strong>Aurora</strong><span>Northern lights tour</span></div>
         <div style={{ ...slide, background: "linear-gradient(135deg, #f59e0b, #db2777)" }}><strong>Dunes</strong><span>Desert stargazing</span></div>
         <div style={{ ...slide, background: "linear-gradient(135deg, #0891b2, #155dfc)" }}><strong>Fjord</strong><span>Kayak at sunrise</span></div>

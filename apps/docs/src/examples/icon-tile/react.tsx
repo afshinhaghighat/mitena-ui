@@ -15,7 +15,7 @@ const Doc = () => (
 
 export default function Example() {
   return (
-    <Stack gap={5}>
+    <Stack gap={4}>
       <Inline gap={3}>
         <IconTile tone="action"><Bolt /></IconTile>
         <IconTile tone="success"><Shield /></IconTile>
@@ -30,7 +30,7 @@ export default function Example() {
         <IconTile variant="outline" tone="accent"><Chart /></IconTile>
         <IconTile variant="outline" tone="neutral" shape="circle"><Doc /></IconTile>
       </Inline>
-      <Inline gap={3} align="center">
+      <Inline gap={3} style={{ alignItems: "center" }}>
         <IconTile size="sm"><Bolt /></IconTile>
         <IconTile><Bolt /></IconTile>
         <IconTile size="lg"><Bolt /></IconTile>

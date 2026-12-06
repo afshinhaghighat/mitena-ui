@@ -8,6 +8,7 @@ const slides = [
   { title: "Glacier", text: "Ice cave trek", from: "#64748b", to: "#0ea5e9" },
 ];
 ---
+<div style="max-width:640px">
 <Carousel label="Featured trips">
   {slides.map((s) => (
     <div data-part="slide">
@@ -17,3 +18,4 @@ const slides = [
     </div>
   ))}
 </Carousel>
+</div>
