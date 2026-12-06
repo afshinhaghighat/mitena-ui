@@ -4,7 +4,6 @@ import type { ComponentEntry } from "@motifspan/registry";
 import ReactExample from "./ReactExample.tsx";
 import VueExample from "./VueExample.vue";
 import AngularExample from "./AngularExample.astro";
-import AlpineRuntime from "./AlpineRuntime.astro";
 import { astroExamples, languageOf, sources } from "../lib/examples.ts";
 import { FRAMEWORKS, REPO, slugOf, type FrameworkId } from "../lib/site.ts";
 
@@ -27,7 +26,6 @@ const file = adapter && "example" in adapter && adapter.example ? adapter.exampl
       {framework === "vue" && <VueExample slug={slug} client:visible />}
       {framework === "angular" && <AngularExample slug={slug} />}
       {framework === "html" && <Fragment set:html={source.replace(/^<!--[^]*?-->\n/, "")} />}
-      {framework === "alpine" && <><Fragment set:html={source} /><AlpineRuntime /></>}
     </div>
     <div class="example-bar">
       <span>{label} · <code>{file}</code></span>

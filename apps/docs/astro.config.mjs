@@ -8,6 +8,11 @@ export default defineConfig({
   site: "https://afshinhaghighat.github.io",
   base: process.env.DOCS_BASE ?? "/motifspan-ui",
   trailingSlash: "always",
+  // The Alpine tab became part of Astro: interactive Astro components hydrate with Alpine + HTMX.
+  redirects: {
+    "/guides/alpine/": "/guides/astro/#alpine-and-htmx",
+    ...Object.fromEntries(["accordion", "dialog", "menu", "tabs"].map((c) => [`/components/${c}/alpine/`, `/components/${c}/astro/`])),
+  },
   integrations: [mdx(), react(), vue()],
   markdown: { shikiConfig: { themes: { light: "github-light", dark: "github-dark" } } },
   // Tailwind only compiles stylesheets that import it: the UI block previews.

@@ -13,8 +13,8 @@ Motifspan is a set of small packages. Every setup uses **`@motifspan/styles`**, 
 | `@motifspan/react` | Typed React components with controlled and uncontrolled modes |
 | `@motifspan/vue` | Vue 3 components for forms, navigation and overlays, with `v-model` |
 | `@motifspan/angular` | Standalone, signal-based Angular components for forms, navigation and overlays |
-| `@motifspan/astro` | Native `.astro` components, zero JavaScript for static ones |
-| `@motifspan/alpine` | Alpine.js plugin with dialog, tabs, disclosure and menu |
+| `@motifspan/astro` | Native `.astro` components: zero JavaScript for static ones, Alpine.js and HTMX for interactive ones |
+| `@motifspan/alpine` | The Alpine.js plugin behind interactive Astro components (dialog, tabs, disclosure, menu); also usable on its own |
 | `@motifspan/dom` | Framework-free controllers for plain HTML (also a script-tag build) |
 | `@motifspan/tokens` | DTCG token sources, contrast checks and the theme override builder |
 | `@motifspan/core` | Variant contracts, keyboard helpers, i18n and table utilities |
@@ -32,11 +32,8 @@ pnpm add @motifspan/vue @motifspan/styles
 # Angular
 pnpm add @motifspan/angular @motifspan/styles
 
-# Astro
+# Astro (Alpine.js and HTMX come with it)
 pnpm add @motifspan/astro @motifspan/styles
-
-# Alpine
-pnpm add @motifspan/alpine @motifspan/styles alpinejs
 
 # Plain HTML
 pnpm add @motifspan/styles @motifspan/dom

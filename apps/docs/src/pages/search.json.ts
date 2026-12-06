@@ -4,8 +4,7 @@ import { components, nav, slugOf, url } from "../lib/site.ts";
 const blurbs: Record<string, string> = {
   "/getting-started/": "install packages css tokens first component setup",
   "/guides/react/": "react vite next components hooks ssr",
-  "/guides/astro/": "astro components islands zero js static",
-  "/guides/alpine/": "alpine x-data plugin dialog tabs menu",
+  "/guides/astro/": "astro components islands zero js static alpine htmx x-data hx-get hydration",
   "/guides/html/": "plain html css data attributes dom init",
   "/theming/": "tokens css variables brand dark mode light override layers contrast tailwind",
   "/theme-editor/": "theme editor preview export css json brand colors fonts radius",
