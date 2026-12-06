@@ -1,0 +1,126 @@
+{
+  "name": "@mitena-ui/integrations",
+  "version": "0.1.0",
+  "description": "Mitena UI themes and accessible wrappers for Chart.js, Leaflet, SortableJS, Tiptap and canvas-confetti, for React and plain HTML.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Afshin Haghighatnia",
+    "email": "afshin.hagigat@gmail.com",
+    "url": "https://afshin.dev"
+  },
+  "homepage": "https://afshinhaghighat.github.io/mitena-ui/components/chart/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afshinhaghighat/mitena-ui.git",
+    "directory": "packages/integrations"
+  },
+  "bugs": "https://github.com/afshinhaghighat/mitena-ui/issues",
+  "keywords": [
+    "design-system",
+    "chartjs",
+    "leaflet",
+    "sortablejs",
+    "tiptap",
+    "confetti",
+    "accessibility",
+    "mitena"
+  ],
+  "sideEffects": [
+    "*.css",
+    "./dist/auto.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./auto": {
+      "types": "./dist/auto.d.ts",
+      "import": "./dist/auto.js"
+    },
+    "./integrations.css": "./src/integrations.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src/integrations.css",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@mitena-ui/core": "workspace:^"
+  },
+  "peerDependencies": {
+    "@tiptap/core": "^3.0.0",
+    "@tiptap/extension-placeholder": "^3.0.0",
+    "@tiptap/pm": "^3.0.0",
+    "@tiptap/starter-kit": "^3.0.0",
+    "canvas-confetti": "^1.9.0",
+    "chart.js": "^4.4.0",
+    "leaflet": "^1.9.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "sortablejs": "^1.15.0"
+  },
+  "peerDependenciesMeta": {
+    "@tiptap/core": {
+      "optional": true
+    },
+    "@tiptap/pm": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "@tiptap/extension-placeholder": {
+      "optional": true
+    },
+    "canvas-confetti": {
+      "optional": true
+    },
+    "chart.js": {
+      "optional": true
+    },
+    "leaflet": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "sortablejs": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@tiptap/core": "^3.35.1",
+    "@tiptap/extension-placeholder": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/leaflet": "^1.9.20",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.3",
+    "@types/sortablejs": "^1.15.8",
+    "canvas-confetti": "^1.9.4",
+    "chart.js": "^4.6.3",
+    "jsdom": "^27.0.0",
+    "leaflet": "^1.9.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sortablejs": "^1.15.7",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
