@@ -38,6 +38,9 @@ export function sectionFor(changelog: string, version: string): string {
   return lines.slice(start + 1, end).join("\n");
 }
 
+/** Dependency-only lines ("Updated dependencies", or a bare "@scope/name@1.2.3") are not changes of their own. */
+const isDependencyBump = (text: string) => text.startsWith("Updated dependencies") || /^@[\w.-]+\/[\w.-]+@\d/.test(text);
+
 /** Parses the bullets of one package's release section. Dependency bumps are skipped. */
 export function parseSection(section: string, pkg: string): Change[] {
   const changes: Change[] = [];
@@ -53,7 +56,7 @@ export function parseSection(section: string, pkg: string): Change[] {
     if (!kind) continue;
     if (line.startsWith("- ")) {
       current = { kind, text: line.slice(2).trimEnd(), packages: [pkg] };
-      if (current.text.startsWith("Updated dependencies")) current = undefined;
+      if (isDependencyBump(current.text)) current = undefined;
       else changes.push(current);
     } else if (current && /^\s+\S/.test(line)) {
       current.text += "\n" + line.trimEnd();

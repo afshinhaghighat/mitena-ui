@@ -51,6 +51,11 @@ test("parseSection keeps continuation lines and skips dependency bumps", () => {
   assert.ok(changes.every((c) => c.kind === "minor"));
 });
 
+test("parseSection skips bare dependency bullets from fixed-group bumps", () => {
+  const section = "\n### Patch Changes\n\n- @mitena-ui/core@0.8.0\n  - @mitena-ui/tokens@0.8.0\n";
+  assert.deepEqual(parseSection(section, "@mitena-ui/registry"), []);
+});
+
 test("mergeChanges lists a shared change once with every package", () => {
   const merged = mergeChanges([
     parseSection(sectionFor(react, "0.8.0"), "@mitena-ui/react"),
