@@ -1,0 +1,15 @@
+---
+/** Registry: mitena/chat. Wrap messages in <ul class="mi-chat">. */
+import Avatar from "./Avatar.astro";
+interface Props { name: string; avatar?: string; side?: "start" | "end"; time?: string; typing?: boolean; hideAvatar?: boolean }
+const { name, avatar, side = "start", time, typing, hideAvatar } = Astro.props;
+---
+<li data-side={side}>
+  {!hideAvatar && <Avatar name={name} src={avatar} size="sm" />}
+  <div data-part="content">
+    <div data-part="bubble">
+      {typing ? <span data-part="typing" role="status" aria-label={`${name} is typing`}><i></i><i></i><i></i></span> : <slot />}
+    </div>
+    {time && <span data-part="meta">{time}</span>}
+  </div>
+</li>

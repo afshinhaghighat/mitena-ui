@@ -1,0 +1,11 @@
+---
+id: mitena/calendar
+use: "Booking pages, schedules and inline date selection."
+---
+
+## How it works
+
+- Follows the WAI-ARIA date grid: arrows move by day and week (mirrored in RTL), Home/End go to the week edges, PageUp/PageDown change month and Shift+PageUp/PageDown change year.
+- Values are ISO strings (`2026-03-10`), so nothing shifts across time zones.
+- `min`, `max` and `isDateDisabled` block days; `weekStart` and `locale` adapt it to any region, including Saturday-first weeks.
+- Month and day names come from `Intl`, in the document language unless you pass `locale`.

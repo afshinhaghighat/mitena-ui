@@ -1,0 +1,15 @@
+---
+/** Registry: mitena/blockquote */
+import Avatar from "./Avatar.astro";
+interface Props { author?: string; byline?: string; avatar?: string | boolean; cite?: string; variant?: "default" | "accent" | "card"; class?: string }
+const { author, byline, avatar, cite, variant = "default", class: className } = Astro.props;
+---
+<figure class:list={["mi-blockquote", className]} data-variant={variant === "default" ? undefined : variant}>
+  <blockquote cite={cite}><slot /></blockquote>
+  {author && (
+    <figcaption>
+      {avatar && <Avatar name={author} src={typeof avatar === "string" ? avatar : undefined} size="sm" />}
+      <span><strong>{author}</strong>{byline && <> · {byline}</>}</span>
+    </figcaption>
+  )}
+</figure>

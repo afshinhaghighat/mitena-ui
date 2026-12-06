@@ -1,0 +1,12 @@
+---
+/** Registry: mitena/avatar-group */
+import Avatar from "./Avatar.astro";
+interface Props { people: { name: string; src?: string }[]; max?: number; size?: "sm" | "md" | "lg"; label?: string; class?: string }
+const { people, max = 4, size = "md", label, class: className } = Astro.props;
+const shown = people.slice(0, max);
+const extra = people.length - shown.length;
+---
+<div role="group" aria-label={label} class:list={["mi-avatar-group", className]} data-size={size}>
+  {shown.map((p) => <Avatar name={p.name} src={p.src} size={size} />)}
+  {extra > 0 && <span class="mi-avatar" data-size={size} data-part="more" role="img" aria-label={`${extra} more`}><span aria-hidden="true">+{extra}</span></span>}
+</div>

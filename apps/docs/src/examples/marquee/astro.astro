@@ -1,0 +1,7 @@
+---
+import { Marquee } from "@mitena-ui/astro";
+const logos = ["Northwind", "Lumen", "Helio", "Quanta", "Brightline", "Orbital", "Vela", "Kestrel"];
+---
+<Marquee label="Trusted by">
+  {logos.map((name) => <span style="font-weight:700;font-size:1.25rem;color:var(--mi-text-subtle);white-space:nowrap">{name}</span>)}
+</Marquee>

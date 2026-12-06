@@ -1,0 +1,10 @@
+---
+/** Registry: mitena/marquee. The slot renders twice; the copy is hidden from assistive tech. */
+interface Props { label?: string; duration?: number; reverse?: boolean; class?: string }
+const { label, duration = 30, reverse, class: className } = Astro.props;
+const html = await Astro.slots.render("default");
+---
+<div role="region" aria-label={label} class:list={["mi-marquee", className]} data-direction={reverse ? "reverse" : undefined} style={`--mi-marquee-duration:${duration}s`}>
+  <div data-part="track" set:html={html} />
+  <div data-part="track" aria-hidden="true" inert set:html={html} />
+</div>

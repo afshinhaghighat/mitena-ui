@@ -1,0 +1,10 @@
+---
+id: mitena/upload-list
+use: "Attachment fields, media libraries and bulk imports."
+---
+
+## How it works
+
+- Each file has a labelled `role="progressbar"`, and the list is `aria-live="polite"` so completions are announced.
+- `state` switches between uploading, complete and error; errors explain what went wrong in text, not colour alone.
+- Pass `action` for a cancel or retry button.

@@ -70,13 +70,13 @@
   .prose h2 { font-size: var(--mi-font-size-2xl); margin-block-start: var(--mi-space-10); }
   .prose h3 { font-size: var(--mi-font-size-lg); margin-block-start: var(--mi-space-6); }
   .prose h2, .prose h3 { font-family: var(--mi-font-heading); font-weight: var(--mi-heading-weight); }
-  .prose p, .prose li { line-height: 1.7; }
-  .prose ul, .prose ol { padding-inline-start: var(--mi-space-5); }
-  .prose li + li { margin-block-start: var(--mi-space-2); }
-  .prose a { color: var(--mi-action-subtle-text); text-underline-offset: 3px; }
-  .prose table { border-collapse: collapse; inline-size: 100%; font-size: var(--mi-font-size-sm); }
-  .prose th, .prose td { text-align: start; padding: var(--mi-space-2) var(--mi-space-3); border-block-end: 1px solid var(--mi-border); vertical-align: top; }
-  .prose th { background: var(--mi-table-header-surface); }
+  .prose :is(p, li):not(.example *) { line-height: 1.7; }
+  .prose :is(ul, ol):not(.example *) { padding-inline-start: var(--mi-space-5); }
+  .prose li:not(.example *) + li { margin-block-start: var(--mi-space-2); }
+  .prose a:not(.example *) { color: var(--mi-action-subtle-text); text-underline-offset: 3px; }
+  .prose table:not(.example *) { border-collapse: collapse; inline-size: 100%; font-size: var(--mi-font-size-sm); }
+  .prose :is(th, td):not(.example *) { text-align: start; padding: var(--mi-space-2) var(--mi-space-3); border-block-end: 1px solid var(--mi-border); vertical-align: top; }
+  .prose th:not(.example *) { background: var(--mi-table-header-surface); }
   .lead { font-size: var(--mi-font-size-lg); color: var(--mi-text-muted); }
   .page-eyebrow { margin: 0 0 var(--mi-space-2); }
 

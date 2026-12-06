@@ -6,3 +6,4 @@ export * from "./keyboard.ts";
 export * from "./dismiss.ts";
 export * from "./table.ts";
 export * from "./i18n.ts";
+export * from "./calendar.ts";

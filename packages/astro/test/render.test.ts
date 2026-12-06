@@ -156,3 +156,53 @@ describe("interactive components", () => {
     expect(html).toContain('aria-current="page"');
   });
 });
+
+describe("content components", async () => {
+  const [{ default: AvatarGroup }, { default: Rating }, { default: Marquee }, { default: Carousel }, { default: Collapse }, { default: DatePicker }, { default: Legend }] = await Promise.all([
+    import("../src/AvatarGroup.astro"),
+    import("../src/Rating.astro"),
+    import("../src/Marquee.astro"),
+    import("../src/Carousel.astro"),
+    import("../src/Collapse.astro"),
+    import("../src/DatePicker.astro"),
+    import("../src/Legend.astro"),
+  ]);
+
+  it("caps an avatar group with a +N chip", async () => {
+    const html = await render(AvatarGroup, { label: "Team", max: 2, people: [{ name: "Sara Karimi" }, { name: "Leo Park" }, { name: "Ana Diaz" }] });
+    expect(html).toContain('aria-label="1 more"');
+    expect(html).not.toContain("<script");
+  });
+
+  it("renders ratings as radios or a read-only image", async () => {
+    const radios = await render(Rating, { label: "Rate it", name: "r", value: 4 });
+    expect(radios.match(/type="radio"/g)).toHaveLength(5);
+    expect(radios).toMatch(/id="r-4"[^>]*checked|checked[^>]*id="r-4"/);
+    const ro = await render(Rating, { label: "Average", readOnly: true, value: 4.5 });
+    expect(ro).toContain('role="img"');
+    expect(ro).toContain("--mi-rating:4.5");
+  });
+
+  it("duplicates the marquee track for assistive-tech-free looping", async () => {
+    const html = await render(Marquee, { label: "Logos" }, { default: "<span>Acme</span>" });
+    expect(html.match(/data-part="track"/g)).toHaveLength(2);
+    expect(html).toContain('aria-hidden="true"');
+  });
+
+  it("wires carousel and date picker to the dom controllers and collapse to Alpine", async () => {
+    expect(await render(Carousel, { label: "Gallery" }, { default: '<div data-part="slide">A</div>' })).toContain("data-mi-carousel");
+    const dp = await render(DatePicker, { label: "Check-in", name: "checkin", id: "ci" });
+    expect(dp).toContain("data-mi-datepicker");
+    expect(dp).toContain('aria-controls="ci-popover"');
+    expect(dp).toContain('name="checkin"');
+    const collapse = await render(Collapse, { label: "Read more", openLabel: "Read less" }, { default: "Body" });
+    expect(collapse).toContain("miDisclosure");
+    expect(collapse).toContain("hidden");
+  });
+
+  it("maps legend colours to tones or a custom property", async () => {
+    const html = await render(Legend, { items: [{ label: "Paid", tone: "success" }, { label: "Other", color: "#7c3aed" }] });
+    expect(html).toContain('data-tone="success"');
+    expect(html).toContain("--mi-legend-color:#7c3aed");
+  });
+});
