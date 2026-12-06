@@ -1,5 +1,6 @@
 import { acceptsFile, formatBytes, formatTime, matchesQuery, parseTime, passwordRule, passwordStrength, stepValue, type PasswordRule } from "@mitena-ui/core";
 import { bindOnce } from "./registry.ts";
+import { iconSvg } from "@mitena-ui/core";
 
 type Teardown = () => void;
 
@@ -19,7 +20,7 @@ function listen(target: EventTarget, type: string, handler: EventListenerOrEvent
 
 const emit = (el: Element, type: string, detail: unknown) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail }));
 
-const X_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+const X_ICON = iconSvg("x");
 
 /* ------------------------------------------------------------ file input */
 
@@ -271,8 +272,8 @@ export function initNumberInputs(root: ParentNode): Teardown[] {
 
 /* ------------------------------------------------------------ passwords */
 
-const EYE = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.5"/></svg>';
-const EYE_OFF = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.5"/><path d="M3 17L17 3" stroke-linecap="round"/></svg>';
+const EYE = iconSvg("eye");
+const EYE_OFF = iconSvg("eye-off");
 
 /**
  * Show or hide a password. Markup:

@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { createPortal } from "react-dom";
 import { IconButton } from "./Button.tsx";
 import { useMessages, usePortalContainer } from "./provider.tsx";
+import { Icon } from "./icon.tsx";
 
 export interface ToastOptions {
   title: ReactNode;
@@ -72,7 +73,7 @@ function Toast({ item, onDismiss }: { item: ToastItem; onDismiss: () => void }) 
         {item.description && <div>{item.description}</div>}
       </div>
       <IconButton label={messages.dismiss} size="sm" onClick={onDismiss}>
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M5 5l10 10M15 5L5 15" /></svg>
+        <Icon name="x" />
       </IconButton>
     </div>
   );

@@ -1,4 +1,5 @@
 ---
+import { iconSvg } from "@mitena-ui/core";
 import type { HTMLAttributes } from "astro/types";
 import { dialogContract, getMessages, resolveVariants } from "@mitena-ui/core";
 
@@ -46,7 +47,7 @@ const alpine = `miDialog(${JSON.stringify({ closeOnEscape, closeOnOutsideClick }
     </div>
     {!hideCloseButton && (
       <button type="button" class="mi-icon-button" data-part="close" data-intent="ghost" data-size="md" aria-label={closeLabel} data-mi-close>
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+        <Fragment set:html={iconSvg("x")} />
       </button>
     )}
   </div>

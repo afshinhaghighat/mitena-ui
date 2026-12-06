@@ -35,11 +35,10 @@ import {
 } from "@mitena-ui/core";
 import { useFieldControl } from "./forms.tsx";
 import { useMessages, useMitena } from "./provider.tsx";
+import { Icon } from "./icon.tsx";
 
 const XIcon = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-    <path d="M4 4l8 8M12 4l-8 8" />
-  </svg>
+  <Icon name="x" />
 );
 
 function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (v: T) => void): [T, (v: T) => void] {
@@ -129,7 +128,7 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(function F
       >
         <input ref={ref} type="file" multiple={multiple} accept={accept} {...controlProps} onChange={(e) => (add(e.target.files), (e.target.value = ""))} />
         <span data-part="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4" /><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+          <Icon name="upload" />
         </span>
         <span data-part="title">{title ?? <><strong>Click to upload</strong> or drag and drop</>}</span>
         {hint && <span data-part="hint">{hint}</span>}
@@ -294,10 +293,10 @@ export interface NumberInputProps extends Omit<InputHTMLAttributes<HTMLInputElem
   messages?: { decrement?: string; increment?: string };
 }
 
-const Minus = () => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M3.5 8h9" /></svg>;
-const Plus = () => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" /></svg>;
-const Up = () => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m4 10 4-4 4 4" /></svg>;
-const Down = () => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>;
+const Minus = () => <Icon name="minus" />;
+const Plus = () => <Icon name="plus" />;
+const Up = () => <Icon name="chevron-up" />;
+const Down = () => <Icon name="chevron-down" />;
 
 /** A number field with decrement and increment buttons that respect min, max and step. */
 export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function NumberInput(
@@ -417,11 +416,7 @@ export const StrongPassword = forwardRef<HTMLInputElement, StrongPasswordProps>(
         <input ref={ref} className="mi-input" type={visible ? "text" : "password"} autoComplete="new-password" value={current} onChange={(e) => setCurrent(e.target.value)} {...controlProps} />
         {toggle && (
           <button type="button" className="mi-icon-button" aria-label={visible ? base.hidePassword : base.showPassword} aria-pressed={visible} aria-controls={controlProps.id} onClick={() => setVisible((v) => !v)} disabled={controlProps.disabled}>
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-              <path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" />
-              <circle cx="10" cy="10" r="2.5" />
-              {visible && <path d="M3 17L17 3" strokeLinecap="round" />}
-            </svg>
+            <Icon name={visible ? "eye-off" : "eye"} />
           </button>
         )}
       </div>
@@ -726,7 +721,7 @@ export const SearchBox = forwardRef<HTMLInputElement, SearchBoxProps>(function S
   const controlProps = useFieldControl(props);
   return (
     <div className={cx("mi-search-box", className)} data-size={size === "lg" ? "lg" : undefined} style={style}>
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6" /><path d="M14 14l4 4" strokeLinecap="round" /></svg>
+      <Icon name="search" />
       <input
         ref={(el) => {
           inner.current = el;
@@ -806,8 +801,8 @@ export type ComboboxProps = ComboboxBase &
     | { multiple: true; value?: string[]; defaultValue?: string[]; onValueChange?: (value: string[]) => void }
   );
 
-const Clock = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 6v4l2.5 2" /></svg>;
-const Chevron = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg>;
+const Clock = () => <Icon name="clock" />;
+const Chevron = () => <Icon name="chevron-down" />;
 
 /**
  * Text field with a filtered list of options (ARIA 1.2 combobox, list

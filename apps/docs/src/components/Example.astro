@@ -1,4 +1,5 @@
 ---
+import { Check, Copy } from "@lucide/astro";
 import { Code } from "astro:components";
 import type { ComponentEntry } from "@mitena-ui/registry";
 import ReactExample from "./ReactExample.tsx";
@@ -32,8 +33,8 @@ const uid = `example-${slug}-${framework}`;
           <button type="button" role="tab" id={`${uid}-tab-code`} aria-controls={`${uid}-code`} aria-selected="false" tabindex="-1">Code</button>
         </div>
         <button type="button" class="example-copy" data-copy>
-          <svg data-icon="copy" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" /><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /></svg>
-          <svg data-icon="done" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg>
+          <Copy data-icon="copy" size={16} aria-hidden="true" />
+          <Check data-icon="done" size={16} aria-hidden="true" />
           <span data-label aria-live="polite">Copy</span>
         </button>
         {file && (

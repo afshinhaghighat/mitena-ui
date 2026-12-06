@@ -1,11 +1,12 @@
 import { addMonths, calendarKey, isWithin, monthMatrix, parseISODate, todayISO, type ISODate } from "@mitena-ui/core";
 import { bindOnce } from "./registry.ts";
+import { iconSvg } from "@mitena-ui/core";
 
 type Teardown = () => void;
 
 const isRtl = (el: Element) => getComputedStyle(el).direction === "rtl";
 const chevron = (back: boolean) =>
-  `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="${back ? "M12.5 4.5 7 10l5.5 5.5" : "M7.5 4.5 13 10l-5.5 5.5"}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  iconSvg(back ? "chevron-left" : "chevron-right");
 
 /**
  * Carousel. Markup:

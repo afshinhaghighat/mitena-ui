@@ -4,6 +4,7 @@ import { bindDialogDismiss, closeDialog, openDialog } from "@mitena-ui/dom";
 import { IconButton } from "./button.ts";
 import { useId } from "./id.ts";
 import { useMessages } from "./provider.ts";
+import { icons } from "@mitena-ui/core";
 
 /**
  * Modal dialog on the native `<dialog>` element, using the same open, close and
@@ -87,7 +88,7 @@ export const Dialog = defineComponent({
               h("div", null, [h("h2", { id: titleId, "data-part": "title" }, props.title), props.description && h("p", { id: descriptionId, "data-part": "description" }, props.description)]),
               !props.hideCloseButton &&
                 h(IconButton, { label: messages.value.close, size: "sm", "data-part": "close", onClick: () => setOpen(false, "close-button") }, () =>
-                  h("svg", { viewBox: "0 0 20 20", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round" }, [h("path", { d: "M5 5l10 10M15 5L5 15" })]),
+                  h("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", innerHTML: icons.x }),
                 ),
             ]),
             slots.default && h("div", { "data-part": "body" }, slots.default()),

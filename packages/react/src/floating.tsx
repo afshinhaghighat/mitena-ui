@@ -16,6 +16,7 @@ import {
 } from "react";
 import { computeAtPoint, computeFloating, cx, rovingIndex, type Placement } from "@mitena-ui/core";
 import { useMessages } from "./provider.tsx";
+import { Icon } from "./icon.tsx";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 const isRtl = (el: Element) => getComputedStyle(el).direction === "rtl";
@@ -332,7 +333,7 @@ export function Popover({ trigger, title, footer, children, placement = "bottom-
             {title && <h3 id={titleId} data-part="title">{title}</h3>}
             {!hideClose && (
               <button type="button" className="mi-icon-button" data-size="sm" data-part="close" aria-label={messages.close} onClick={() => setOpen(false)}>
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+                <Icon name="x" />
               </button>
             )}
           </div>
