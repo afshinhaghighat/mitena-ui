@@ -94,7 +94,7 @@ const fullTitle = title === "Mitena UI" ? "Mitena UI · Free Tailwind CSS compon
               <div class="docs-nav-group">
                 <p class="docs-nav-title">{group.title}</p>
                 <ul class="mi-nav-list">
-                  {group.items.map((item) => <li><a href={url(item.href)} aria-current={isCurrent(item.href) && item.href !== "/" ? "page" : path === url("/") && item.href === "/" ? "page" : undefined}>{item.label}</a></li>)}
+                  {group.items.map((item) => <li><a href={url(item.href)} aria-current={isCurrent(item.href) && item.href !== "/" ? "page" : path === url("/") && item.href === "/" ? "page" : undefined}>{item.label}{"badge" in item && item.badge && <span class="docs-nav-badge">{item.badge}</span>}</a></li>)}
                 </ul>
               </div>
             ))}
@@ -140,7 +140,7 @@ const fullTitle = title === "Mitena UI" ? "Mitena UI · Free Tailwind CSS compon
         {nav.map((group) => (
           <div class="docs-nav-group">
             <p class="docs-nav-title">{group.title}</p>
-            <ul class="mi-nav-list">{group.items.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}</ul>
+            <ul class="mi-nav-list">{group.items.map((item) => <li><a href={url(item.href)}>{item.label}{"badge" in item && item.badge && <span class="docs-nav-badge">{item.badge}</span>}</a></li>)}</ul>
           </div>
         ))}
         <div class="docs-nav-group">
