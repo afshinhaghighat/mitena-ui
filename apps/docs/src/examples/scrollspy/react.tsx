@@ -5,7 +5,7 @@ const sections = [
   {
     id: "spy-overview",
     label: "Overview",
-    text: "Mitena is a design system with tokens, CSS and adapters."
+    text: "Mitena UI is a design system with tokens, CSS and adapters."
   },
   {
     id: "spy-install",
