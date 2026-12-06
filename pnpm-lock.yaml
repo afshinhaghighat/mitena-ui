@@ -215,9 +215,6 @@ importers:
       '@motifspan/core':
         specifier: workspace:^
         version: link:../../packages/core
-      '@motifspan/dom':
-        specifier: workspace:^
-        version: link:../../packages/dom
       '@motifspan/styles':
         specifier: workspace:^
         version: link:../../packages/styles

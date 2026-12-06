@@ -107,14 +107,14 @@ const crumbs = t.crumbs.map((c) => ("href" in c ? { label: c.label, href: import
 </Dialog>
 
 <script>
-  import { openDialog } from "@motifspan/dom";
   // No backend in the demo: a valid submission just opens the thank-you dialog.
+  // Dialog is an Alpine component; this event is what data-ms-open triggers send it.
   document.querySelectorAll<HTMLFormElement>("form[data-contact-form]").forEach((form) => {
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
       const dialog = document.getElementById(form.dataset.thanks ?? "");
-      if (dialog instanceof HTMLDialogElement) openDialog(dialog);
+      dialog?.dispatchEvent(new CustomEvent("ms:request-open"));
       form.reset();
     });
   });
