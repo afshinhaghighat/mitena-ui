@@ -276,7 +276,7 @@
           "package": "@motifspan/alpine",
           "export": "msDialog",
           "importPath": "@motifspan/alpine",
-          "example": "apps/docs/src/examples/dialog/alpine.html"
+          "example": "apps/docs/src/examples/dialog/astro.astro"
         },
         "html": {
           "status": "supported",
@@ -424,7 +424,7 @@
           "package": "@motifspan/alpine",
           "export": "msMenu",
           "importPath": "@motifspan/alpine",
-          "example": "apps/docs/src/examples/menu/alpine.html"
+          "example": "apps/docs/src/examples/menu/astro.astro"
         },
         "html": {
           "status": "supported",
@@ -1447,7 +1447,7 @@
           "package": "@motifspan/alpine",
           "export": "msTabs",
           "importPath": "@motifspan/alpine",
-          "example": "apps/docs/src/examples/tabs/alpine.html"
+          "example": "apps/docs/src/examples/tabs/astro.astro"
         },
         "html": {
           "status": "supported",
@@ -1497,7 +1497,7 @@
           "package": "@motifspan/alpine",
           "export": "msDisclosure",
           "importPath": "@motifspan/alpine",
-          "example": "apps/docs/src/examples/accordion/alpine.html"
+          "example": "apps/docs/src/examples/accordion/astro.astro"
         },
         "html": {
           "status": "supported",
