@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { buildOverrideCss, contrastRatio, CONTRAST_PAIRS, OVERRIDE_FORMAT_VERSION, type ThemeOverride } from "@mitena-ui/tokens";
+import { buildOverrideCss, contrastRatio, CONTRAST_PAIRS, importTokens, isSupportedOverride, OVERRIDE_FORMAT_VERSION, sources, type ThemeOverride } from "@mitena-ui/tokens";
+import { CONTROL_GROUPS, PRESETS as TOKEN_PRESETS, fromOverride as tokensFromOverride, type TokenMap } from "../tokens/presets.ts";
+import { TokenControls } from "../tokens/TokenControls.tsx";
 import { Badge, Button, Callout, Card, CardBody, CardFooter, CardHeader, CardTitle, Checkbox, Dialog, Field, Input, MitenaProvider, SegmentedControl, Select, Stack, Switch, Tabs, ThemeScope, useToast, ToastProvider } from "@mitena-ui/react";
 
 const FONTS = ["DM Sans", "Inter", "Roboto", "Open Sans", "Lato", "Poppins", "Montserrat"];
@@ -14,48 +16,71 @@ interface State {
   headingFont: string;
   radiusControl: number;
   radiusSurface: number;
-  buttonRadius: number | null;
-  buttonHeight: number;
-  cardRadius: number | null;
-  cardPadding: number;
-  inputRadius: number | null;
-  dialogRadius: number | null;
-  badgeRadius: number | null;
+  /** System roles and component tokens, keyed "system:control.height-md", "components:button.radius"… */
+  tokens: TokenMap;
+  /** Sections the editor has no controls for (semantic colors, primitives), kept from imports. */
+  extra?: Pick<ThemeOverride, "light" | "dark" | "primitives">;
 }
 
+/** Token knobs for the editor: brand-wide radii live on the Brand tab, so they are left out here. */
+const EDITOR_GROUPS = [
+  ...CONTROL_GROUPS.map((g) => ({ ...g, controls: g.controls.filter((c) => !c.key.startsWith("shared:")) })),
+  {
+    title: "More components",
+    description: "A few more of the 208 component tokens. The Design tokens page lists them all.",
+    controls: [
+      { key: "components:card.padding", label: "Card padding", kind: "px" as const, min: 8, max: 40, initial: "20px" },
+      { key: "components:dialog.radius", label: "Dialog radius", kind: "px" as const, min: 0, max: 40, initial: "16px" },
+      { key: "components:dialog.padding", label: "Dialog padding", kind: "px" as const, min: 12, max: 48, initial: "24px" },
+      { key: "components:menu.item-height", label: "Menu item height", kind: "px" as const, min: 24, max: 48, initial: "32px" },
+      { key: "components:table.row-height", label: "Table row height", kind: "px" as const, min: 28, max: 64, initial: "48px" },
+      { key: "components:switch.width", label: "Switch width", kind: "px" as const, min: 28, max: 56, initial: "40px" },
+      { key: "components:checkbox.radius", label: "Checkbox radius", kind: "px" as const, min: 0, max: 9, initial: "5px" },
+    ],
+  },
+];
+
 const PRESETS: Record<string, State> = {
-  Mitena: { name: "mitena-blue", brand: "#155dfc", accent: "#f9a21f", neutral: "#6a7282", bodyFont: "DM Sans", headingFont: "Montserrat", radiusControl: 8, radiusSurface: 16, buttonRadius: null, buttonHeight: 40, cardRadius: null, cardPadding: 20, inputRadius: null, dialogRadius: null, badgeRadius: null },
-  "Ink & saffron": { name: "saffron", brand: "#3f35a8", accent: "#e8a33d", neutral: "#6f6a62", bodyFont: "DM Sans", headingFont: "Montserrat", radiusControl: 8, radiusSurface: 16, buttonRadius: null, buttonHeight: 40, cardRadius: null, cardPadding: 20, inputRadius: null, dialogRadius: null, badgeRadius: null },
-  Pomegranate: { name: "anar", brand: "#c2334d", accent: "#2f9e7a", neutral: "#5d6470", bodyFont: "Poppins", headingFont: "Montserrat", radiusControl: 4, radiusSurface: 8, buttonRadius: null, buttonHeight: 40, cardRadius: null, cardPadding: 20, inputRadius: null, dialogRadius: null, badgeRadius: null },
-  "Caspian night": { name: "caspian", brand: "#0f7c8c", accent: "#d9534f", neutral: "#56606b", bodyFont: "Inter", headingFont: "Inter", radiusControl: 12, radiusSurface: 20, buttonRadius: 999, buttonHeight: 44, cardRadius: 24, cardPadding: 24, inputRadius: null, dialogRadius: 28, badgeRadius: null },
-  "Paper ledger": { name: "ledger", brand: "#2e5a3a", accent: "#b5651d", neutral: "#6b6559", bodyFont: "Lato", headingFont: "Montserrat", radiusControl: 2, radiusSurface: 4, buttonRadius: 0, buttonHeight: 38, cardRadius: 0, cardPadding: 18, inputRadius: 0, dialogRadius: 2, badgeRadius: 2 },
+  Mitena: { name: "mitena-blue", brand: "#155dfc", accent: "#f9a21f", neutral: "#6a7282", bodyFont: "DM Sans", headingFont: "Montserrat", radiusControl: 8, radiusSurface: 16, tokens: {} },
+  "Ink & saffron": { name: "saffron", brand: "#3f35a8", accent: "#e8a33d", neutral: "#6f6a62", bodyFont: "DM Sans", headingFont: "Montserrat", radiusControl: 8, radiusSurface: 16, tokens: {} },
+  Pomegranate: { name: "anar", brand: "#c2334d", accent: "#2f9e7a", neutral: "#5d6470", bodyFont: "Poppins", headingFont: "Montserrat", radiusControl: 4, radiusSurface: 8, tokens: {} },
+  "Caspian night": { name: "caspian", brand: "#0f7c8c", accent: "#d9534f", neutral: "#56606b", bodyFont: "Inter", headingFont: "Inter", radiusControl: 12, radiusSurface: 20, tokens: { "components:button.radius": "999px", "system:control.height-md": "44px", "components:card.radius": "24px", "components:card.padding": "24px", "components:dialog.radius": "28px", "components:card.shadow": "{shadow.lg}" } },
+  "Paper ledger": { name: "ledger", brand: "#2e5a3a", accent: "#b5651d", neutral: "#6b6559", bodyFont: "Lato", headingFont: "Montserrat", radiusControl: 2, radiusSurface: 4, tokens: { "components:button.radius": "0px", "system:control.height-md": "38px", "components:card.radius": "0px", "components:card.padding": "18px", "components:input.radius": "0px", "components:dialog.radius": "2px", "components:badge.radius": "2px", "components:card.shadow": "{shadow.none}" } },
 };
 
 function toOverride(s: State): ThemeOverride {
   const px = (n: number) => `${n}px`;
-  const components: Record<string, string> = { "button.height-md": px(s.buttonHeight), "card.padding": px(s.cardPadding) };
-  if (s.buttonRadius !== null) components["button.radius"] = px(s.buttonRadius);
-  if (s.cardRadius !== null) components["card.radius"] = px(s.cardRadius);
-  if (s.inputRadius !== null) components["input.radius"] = px(s.inputRadius);
-  if (s.dialogRadius !== null) components["dialog.radius"] = px(s.dialogRadius);
-  if (s.badgeRadius !== null) components["badge.radius"] = px(s.badgeRadius);
+  const system: Record<string, string> = {};
+  const components: Record<string, string> = {};
+  for (const [key, value] of Object.entries(s.tokens)) {
+    const [section, path] = key.split(":") as [string, string];
+    if (section === "system") system[path] = value;
+    else if (section === "components") components[path] = value;
+  }
   return {
+    ...s.extra,
     $schema: "https://afshinhaghighat.github.io/mitena-ui/theme-override.schema.json",
     mitena: OVERRIDE_FORMAT_VERSION,
     name: s.name,
     description: "Made with the Mitena UI theme editor.",
     ramps: { brand: s.brand, accent: s.accent, neutral: s.neutral },
     shared: { "radius-control": px(s.radiusControl), "radius-surface": px(s.radiusSurface), "font-body": fontValue(s.bodyFont), "font-heading": fontValue(s.headingFont) },
-    components,
+    ...(Object.keys(system).length ? { system } : {}),
+    ...(Object.keys(components).length ? { components } : {}),
   };
 }
 
 function fromOverride(o: ThemeOverride, fallback: State): State {
   const n = (v: string | undefined, d: number) => (v ? parseFloat(v) : d);
-  const nn = (v: string | undefined) => (v ? parseFloat(v) : null);
   const font = (v: string | undefined, d: string) => FONTS.find((f) => v?.includes(f)) ?? d;
-  const seed = (v: unknown, d: string) => (typeof v === "string" ? v : typeof v === "object" && v ? (v as Record<string, string>)["500"] ?? d : d);
-  const c = o.components ?? {};
+  const seed = (v: unknown, d: string) => (typeof v === "string" ? v : typeof v === "object" && v ? (v as Record<string, string>)["600"] ?? (v as Record<string, string>)["500"] ?? d : d);
+  const tokens = Object.fromEntries(Object.entries(tokensFromOverride(o)).filter(([k]) => !k.startsWith("shared:") && !k.startsWith("primitives:")));
+  // Legacy 0.1 files sized buttons with button.height-md; it now follows the control height.
+  if (tokens["components:button.height-md"] && !tokens["system:control.height-md"]) tokens["system:control.height-md"] = tokens["components:button.height-md"]!;
+  const extra: State["extra"] = {};
+  if (o.light) extra.light = o.light;
+  if (o.dark) extra.dark = o.dark;
+  if (o.primitives) extra.primitives = o.primitives;
   return {
     name: /^[a-z0-9-]+$/.test(o.name) ? o.name : "custom",
     brand: seed(o.ramps?.brand, fallback.brand),
@@ -65,13 +90,8 @@ function fromOverride(o: ThemeOverride, fallback: State): State {
     headingFont: font(o.shared?.["font-heading"], fallback.headingFont),
     radiusControl: n(o.shared?.["radius-control"], fallback.radiusControl),
     radiusSurface: n(o.shared?.["radius-surface"], fallback.radiusSurface),
-    buttonRadius: nn(c["button.radius"]),
-    buttonHeight: n(c["button.height-md"], 40),
-    cardRadius: nn(c["card.radius"]),
-    cardPadding: n(c["card.padding"], 20),
-    inputRadius: nn(c["input.radius"]),
-    dialogRadius: nn(c["dialog.radius"]),
-    badgeRadius: nn(c["badge.radius"]),
+    tokens,
+    ...(Object.keys(extra).length ? { extra } : {}),
   };
 }
 
@@ -248,16 +268,15 @@ function Editor() {
     </Stack>
   );
 
-  const componentPanel = (
+  const tokensPanel = (
     <Stack gap={4}>
-      <Callout tone="neutral" title="Component overrides">These change one component only. They are exported separately from brand-wide roles, so a reviewer can tell a rebrand from a single-component tweak.</Callout>
-      <Slider label="Button radius" value={s.buttonRadius} min={0} max={28} onChange={set("buttonRadius")} inherit="control radius" />
-      <Slider label="Button height" value={s.buttonHeight} min={32} max={56} onChange={(v) => set("buttonHeight")(v ?? 40)} />
-      <Slider label="Input radius" value={s.inputRadius} min={0} max={24} onChange={set("inputRadius")} inherit="control radius" />
-      <Slider label="Card radius" value={s.cardRadius} min={0} max={40} onChange={set("cardRadius")} inherit="surface radius" />
-      <Slider label="Card padding" value={s.cardPadding} min={8} max={40} onChange={(v) => set("cardPadding")(v ?? 20)} />
-      <Slider label="Dialog radius" value={s.dialogRadius} min={0} max={40} onChange={set("dialogRadius")} inherit="surface radius" />
-      <Slider label="Badge radius" value={s.badgeRadius} min={0} max={20} onChange={set("badgeRadius")} inherit="pill" />
+      <Callout tone="info" title="Design tokens">Density, borders and focus are system roles; the rest are component tokens that change one component only. They are exported in their own sections, so a reviewer can tell a rebrand from a density change. <a href={`${base}/design-tokens/`}>All 208 tokens</a></Callout>
+      <div className="te-token-presets" role="group" aria-label="Token presets">
+        {Object.entries(TOKEN_PRESETS).map(([label, p]) => (
+          <button key={label} type="button" className="te-chip" title={p.description} onClick={() => setS((prev) => ({ ...prev, tokens: Object.fromEntries(Object.entries(p.tokens).filter(([k]) => !k.startsWith("shared:"))) }))}>{label}</button>
+        ))}
+      </div>
+      <TokenControls tokens={s.tokens} onChange={(tokens) => setS((p) => ({ ...p, tokens }))} groups={EDITOR_GROUPS} />
     </Stack>
   );
 
@@ -272,22 +291,49 @@ function Editor() {
         <div className="mi-inline" data-justify="between"><strong>JSON (format {OVERRIDE_FORMAT_VERSION})</strong><span className="mi-inline" data-gap="2"><Button size="sm" intent="secondary" onClick={() => copy(json, "JSON")}>Copy</Button><Button size="sm" intent="ghost" onClick={() => download(`${s.name}.theme.json`, json, "application/json")}>Download</Button></span></div>
         <pre tabIndex={0} aria-label="Override JSON"><code>{json}</code></pre>
       </div>
-      <Field label="Import a theme JSON" error={importError || undefined} hint="Paste a file exported from this editor.">
+      <Field label="Import a theme or design tokens" error={importError || undefined} hint="Paste a file exported from this editor, Figma variables (DTCG) or a Tokens Studio file.">
         <textarea className="mi-textarea" rows={3} value={importText} onChange={(e) => setImportText(e.currentTarget.value)} />
       </Field>
-      <div>
+      <div className="mi-inline" data-gap="2">
         <Button intent="secondary" disabled={!importText.trim()} onClick={() => {
           try {
-            const parsed = JSON.parse(importText) as ThemeOverride;
-            if (parsed.mitena !== OVERRIDE_FORMAT_VERSION) throw new Error(`Expected "mitena": "${OVERRIDE_FORMAT_VERSION}".`);
-            setS(fromOverride(parsed, s));
+            const parsed = JSON.parse(importText) as unknown;
+            if (isSupportedOverride(parsed)) {
+              setS(fromOverride(parsed, s));
+              toast.show({ title: `Imported “${parsed.name}”`, tone: "success" });
+            } else {
+              const { override, report } = importTokens(parsed, sources, { name: s.name });
+              if (!report.mapped.length) throw new Error("No token in that file matches a Mitena UI token.");
+              setS(fromOverride({ ...toOverride(s), ...override, shared: { ...toOverride(s).shared, ...override.shared }, ramps: { ...toOverride(s).ramps, ...override.ramps }, name: s.name }, s));
+              toast.show({ title: `Imported ${report.mapped.length} design tokens`, description: report.unmapped.length ? `${report.unmapped.length} did not match a Mitena UI token.` : undefined, tone: "success" });
+            }
             setImportError("");
             setImportText("");
-            toast.show({ title: `Imported “${parsed.name}”`, tone: "success" });
           } catch (e) {
             setImportError(e instanceof Error ? e.message : "That is not valid JSON.");
           }
         }}>Import</Button>
+        <label className="mi-button" data-intent="ghost">
+          Choose files
+          <input type="file" accept=".json,application/json" multiple hidden onChange={async (e) => {
+            const files = [...(e.currentTarget.files ?? [])];
+            if (!files.length) return;
+            try {
+              const read = await Promise.all(files.map(async (f) => ({ name: f.name, data: JSON.parse(await f.text()) as unknown })));
+              if (read.length === 1 && isSupportedOverride(read[0]!.data)) {
+                setS(fromOverride(read[0]!.data, s));
+              } else {
+                const { override, report } = importTokens(read, sources, { name: s.name });
+                const current = toOverride(s);
+                setS(fromOverride({ ...current, ...override, shared: { ...current.shared, ...override.shared }, ramps: { ...current.ramps, ...override.ramps }, name: s.name }, s));
+                toast.show({ title: `Imported ${report.mapped.length} design tokens`, tone: "success" });
+              }
+              setImportError("");
+            } catch {
+              setImportError("One of those files is not valid JSON.");
+            }
+          }} />
+        </label>
       </div>
     </Stack>
   );
@@ -301,7 +347,7 @@ function Editor() {
       </div>
       <aside className="te-controls" aria-label="Theme settings">
         <ThemeScope theme="light" brand={s.name} className="te-ramps-scope">
-          <Tabs label="Theme settings" items={[{ value: "brand", label: "Brand", content: brandPanel }, { value: "components", label: "Components", content: componentPanel }, { value: "export", label: "Export", content: exportPanel }]} />
+          <Tabs label="Theme settings" items={[{ value: "brand", label: "Brand", content: brandPanel }, { value: "tokens", label: "Tokens", content: tokensPanel }, { value: "export", label: "Export", content: exportPanel }]} />
         </ThemeScope>
       </aside>
       <section className="te-stage" aria-label="Preview">
