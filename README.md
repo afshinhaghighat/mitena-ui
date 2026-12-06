@@ -21,6 +21,7 @@
 <p align="center">
   <a href="https://afshinhaghighat.github.io/mitena-ui/"><strong>Docs and live demo</strong></a> ·
   <a href="https://afshinhaghighat.github.io/mitena-ui/blocks/">UI blocks</a> ·
+  <a href="https://afshinhaghighat.github.io/mitena-ui/design-tokens/">Design tokens</a> ·
   <a href="https://afshinhaghighat.github.io/mitena-ui/theme-editor/">Theme editor</a> ·
   <a href="https://afshinhaghighat.github.io/mitena-ui/apps/dashboard/">Dashboard demo</a> ·
   <a href="https://afshinhaghighat.github.io/mitena-ui/apps/storefront/">Storefront demo</a> ·
@@ -37,7 +38,7 @@ Mitena UI is a free, open-source Tailwind CSS component library and design syste
 - **14 UI blocks** to copy and paste: heroes, pricing, testimonials, FAQ, footers, dashboards, tables, settings, sign-in, dialogs and shop sections. Each one follows your brand, dark mode and RTL.
 - **Templates and plugins**: a React operations dashboard and an Astro storefront to start from, the Alpine.js plugin behind interactive Astro components, and tiny DOM controllers for plain HTML.
 - **38 components** for forms, navigation, overlays, data display and layout, with the same names, variants and behavior in every adapter.
-- **Tokens first.** W3C design-token JSON in four layers: primitives, brand ramps, semantic roles and component aliases. Light, dark and per-brand themes nest anywhere on the page.
+- **Theme every detail with tokens.** W3C design-token JSON in five tiers: primitives, brand ramps, semantic roles, system roles and over 200 component tokens. Padding, text size, radius, border width, shadow and height of every component are tokens you can import from Figma or Tokens Studio, and Tailwind utilities follow them. Light, dark and per-brand themes nest anywhere on the page.
 - **Accessible by default.** Native elements, managed focus, shared keyboard models, RTL support and a token build that fails on low contrast. Tested with axe in Chromium, Firefox and WebKit.
 - **Zero JavaScript where possible.** Static Astro pages ship no client code. Interactive Astro components hydrate with Alpine.js and HTMX, loaded once and only where they are used.
 - **Design to code.** A versioned registry gives every component a stable ID. It maps Figma components to real imports, generates Code Connect files, and lets agents using the Figma MCP server build screens without guessing.
@@ -214,6 +215,30 @@ Dialog, Tabs, Menu and the header drawer carry Alpine directives and import one 
 
 The [guides](https://afshinhaghighat.github.io/mitena-ui/getting-started/) cover each framework in depth, and every component page has a framework switch with live examples and source.
 
+## Design tokens
+
+Mitena UI puts a token layer between Tailwind's base and the components, so a theme can change far more than colors:
+
+```
+primitives        --mi-space-4, --mi-radius-md, --mi-font-size-sm, --mi-shadow-color …
+brand + semantic  --mi-brand-600, --mi-action, --mi-radius-control, --mi-surface … (per theme and brand)
+system roles      --mi-control-height-md, --mi-inset-md, --mi-border-width-control, --mi-shadow-md …
+component tokens  --mi-button-padding-x-md, --mi-card-shadow, --mi-input-border-focus, --mi-tabs-indicator-height …
+```
+
+Each tier aliases the one above, so you change as little or as much as you need. A rebrand touches brand ramps, a density change touches system roles, and a one-off tweak touches a single component token:
+
+```css
+:root { --mi-button-radius: 999px; }
+<section data-mi-tokens style="--mi-control-height-md: 48px">…</section>
+```
+
+- **From Figma.** Export your Figma variables (W3C DTCG) or a Tokens Studio file and run `npx mitena-tokens import Light.tokens.json Dark.tokens.json --name acme --css`. Token names are matched against Mitena's, unknown ones are reported with suggestions, and the result is a versioned theme override plus its CSS. `npx mitena-tokens export` goes the other way, and the Figma kit has the same System and Component collections.
+- **With Tailwind CSS v4.** `tailwind.css` registers every token as a theme variable, so your own markup can use `px-mi-button-padding-x-md`, `rounded-mi-card` or `shadow-mi-card`. Add `tailwind-base.css` and it works the other way round: your `@theme` spacing, radius, font and color scales drive Mitena UI.
+- **In the browser.** The [Design tokens page](https://afshinhaghighat.github.io/mitena-ui/design-tokens/) has a live playground with presets (Compact, Comfortable, Pill, Brutalist, Soft), a Figma importer and a reference of every token, and each component page lists the tokens it reads. A contract test fails the build if a component token is not used by any component.
+
+![Design tokens page: the token playground with the Brutalist preset applied to live components](.github/assets/design-tokens.webp)
+
 ## Theming
 
 Set the theme and brand with attributes, anywhere in the tree:
@@ -225,7 +250,7 @@ Set the theme and brand with attributes, anywhere in the tree:
 </html>
 ```
 
-To make your own brand, open the [theme editor](https://afshinhaghighat.github.io/mitena-ui/theme-editor/), pick seed colors, fonts and radii, watch both reference apps update, check contrast, then export a versioned JSON override and its CSS. You can also build the CSS from the command line:
+To make your own brand, open the [theme editor](https://afshinhaghighat.github.io/mitena-ui/theme-editor/), pick seed colors, fonts, radii and component tokens (or import a Figma tokens file), watch both reference apps update, check contrast, then export a versioned JSON override and its CSS. You can also build the CSS from the command line:
 
 ```sh
 npx mitena-tokens override theme.json --out theme.css
