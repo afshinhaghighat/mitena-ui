@@ -15,6 +15,7 @@ import {
 } from "react";
 import { addMonths, calendarKey, cx, isWithin, monthMatrix, parseISODate, todayISO, type ISODate } from "@mitena-ui/core";
 import { Avatar, Progress } from "./display.tsx";
+import { Icon } from "./icon.tsx";
 
 type Tone = "action" | "accent" | "success" | "warning" | "danger" | "info" | "neutral";
 
@@ -117,9 +118,7 @@ export function ChatMessage({ name, avatar, side = "start", time, typing, hideAv
 /* ------------------------------------------------------------------ Carousel */
 
 const Chevron = ({ back }: { back?: boolean }) => (
-  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-    <path d={back ? "M12.5 4.5 7 10l5.5 5.5" : "M7.5 4.5 13 10l-5.5 5.5"} strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
+  <Icon name={back ? "chevron-left" : "chevron-right"} />
 );
 
 export interface CarouselProps extends Omit<HTMLAttributes<HTMLElement>, "onChange"> {
@@ -231,9 +230,7 @@ export function Collapse({ label, openLabel, defaultOpen = false, open: controll
     <div className={cx("mi-collapse", className)} {...rest}>
       <button type="button" data-part="trigger" aria-expanded={open} aria-controls={id} onClick={toggle}>
         {open && openLabel ? openLabel : label}
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="m5 7.5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <Icon name="chevron-down" />
       </button>
       <div id={id} data-part="panel" hidden={!open}>
         {children}
@@ -334,10 +331,7 @@ export interface UploadItemProps extends LiHTMLAttributes<HTMLLIElement> {
 }
 
 const FileIcon = () => (
-  <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-    <path d="M11.5 2.5H6a1.5 1.5 0 0 0-1.5 1.5v12A1.5 1.5 0 0 0 6 17.5h8a1.5 1.5 0 0 0 1.5-1.5V6.5l-4-4Z" strokeLinejoin="round" />
-    <path d="M11.5 2.5v4h4" strokeLinejoin="round" />
-  </svg>
+  <Icon name="file" width={20} height={20} />
 );
 
 export function UploadItem({ name, size, progress = 0, state = "uploading", error, icon, action, messages, ...rest }: UploadItemProps) {
@@ -743,10 +737,7 @@ export function DatePicker({ value, defaultValue, onChange, label, name, placeho
       <div className="mi-input-group">
         <input id={inputId} className="mi-input" readOnly value={text} placeholder={placeholder} aria-label={label} onClick={() => setOpen(true)} />
         <button ref={button} type="button" className="mi-icon-button" aria-label={messages?.open ?? "Choose date"} aria-haspopup="dialog" aria-expanded={open} aria-controls={popId} onClick={() => setOpen(!open)}>
-          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-            <rect x="3" y="4.5" width="14" height="12.5" rx="2" />
-            <path d="M3 8.5h14M7 2.75v3.5M13 2.75v3.5" strokeLinecap="round" />
-          </svg>
+          <Icon name="calendar" width={18} height={18} />
         </button>
       </div>
       {name && <input type="hidden" name={name} value={selected ?? ""} />}

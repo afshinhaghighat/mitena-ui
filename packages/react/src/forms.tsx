@@ -16,6 +16,7 @@ import {
 } from "react";
 import { cx } from "@mitena-ui/core";
 import { useMessages } from "./provider.tsx";
+import { Icon } from "./icon.tsx";
 
 interface FieldContextValue {
   id: string;
@@ -108,7 +109,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
 export const SearchInput = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function SearchInput({ className, ...props }, ref) {
   return (
     <div className={cx("mi-search", className)}>
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6" /><path d="M14 14l4 4" strokeLinecap="round" /></svg>
+      <Icon name="search" />
       <Input ref={ref} type="search" {...props} />
     </div>
   );
@@ -122,11 +123,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, Omit<InputHTMLAttribut
     <div className={cx("mi-input-group", className)}>
       <input ref={ref} className="mi-input" type={visible ? "text" : "password"} autoComplete="current-password" {...controlProps} />
       <button type="button" className="mi-icon-button" aria-label={visible ? messages.hidePassword : messages.showPassword} aria-pressed={visible} aria-controls={controlProps.id} onClick={() => setVisible((v) => !v)} disabled={controlProps.disabled}>
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" />
-          <circle cx="10" cy="10" r="2.5" />
-          {visible && <path d="M3 17L17 3" strokeLinecap="round" />}
-        </svg>
+        <Icon name={visible ? "eye-off" : "eye"} />
       </button>
     </div>
   );
