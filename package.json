@@ -1,8 +1,8 @@
 {
-  "name": "motifspan-ui-monorepo",
+  "name": "mitena-ui-monorepo",
   "private": true,
   "type": "module",
-  "description": "Motifspan UI: a free, extensible design system for React, Astro, Alpine and plain HTML.",
+  "description": "Mitena UI: a free, extensible design system for React, Astro, Alpine and plain HTML.",
   "author": {
     "name": "Afshin Haghighatnia",
     "email": "afshin.hagigat@gmail.com",
@@ -11,7 +11,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/afshinhaghighat/motifspan-ui.git"
+    "url": "git+https://github.com/afshinhaghighat/mitena-ui.git"
   },
   "packageManager": "pnpm@10.28.0",
   "engines": {
@@ -33,8 +33,8 @@
     "@axe-core/playwright": "^4.14.1",
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.1.0",
-    "@motifspan/registry": "workspace:*",
-    "@motifspan/tokens": "workspace:*",
+    "@mitena/registry": "workspace:*",
+    "@mitena/tokens": "workspace:*",
     "@playwright/test": "1.63.0",
     "typescript": "^6.0.3"
   }

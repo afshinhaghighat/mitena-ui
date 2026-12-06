@@ -25,7 +25,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: scripts/build-site.sh /motifspan-ui
+      - run: scripts/build-site.sh /mitena-ui
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
