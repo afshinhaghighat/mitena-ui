@@ -1,4 +1,5 @@
 ---
+import { iconSvg } from "@mitena-ui/core";
 /**
  * Registry: mitena/combobox and mitena/advanced-select (with `multiple`).
  * Filterable list of options, ARIA 1.2 combobox; behavior from the
@@ -21,7 +22,7 @@ const labelOf = (v: string) => options.find((o) => o.value === v)?.label ?? v;
     <div class:list={["mi-combobox", className]} data-mi-combobox data-name={name} data-multiple={multiple ? "" : undefined} data-time={time ? "" : undefined} data-value={selected.join(",") || undefined} data-remove-label={removeLabel}>
       <div data-part="control">
         <input id={id} data-part="input" role="combobox" aria-expanded="false" aria-controls={listId} aria-autocomplete="list" aria-label={label && !fieldLabel ? label : undefined} aria-describedby={describedBy} aria-invalid={error ? "true" : undefined} autocomplete="off" placeholder={placeholder} value={!multiple && selected[0] ? labelOf(selected[0]) : undefined} disabled={disabled} />
-        <button type="button" data-part="toggle" tabindex="-1" aria-label={toggleLabel} aria-controls={listId} aria-expanded="false" disabled={disabled}>{time ? <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/></svg> : <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>}</button>
+        <button type="button" data-part="toggle" tabindex="-1" aria-label={toggleLabel} aria-controls={listId} aria-expanded="false" disabled={disabled}>{time ? <Fragment set:html={iconSvg("clock")} /> : <Fragment set:html={iconSvg("chevron-down")} />}</button>
       </div>
       <ul id={listId} role="listbox" aria-label={label ?? fieldLabel} aria-multiselectable={multiple ? "true" : undefined} hidden>
         {options.map((o, i) => (
@@ -38,7 +39,7 @@ const labelOf = (v: string) => options.find((o) => o.value === v)?.label ?? v;
   <div class:list={["mi-combobox", className]} data-mi-combobox data-name={name} data-multiple={multiple ? "" : undefined} data-time={time ? "" : undefined} data-value={selected.join(",") || undefined} data-remove-label={removeLabel}>
     <div data-part="control">
       <input id={id} data-part="input" role="combobox" aria-expanded="false" aria-controls={listId} aria-autocomplete="list" aria-label={label && !fieldLabel ? label : undefined} aria-describedby={describedBy} aria-invalid={error ? "true" : undefined} autocomplete="off" placeholder={placeholder} value={!multiple && selected[0] ? labelOf(selected[0]) : undefined} disabled={disabled} />
-      <button type="button" data-part="toggle" tabindex="-1" aria-label={toggleLabel} aria-controls={listId} aria-expanded="false" disabled={disabled}>{time ? <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/></svg> : <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>}</button>
+      <button type="button" data-part="toggle" tabindex="-1" aria-label={toggleLabel} aria-controls={listId} aria-expanded="false" disabled={disabled}>{time ? <Fragment set:html={iconSvg("clock")} /> : <Fragment set:html={iconSvg("chevron-down")} />}</button>
     </div>
     <ul id={listId} role="listbox" aria-label={label ?? fieldLabel} aria-multiselectable={multiple ? "true" : undefined} hidden>
       {options.map((o, i) => (
