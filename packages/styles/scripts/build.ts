@@ -39,7 +39,7 @@ writeFileSync(join(dist, "mitena.css"), all);
 // point at the Mitena custom properties, so utilities follow every theme
 // and brand scope on the page.
 const roles = flatten(sources.themes.light).map((t) => t.path).filter((p) => !p.startsWith("shadow") && p !== "backdrop");
-const steps = (ramp: string) => Object.keys((sources.brands.motif as { ramps: Record<string, Record<string, unknown>> }).ramps[ramp] ?? {}).filter((k) => /^\d+$/.test(k));
+const steps = (ramp: string) => Object.keys((sources.brands.mitena as { ramps: Record<string, Record<string, unknown>> }).ramps[ramp] ?? {}).filter((k) => /^\d+$/.test(k));
 const ramp = (name: string) => steps(name).map((step) => `  --color-mi-${name}-${step}: var(--mi-${name}-${step});`);
 const theme = [
   "/* Mitena UI · Tailwind CSS v4 theme. Utilities such as bg-mi-action, text-mi-text-muted,",
