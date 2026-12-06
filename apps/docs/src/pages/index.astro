@@ -180,7 +180,7 @@ const snippets = [
     const frame = thumb.querySelector("iframe")!;
     const sync = () => {
       const root = document.documentElement;
-      frame.contentWindow?.postMessage({ type: "mi-block-scope", theme: root.dataset.miTheme === "dark" ? "dark" : "light", brand: root.dataset.miBrand || "motif" }, location.origin);
+      frame.contentWindow?.postMessage({ type: "mi-block-scope", theme: root.dataset.miTheme === "dark" ? "dark" : "light", brand: root.dataset.miBrand || "mitena" }, location.origin);
     };
     frame.addEventListener("load", sync);
     new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["data-mi-theme", "data-mi-brand"] });

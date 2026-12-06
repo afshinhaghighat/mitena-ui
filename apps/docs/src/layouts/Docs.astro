@@ -19,7 +19,7 @@ const isCurrent = (href: string) => path === url(href) || (href !== "/" && path.
 const fullTitle = title === "Mitena UI" ? "Mitena UI · Free Tailwind CSS components, UI blocks and design system" : `${title} · Mitena UI`;
 ---
 <!doctype html>
-<html lang="en" data-mi-theme="light" data-mi-brand="motif">
+<html lang="en" data-mi-theme="light" data-mi-brand="mitena">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,7 +41,7 @@ const fullTitle = title === "Mitena UI" ? "Mitena UI · Free Tailwind CSS compon
       (function () {
         var h = document.documentElement, get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
         h.dataset.miTheme = get("mi-docs-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        h.dataset.miBrand = get("mi-docs-brand") || "motif";
+        var brand = get("mi-docs-brand"); h.dataset.miBrand = !brand || brand === "motif" ? "mitena" : brand;
       })();
     </script>
   </head>

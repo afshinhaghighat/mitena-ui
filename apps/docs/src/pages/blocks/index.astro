@@ -26,7 +26,7 @@ import { url } from "../../lib/site.ts";
         <select class="mi-select" data-scope="theme"><option value="light">Light</option><option value="dark">Dark</option></select>
       </label>
       <label class="blocks-scope-item">Brand
-        <select class="mi-select" data-scope="brand"><option value="motif">Motif (blue)</option><option value="pomegranate">Pomegranate</option></select>
+        <select class="mi-select" data-scope="brand"><option value="mitena">Mitena (blue)</option><option value="pomegranate">Pomegranate</option></select>
       </label>
       <label class="blocks-scope-item">Direction
         <select class="mi-select" data-scope="dir"><option value="ltr">Left to right</option><option value="rtl">Right to left</option></select>
@@ -77,13 +77,13 @@ import { url } from "../../lib/site.ts";
 </Docs>
 
 <script>
-  const scope = { theme: "light", brand: "motif", dir: "ltr" } as Record<string, string>;
+  const scope = { theme: "light", brand: "mitena", dir: "ltr" } as Record<string, string>;
   const frames = () => [...document.querySelectorAll<HTMLIFrameElement>(".block-stage iframe")];
   const send = (frame: HTMLIFrameElement) => frame.contentWindow?.postMessage({ type: "mi-block-scope", ...scope }, location.origin);
 
   // Start from the docs theme so the gallery matches the page.
   scope.theme = document.documentElement.dataset.miTheme === "dark" ? "dark" : "light";
-  scope.brand = document.documentElement.dataset.miBrand || "motif";
+  scope.brand = document.documentElement.dataset.miBrand || "mitena";
   for (const select of document.querySelectorAll<HTMLSelectElement>("[data-scope]")) {
     const key = select.dataset.scope!;
     select.value = scope[key]!;
