@@ -24,8 +24,22 @@ const install = {
   angular: "pnpm add @mitena-ui/angular @mitena-ui/styles",
   html: "pnpm add @mitena-ui/styles @mitena-ui/dom",
 } as Record<string, string>;
+const isIntegration = adapter?.package === "@mitena-ui/integrations";
+const PEERS: Record<string, string> = {
+  chart: "chart.js",
+  map: "leaflet",
+  "sortable-list": "sortablejs",
+  "rich-text-editor": "@tiptap/core @tiptap/pm @tiptap/starter-kit @tiptap/extension-placeholder",
+  confetti: "canvas-confetti",
+};
+if (isIntegration) install[framework] = `pnpm add @mitena-ui/integrations @mitena-ui/styles ${PEERS[slug] ?? ""}`.trim();
+const integrationCss = `import "@mitena-ui/integrations/integrations.css";${slug === "map" ? `\nimport "leaflet/dist/leaflet.css";` : ""}`;
 const importLine = adapter && adapter.status !== "unavailable"
-  ? framework === "react" || framework === "vue" || framework === "angular" ? `import { ${adapter.export} } from "${adapter.package}";`
+  ? isIntegration
+    ? framework === "astro" ? `import ${adapter.export} from "${adapter.importPath}";\n${integrationCss}`
+    : framework === "html" ? `import "@mitena-ui/integrations/auto";\n${integrationCss}`
+    : `import { ${adapter.export} } from "${adapter.importPath ?? adapter.package}";\n${integrationCss}`
+  : framework === "react" || framework === "vue" || framework === "angular" ? `import { ${adapter.export} } from "${adapter.package}";`
   : framework === "astro" ? `import { ${adapter.export} } from "@mitena-ui/astro";`
   : `import "@mitena-ui/styles"; // ${adapter.export}`
   : null;
