@@ -1,11 +1,11 @@
 /**
- * Live theme preview bridge. A host page (such as the Motifspan theme editor)
+ * Live theme preview bridge. A host page (such as the Mitena theme editor)
  * posts messages into an iframe; the app inside applies them without a reload.
  *
- *   window.postMessage({ type: "motifspan:theme", css, theme: "dark", brand: "acme", dir: "rtl", locale: "fa" }, origin)
+ *   window.postMessage({ type: "mitena:theme", css, theme: "dark", brand: "acme", dir: "rtl", locale: "fa" }, origin)
  */
 export interface ThemePreviewMessage {
-  type: "motifspan:theme";
+  type: "mitena:theme";
   /** Override CSS (for example from buildOverrideCss). Empty string removes it. */
   css?: string;
   theme?: "light" | "dark" | "auto";
@@ -14,10 +14,10 @@ export interface ThemePreviewMessage {
   locale?: string;
 }
 
-const STYLE_ID = "ms-theme-preview";
+const STYLE_ID = "mi-theme-preview";
 
 export function isThemePreviewMessage(data: unknown): data is ThemePreviewMessage {
-  return typeof data === "object" && data !== null && (data as { type?: unknown }).type === "motifspan:theme";
+  return typeof data === "object" && data !== null && (data as { type?: unknown }).type === "mitena:theme";
 }
 
 /** Applies a preview message to a document: override CSS plus scope attributes on <html>. */
@@ -35,11 +35,11 @@ export function applyThemePreview(doc: Document, message: Omit<ThemePreviewMessa
       style.textContent = message.css;
     }
   }
-  if (message.theme) html.setAttribute("data-ms-theme", message.theme);
-  if (message.brand) html.setAttribute("data-ms-brand", message.brand);
+  if (message.theme) html.setAttribute("data-mi-theme", message.theme);
+  if (message.brand) html.setAttribute("data-mi-brand", message.brand);
   if (message.dir) html.setAttribute("dir", message.dir);
   if (message.locale) html.setAttribute("lang", message.locale);
-  html.dispatchEvent(new CustomEvent("ms:theme-preview", { detail: message }));
+  html.dispatchEvent(new CustomEvent("mi:theme-preview", { detail: message }));
 }
 
 /** Reads `?theme=&brand=&dir=&locale=` so previews can be linked. */

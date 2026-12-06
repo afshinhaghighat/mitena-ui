@@ -10,26 +10,26 @@ const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent("keyd
 describe("dialog controller", () => {
   it("opens from a trigger, closes from a close button and restores focus", () => {
     document.body.innerHTML = `
-      <button data-ms-open="d1">Open</button>
-      <dialog id="d1" data-ms-dialog><h2>Title</h2><button data-ms-close data-part="close">×</button><input id="first"></dialog>`;
+      <button data-mi-open="d1">Open</button>
+      <dialog id="d1" data-mi-dialog><h2>Title</h2><button data-mi-close data-part="close">×</button><input id="first"></dialog>`;
     const destroy = init();
-    const trigger = document.querySelector<HTMLButtonElement>("[data-ms-open]")!;
+    const trigger = document.querySelector<HTMLButtonElement>("[data-mi-open]")!;
     const dialog = document.querySelector("dialog")!;
     trigger.focus();
     trigger.click();
     expect(dialog.open).toBe(true);
     expect(trigger.getAttribute("aria-haspopup")).toBe("dialog");
     expect(document.activeElement?.id).toBe("first");
-    expect(document.documentElement.hasAttribute("data-ms-scroll-lock")).toBe(true);
-    dialog.querySelector<HTMLButtonElement>("[data-ms-close]")!.click();
+    expect(document.documentElement.hasAttribute("data-mi-scroll-lock")).toBe(true);
+    dialog.querySelector<HTMLButtonElement>("[data-mi-close]")!.click();
     expect(dialog.open).toBe(false);
     expect(document.activeElement).toBe(trigger);
-    expect(document.documentElement.hasAttribute("data-ms-scroll-lock")).toBe(false);
+    expect(document.documentElement.hasAttribute("data-mi-scroll-lock")).toBe(false);
     destroy();
   });
 
   it("honors data-close-on-escape=false", () => {
-    document.body.innerHTML = `<dialog id="d2" data-ms-dialog data-close-on-escape="false"><button>Ok</button></dialog>`;
+    document.body.innerHTML = `<dialog id="d2" data-mi-dialog data-close-on-escape="false"><button>Ok</button></dialog>`;
     init();
     const dialog = document.querySelector("dialog")!;
     dialog.showModal();
@@ -38,7 +38,7 @@ describe("dialog controller", () => {
   });
 
   it("re-initializing does not bind twice and teardown removes listeners", () => {
-    document.body.innerHTML = `<button data-ms-disclosure aria-controls="p" aria-expanded="false">Menu</button><div id="p">Panel</div>`;
+    document.body.innerHTML = `<button data-mi-disclosure aria-controls="p" aria-expanded="false">Menu</button><div id="p">Panel</div>`;
     init();
     const destroy = init();
     const button = document.querySelector<HTMLButtonElement>("button")!;
@@ -54,7 +54,7 @@ describe("dialog controller", () => {
 describe("tabs controller", () => {
   it("selects with arrows, wraps and hides other panels", () => {
     document.body.innerHTML = `
-      <div data-ms-tabs>
+      <div data-mi-tabs>
         <div role="tablist">
           <button role="tab" id="t1" aria-controls="p1" aria-selected="true">One</button>
           <button role="tab" id="t2" aria-controls="p2">Two</button>
@@ -77,7 +77,7 @@ describe("tabs controller", () => {
 describe("menu controller", () => {
   it("opens with ArrowDown, moves focus, closes on Escape back to the button", () => {
     document.body.innerHTML = `
-      <div data-ms-menu>
+      <div data-mi-menu>
         <button aria-haspopup="menu" aria-expanded="false" aria-controls="m">Actions</button>
         <div role="menu" id="m"><button role="menuitem">Edit</button><button role="menuitem">Delete</button></div>
       </div>`;

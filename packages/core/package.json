@@ -1,7 +1,7 @@
 {
-  "name": "@motifspan/core",
+  "name": "@mitena/core",
   "version": "0.1.0",
-  "description": "SSR-safe TypeScript contracts and behavior for Motifspan UI: variants, controllable state, keyboard rules, sorting, i18n.",
+  "description": "SSR-safe TypeScript contracts and behavior for Mitena UI: variants, controllable state, keyboard rules, sorting, i18n.",
   "type": "module",
   "license": "MIT",
   "author": {
@@ -9,14 +9,14 @@
     "email": "afshin.hagigat@gmail.com",
     "url": "https://afshin.dev"
   },
-  "homepage": "https://afshinhaghighat.github.io/motifspan-ui/",
+  "homepage": "https://afshinhaghighat.github.io/mitena-ui/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/afshinhaghighat/motifspan-ui.git",
+    "url": "git+https://github.com/afshinhaghighat/mitena-ui.git",
     "directory": "packages/core"
   },
-  "bugs": "https://github.com/afshinhaghighat/motifspan-ui/issues",
-  "keywords": ["design-system", "headless", "ssr", "motifspan"],
+  "bugs": "https://github.com/afshinhaghighat/mitena-ui/issues",
+  "keywords": ["design-system", "headless", "ssr", "mitena"],
   "sideEffects": false,
   "exports": {
     ".": {

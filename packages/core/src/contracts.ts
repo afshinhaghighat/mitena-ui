@@ -5,7 +5,7 @@
  * is not listed here cannot ship in one adapter and be missing in another.
  */
 export interface VariantContract<V extends Record<string, readonly string[]> = Record<string, readonly string[]>> {
-  /** Stable Motifspan ID, e.g. `motifspan/button`. */
+  /** Stable Mitena ID, e.g. `mitena/button`. */
   id: string;
   /** Root class name in the styling contract. */
   className: string;
@@ -22,8 +22,8 @@ function contract<const V extends Record<string, readonly string[]>>(c: VariantC
 }
 
 export const buttonContract = contract({
-  id: "motifspan/button",
-  className: "ms-button",
+  id: "mitena/button",
+  className: "mi-button",
   variants: {
     intent: ["primary", "secondary", "ghost", "danger"],
     size: ["sm", "md", "lg"],
@@ -34,8 +34,8 @@ export const buttonContract = contract({
 });
 
 export const iconButtonContract = contract({
-  id: "motifspan/icon-button",
-  className: "ms-icon-button",
+  id: "mitena/icon-button",
+  className: "mi-icon-button",
   variants: { intent: ["primary", "secondary", "ghost", "danger"], size: ["sm", "md", "lg"] },
   defaults: { intent: "ghost", size: "md" },
   parts: ["icon"],
@@ -43,8 +43,8 @@ export const iconButtonContract = contract({
 });
 
 export const dialogContract = contract({
-  id: "motifspan/dialog",
-  className: "ms-dialog",
+  id: "mitena/dialog",
+  className: "mi-dialog",
   variants: { size: ["sm", "md", "lg"], placement: ["center", "end", "start"] },
   defaults: { size: "md", placement: "center" },
   parts: ["header", "title", "description", "body", "footer", "close"],
@@ -52,8 +52,8 @@ export const dialogContract = contract({
 });
 
 export const badgeContract = contract({
-  id: "motifspan/badge",
-  className: "ms-badge",
+  id: "mitena/badge",
+  className: "mi-badge",
   variants: { tone: ["neutral", "brand", "accent", "success", "warning", "danger", "info"] },
   defaults: { tone: "neutral" },
   parts: ["dot"],
@@ -61,8 +61,8 @@ export const badgeContract = contract({
 });
 
 export const cardContract = contract({
-  id: "motifspan/card",
-  className: "ms-card",
+  id: "mitena/card",
+  className: "mi-card",
   variants: { variant: ["raised", "outlined", "sunken"], padding: ["none", "sm", "md", "lg"] },
   defaults: { variant: "raised", padding: "md" },
   parts: ["header", "title", "body", "footer", "media"],
@@ -70,8 +70,8 @@ export const cardContract = contract({
 });
 
 export const calloutContract = contract({
-  id: "motifspan/callout",
-  className: "ms-callout",
+  id: "mitena/callout",
+  className: "mi-callout",
   variants: { tone: ["info", "success", "warning", "danger", "neutral"] },
   defaults: { tone: "info" },
   parts: ["icon", "title", "body"],
@@ -79,8 +79,8 @@ export const calloutContract = contract({
 });
 
 export const skeletonContract = contract({
-  id: "motifspan/skeleton",
-  className: "ms-skeleton",
+  id: "mitena/skeleton",
+  className: "mi-skeleton",
   variants: { shape: ["text", "rect", "circle"] },
   defaults: { shape: "text" },
   parts: [],

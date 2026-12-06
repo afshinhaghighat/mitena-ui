@@ -8,9 +8,9 @@ export default defineConfig({
     emptyOutDir: false,
     lib: {
       entry: "src/auto.ts",
-      name: "MotifspanDom",
+      name: "MitenaDom",
       formats: ["iife"],
-      fileName: () => "motifspan-dom.iife.js",
+      fileName: () => "mitena-dom.iife.js",
     },
     minify: true,
     sourcemap: true,

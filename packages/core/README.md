@@ -1,9 +1,9 @@
-# @motifspan/core
+# @mitena/core
 
-SSR-safe TypeScript contracts and behavior shared by every Motifspan adapter (React, Astro, Alpine, plain HTML). It has no dependencies and never touches `window` or `document`; it is compiled without the DOM library, so a DOM access fails the build.
+SSR-safe TypeScript contracts and behavior shared by every Mitena adapter (React, Astro, Alpine, plain HTML). It has no dependencies and never touches `window` or `document`; it is compiled without the DOM library, so a DOM access fails the build.
 
 ```sh
-npm install @motifspan/core
+npm install @mitena/core
 ```
 
 | Module | What it gives you |
@@ -17,7 +17,7 @@ npm install @motifspan/core
 | `getMessages`, `directionOf`, `formatCurrency`, `formatDate` | English, German and Persian UI strings, writing direction and explicit locale/currency formatting. |
 
 ```ts
-import { buttonContract, resolveVariants, variantAttributes } from "@motifspan/core";
+import { buttonContract, resolveVariants, variantAttributes } from "@mitena/core";
 
 const variants = resolveVariants(buttonContract, { intent: "danger" });
 // { intent: "danger", size: "md" }

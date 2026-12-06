@@ -1,4 +1,4 @@
-import { rovingIndex, type Direction } from "@motifspan/core";
+import { rovingIndex, type Direction } from "@mitena/core";
 import { bindDialogDismiss, closeDialog, openDialog } from "./dialog.ts";
 import { getFocusable } from "./focus.ts";
 import { bindOnce } from "./registry.ts";
@@ -16,14 +16,14 @@ function bool(value: string | null | undefined, fallback: boolean): boolean {
 
 /**
  * Dialogs. Markup:
- *   <button data-ms-open="invite">Invite</button>
- *   <dialog id="invite" class="ms-dialog" data-ms-dialog> … <button data-ms-close>Close</button></dialog>
+ *   <button data-mi-open="invite">Invite</button>
+ *   <dialog id="invite" class="mi-dialog" data-mi-dialog> … <button data-mi-close>Close</button></dialog>
  * Options: data-close-on-escape="false", data-close-on-outside="false".
  */
 export function initDialogs(root: ParentNode): Teardown[] {
   const teardowns: Teardown[] = [];
   const doc = (root as Node).ownerDocument ?? (root as Document);
-  root.querySelectorAll<HTMLDialogElement>("dialog[data-ms-dialog]").forEach((dialog) => {
+  root.querySelectorAll<HTMLDialogElement>("dialog[data-mi-dialog]").forEach((dialog) => {
     const t = bindOnce(dialog, "dialog", () =>
       bindDialogDismiss(dialog, {
         closeOnEscape: bool(dialog.dataset.closeOnEscape, true),
@@ -32,10 +32,10 @@ export function initDialogs(root: ParentNode): Teardown[] {
     );
     if (t) teardowns.push(t);
   });
-  root.querySelectorAll<HTMLElement>("[data-ms-open]").forEach((trigger) => {
+  root.querySelectorAll<HTMLElement>("[data-mi-open]").forEach((trigger) => {
     const t = bindOnce(trigger, "dialog-trigger", () => {
       const onClick = () => {
-        const dialog = doc.getElementById(trigger.dataset.msOpen ?? "");
+        const dialog = doc.getElementById(trigger.dataset.miOpen ?? "");
         if (dialog instanceof HTMLDialogElement) openDialog(dialog);
       };
       trigger.setAttribute("aria-haspopup", "dialog");
@@ -49,19 +49,19 @@ export function initDialogs(root: ParentNode): Teardown[] {
 
 /**
  * Disclosure. Markup:
- *   <button data-ms-disclosure aria-controls="panel" aria-expanded="false">Menu</button>
+ *   <button data-mi-disclosure aria-controls="panel" aria-expanded="false">Menu</button>
  *   <div id="panel" hidden>…</div>
  */
 export function initDisclosures(root: ParentNode): Teardown[] {
   const teardowns: Teardown[] = [];
-  root.querySelectorAll<HTMLElement>("[data-ms-disclosure]").forEach((button) => {
+  root.querySelectorAll<HTMLElement>("[data-mi-disclosure]").forEach((button) => {
     const t = bindOnce(button, "disclosure", () => {
       const panel = () => button.ownerDocument.getElementById(button.getAttribute("aria-controls") ?? "");
       const sync = (open: boolean) => {
         button.setAttribute("aria-expanded", String(open));
         const p = panel();
         if (p) p.hidden = !open;
-        button.dispatchEvent(new CustomEvent("ms:toggle", { bubbles: true, detail: { open } }));
+        button.dispatchEvent(new CustomEvent("mi:toggle", { bubbles: true, detail: { open } }));
       };
       const onClick = () => sync(button.getAttribute("aria-expanded") !== "true");
       sync(button.getAttribute("aria-expanded") === "true");
@@ -75,14 +75,14 @@ export function initDisclosures(root: ParentNode): Teardown[] {
 
 /**
  * Tabs (automatic activation). Markup:
- *   <div data-ms-tabs>
+ *   <div data-mi-tabs>
  *     <div role="tablist"><button role="tab" aria-controls="p1" aria-selected="true">…</button>…</div>
  *     <div role="tabpanel" id="p1">…</div>
  *   </div>
  */
 export function initTabs(root: ParentNode): Teardown[] {
   const teardowns: Teardown[] = [];
-  root.querySelectorAll<HTMLElement>("[data-ms-tabs]").forEach((container) => {
+  root.querySelectorAll<HTMLElement>("[data-mi-tabs]").forEach((container) => {
     const t = bindOnce(container, "tabs", () => {
       const tabs = () => Array.from(container.querySelectorAll<HTMLElement>('[role="tab"]'));
       const select = (tab: HTMLElement, focus: boolean) => {
@@ -94,7 +94,7 @@ export function initTabs(root: ParentNode): Teardown[] {
           if (panel) panel.hidden = !selected;
         }
         if (focus) tab.focus();
-        container.dispatchEvent(new CustomEvent("ms:change", { bubbles: true, detail: { value: tab.dataset.value ?? tab.id } }));
+        container.dispatchEvent(new CustomEvent("mi:change", { bubbles: true, detail: { value: tab.dataset.value ?? tab.id } }));
       };
       const initial = tabs().find((tab) => tab.getAttribute("aria-selected") === "true") ?? tabs()[0];
       if (initial) select(initial, false);
@@ -127,14 +127,14 @@ export function initTabs(root: ParentNode): Teardown[] {
 
 /**
  * Menu button. Markup:
- *   <div class="ms-menu" data-ms-menu>
+ *   <div class="mi-menu" data-mi-menu>
  *     <button aria-haspopup="menu" aria-expanded="false" aria-controls="m1">Actions</button>
  *     <div role="menu" id="m1" hidden><button role="menuitem">Edit</button>…</div>
  *   </div>
  */
 export function initMenus(root: ParentNode): Teardown[] {
   const teardowns: Teardown[] = [];
-  root.querySelectorAll<HTMLElement>("[data-ms-menu]").forEach((container) => {
+  root.querySelectorAll<HTMLElement>("[data-mi-menu]").forEach((container) => {
     const t = bindOnce(container, "menu", () => {
       const button = container.querySelector<HTMLElement>('[aria-haspopup="menu"]');
       const menu = container.querySelector<HTMLElement>('[role="menu"]');
@@ -182,7 +182,7 @@ export function initMenus(root: ParentNode): Teardown[] {
       const onMenuClick = (event: Event) => {
         const item = (event.target as Element).closest<HTMLElement>('[role^="menuitem"]');
         if (!item) return;
-        container.dispatchEvent(new CustomEvent("ms:select", { bubbles: true, detail: { value: item.dataset.value ?? item.textContent?.trim() } }));
+        container.dispatchEvent(new CustomEvent("mi:select", { bubbles: true, detail: { value: item.dataset.value ?? item.textContent?.trim() } }));
         setOpen(false, "button");
       };
       const onDocPointer = (event: Event) => {
