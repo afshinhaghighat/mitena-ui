@@ -1,27 +1,50 @@
 # Releasing
 
-Mitena UI uses [Changesets](https://github.com/changesets/changesets). All `@mitena-ui/*` packages share one version.
+Mitena UI uses [Changesets](https://github.com/changesets/changesets). All `@mitena-ui/*` packages and the docs site share one version, and every merged change ends up in [CHANGELOG.md](CHANGELOG.md).
+
+## Choosing the bump
+
+| Bump | Use it for |
+| --- | --- |
+| `patch` | Fixes, accessibility and visual tuning, docs, demo and example changes |
+| `minor` | New components, props, tokens, adapters or packages. While the version is 0.x, also breaking changes: start the summary with `**Breaking:**` and say how to migrate |
+| `major` | Only for a big, deliberate step, such as the stable 1.0 release or a redesign that breaks most consumers. Never pick it by default |
+
+Changesets combines the changesets of a release: the highest bump wins, so one `minor` and three `patch` changesets make one minor release.
 
 ## Day to day
 
-1. Add a changeset to each pull request that changes a package: `pnpm changeset`.
-2. Merge to `main`. The Release workflow keeps a **Version packages** pull request up to date with the bumped versions and changelogs.
-3. Merge that pull request to publish.
+1. In each pull request that changes a package or the docs site, run `pnpm changeset`, pick the packages and the bump, and write one line for the changelog. Commit the generated file in `.changeset/`.
+2. Merge the pull request to `main`. The Release workflow opens or updates a **Version packages** pull request with the bumped versions, the package changelogs and the new entry at the top of `CHANGELOG.md`.
+3. Review and merge **Version packages** when you want to cut the release. The workflow then tags `v<version>` and publishes a GitHub Release with the changelog entry as its notes.
 
-## First-time setup (maintainer)
+Pull requests that touch only CI, scripts or the repository README need no changeset. CI fails a pull request that changes a package or the docs site without one. Add the `skip-changeset` label for the rare exception, such as a release-tooling change that sets versions by hand.
+
+## What the scripts do
+
+- `pnpm version-packages` (`scripts/version-packages.ts`): runs `changeset version`, keeps the registry's own version and the extension example's supported range in step, and merges the new package changelog sections into one `CHANGELOG.md` entry. It needs `GITHUB_TOKEN` to link each change to its pull request.
+- `pnpm release` (`scripts/release.ts`): creates the `v<version>` tag and GitHub Release for every `CHANGELOG.md` entry that has none yet, and publishes to npm when `NPM_PUBLISH=true`. It is safe to run again. Add `--dry-run` to see what it would do.
+
+## Turning on npm publishing (maintainer, once)
 
 1. Create the npm organization `mitena-ui` (https://www.npmjs.com/org/create) so the `@mitena-ui` scope exists.
 2. Create an npm **automation** token with publish access and add it as the repository secret `NPM_TOKEN`.
 3. Set the repository variable `NPM_PUBLISH` to `true` (Settings → Secrets and variables → Actions → Variables).
+
+The next merged **Version packages** pull request then publishes to npm with provenance as well. To publish the current version right away, run the Release workflow by hand (Actions → Release → Run workflow).
+
+## Repository setting
+
+The Release workflow opens pull requests, so Settings → Actions → General → Workflow permissions must allow GitHub Actions to create pull requests.
 
 ## Publishing by hand
 
 ```sh
 npm login
 pnpm install --frozen-lockfile
-pnpm changeset version   # applies pending changesets
-pnpm release             # builds and runs `changeset publish`
-git push --follow-tags
+GITHUB_TOKEN=$(gh auth token) pnpm version-packages   # applies pending changesets
+git commit -am "Version packages" && git push
+NPM_PUBLISH=true pnpm release                          # npm, tag and GitHub Release
 ```
 
 ## Checks before a release
