@@ -50,6 +50,7 @@ describe("SortableList", () => {
     await waitFor(() => expect(onChange).toHaveBeenCalledWith(["b", "a", "c"]));
     expect([...list.children].map((li) => (li as HTMLElement).dataset.id)).toEqual(["b", "a", "c"]);
     expect(container.querySelectorAll("[data-mi-sortable-live]")).toHaveLength(1);
+    expect(document.activeElement).toBe(container.querySelector('[data-id="a"] [data-part="handle"]'));
   });
 });
 

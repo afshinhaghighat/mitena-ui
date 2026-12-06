@@ -54,15 +54,22 @@ export function enableKeyboardReorder(list: HTMLElement, options: Pick<SortableO
   }
   const say = (text: string) => (live!.textContent = text);
   let grabbed: { item: HTMLElement; start: number } | null = null;
+  // Moving a focused node blurs it; ignore that focusout while we move.
+  let moving = false;
   const pos = (item: HTMLElement) => items().indexOf(item);
   const move = (item: HTMLElement, to: number) => {
     const all = items();
     const from = all.indexOf(item);
     if (to < 0 || to >= all.length || to === from) return false;
     const ref = all[to]!;
-    if (to > from) ref.after(item);
-    else ref.before(item);
-    item.querySelector<HTMLElement>(handleSel)?.focus();
+    moving = true;
+    try {
+      if (to > from) ref.after(item);
+      else ref.before(item);
+      item.querySelector<HTMLElement>(handleSel)?.focus();
+    } finally {
+      moving = false;
+    }
     return true;
   };
   const finish = (item: HTMLElement, from: number) => {
@@ -116,6 +123,7 @@ export function enableKeyboardReorder(list: HTMLElement, options: Pick<SortableO
     }
   };
   const onBlur = (event: FocusEvent) => {
+    if (moving) return;
     if (grabbed && !list.contains(event.relatedTarget as Node | null)) {
       const from = grabbed.start;
       const item = grabbed.item;

@@ -200,12 +200,12 @@ export function SortableList<T>({ items, getId, getLabel, renderItem, onReorder,
           const { items: current, getId: id, onReorder: report } = latest.current;
           // The DOM was moved by the sorter. Put it back in React's order and
           // let React apply the new order, so the two never disagree.
+          if (el.contains(document.activeElement)) refocus.current = order[to] ?? null;
           const byId = new Map(Array.from(el.children).map((c) => [(c as HTMLElement).dataset.id ?? "", c]));
           current.forEach((item) => {
             const node = byId.get(id(item));
             if (node) el.append(node);
           });
-          if (el.contains(document.activeElement)) refocus.current = order[to] ?? null;
           const lookup = new Map(current.map((item) => [id(item), item]));
           report(order.map((o) => lookup.get(o)).filter((x): x is T => x !== undefined), { from, to });
         },
@@ -222,7 +222,8 @@ export function SortableList<T>({ items, getId, getLabel, renderItem, onReorder,
     const id = refocus.current;
     if (!id || !list.current) return;
     refocus.current = null;
-    list.current.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"] [data-part="handle"]`)?.focus();
+    const item = Array.from(list.current.children).find((c) => (c as HTMLElement).dataset.id === id);
+    item?.querySelector<HTMLElement>('[data-part="handle"]')?.focus();
   });
   return (
     <div>
