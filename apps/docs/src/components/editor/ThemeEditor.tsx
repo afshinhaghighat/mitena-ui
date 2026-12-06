@@ -43,7 +43,7 @@ function toOverride(s: State): ThemeOverride {
     $schema: "https://afshinhaghighat.github.io/mitena-ui/theme-override.schema.json",
     mitena: OVERRIDE_FORMAT_VERSION,
     name: s.name,
-    description: "Made with the Mitena theme editor.",
+    description: "Made with the Mitena UI theme editor.",
     ramps: { brand: s.brand, accent: s.accent, neutral: s.neutral },
     shared: { "radius-control": px(s.radiusControl), "radius-surface": px(s.radiusSurface), "font-body": fontValue(s.bodyFont), "font-heading": fontValue(s.headingFont) },
     components,

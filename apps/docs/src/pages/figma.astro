@@ -31,7 +31,7 @@ const mcpConfig = `{
     "figma": { "type": "http", "url": "https://mcp.figma.com/mcp" }
   }
 }`;
-const prompt = `Build the selected Figma frame with Mitena.
+const prompt = `Build the selected Figma frame with Mitena UI.
 1. Call get_design_context for the selection.
 2. Run: pnpm mitena-registry resolve <saved-context.json> --framework react
 3. Use only the imports and props from the report. Do not invent
@@ -45,7 +45,7 @@ const diagnostics = [
   ["MIR105", "Unknown variable", "A bound variable has no matching token. Rename the Figma variable or add the token to the sources."],
 ];
 ---
-<Docs title="Figma kit and MCP" description="How Mitena maps Figma components to code through a versioned registry, works with the Figma MCP server and Code Connect, and catches drift offline.">
+<Docs title="Figma kit and MCP" description="How Mitena UI maps Figma components to code through a versioned registry, works with the Figma MCP server and Code Connect, and catches drift offline.">
   <article class="prose" style="max-inline-size: 64rem">
     <p class="mi-eyebrow page-eyebrow">Design to code</p>
     <h1>Figma kit and MCP</h1>
@@ -73,7 +73,7 @@ const diagnostics = [
     <p>This frame mixes upstream components with a team's own <em>Order Summary</em>. The design context was recorded from the MCP server and checked in at <a href={`${REPO}/blob/main/packages/registry/fixtures/checkout-confirmation.figma.json`}>fixtures/checkout-confirmation.figma.json</a>. This report was produced while building this page:</p>
     <Code code={`$ pnpm mitena-registry resolve fixtures/checkout-confirmation.figma.json --framework react${forks.length ? " --registry acme-registry.json" : ""}\n\n${checkoutReport}`} lang="txt" themes={{ light: "github-light", dark: "github-dark" }} />
     {forks.length
-      ? <p>The fork registry declares the <code>acme</code> namespace, so <code>acme/order-summary</code> resolves to the extension package while buttons and badges still come from Mitena. See <a href={url("/extend/")}>Extend and fork</a>.</p>
+      ? <p>The fork registry declares the <code>acme</code> namespace, so <code>acme/order-summary</code> resolves to the extension package while buttons and badges still come from Mitena UI. See <a href={url("/extend/")}>Extend and fork</a>.</p>
       : <p>Without the fork registry, <code>acme/order-summary</code> is flagged instead of being replaced by a similar component. Passing <code>--registry</code> fixes it; see <a href={url("/extend/")}>Extend and fork</a>.</p>}
 
     <h2>Walkthrough: what drift looks like</h2>
@@ -95,7 +95,7 @@ const diagnostics = [
     <p>Node URLs are read from <code>figma-links.json</code>. If you duplicate the kit, the IDs still match but the node IDs change: regenerate the links file for your copy, then publish with <code>npx figma connect publish</code>.</p>
 
     <h2>Build the kit with the plugin</h2>
-    <p>The plugin in <a href={`${REPO}/tree/main/design-kit/plugin`}>design-kit/plugin</a> runs on any Figma plan. Import <code>manifest.json</code> under <strong>Plugins → Development</strong> and run <strong>Mitena kit</strong> in an empty file. It creates all four variable collections, then a Components page with a Button set (Intent × Size, plus Label, Loading and Disabled properties) and a Dialog set (Size × Placement, plus Title and Description). Variant options come from the registry, every style is bound to an <code>ms/*</code> variable, and each set's description holds its <code>miid</code>, so the resolver and Code Connect recognize them right away. CI runs the generated plugin against a fake Figma API to keep it working.</p>
+    <p>The plugin in <a href={`${REPO}/tree/main/design-kit/plugin`}>design-kit/plugin</a> runs on any Figma plan. Import <code>manifest.json</code> under <strong>Plugins → Development</strong> and run <strong>Mitena UI kit</strong> in an empty file. It creates all four variable collections, then a Components page with a Button set (Intent × Size, plus Label, Loading and Disabled properties) and a Dialog set (Size × Placement, plus Title and Description). Variant options come from the registry, every style is bound to an <code>ms/*</code> variable, and each set's description holds its <code>miid</code>, so the resolver and Code Connect recognize them right away. CI runs the generated plugin against a fake Figma API to keep it working.</p>
     <h2>Variables and tokens</h2>
     <p>Figma variables mirror semantic roles one to one: <code>ms/text-muted</code> is <code>--mi-text-muted</code>. Light and dark are variable modes, and brands are collections. The resolver checks every bound variable against the token list, so a renamed variable is reported as <code>MIR105</code> instead of silently becoming a hard-coded hex value.</p>
 
