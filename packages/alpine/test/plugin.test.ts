@@ -44,6 +44,23 @@ describe("msDialog", () => {
     expect(document.activeElement).toBe(opener);
   });
 
+  it("can sit on the <dialog> itself and opens from a data-ms-open trigger elsewhere", async () => {
+    const host = await mount(`
+      <button id="trigger" data-ms-open="standalone">Open</button>
+      <dialog id="standalone" x-data="msDialog()"><input id="field"><button data-ms-close>Close</button></dialog>`);
+    const trigger = host.querySelector<HTMLButtonElement>("#trigger")!;
+    const dialog = host.querySelector("dialog")!;
+    trigger.focus();
+    trigger.click();
+    await tick();
+    expect(dialog.open).toBe(true);
+    expect(document.activeElement?.id).toBe("field");
+    host.querySelector<HTMLButtonElement>("[data-ms-close]")!.click();
+    await tick();
+    expect(dialog.open).toBe(false);
+    expect(document.activeElement).toBe(trigger);
+  });
+
   it("syncs state when the dialog is dismissed with Escape", async () => {
     const host = await mount(`<div x-data="msDialog({ open: true })"><span x-text="open"></span><dialog x-ref="dialog"><button>x</button></dialog></div>`);
     await tick();
