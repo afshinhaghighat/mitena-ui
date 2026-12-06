@@ -66,7 +66,8 @@
   .mi-prose[data-size="lg"] { font-size: var(--mi-font-size-lg); }
 
   /* Images: framed media with aspect ratios and captions. */
-  .mi-figure { margin: 0; display: grid; gap: var(--mi-space-2); }
+  .mi-figure { margin: 0; display: grid; gap: var(--mi-space-2); align-content: start; }
+  .mi-figure[data-caption="overlay"] { align-self: start; }
   .mi-figure > :is(img, picture, video) { display: block; inline-size: 100%; block-size: auto; border-radius: var(--mi-radius-surface); background: var(--mi-surface-sunken); }
   .mi-figure picture > img { display: block; inline-size: 100%; block-size: 100%; border-radius: inherit; }
   .mi-figure[data-ratio] > :is(img, picture, video), .mi-figure[data-ratio] picture > img { object-fit: cover; }
