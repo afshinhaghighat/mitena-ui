@@ -2,9 +2,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { buildOverrideCss, contrastRatio, CONTRAST_PAIRS, OVERRIDE_FORMAT_VERSION, type ThemeOverride } from "@motifspan/tokens";
 import { Badge, Button, Callout, Card, CardBody, CardFooter, CardHeader, CardTitle, Checkbox, Dialog, Field, Input, MotifspanProvider, SegmentedControl, Select, Stack, Switch, Tabs, ThemeScope, useToast, ToastProvider } from "@motifspan/react";
 
-const FONTS = ["DM Sans", "Inter", "Roboto", "Open Sans", "Lato", "Poppins", "Montserrat", "Playfair Display"];
-const serif = (f: string) => (f === "Playfair Display" ? "Georgia, serif" : "system-ui, sans-serif");
-const fontValue = (f: string) => `'${f}', ${serif(f)}`;
+const FONTS = ["DM Sans", "Inter", "Roboto", "Open Sans", "Lato", "Poppins", "Montserrat"];
+const fontValue = (f: string) => `'${f}', system-ui, sans-serif`;
 
 interface State {
   name: string;
@@ -25,11 +24,11 @@ interface State {
 }
 
 const PRESETS: Record<string, State> = {
-  Motif: { name: "motif-blue", brand: "#155dfc", accent: "#f9a21f", neutral: "#6a7282", bodyFont: "DM Sans", headingFont: "Playfair Display", radiusControl: 8, radiusSurface: 16, buttonRadius: null, buttonHeight: 40, cardRadius: null, cardPadding: 20, inputRadius: null, dialogRadius: null, badgeRadius: null },
-  "Ink & saffron": { name: "saffron", brand: "#3f35a8", accent: "#e8a33d", neutral: "#6f6a62", bodyFont: "DM Sans", headingFont: "Playfair Display", radiusControl: 8, radiusSurface: 16, buttonRadius: null, buttonHeight: 40, cardRadius: null, cardPadding: 20, inputRadius: null, dialogRadius: null, badgeRadius: null },
+  Motif: { name: "motif-blue", brand: "#155dfc", accent: "#f9a21f", neutral: "#6a7282", bodyFont: "DM Sans", headingFont: "Montserrat", radiusControl: 8, radiusSurface: 16, buttonRadius: null, buttonHeight: 40, cardRadius: null, cardPadding: 20, inputRadius: null, dialogRadius: null, badgeRadius: null },
+  "Ink & saffron": { name: "saffron", brand: "#3f35a8", accent: "#e8a33d", neutral: "#6f6a62", bodyFont: "DM Sans", headingFont: "Montserrat", radiusControl: 8, radiusSurface: 16, buttonRadius: null, buttonHeight: 40, cardRadius: null, cardPadding: 20, inputRadius: null, dialogRadius: null, badgeRadius: null },
   Pomegranate: { name: "anar", brand: "#c2334d", accent: "#2f9e7a", neutral: "#5d6470", bodyFont: "Poppins", headingFont: "Montserrat", radiusControl: 4, radiusSurface: 8, buttonRadius: null, buttonHeight: 40, cardRadius: null, cardPadding: 20, inputRadius: null, dialogRadius: null, badgeRadius: null },
   "Caspian night": { name: "caspian", brand: "#0f7c8c", accent: "#d9534f", neutral: "#56606b", bodyFont: "Inter", headingFont: "Inter", radiusControl: 12, radiusSurface: 20, buttonRadius: 999, buttonHeight: 44, cardRadius: 24, cardPadding: 24, inputRadius: null, dialogRadius: 28, badgeRadius: null },
-  "Paper ledger": { name: "ledger", brand: "#2e5a3a", accent: "#b5651d", neutral: "#6b6559", bodyFont: "Lato", headingFont: "Playfair Display", radiusControl: 2, radiusSurface: 4, buttonRadius: 0, buttonHeight: 38, cardRadius: 0, cardPadding: 18, inputRadius: 0, dialogRadius: 2, badgeRadius: 2 },
+  "Paper ledger": { name: "ledger", brand: "#2e5a3a", accent: "#b5651d", neutral: "#6b6559", bodyFont: "Lato", headingFont: "Montserrat", radiusControl: 2, radiusSurface: 4, buttonRadius: 0, buttonHeight: 38, cardRadius: 0, cardPadding: 18, inputRadius: 0, dialogRadius: 2, badgeRadius: 2 },
 };
 
 function toOverride(s: State): ThemeOverride {
