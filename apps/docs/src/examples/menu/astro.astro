@@ -1,9 +1,13 @@
 ---
 import { Menu } from "@motifspan/astro";
 ---
-<Menu label="Actions" items={[
-  { label: "Rename" },
-  { label: "Duplicate" },
-  { separator: true },
-  { label: "Archive", tone: "danger" },
-]} />
+<!-- Menu dispatches an ms-select event; plain Alpine directives pick it up -->
+<div class="ms-stack" data-gap="3" x-data="{ last: '' }" x-on:ms-select="last = $event.detail.value">
+  <Menu label="Actions" items={[
+    { label: "Rename" },
+    { label: "Duplicate" },
+    { separator: true },
+    { label: "Archive", tone: "danger" },
+  ]} />
+  <p class="ms-text-muted" aria-live="polite" x-text="last ? `Last action: ${last}` : 'Pick an action'">Pick an action</p>
+</div>

@@ -1,12 +1,23 @@
 ---
 import { Button, Dialog, Input } from "@motifspan/astro";
 ---
-<Button data-ms-open="invite-astro">Invite teammate</Button>
+<div class="ms-stack" data-gap="3">
+  <Button data-ms-open="invite-astro">Invite teammate</Button>
+  <p id="invite-status" aria-live="polite"></p>
+</div>
 
 <Dialog id="invite-astro" title="Invite a teammate" description="They will get an email with a link to join.">
-  <Input label="Email" type="email" hint="Use their work address" />
+  <!-- HTMX sends the form and swaps the reply in; Alpine closes the dialog -->
+  <form
+    id="invite-form"
+    hx-get={`${import.meta.env.BASE_URL}fragments/invite-sent.html`}
+    hx-target="#invite-status"
+    x-on:htmx:after-request="hide()"
+  >
+    <Input label="Email" name="email" type="email" hint="Use their work address" required />
+  </form>
   <Fragment slot="footer">
     <Button intent="secondary" data-ms-close>Cancel</Button>
-    <Button data-ms-close>Send invite</Button>
+    <Button type="submit" form="invite-form">Send invite</Button>
   </Fragment>
 </Dialog>
