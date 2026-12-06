@@ -1,21 +1,21 @@
-# @mitena/dom
+# @mitena-ui/dom
 
 Opt-in browser controllers for [Mitena UI](https://github.com/afshinhaghighat/mitena-ui) in plain HTML and Astro. They own event listeners, focus and dismissal for dialog, disclosure, tabs and menu. `init()` can run any number of times (after an Astro view transition or an HTMX swap) without binding twice, and the function it returns removes every listener it added.
 
 ```sh
-npm install @mitena/dom @mitena/styles
+npm install @mitena-ui/dom @mitena-ui/styles
 ```
 
 ```ts
-import { init } from "@mitena/dom";
+import { init } from "@mitena-ui/dom";
 const destroy = init(document); // or init(someContainer)
 ```
 
 No build step? Use the standalone script, which exposes `window.Mitena` and initializes on DOM ready:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mitena/styles/dist/mitena.css" />
-<script src="https://cdn.jsdelivr.net/npm/@mitena/dom/dist/mitena-dom.iife.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mitena-ui/styles/dist/mitena.css" />
+<script src="https://cdn.jsdelivr.net/npm/@mitena-ui/dom/dist/mitena-dom.iife.js" defer></script>
 ```
 
 ## Markup contracts

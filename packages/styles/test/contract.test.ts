@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { contracts } from "@mitena/core";
-import { buildCss, sources } from "@mitena/tokens";
+import { contracts } from "@mitena-ui/core";
+import { buildCss, sources } from "@mitena-ui/tokens";
 
 const dir = join(import.meta.dirname, "..", "src");
 const css = [readFileSync(join(dir, "base.css"), "utf8"), ...readdirSync(join(dir, "components")).map((f) => readFileSync(join(dir, "components", f), "utf8"))].join("\n");

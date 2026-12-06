@@ -1,5 +1,5 @@
 import { computed, Directive, inject, InjectionToken, input, booleanAttribute, type Provider, type Signal } from "@angular/core";
-import { directionOf, getMessages, type Messages } from "@mitena/core";
+import { directionOf, getMessages, type Messages } from "@mitena-ui/core";
 
 /** Localized strings for built-in labels (close, loading, breadcrumb …), as a signal. */
 export const MI_MESSAGES = new InjectionToken<Signal<Messages>>("MI_MESSAGES", {

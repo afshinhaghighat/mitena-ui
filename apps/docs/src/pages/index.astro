@@ -7,7 +7,7 @@ import { sources } from "../lib/examples.ts";
 import { blocks } from "../lib/blocks.ts";
 
 const featuredBlocks = ["hero-split", "pricing", "stats-cards", "sign-in", "testimonials", "product-grid"].map((id) => blocks.find((b) => b.id === id)!);
-const tailwindSetup = `@import "tailwindcss";\n\n/* Mitena UI */\n@import "@mitena/styles/tailwind.css";`;
+const tailwindSetup = `@import "tailwindcss";\n\n/* Mitena UI */\n@import "@mitena-ui/styles/tailwind.css";`;
 const tailwindMarkup = `<button\n  class="mi-button rounded-full mi-open:ring-2"\n  data-intent="primary">\n  Track order\n</button>\n<p class="text-mi-text-muted mi-dark:opacity-80">\n  Ships tomorrow\n</p>`;
 
 const adaptersCount = 5;
@@ -111,7 +111,7 @@ const snippets = [
   <section class="home-section">
     <div class="home-section-inner">
       <h2>Same component, your stack</h2>
-      <p class="lead">The framework adapters share one contract per component in <code>@mitena/core</code> and one set of DOM behaviors. Static Astro pages ship no JavaScript. Interactive ones load a controller of about 3 kB.</p>
+      <p class="lead">The framework adapters share one contract per component in <code>@mitena-ui/core</code> and one set of DOM behaviors. Static Astro pages ship no JavaScript. Interactive ones load a controller of about 3 kB.</p>
       <div class="mi-tabs home-code-tabs" data-mi-tabs>
         <div role="tablist" aria-label="Framework">
           {snippets.map((s, i) => <button type="button" role="tab" id={`home-tab-${s.id}`} aria-controls={`home-panel-${s.id}`} aria-selected={i === 0 ? "true" : "false"}>{s.label}</button>)}
@@ -159,8 +159,8 @@ const snippets = [
   <section class="home-section home-cta">
     <div class="home-section-inner">
       <h2>Start with one stylesheet</h2>
-      <pre><code>npm i @mitena/styles</code></pre>
-      <p class="home-cta-note">Then add <code>@import "@mitena/styles/tailwind.css";</code> after Tailwind, or use the stylesheet on its own.</p>
+      <pre><code>npm i @mitena-ui/styles</code></pre>
+      <p class="home-cta-note">Then add <code>@import "@mitena-ui/styles/tailwind.css";</code> after Tailwind, or use the stylesheet on its own.</p>
       <div class="home-actions">
         <a class="mi-button" data-intent="primary" data-size="lg" href={url("/components/")}>Browse components</a>
         <a class="mi-button" data-intent="ghost" data-size="lg" href={REPO}>Star on GitHub</a>

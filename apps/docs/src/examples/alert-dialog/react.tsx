@@ -1,4 +1,4 @@
-import { AlertDialog, Button } from "@mitena/react";
+import { AlertDialog, Button } from "@mitena-ui/react";
 
 export default function Example() {
   return (

@@ -1,4 +1,4 @@
-import "@mitena/styles";
+import "@mitena-ui/styles";
 import { createApp } from "vue";
 import App from "./App.vue";
 

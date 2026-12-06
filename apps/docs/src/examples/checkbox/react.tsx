@@ -1,4 +1,4 @@
-import { Checkbox, Stack } from "@mitena/react";
+import { Checkbox, Stack } from "@mitena-ui/react";
 
 export default function Example() {
   return (

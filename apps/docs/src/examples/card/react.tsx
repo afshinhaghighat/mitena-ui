@@ -1,4 +1,4 @@
-import { Badge, Button, Card, CardBody, CardFooter, CardHeader, CardTitle } from "@mitena/react";
+import { Badge, Button, Card, CardBody, CardFooter, CardHeader, CardTitle } from "@mitena-ui/react";
 
 export default function Example() {
   return (

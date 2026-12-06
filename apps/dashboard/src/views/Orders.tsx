@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { filterRows, formatDate, formatNumber, sortRows, type SortState } from "@mitena/core";
-import { AlertDialog, Button, DataTable, DescriptionList, Drawer, EmptyState, Heading, Inline, Pagination, SegmentedControl, Stack, useToast, type Column } from "@mitena/react";
+import { filterRows, formatDate, formatNumber, sortRows, type SortState } from "@mitena-ui/core";
+import { AlertDialog, Button, DataTable, DescriptionList, Drawer, EmptyState, Heading, Inline, Pagination, SegmentedControl, Stack, useToast, type Column } from "@mitena-ui/react";
 import type { AppLocale, Strings } from "../i18n.ts";
 import type { Order, OrderStatus } from "../data.ts";
 import { money } from "../money.ts";

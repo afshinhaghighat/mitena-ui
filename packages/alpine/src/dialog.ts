@@ -1,4 +1,4 @@
-import { bindDialogDismiss, closeDialog, openDialog } from "@mitena/dom";
+import { bindDialogDismiss, closeDialog, openDialog } from "@mitena-ui/dom";
 import type { Magics } from "./types.ts";
 
 /** Event a `[data-mi-open]` trigger sends to its dialog. */

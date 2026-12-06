@@ -1,14 +1,14 @@
-# @mitena/react
+# @mitena-ui/react
 
 Typed React components for [Mitena UI](https://github.com/afshinhaghighat/mitena-ui). Native attributes and refs are forwarded, variants come from shared contracts, and stateful components work controlled or uncontrolled. Server rendering is safe; interactive components are marked `"use client"`.
 
 ```sh
-npm install @mitena/react @mitena/styles
+npm install @mitena-ui/react @mitena-ui/styles
 ```
 
 ```tsx
-import "@mitena/styles";
-import { Button, Dialog, Field, Input, ThemeScope } from "@mitena/react";
+import "@mitena-ui/styles";
+import { Button, Dialog, Field, Input, ThemeScope } from "@mitena-ui/react";
 
 export function Invite() {
   return (

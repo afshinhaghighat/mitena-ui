@@ -1,5 +1,5 @@
-import { formatDate, formatNumber } from "@mitena/core";
-import { Badge, Button, Callout, Card, CardBody, CardHeader, CardTitle, Grid, Heading, Progress, Stack, Stat } from "@mitena/react";
+import { formatDate, formatNumber } from "@mitena-ui/core";
+import { Badge, Button, Callout, Card, CardBody, CardHeader, CardTitle, Grid, Heading, Progress, Stack, Stat } from "@mitena-ui/react";
 import type { AppLocale, Strings } from "../i18n.ts";
 import { weeklyRevenue, type Order } from "../data.ts";
 import { money } from "../money.ts";

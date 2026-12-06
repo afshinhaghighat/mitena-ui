@@ -9,7 +9,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { flatten, sources } from "@mitena/tokens";
+import { flatten, sources } from "@mitena-ui/tokens";
 import { registry as upstream, figmaLinks } from "./data.ts";
 import { generateCodeConnect } from "./codeconnect.ts";
 import { formatReport, resolveFigma, type FigmaFixture } from "./resolve.ts";

@@ -74,7 +74,7 @@ for (const slug of readdirSync(dir)) {
   if (handWritten.has(slug) || skip.has(slug) || !existsSync(`${dir}/${slug}/react.tsx`)) continue;
   const mod = await server.ssrLoadModule(`/src/examples/${slug}/react.tsx`);
   const html = renderToStaticMarkup(createElement(mod.default));
-  writeFileSync(`${dir}/${slug}/html.html`, `<!-- Generated from react.tsx by scripts/gen-html-examples.mjs. Styles: @mitena/styles -->\n${pretty(html)}`);
+  writeFileSync(`${dir}/${slug}/html.html`, `<!-- Generated from react.tsx by scripts/gen-html-examples.mjs. Styles: @mitena-ui/styles -->\n${pretty(html)}`);
   count++;
 }
 await server.close();

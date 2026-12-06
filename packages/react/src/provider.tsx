@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useContext, useMemo, useState, type HTMLAttributes, type ReactNode } from "react";
-import { directionOf, getMessages, type Messages } from "@mitena/core";
+import { directionOf, getMessages, type Messages } from "@mitena-ui/core";
 
 interface MitenaContextValue {
   locale: string;

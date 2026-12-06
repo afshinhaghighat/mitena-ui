@@ -1,7 +1,7 @@
 ---
 import { getEntry, render } from "astro:content";
-import { contracts } from "@mitena/core";
-import type { ComponentEntry } from "@mitena/registry";
+import { contracts } from "@mitena-ui/core";
+import type { ComponentEntry } from "@mitena-ui/registry";
 import Docs from "../layouts/Docs.astro";
 import Example from "./Example.astro";
 import { FRAMEWORKS, components, slugOf, url, type FrameworkId } from "../lib/site.ts";
@@ -18,16 +18,16 @@ const isOn = (f: FrameworkId) => {
   return !!a && a.status !== "unavailable";
 };
 const install = {
-  react: "pnpm add @mitena/react @mitena/styles",
-  astro: "pnpm add @mitena/astro @mitena/styles",
-  vue: "pnpm add @mitena/vue @mitena/styles",
-  angular: "pnpm add @mitena/angular @mitena/styles",
-  html: "pnpm add @mitena/styles @mitena/dom",
+  react: "pnpm add @mitena-ui/react @mitena-ui/styles",
+  astro: "pnpm add @mitena-ui/astro @mitena-ui/styles",
+  vue: "pnpm add @mitena-ui/vue @mitena-ui/styles",
+  angular: "pnpm add @mitena-ui/angular @mitena-ui/styles",
+  html: "pnpm add @mitena-ui/styles @mitena-ui/dom",
 } as Record<string, string>;
 const importLine = adapter && adapter.status !== "unavailable"
   ? framework === "react" || framework === "vue" || framework === "angular" ? `import { ${adapter.export} } from "${adapter.package}";`
-  : framework === "astro" ? `import { ${adapter.export} } from "@mitena/astro";`
-  : `import "@mitena/styles"; // ${adapter.export}`
+  : framework === "astro" ? `import { ${adapter.export} } from "@mitena-ui/astro";`
+  : `import "@mitena-ui/styles"; // ${adapter.export}`
   : null;
 const deps = (entry.dependencies ?? []).map((id) => components.find((c) => c.id === id)).filter(Boolean) as ComponentEntry[];
 ---
@@ -58,7 +58,7 @@ const deps = (entry.dependencies ?? []).map((id) => components.find((c) => c.id 
     {contract && (
       <>
         <h2>Variants</h2>
-        <p>From the <code>{contract.id}</code> contract in <code>@mitena/core</code>. Every adapter, the CSS tests and the Figma mapping validate against it, and unknown values fall back to the default.</p>
+        <p>From the <code>{contract.id}</code> contract in <code>@mitena-ui/core</code>. Every adapter, the CSS tests and the Figma mapping validate against it, and unknown values fall back to the default.</p>
         <table class="variant-table">
           <thead><tr><th>Prop</th><th>Values</th></tr></thead>
           <tbody>

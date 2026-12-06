@@ -39,7 +39,7 @@ function pack(dir: string, dest: string): string {
   return join(dest, file);
 }
 
-/** Re-versions a packed tarball, including its @mitena dependency pins and registry data. */
+/** Re-versions a packed tarball, including its @mitena-ui dependency pins and registry data. */
 function reversion(tarball: string, version: string, dest: string): string {
   const scratch = mkdtempSync(join(work, "repack-"));
   run("tar", ["-xzf", tarball, "-C", scratch], scratch);
@@ -48,10 +48,10 @@ function reversion(tarball: string, version: string, dest: string): string {
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   manifest.version = version;
   for (const field of ["dependencies", "peerDependencies"]) {
-    for (const name of Object.keys(manifest[field] ?? {})) if (name.startsWith("@mitena/")) manifest[field][name] = version;
+    for (const name of Object.keys(manifest[field] ?? {})) if (name.startsWith("@mitena-ui/")) manifest[field][name] = version;
   }
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
-  if (manifest.name === "@mitena/registry") {
+  if (manifest.name === "@mitena-ui/registry") {
     const dataPath = join(pkgDir, "dist/data/registry.json");
     const data = JSON.parse(readFileSync(dataPath, "utf8"));
     data.version = version;
@@ -66,9 +66,9 @@ function reversion(tarball: string, version: string, dest: string): string {
 function writeApp(app: string, upstream: Record<string, string>, extension: string) {
   const fileSpec = (p: string) => `file:${p}`;
   const deps: Record<string, string> = { "@acme/mitena-extension": fileSpec(extension), react: "^19.0.0", "react-dom": "^19.0.0" };
-  for (const name of ["react", "styles", "registry"]) deps[`@mitena/${name}`] = fileSpec(upstream[name]!);
-  // Transitive @mitena packages are not on a registry here, so point them at the tarballs too.
-  const overrides = Object.fromEntries(Object.entries(upstream).map(([name, p]) => [`@mitena/${name}`, fileSpec(p)]));
+  for (const name of ["react", "styles", "registry"]) deps[`@mitena-ui/${name}`] = fileSpec(upstream[name]!);
+  // Transitive @mitena-ui packages are not on a registry here, so point them at the tarballs too.
+  const overrides = Object.fromEntries(Object.entries(upstream).map(([name, p]) => [`@mitena-ui/${name}`, fileSpec(p)]));
   writeFileSync(join(app, "package.json"), JSON.stringify({ name: "clean-consumer", private: true, type: "module", dependencies: deps, overrides }, null, 2));
 }
 
@@ -78,8 +78,8 @@ import { readFileSync } from "node:fs";
 import { createElement as h } from "react";
 import { renderToString } from "react-dom/server";
 import { OrderSummary } from "@acme/mitena-extension";
-import { Button, MitenaProvider } from "@mitena/react";
-import { registry as upstream, validateRegistry } from "@mitena/registry";
+import { Button, MitenaProvider } from "@mitena-ui/react";
+import { registry as upstream, validateRegistry } from "@mitena-ui/registry";
 
 const require = createRequire(import.meta.url);
 const expectRange = process.argv[2] === "expect-out-of-range";
@@ -95,7 +95,7 @@ ok("loading state is aria-busy");
 if (!renderToString(h(OrderSummary, { status: "error", onRetry() {} })).includes('role="alert"')) fail("error state has no alert");
 ok("error state announces and offers retry");
 
-for (const css of ["@mitena/styles", "@acme/mitena-extension/styles.css"]) {
+for (const css of ["@mitena-ui/styles", "@acme/mitena-extension/styles.css"]) {
   const path = require.resolve(css);
   if (!readFileSync(path, "utf8").includes("@layer")) fail(css + " has no cascade layers");
 }
@@ -103,8 +103,8 @@ ok("both stylesheets resolve");
 
 const fork = JSON.parse(readFileSync(require.resolve("@acme/mitena-extension/registry.json"), "utf8"));
 const codes = validateRegistry(fork, { upstream }).map((d) => d.code);
-const react = JSON.parse(readFileSync(require.resolve("@mitena/react/package.json"), "utf8")).version;
-console.log("  · upstream @mitena/react " + react + ", registry " + upstream.version + ", extension supports " + fork.extends.range);
+const react = JSON.parse(readFileSync(require.resolve("@mitena-ui/react/package.json"), "utf8")).version;
+console.log("  · upstream @mitena-ui/react " + react + ", registry " + upstream.version + ", extension supports " + fork.extends.range);
 if (expectRange) {
   if (!codes.includes("MIR004")) fail("expected MIR004 for an out-of-range upstream, got " + JSON.stringify(codes));
   ok("out-of-range upstream is rejected with MIR004");

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, SegmentedControl, Stack } from "@mitena/react";
+import { Button, SegmentedControl, Stack } from "@mitena-ui/react";
 import { OrderSummary, type OrderSummaryStatus } from "@acme/mitena-extension";
 import "@acme/mitena-extension/styles.css";
 import { sampleOrder } from "./data.ts";

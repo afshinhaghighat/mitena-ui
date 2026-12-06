@@ -1,4 +1,4 @@
-import { IconButton, Tooltip } from "@mitena/react";
+import { IconButton, Tooltip } from "@mitena-ui/react";
 
 export default function Example() {
   return (

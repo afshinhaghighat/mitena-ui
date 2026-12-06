@@ -1,10 +1,10 @@
 ---
 import { Code } from "astro:components";
 import Docs from "../layouts/Docs.astro";
-import { flatten, sources } from "@mitena/tokens";
-import { registry, formatReport, resolveFigma, generateCodeConnect, figmaLinks, type FigmaFixture, type Registry } from "@mitena/registry";
-import checkout from "@mitena/registry/fixtures/checkout-confirmation.figma.json";
-import broken from "@mitena/registry/fixtures/broken.figma.json";
+import { flatten, sources } from "@mitena-ui/tokens";
+import { registry, formatReport, resolveFigma, generateCodeConnect, figmaLinks, type FigmaFixture, type Registry } from "@mitena-ui/registry";
+import checkout from "@mitena-ui/registry/fixtures/checkout-confirmation.figma.json";
+import broken from "@mitena-ui/registry/fixtures/broken.figma.json";
 import { url, REPO } from "../lib/site.ts";
 
 // The extension example ships its own fork registry. When it is present the
@@ -58,7 +58,7 @@ const diagnostics = [
     <h2>How the pieces fit</h2>
     <ol class="layer-steps">
       <li><strong>Figma kit</strong><span>Components carry <code>miid:mitena/&lt;name&gt;</code> in their description and use variables named after tokens, such as <code>ms/surface-raised</code>.</span></li>
-      <li><strong>Registry</strong><span><code>@mitena/registry</code> lists each ID with its package, export per framework, variant contract, Figma property map, docs and examples.</span></li>
+      <li><strong>Registry</strong><span><code>@mitena-ui/registry</code> lists each ID with its package, export per framework, variant contract, Figma property map, docs and examples.</span></li>
       <li><strong>Resolver</strong><span>Turns a frame from the Figma MCP server (or REST API) into imports, props and token references, and reports anything it cannot map.</span></li>
       <li><strong>Code Connect</strong><span>Generated from the same registry, so Dev Mode snippets and agent output never disagree.</span></li>
     </ol>

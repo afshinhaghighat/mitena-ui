@@ -1,4 +1,4 @@
-import { contracts, type VariantContract } from "@mitena/core";
+import { contracts, type VariantContract } from "@mitena-ui/core";
 import { ADAPTERS, type ComponentEntry, type Diagnostic, type Registry } from "./types.ts";
 import { isValidRange, parseVersion, satisfies } from "./semver.ts";
 
@@ -10,7 +10,7 @@ export interface ValidateOptions {
   upstream?: Registry;
   /** Checks that example/story/docs paths exist (repo-relative). Skipped when omitted. */
   fileExists?: (path: string) => boolean;
-  /** Variant contracts to validate Figma value mappings against. Defaults to `@mitena/core`. */
+  /** Variant contracts to validate Figma value mappings against. Defaults to `@mitena-ui/core`. */
   contracts?: Record<string, VariantContract>;
 }
 

@@ -1,6 +1,6 @@
 # Releasing
 
-Mitena uses [Changesets](https://github.com/changesets/changesets). All `@mitena/*` packages share one version.
+Mitena uses [Changesets](https://github.com/changesets/changesets). All `@mitena-ui/*` packages share one version.
 
 ## Day to day
 
@@ -10,7 +10,7 @@ Mitena uses [Changesets](https://github.com/changesets/changesets). All `@mitena
 
 ## First-time setup (maintainer)
 
-1. Create the npm organization `mitena` (https://www.npmjs.com/org/create) so the `@mitena` scope exists.
+1. Create the npm organization `mitena-ui` (https://www.npmjs.com/org/create) so the `@mitena-ui` scope exists.
 2. Create an npm **automation** token with publish access and add it as the repository secret `NPM_TOKEN`.
 3. Set the repository variable `NPM_PUBLISH` to `true` (Settings → Secrets and variables → Actions → Variables).
 

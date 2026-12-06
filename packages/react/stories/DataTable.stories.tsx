@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { formatCurrency } from "@mitena/core";
+import { formatCurrency } from "@mitena-ui/core";
 import { Badge, Button, DataTable, EmptyState, SearchInput, Stack } from "../src/index.ts";
-import { filterRows } from "@mitena/core";
+import { filterRows } from "@mitena-ui/core";
 
 const orders = [
   { id: "MS-1042", customer: "Leila Ahmadi", status: "Paid", total: 248 },

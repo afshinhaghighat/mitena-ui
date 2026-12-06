@@ -1,5 +1,5 @@
 {
-  "name": "@mitena/alpine",
+  "name": "@mitena-ui/alpine",
   "version": "0.1.0",
   "description": "Alpine.js plugin for Mitena UI and the hydration layer of its Astro components: accessible dialog, tabs, disclosure and menu that share Mitena's DOM behavior and styles.",
   "type": "module",
@@ -32,9 +32,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@mitena/core": "workspace:^",
-    "@mitena/dom": "workspace:^",
-    "@mitena/styles": "workspace:^"
+    "@mitena-ui/core": "workspace:^",
+    "@mitena-ui/dom": "workspace:^",
+    "@mitena-ui/styles": "workspace:^"
   },
   "peerDependencies": {
     "alpinejs": "^3.10.0"

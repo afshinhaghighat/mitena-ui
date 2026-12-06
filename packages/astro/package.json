@@ -1,5 +1,5 @@
 {
-  "name": "@mitena/astro",
+  "name": "@mitena-ui/astro",
   "version": "0.1.0",
   "description": "Native Astro components for Mitena UI. Static components ship zero JavaScript; dialogs, tabs, menus and the header drawer hydrate with Alpine.js and HTMX instead of a framework runtime.",
   "type": "module",
@@ -31,9 +31,9 @@
     "typecheck": "astro check --root . --minimumFailingSeverity warning"
   },
   "dependencies": {
-    "@mitena/alpine": "workspace:^",
-    "@mitena/core": "workspace:^",
-    "@mitena/styles": "workspace:^",
+    "@mitena-ui/alpine": "workspace:^",
+    "@mitena-ui/core": "workspace:^",
+    "@mitena-ui/styles": "workspace:^",
     "alpinejs": "^3.17.6",
     "htmx.org": "^2.0.11"
   },

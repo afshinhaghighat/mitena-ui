@@ -4,9 +4,9 @@
   "type": "module",
   "scripts": { "check": "astro build && node check.mjs" },
   "dependencies": {
-    "@mitena/astro": "*",
-    "@mitena/react": "*",
-    "@mitena/styles": "*",
+    "@mitena-ui/astro": "*",
+    "@mitena-ui/react": "*",
+    "@mitena-ui/styles": "*",
     "@astrojs/react": "^7.0.0",
     "astro": "^7.0.0",
     "react": "^19.0.0",

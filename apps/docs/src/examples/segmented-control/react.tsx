@@ -1,4 +1,4 @@
-import { SegmentedControl } from "@mitena/react";
+import { SegmentedControl } from "@mitena-ui/react";
 
 export default function Example() {
   return (

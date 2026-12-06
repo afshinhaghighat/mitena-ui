@@ -2,7 +2,7 @@
 import { Code } from "astro:components";
 import Docs from "../../layouts/Docs.astro";
 import OrderSummaryDemo from "../../components/extension/OrderSummaryDemo.tsx";
-import { registry as upstream, validateRegistry, type Registry } from "@mitena/registry";
+import { registry as upstream, validateRegistry, type Registry } from "@mitena-ui/registry";
 import fork from "../../../../../examples/acme-extension/registry.json";
 import source from "../../../../../examples/acme-extension/examples/order-summary/react.tsx?raw";
 import { FRAMEWORKS, REPO, url } from "../../lib/site.ts";
@@ -61,8 +61,8 @@ const base = `${REPO}/tree/main/examples/acme-extension`;
     <ul>{entry.figma?.behaviorNotes?.map((n) => <li>{n}</li>)}</ul>
 
     <h2>Install</h2>
-    <Code code={`pnpm add @acme/mitena-extension @mitena/react @mitena/styles`} lang="sh" themes={{ light: "github-light", dark: "github-dark" }} />
-    <Code code={`import "@mitena/styles";\nimport "@acme/mitena-extension/styles.css";\nimport { OrderSummary } from "@acme/mitena-extension";\n\n<OrderSummary status="ready" order={order} onRetry={reload} />`} lang="tsx" themes={{ light: "github-light", dark: "github-dark" }} />
+    <Code code={`pnpm add @acme/mitena-extension @mitena-ui/react @mitena-ui/styles`} lang="sh" themes={{ light: "github-light", dark: "github-dark" }} />
+    <Code code={`import "@mitena-ui/styles";\nimport "@acme/mitena-extension/styles.css";\nimport { OrderSummary } from "@acme/mitena-extension";\n\n<OrderSummary status="ready" order={order} onRetry={reload} />`} lang="tsx" themes={{ light: "github-light", dark: "github-dark" }} />
     <p><code>@acme/mitena-extension</code> is an example scope and is not published. Copy <a href={base}>examples/acme-extension</a> as the starting point for your own.</p>
   </article>
 </Docs>

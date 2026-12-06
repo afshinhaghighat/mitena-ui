@@ -1,7 +1,7 @@
 // The library ships partial-compiled (ngc) code; the JIT compiler links it in
 // the browser so this screen needs no Angular CLI build step.
 import "@angular/compiler";
-import "@mitena/styles";
+import "@mitena-ui/styles";
 import "../shared/screen.css";
 import { enableProdMode, provideZonelessChangeDetection } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";

@@ -38,18 +38,18 @@
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "validate": "node node_modules/@mitena/registry/dist/cli.js validate registry.json --root .",
+    "validate": "node node_modules/@mitena-ui/registry/dist/cli.js validate registry.json --root .",
     "test:consumer": "node scripts/consumer-test.ts"
   },
   "peerDependencies": {
-    "@mitena/react": "^0.1.0",
-    "@mitena/styles": "^0.1.0",
+    "@mitena-ui/react": "^0.1.0",
+    "@mitena-ui/styles": "^0.1.0",
     "react": "^18.2.0 || ^19.0.0"
   },
   "devDependencies": {
-    "@mitena/react": "workspace:^",
-    "@mitena/registry": "workspace:^",
-    "@mitena/styles": "workspace:^",
+    "@mitena-ui/react": "workspace:^",
+    "@mitena-ui/registry": "workspace:^",
+    "@mitena-ui/styles": "workspace:^",
     "@storybook/react-vite": "^11.0.2",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",

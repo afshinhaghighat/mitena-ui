@@ -1,6 +1,6 @@
 ---
 /** Decorative placeholder; mark the loading region aria-busy. Registry: mitena/skeleton */
-import { skeletonContract, resolveVariants } from "@mitena/core";
+import { skeletonContract, resolveVariants } from "@mitena-ui/core";
 interface Props { shape?: (typeof skeletonContract.variants.shape)[number]; width?: string; height?: string; class?: string }
 const { shape, width, height, class: className } = Astro.props;
 const v = resolveVariants(skeletonContract, { shape });

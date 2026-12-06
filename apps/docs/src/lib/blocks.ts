@@ -6,7 +6,7 @@ export interface Block {
   title: string;
   description: string;
   category: "Marketing" | "Application" | "Ecommerce";
-  /** Uses @mitena/dom for behavior (dialogs, tabs, menus). */
+  /** Uses @mitena-ui/dom for behavior (dialogs, tabs, menus). */
   interactive?: boolean;
   components: string[];
 }

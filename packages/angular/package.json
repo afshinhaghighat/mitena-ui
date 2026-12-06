@@ -1,5 +1,5 @@
 {
-  "name": "@mitena/angular",
+  "name": "@mitena-ui/angular",
   "version": "0.1.0",
   "description": "Angular components for Mitena UI: standalone, signal-based forms, navigation and overlays with the same markup, variants and keyboard behavior as every other Mitena adapter.",
   "type": "module",
@@ -44,9 +44,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@mitena/core": "workspace:^",
-    "@mitena/dom": "workspace:^",
-    "@mitena/styles": "workspace:^",
+    "@mitena-ui/core": "workspace:^",
+    "@mitena-ui/dom": "workspace:^",
+    "@mitena-ui/styles": "workspace:^",
     "tslib": "^2.8.1"
   },
   "peerDependencies": {

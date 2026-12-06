@@ -7,9 +7,9 @@ const guides = {
   react: {
     title: "React",
     lead: "Typed components for React 18 and 19, server-render safe, with controlled and uncontrolled modes.",
-    install: "pnpm add @mitena/react @mitena/styles",
-    code: `import "@mitena/styles";
-import { MitenaProvider, ThemeScope, ToastProvider, Button, DataTable } from "@mitena/react";
+    install: "pnpm add @mitena-ui/react @mitena-ui/styles",
+    code: `import "@mitena-ui/styles";
+import { MitenaProvider, ThemeScope, ToastProvider, Button, DataTable } from "@mitena-ui/react";
 
 export function App() {
   return (
@@ -27,17 +27,17 @@ export function App() {
       "MitenaProvider sets the locale for built-in strings (close, loading, sort announcements) and number and date formatting. English, German and Persian ship in the box, and you can override any string.",
       "ThemeScope applies theme, brand, dir and lang to a subtree. Toasts portal into the nearest scope, and dialogs render in place on the top layer.",
       "Interactive components carry \"use client\", so they work in the Next.js App Router. Static ones also render in server components.",
-      "Every component forwards native props and refs, and variants come from the shared contracts in @mitena/core.",
+      "Every component forwards native props and refs, and variants come from the shared contracts in @mitena-ui/core.",
     ],
     adapter: "react",
   },
   astro: {
     title: "Astro",
     lead: "Native .astro components. Static ones render plain HTML with no client JavaScript. Dialog, tabs, menu and the header drawer hydrate with Alpine.js and HTMX, loaded once and only on pages that use them.",
-    install: "pnpm add @mitena/astro @mitena/styles",
+    install: "pnpm add @mitena-ui/astro @mitena-ui/styles",
     code: `---
-import "@mitena/styles";
-import { Header, Section, Card, Button, Dialog, Input } from "@mitena/astro";
+import "@mitena-ui/styles";
+import { Header, Section, Card, Button, Dialog, Input } from "@mitena-ui/astro";
 ---
 <Header brand="Anar Studio" links={[{ label: "Shop", href: "/shop/" }]} />
 <Section>
@@ -54,16 +54,16 @@ import { Header, Section, Card, Button, Dialog, Input } from "@mitena/astro";
       "Static pages built only from static components ship zero bytes of Mitena JavaScript. The consumer fixtures in CI assert this.",
       "Interactive components render Alpine directives (x-data=\"miDialog()\", x-bind=\"tab('billing')\") on server-rendered, accessible HTML, so they read correctly before any script runs.",
       "Alpine watches the DOM, so components keep working after HTMX swaps and with the ClientRouter, with no re-init calls.",
-      "Need app state? Drop @mitena/react islands into the same page. They read the same tokens and classes.",
+      "Need app state? Drop @mitena-ui/react islands into the same page. They read the same tokens and classes.",
     ],
     adapter: "astro",
   },
   html: {
     title: "Plain HTML",
     lead: "No framework required: the stylesheet plus a 3 kB controller script that binds data-mi-* attributes.",
-    install: "pnpm add @mitena/styles @mitena/dom",
-    code: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mitena/styles/dist/mitena.css">
-<script src="https://cdn.jsdelivr.net/npm/@mitena/dom/dist/mitena-dom.iife.js" defer></script>
+    install: "pnpm add @mitena-ui/styles @mitena-ui/dom",
+    code: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mitena-ui/styles/dist/mitena.css">
+<script src="https://cdn.jsdelivr.net/npm/@mitena-ui/dom/dist/mitena-dom.iife.js" defer></script>
 
 <button class="mi-button" data-intent="primary" data-size="md" data-mi-open="hello">Open</button>
 <dialog id="hello" class="mi-dialog" data-mi-dialog aria-labelledby="hello-title">
@@ -82,11 +82,11 @@ import { Header, Section, Card, Button, Dialog, Input } from "@mitena/astro";
   vue: {
     title: "Vue",
     lead: "Vue 3 components for the forms, navigation and overlays slice, with v-model, slots and the same markup and keyboard behavior as every other adapter.",
-    install: "pnpm add @mitena/vue @mitena/styles",
+    install: "pnpm add @mitena-ui/vue @mitena-ui/styles",
     code: `<script setup lang="ts">
-import "@mitena/styles";
+import "@mitena-ui/styles";
 import { ref } from "vue";
-import { MitenaProvider, ThemeScope, Dialog, Button, Field, Input } from "@mitena/vue";
+import { MitenaProvider, ThemeScope, Dialog, Button, Field, Input } from "@mitena-ui/vue";
 
 const email = ref("");
 </script>
@@ -108,7 +108,7 @@ const email = ref("");
     lang: "vue",
     notes: [
       "Form controls support v-model: Input, Textarea and Select bind a string, Checkbox and Switch bind a boolean, Tabs binds the active value and Dialog binds v-model:open.",
-      "Dialog and Drawer use the native <dialog> through @mitena/dom, the same code the HTML and Astro adapters run. Focus moves in on open and back to the trigger on close, and openChange tells you why it closed.",
+      "Dialog and Drawer use the native <dialog> through @mitena-ui/dom, the same code the HTML and Astro adapters run. Focus moves in on open and back to the trigger on close, and openChange tells you why it closed.",
       "Field provides ids and aria wiring to the control inside it. Call useFieldControl() in your own controls to join in.",
       "Server rendering works with vue/server-renderer and Nuxt, and ids come from Vue's useId so they match after hydration. The live previews on this site are Vue islands rendered that way.",
       "Components outside this first slice still work in Vue templates as plain HTML with the mi-* classes. Switch any component page to HTML for the markup.",
@@ -118,10 +118,10 @@ const email = ref("");
   angular: {
     title: "Angular",
     lead: "Standalone, signal-based Angular components for the forms, navigation and overlays slice. They work with ngModel and reactive forms, render on the server and share their behavior with every other adapter.",
-    install: "pnpm add @mitena/angular @mitena/styles",
+    install: "pnpm add @mitena-ui/angular @mitena-ui/styles",
     code: `import { Component, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { MiButton, MiDialog, MiDialogFooter, MiField, MiInput, MiThemeScope } from "@mitena/angular";
+import { MiButton, MiDialog, MiDialogFooter, MiField, MiInput, MiThemeScope } from "@mitena-ui/angular";
 
 @Component({
   selector: "app-invite",
@@ -144,12 +144,12 @@ export class Invite {
 }
 
 // main.ts: bootstrapApplication(App, { providers: [provideMitena({ locale: "de" })] });
-// styles.css: @import "@mitena/styles";`,
+// styles.css: @import "@mitena-ui/styles";`,
     lang: "angular-ts",
     notes: [
       "Components are standalone and signal-based (input, model, output), so they work zoneless or with zone.js. Classes carry an Ms prefix (MiButton, MiInput) so they never clash with Angular's own names.",
       "Native elements stay native: miButton, miInput, miTextarea and miSelect are attribute selectors on real button, input, textarea and select elements, so ngModel, reactive forms and your own attributes work as usual. MiCheckbox and MiSwitch are form controls with [(checked)] and a ControlValueAccessor.",
-      "MiDialog and MiDrawer use the native <dialog> through @mitena/dom. Bind [(open)], call show() and close() on a template ref, and listen to (dismissed) to learn whether Escape, the backdrop or the close button closed it.",
+      "MiDialog and MiDrawer use the native <dialog> through @mitena-ui/dom. Bind [(open)], call show() and close() on a template ref, and listen to (dismissed) to learn whether Escape, the backdrop or the close button closed it.",
       "provideMitena({ locale }) sets built-in strings app-wide, and miThemeScope with a locale switches them for one subtree, along with theme, brand and direction.",
       "The package ships partial-compiled (Angular Package Format style) code, so the Angular CLI links it at build time. The live previews on this page link it in the browser with the JIT compiler instead.",
     ],
@@ -162,7 +162,7 @@ export function getStaticPaths() {
 }
 const { framework } = Astro.params as { framework: keyof typeof guides };
 const astroInteractive = `---
-import { Menu, Tabs } from "@mitena/astro";
+import { Menu, Tabs } from "@mitena-ui/astro";
 ---
 <!-- HTMX: load a panel's HTML the first time it is shown -->
 <Tabs label="Project" items={[{ value: "overview", label: "Overview" }, { value: "activity", label: "Activity" }]}>
@@ -192,13 +192,13 @@ const supported = components.filter((c) => c.adapters[g.adapter]?.status === "su
     {framework === "astro" && (
       <>
         <h2 id="alpine-and-htmx">Interactivity: Alpine and HTMX</h2>
-        <p>Components that need JavaScript use <a href="https://alpinejs.dev">Alpine.js</a> as their hydration layer, with the <code>@mitena/alpine</code> plugin for focus, keyboard and dismissal behavior, and ship <a href="https://htmx.org">HTMX</a> next to it for server-driven HTML. The client layer is one module, <code>@mitena/astro/client</code>, which the components import for you. Static pages load none of it.</p>
+        <p>Components that need JavaScript use <a href="https://alpinejs.dev">Alpine.js</a> as their hydration layer, with the <code>@mitena-ui/alpine</code> plugin for focus, keyboard and dismissal behavior, and ship <a href="https://htmx.org">HTMX</a> next to it for server-driven HTML. The client layer is one module, <code>@mitena-ui/astro/client</code>, which the components import for you. Static pages load none of it.</p>
         <Code code={astroInteractive} lang="astro" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
         <ul>
           <li>Every component passes extra attributes to its root, so <code>hx-get</code>, <code>hx-post</code>, <code>hx-trigger</code> and <code>x-on</code> work on <code>Dialog</code>, <code>Tabs</code> and <code>Menu</code> as on any element.</li>
           <li>Components dispatch Alpine events: <code>mi-open</code> and <code>mi-close</code> from dialogs, <code>mi-change</code> from tabs and <code>mi-select</code> from menus.</li>
-          <li>Already using Alpine through <code>@astrojs/alpinejs</code>? Call <code>Alpine.plugin(mitena)</code> from <code>@mitena/alpine</code> in its entrypoint. The client layer then reuses your <code>window.Alpine</code> (and <code>window.htmx</code>) instead of starting a second copy.</li>
-          <li>The plugin also works without Astro in any server-rendered stack: Rails, Laravel, Django or plain HTML. See the <a href={`${REPO}/tree/main/packages/alpine`}>@mitena/alpine README</a>.</li>
+          <li>Already using Alpine through <code>@astrojs/alpinejs</code>? Call <code>Alpine.plugin(mitena)</code> from <code>@mitena-ui/alpine</code> in its entrypoint. The client layer then reuses your <code>window.Alpine</code> (and <code>window.htmx</code>) instead of starting a second copy.</li>
+          <li>The plugin also works without Astro in any server-rendered stack: Rails, Laravel, Django or plain HTML. See the <a href={`${REPO}/tree/main/packages/alpine`}>@mitena-ui/alpine README</a>.</li>
         </ul>
       </>
     )}

@@ -1,6 +1,6 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
-import { buttonContract, contracts } from "@mitena/core";
+import { buttonContract, contracts } from "@mitena-ui/core";
 import Button from "../src/Button.astro";
 import Badge from "../src/Badge.astro";
 import Card from "../src/Card.astro";

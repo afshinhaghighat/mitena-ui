@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { MiButton, MiDialog, MiDialogFooter, MiField, MiInput } from "@mitena/angular";
+import { MiButton, MiDialog, MiDialogFooter, MiField, MiInput } from "@mitena-ui/angular";
 
 @Component({
   selector: "example-dialog",

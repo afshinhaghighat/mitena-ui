@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { cx, nextSort, selectionState, sortRows, type SortState } from "@mitena/core";
+import { cx, nextSort, selectionState, sortRows, type SortState } from "@mitena-ui/core";
 import { Checkbox } from "./forms.tsx";
 import { Skeleton } from "./display.tsx";
 import { useMessages, useMitena } from "./provider.tsx";

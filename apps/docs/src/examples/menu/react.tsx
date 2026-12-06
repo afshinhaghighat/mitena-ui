@@ -1,4 +1,4 @@
-import { Menu } from "@mitena/react";
+import { Menu } from "@mitena-ui/react";
 
 export default function Example() {
   return (

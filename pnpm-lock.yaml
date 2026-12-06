@@ -17,10 +17,10 @@ importers:
       '@changesets/cli':
         specifier: ^3.1.0
         version: 3.1.0
-      '@mitena/registry':
+      '@mitena-ui/registry':
         specifier: workspace:*
         version: link:packages/registry
-      '@mitena/tokens':
+      '@mitena-ui/tokens':
         specifier: workspace:*
         version: link:packages/tokens
       '@playwright/test':
@@ -32,16 +32,16 @@ importers:
 
   apps/dashboard:
     dependencies:
-      '@mitena/core':
+      '@mitena-ui/core':
         specifier: workspace:^
         version: link:../../packages/core
-      '@mitena/dom':
+      '@mitena-ui/dom':
         specifier: workspace:^
         version: link:../../packages/dom
-      '@mitena/react':
+      '@mitena-ui/react':
         specifier: workspace:^
         version: link:../../packages/react
-      '@mitena/styles':
+      '@mitena-ui/styles':
         specifier: workspace:^
         version: link:../../packages/styles
       react:
@@ -96,31 +96,31 @@ importers:
       '@astrojs/vue':
         specifier: ^7.1.6
         version: 7.1.6(@types/node@24.19.4)(astro@7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(vue@3.5.47(typescript@6.0.3))(yaml@2.9.1)
-      '@mitena/angular':
+      '@mitena-ui/angular':
         specifier: workspace:^
         version: link:../../packages/angular
-      '@mitena/astro':
+      '@mitena-ui/astro':
         specifier: workspace:^
         version: link:../../packages/astro
-      '@mitena/core':
+      '@mitena-ui/core':
         specifier: workspace:^
         version: link:../../packages/core
-      '@mitena/dom':
+      '@mitena-ui/dom':
         specifier: workspace:^
         version: link:../../packages/dom
-      '@mitena/react':
+      '@mitena-ui/react':
         specifier: workspace:^
         version: link:../../packages/react
-      '@mitena/registry':
+      '@mitena-ui/registry':
         specifier: workspace:^
         version: link:../../packages/registry
-      '@mitena/styles':
+      '@mitena-ui/styles':
         specifier: workspace:^
         version: link:../../packages/styles
-      '@mitena/tokens':
+      '@mitena-ui/tokens':
         specifier: workspace:^
         version: link:../../packages/tokens
-      '@mitena/vue':
+      '@mitena-ui/vue':
         specifier: workspace:^
         version: link:../../packages/vue
       astro:
@@ -181,13 +181,13 @@ importers:
       '@angular/platform-browser':
         specifier: ^22.3.2
         version: 22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
-      '@mitena/angular':
+      '@mitena-ui/angular':
         specifier: workspace:^
         version: link:../../packages/angular
-      '@mitena/styles':
+      '@mitena-ui/styles':
         specifier: workspace:^
         version: link:../../packages/styles
-      '@mitena/vue':
+      '@mitena-ui/vue':
         specifier: workspace:^
         version: link:../../packages/vue
       rxjs:
@@ -209,13 +209,13 @@ importers:
 
   apps/storefront:
     dependencies:
-      '@mitena/astro':
+      '@mitena-ui/astro':
         specifier: workspace:^
         version: link:../../packages/astro
-      '@mitena/core':
+      '@mitena-ui/core':
         specifier: workspace:^
         version: link:../../packages/core
-      '@mitena/styles':
+      '@mitena-ui/styles':
         specifier: workspace:^
         version: link:../../packages/styles
       astro:
@@ -231,13 +231,13 @@ importers:
 
   examples/acme-extension:
     devDependencies:
-      '@mitena/react':
+      '@mitena-ui/react':
         specifier: workspace:^
         version: link:../../packages/react
-      '@mitena/registry':
+      '@mitena-ui/registry':
         specifier: workspace:^
         version: link:../../packages/registry
-      '@mitena/styles':
+      '@mitena-ui/styles':
         specifier: workspace:^
         version: link:../../packages/styles
       '@storybook/react-vite':
@@ -276,13 +276,13 @@ importers:
 
   packages/alpine:
     dependencies:
-      '@mitena/core':
+      '@mitena-ui/core':
         specifier: workspace:^
         version: link:../core
-      '@mitena/dom':
+      '@mitena-ui/dom':
         specifier: workspace:^
         version: link:../dom
-      '@mitena/styles':
+      '@mitena-ui/styles':
         specifier: workspace:^
         version: link:../styles
     devDependencies:
@@ -307,13 +307,13 @@ importers:
 
   packages/angular:
     dependencies:
-      '@mitena/core':
+      '@mitena-ui/core':
         specifier: workspace:^
         version: link:../core
-      '@mitena/dom':
+      '@mitena-ui/dom':
         specifier: workspace:^
         version: link:../dom
-      '@mitena/styles':
+      '@mitena-ui/styles':
         specifier: workspace:^
         version: link:../styles
       tslib:
@@ -359,13 +359,13 @@ importers:
 
   packages/astro:
     dependencies:
-      '@mitena/alpine':
+      '@mitena-ui/alpine':
         specifier: workspace:^
         version: link:../alpine
-      '@mitena/core':
+      '@mitena-ui/core':
         specifier: workspace:^
         version: link:../core
-      '@mitena/styles':
+      '@mitena-ui/styles':
         specifier: workspace:^
         version: link:../styles
       alpinejs:
@@ -405,7 +405,7 @@ importers:
 
   packages/dom:
     dependencies:
-      '@mitena/core':
+      '@mitena-ui/core':
         specifier: workspace:^
         version: link:../core
     devDependencies:
@@ -427,13 +427,13 @@ importers:
 
   packages/react:
     dependencies:
-      '@mitena/core':
+      '@mitena-ui/core':
         specifier: workspace:^
         version: link:../core
-      '@mitena/dom':
+      '@mitena-ui/dom':
         specifier: workspace:^
         version: link:../dom
-      '@mitena/styles':
+      '@mitena-ui/styles':
         specifier: workspace:^
         version: link:../styles
     devDependencies:
@@ -482,10 +482,10 @@ importers:
 
   packages/registry:
     dependencies:
-      '@mitena/core':
+      '@mitena-ui/core':
         specifier: workspace:^
         version: link:../core
-      '@mitena/tokens':
+      '@mitena-ui/tokens':
         specifier: workspace:^
         version: link:../tokens
     devDependencies:
@@ -501,10 +501,10 @@ importers:
 
   packages/styles:
     devDependencies:
-      '@mitena/core':
+      '@mitena-ui/core':
         specifier: workspace:^
         version: link:../core
-      '@mitena/tokens':
+      '@mitena-ui/tokens':
         specifier: workspace:^
         version: link:../tokens
       '@types/node':
@@ -531,13 +531,13 @@ importers:
 
   packages/vue:
     dependencies:
-      '@mitena/core':
+      '@mitena-ui/core':
         specifier: workspace:^
         version: link:../core
-      '@mitena/dom':
+      '@mitena-ui/dom':
         specifier: workspace:^
         version: link:../dom
-      '@mitena/styles':
+      '@mitena-ui/styles':
         specifier: workspace:^
         version: link:../styles
     devDependencies:

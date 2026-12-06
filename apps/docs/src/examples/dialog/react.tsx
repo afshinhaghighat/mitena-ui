@@ -1,4 +1,4 @@
-import { Button, Dialog, Field, Input } from "@mitena/react";
+import { Button, Dialog, Field, Input } from "@mitena-ui/react";
 
 export default function Example() {
   return (

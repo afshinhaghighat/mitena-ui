@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Button } from "@mitena/react";
+import { Button } from "@mitena-ui/react";
 import { OrderSummary } from "../src/index.ts";
 import "../src/order-summary.css";
 import { sampleOrder } from "../examples/order-summary/data.ts";

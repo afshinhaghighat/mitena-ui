@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Dialog } from "@mitena/react";
+import { Button, Dialog } from "@mitena-ui/react";
 
 export default function Island() {
   const [open, setOpen] = useState(false);

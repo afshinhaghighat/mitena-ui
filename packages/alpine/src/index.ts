@@ -13,7 +13,7 @@ export type { AlpineLike } from "./types.ts";
  * Alpine plugin: registers miDialog, miTabs, miDisclosure and miMenu, and
  * lets `[data-mi-open="<id>"]` buttons open dialogs from anywhere on the page.
  *   import Alpine from "alpinejs";
- *   import mitena from "@mitena/alpine";
+ *   import mitena from "@mitena-ui/alpine";
  *   Alpine.plugin(mitena);
  */
 export default function mitena(Alpine: AlpineLike): void {

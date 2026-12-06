@@ -11,7 +11,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { cx, rovingIndex, type Direction } from "@mitena/core";
+import { cx, rovingIndex, type Direction } from "@mitena-ui/core";
 import { useMessages } from "./provider.tsx";
 
 function dirOf(el: Element | null): Direction {

@@ -1,4 +1,4 @@
-import { ErrorSummary } from "@mitena/react";
+import { ErrorSummary } from "@mitena-ui/react";
 
 export default function Example() {
   return (

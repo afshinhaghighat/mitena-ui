@@ -31,7 +31,7 @@
 
 Mitena is a free, open-source Tailwind CSS component library and design system: everything you'd buy a UI kit like Tailwind Plus for, with real behavior and an MIT license. It's built for people who make more than one kind of site. A freelancer can ship a client's marketing site in Astro and their admin portal in React, give both the same brand with one theme file, and reuse the same tokens, CSS and interaction rules later in plain HTML or another framework.
 
-- **Tailwind CSS v4 in one line.** `@import "@mitena/styles/tailwind.css"` adds every component in Tailwind's `components` layer (utilities always win), theme utilities such as `bg-mi-action` and `bg-mi-brand-600`, and variants such as `mi-dark:`, `mi-open:`, `mi-selected:` and `mi-rtl:`.
+- **Tailwind CSS v4 in one line.** `@import "@mitena-ui/styles/tailwind.css"` adds every component in Tailwind's `components` layer (utilities always win), theme utilities such as `bg-mi-action` and `bg-mi-brand-600`, and variants such as `mi-dark:`, `mi-open:`, `mi-selected:` and `mi-rtl:`.
 - **14 UI blocks** to copy and paste: heroes, pricing, testimonials, FAQ, footers, dashboards, tables, settings, sign-in, dialogs and shop sections. Each one follows your brand, dark mode and RTL.
 - **Templates and plugins**: a React operations dashboard and an Astro storefront to start from, the Alpine.js plugin behind interactive Astro components, and tiny DOM controllers for plain HTML.
 - **38 components** for forms, navigation, overlays, data display and layout, with the same names, variants and behavior in every adapter.
@@ -44,27 +44,27 @@ Mitena is a free, open-source Tailwind CSS component library and design system: 
 ## How it works
 
 ```
- tokens (DTCG JSON) ──► @mitena/tokens ──► CSS variables  --mi-*   (light, dark, brands)
+ tokens (DTCG JSON) ──► @mitena-ui/tokens ──► CSS variables  --mi-*   (light, dark, brands)
                                    │
                                    ▼
-                         @mitena/styles    one CSS file in cascade layers, data-* variant hooks
+                         @mitena-ui/styles    one CSS file in cascade layers, data-* variant hooks
                                    │
      ┌──────────┬───────────┬──────┴─────┬────────────┬──────────┐
      ▼          ▼           ▼            ▼            ▼          ▼
-   react       vue       angular       astro ◄─ alpine + htmx   dom (plain HTML)    (all @mitena/*)
+   react       vue       angular       astro ◄─ alpine + htmx   dom (plain HTML)    (all @mitena-ui/*)
      └───── shared contracts, ids and keyboard logic (core) ─────┘
 
- @mitena/registry  stable IDs ▸ imports per framework ▸ Figma mappings ▸ examples ▸ diagnostics
+ @mitena-ui/registry  stable IDs ▸ imports per framework ▸ Figma mappings ▸ examples ▸ diagnostics
 ```
 
-Every adapter renders the same markup contract: a stable class such as `.mi-button`, variants as `data-intent` and `data-size`, and named parts as `data-part`. Styling lives in `@mitena/styles` and reads only CSS variables, so a theme override restyles React, Vue, Angular, Astro and HTML at once.
+Every adapter renders the same markup contract: a stable class such as `.mi-button`, variants as `data-intent` and `data-size`, and named parts as `data-part`. Styling lives in `@mitena-ui/styles` and reads only CSS variables, so a theme override restyles React, Vue, Angular, Astro and HTML at once.
 
 ## Install
 
 ### With Tailwind CSS v4
 
 ```sh
-npm i @mitena/styles
+npm i @mitena-ui/styles
 ```
 
 ```css
@@ -72,7 +72,7 @@ npm i @mitena/styles
 @import "tailwindcss";
 
 /* Mitena UI */
-@import "@mitena/styles/tailwind.css";
+@import "@mitena-ui/styles/tailwind.css";
 ```
 
 ```html
@@ -80,7 +80,7 @@ npm i @mitena/styles
 <p class="mt-2 text-sm text-mi-text-muted mi-dark:opacity-80">Utilities follow the theme.</p>
 ```
 
-Add `@mitena/dom` (plain HTML, Astro) or an adapter below for behavior. The [Tailwind guide](https://afshinhaghighat.github.io/mitena-ui/tailwind/) lists every utility and variant, and the [UI blocks](https://afshinhaghighat.github.io/mitena-ui/blocks/) are ready to paste.
+Add `@mitena-ui/dom` (plain HTML, Astro) or an adapter below for behavior. The [Tailwind guide](https://afshinhaghighat.github.io/mitena-ui/tailwind/) lists every utility and variant, and the [UI blocks](https://afshinhaghighat.github.io/mitena-ui/blocks/) are ready to paste.
 
 ### By framework
 
@@ -88,30 +88,30 @@ Pick the adapter for your stack. Every setup also needs the stylesheet, with or 
 
 ```sh
 # React
-pnpm add @mitena/react @mitena/styles
+pnpm add @mitena-ui/react @mitena-ui/styles
 
 # Vue 3 (forms, navigation and overlays; everything else as HTML classes)
-pnpm add @mitena/vue @mitena/styles
+pnpm add @mitena-ui/vue @mitena-ui/styles
 
 # Angular (standalone, signal-based; same slice as Vue)
-pnpm add @mitena/angular @mitena/styles
+pnpm add @mitena-ui/angular @mitena-ui/styles
 
-# Astro (Alpine.js and HTMX come with it; add @mitena/react for React islands)
-pnpm add @mitena/astro @mitena/styles
+# Astro (Alpine.js and HTMX come with it; add @mitena-ui/react for React islands)
+pnpm add @mitena-ui/astro @mitena-ui/styles
 
 # Plain HTML with a bundler
-pnpm add @mitena/dom @mitena/styles
+pnpm add @mitena-ui/dom @mitena-ui/styles
 ```
 
-> The packages are prepared for npm under the `@mitena` scope; until the first release, install from a clone with `pnpm build` and `pnpm pack`. See [Releasing](RELEASING.md).
+> The packages are prepared for npm under the `@mitena-ui` scope; until the first release, install from a clone with `pnpm build` and `pnpm pack`. See [Releasing](RELEASING.md).
 
 ## Usage
 
 **React**
 
 ```tsx
-import "@mitena/styles";
-import { Button, Dialog, MitenaProvider, ThemeScope } from "@mitena/react";
+import "@mitena-ui/styles";
+import { Button, Dialog, MitenaProvider, ThemeScope } from "@mitena-ui/react";
 
 export function App() {
   return (
@@ -130,9 +130,9 @@ export function App() {
 
 ```vue
 <script setup lang="ts">
-import "@mitena/styles";
+import "@mitena-ui/styles";
 import { ref } from "vue";
-import { Button, Dialog, Field, Input } from "@mitena/vue";
+import { Button, Dialog, Field, Input } from "@mitena-ui/vue";
 
 const email = ref("");
 </script>
@@ -150,7 +150,7 @@ const email = ref("");
 ```ts
 import { Component, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { MiButton, MiDialog, MiField, MiInput } from "@mitena/angular";
+import { MiButton, MiDialog, MiField, MiInput } from "@mitena-ui/angular";
 
 @Component({
   selector: "app-invite",
@@ -172,8 +172,8 @@ export class Invite {
 
 ```astro
 ---
-import "@mitena/styles";
-import { Badge, Button, Card, Dialog, Tabs } from "@mitena/astro";
+import "@mitena-ui/styles";
+import { Badge, Button, Card, Dialog, Tabs } from "@mitena-ui/astro";
 ---
 <Card>
   <Badge tone="success">Paid</Badge>
@@ -195,13 +195,13 @@ import { Badge, Button, Card, Dialog, Tabs } from "@mitena/astro";
 </div>
 ```
 
-Dialog, Tabs, Menu and the header drawer carry Alpine directives and import one client module (`@mitena/astro/client`) that starts Alpine with the `@mitena/alpine` plugin and loads HTMX. Pages built only from static components ship no JavaScript.
+Dialog, Tabs, Menu and the header drawer carry Alpine directives and import one client module (`@mitena-ui/astro/client`) that starts Alpine with the `@mitena-ui/alpine` plugin and loads HTMX. Pages built only from static components ship no JavaScript.
 
 **Plain HTML** (no build step)
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@mitena/styles/dist/mitena.css" />
-<script src="https://unpkg.com/@mitena/dom/dist/mitena-dom.iife.js" defer></script>
+<link rel="stylesheet" href="https://unpkg.com/@mitena-ui/styles/dist/mitena.css" />
+<script src="https://unpkg.com/@mitena-ui/dom/dist/mitena-dom.iife.js" defer></script>
 
 <button class="mi-button" data-intent="primary" data-mi-open="hello">Open</button>
 <dialog id="hello" class="mi-dialog" data-mi-dialog aria-labelledby="hello-title">
@@ -262,16 +262,16 @@ The resolver never guesses: unmapped components, invalid variants and unknown va
 
 | Package | What it does |
 | --- | --- |
-| [`@mitena/tokens`](packages/tokens) | Token sources, CSS and JSON builds, the contrast gate and the override CLI |
-| [`@mitena/styles`](packages/styles) | All component CSS in `mitena.*` cascade layers, plus the Tailwind CSS v4 entry, theme and variants |
-| [`@mitena/core`](packages/core) | Variant contracts, ids, locale strings and keyboard helpers |
-| [`@mitena/dom`](packages/dom) | Dialog, tabs, menu and disclosure controllers for plain HTML and Astro |
-| [`@mitena/react`](packages/react) | React 18 and 19 components |
-| [`@mitena/vue`](packages/vue) | Vue 3 components for forms, navigation and overlays, with `v-model` and SSR |
-| [`@mitena/angular`](packages/angular) | Standalone, signal-based Angular components for forms, navigation and overlays |
-| [`@mitena/astro`](packages/astro) | Native Astro components |
-| [`@mitena/alpine`](packages/alpine) | The Alpine.js plugin behind interactive Astro components: `miDialog`, `miTabs`, `miMenu` and `miDisclosure`; also works in any server-rendered stack |
-| [`@mitena/registry`](packages/registry) | Component registry, validation, Figma resolution and Code Connect generation |
+| [`@mitena-ui/tokens`](packages/tokens) | Token sources, CSS and JSON builds, the contrast gate and the override CLI |
+| [`@mitena-ui/styles`](packages/styles) | All component CSS in `mitena.*` cascade layers, plus the Tailwind CSS v4 entry, theme and variants |
+| [`@mitena-ui/core`](packages/core) | Variant contracts, ids, locale strings and keyboard helpers |
+| [`@mitena-ui/dom`](packages/dom) | Dialog, tabs, menu and disclosure controllers for plain HTML and Astro |
+| [`@mitena-ui/react`](packages/react) | React 18 and 19 components |
+| [`@mitena-ui/vue`](packages/vue) | Vue 3 components for forms, navigation and overlays, with `v-model` and SSR |
+| [`@mitena-ui/angular`](packages/angular) | Standalone, signal-based Angular components for forms, navigation and overlays |
+| [`@mitena-ui/astro`](packages/astro) | Native Astro components |
+| [`@mitena-ui/alpine`](packages/alpine) | The Alpine.js plugin behind interactive Astro components: `miDialog`, `miTabs`, `miMenu` and `miDisclosure`; also works in any server-rendered stack |
+| [`@mitena-ui/registry`](packages/registry) | Component registry, validation, Figma resolution and Code Connect generation |
 
 ## Repository
 
@@ -302,7 +302,7 @@ CI runs all of this on Node 22 and 24, plus the extension's clean-install and up
 
 Persian text on the docs site, the reference apps and Storybook is set in [Lahzeh](https://fontiran.com)
 by Hossein Heidari, a variable Persian-Latin typeface used under license and self-hosted in
-`apps/shared/fonts/lahzeh/`. The font ships with the demo sites only, not with any `@mitena/*` package.
+`apps/shared/fonts/lahzeh/`. The font ships with the demo sites only, not with any `@mitena-ui/*` package.
 
 ## License
 

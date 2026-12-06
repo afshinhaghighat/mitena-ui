@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from "@angular/common";
 import { Component, computed, contentChildren, Directive, type ElementRef, inject, input, linkedSignal, model, TemplateRef, viewChild } from "@angular/core";
-import { rovingIndex, type Direction } from "@mitena/core";
+import { rovingIndex, type Direction } from "@mitena-ui/core";
 import { nextId } from "./id.ts";
 import { injectMessages } from "./provider.ts";
 

@@ -1,4 +1,4 @@
-# @mitena/tokens
+# @mitena-ui/tokens
 
 Validated design tokens for [Mitena UI](https://github.com/afshinhaghighat/mitena-ui).
 
@@ -16,14 +16,14 @@ The build validates types, references, cycles, matching keys across themes and b
 ## Install
 
 ```sh
-npm install @mitena/tokens
+npm install @mitena-ui/tokens
 ```
 
 ```css
-@import "@mitena/tokens/tokens.css";
+@import "@mitena-ui/tokens/tokens.css";
 ```
 
-Most apps import `@mitena/styles`, which already includes the tokens.
+Most apps import `@mitena-ui/styles`, which already includes the tokens.
 
 ## Scopes
 
@@ -45,7 +45,7 @@ npx mitena-tokens override acme.theme.json --selector ":root" --out acme.css
 ```
 
 ```ts
-import { buildOverrideCss } from "@mitena/tokens";
+import { buildOverrideCss } from "@mitena-ui/tokens";
 
 const css = buildOverrideCss({
   mitena: "0.1",

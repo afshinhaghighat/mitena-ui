@@ -1,4 +1,4 @@
-import { Skeleton, Stack } from "@mitena/react";
+import { Skeleton, Stack } from "@mitena-ui/react";
 
 export default function Example() {
   return (

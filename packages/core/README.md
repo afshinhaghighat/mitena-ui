@@ -1,9 +1,9 @@
-# @mitena/core
+# @mitena-ui/core
 
 SSR-safe TypeScript contracts and behavior shared by every Mitena adapter (React, Astro, Alpine, plain HTML). It has no dependencies and never touches `window` or `document`; it is compiled without the DOM library, so a DOM access fails the build.
 
 ```sh
-npm install @mitena/core
+npm install @mitena-ui/core
 ```
 
 | Module | What it gives you |
@@ -17,7 +17,7 @@ npm install @mitena/core
 | `getMessages`, `directionOf`, `formatCurrency`, `formatDate` | English, German and Persian UI strings, writing direction and explicit locale/currency formatting. |
 
 ```ts
-import { buttonContract, resolveVariants, variantAttributes } from "@mitena/core";
+import { buttonContract, resolveVariants, variantAttributes } from "@mitena-ui/core";
 
 const variants = resolveVariants(buttonContract, { intent: "danger" });
 // { intent: "danger", size: "md" }

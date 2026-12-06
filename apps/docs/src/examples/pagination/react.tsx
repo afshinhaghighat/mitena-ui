@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pagination } from "@mitena/react";
+import { Pagination } from "@mitena-ui/react";
 
 export default function Example() {
   const [page, setPage] = useState(4);

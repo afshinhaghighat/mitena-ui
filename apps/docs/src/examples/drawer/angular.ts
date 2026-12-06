@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { MiButton, MiDrawer } from "@mitena/angular";
+import { MiButton, MiDrawer } from "@mitena-ui/angular";
 
 @Component({
   selector: "example-drawer",

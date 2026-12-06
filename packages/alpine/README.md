@@ -1,23 +1,23 @@
-# @mitena/alpine
+# @mitena-ui/alpine
 
-Alpine.js plugin for [Mitena UI](https://github.com/afshinhaghighat/mitena-ui), and the hydration layer behind the interactive [`@mitena/astro`](../astro) components (with HTMX alongside). It registers four reactive components (`miDialog`, `miTabs`, `miDisclosure` and `miMenu`). They share keyboard and focus behavior with the React and Astro adapters through `@mitena/core` and `@mitena/dom`, and they use the same `@mitena/styles` classes.
+Alpine.js plugin for [Mitena UI](https://github.com/afshinhaghighat/mitena-ui), and the hydration layer behind the interactive [`@mitena-ui/astro`](../astro) components (with HTMX alongside). It registers four reactive components (`miDialog`, `miTabs`, `miDisclosure` and `miMenu`). They share keyboard and focus behavior with the React and Astro adapters through `@mitena-ui/core` and `@mitena-ui/dom`, and they use the same `@mitena-ui/styles` classes.
 
 ## Install
 
 ```sh
-pnpm add @mitena/alpine @mitena/styles alpinejs
+pnpm add @mitena-ui/alpine @mitena-ui/styles alpinejs
 ```
 
 ```js
 import Alpine from "alpinejs";
-import mitena from "@mitena/alpine";
-import "@mitena/styles";
+import mitena from "@mitena-ui/alpine";
+import "@mitena-ui/styles";
 
 Alpine.plugin(mitena);
 Alpine.start();
 ```
 
-In Astro you usually don't install this yourself: `@mitena/astro` brings it, and its Dialog, Tabs and Menu render the directives below for you. If you already run Alpine through `@astrojs/alpinejs`, call `Alpine.plugin(mitena)` in its `entrypoint`; the Astro components then reuse your `window.Alpine`.
+In Astro you usually don't install this yourself: `@mitena-ui/astro` brings it, and its Dialog, Tabs and Menu render the directives below for you. If you already run Alpine through `@astrojs/alpinejs`, call `Alpine.plugin(mitena)` in its `entrypoint`; the Astro components then reuse your `window.Alpine`.
 
 Outside Astro, the plugin works the same in any server-rendered stack (Rails, Laravel, Django, Go templates) and pairs well with HTMX, because Alpine initializes swapped-in HTML on its own.
 
@@ -88,7 +88,7 @@ Load Alpine and the plugin as modules:
 ```html
 <script type="module">
   import Alpine from "https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/module.esm.js";
-  import mitena from "https://cdn.jsdelivr.net/npm/@mitena/alpine/+esm";
+  import mitena from "https://cdn.jsdelivr.net/npm/@mitena-ui/alpine/+esm";
   Alpine.plugin(mitena);
   Alpine.start();
 </script>

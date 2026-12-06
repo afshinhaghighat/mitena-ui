@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Card, ThemeScope } from "@mitena/vue";
+import { Button, Card, ThemeScope } from "@mitena-ui/vue";
 </script>
 
 <template>

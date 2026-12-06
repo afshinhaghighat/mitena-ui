@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { MiButton } from "@mitena/angular";
+import { MiButton } from "@mitena-ui/angular";
 
 @Component({
   selector: "example-button",

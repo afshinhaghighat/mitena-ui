@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { buttonContract } from "@mitena/core";
+import { buttonContract } from "@mitena-ui/core";
 import { Button, Inline } from "../src/index.ts";
 
 const meta = {

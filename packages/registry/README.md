@@ -1,9 +1,9 @@
-# @mitena/registry
+# @mitena-ui/registry
 
 The versioned component registry for [Mitena UI](https://github.com/afshinhaghighat/mitena-ui), plus offline tooling to validate registries, resolve Figma designs against them and generate Code Connect templates. Nothing here needs a Figma login or an API key.
 
 ```sh
-npm install -D @mitena/registry
+npm install -D @mitena-ui/registry
 npx mitena-registry info button
 ```
 
@@ -22,9 +22,9 @@ npx mitena-registry info button
     }
   },
   "adapters": {
-    "react": { "status": "supported", "package": "@mitena/react", "export": "Button", "example": "apps/docs/src/examples/button/react.tsx" },
-    "vue": { "status": "supported", "package": "@mitena/vue", "export": "Button", "example": "apps/docs/src/examples/button/vue.vue" },
-    "angular": { "status": "supported", "package": "@mitena/angular", "export": "MiButton", "example": "apps/docs/src/examples/button/angular.ts" }
+    "react": { "status": "supported", "package": "@mitena-ui/react", "export": "Button", "example": "apps/docs/src/examples/button/react.tsx" },
+    "vue": { "status": "supported", "package": "@mitena-ui/vue", "export": "Button", "example": "apps/docs/src/examples/button/vue.vue" },
+    "angular": { "status": "supported", "package": "@mitena-ui/angular", "export": "MiButton", "example": "apps/docs/src/examples/button/angular.ts" }
   },
   "dependencies": [],
   "since": "0.1.0"
@@ -33,7 +33,7 @@ npx mitena-registry info button
 
 - **Stable IDs** (`mitena/button`, `acme/order-summary`) survive Figma file duplication. Put `miid:<id>` in each Figma main component's description.
 - **Figma file/node references** live in a separate `figma-links.json` per copy of the kit, because a duplicated file has new keys. `null` means unresolved.
-- **Variant values** are checked against `@mitena/core` contracts, the same ones the styles and adapters use.
+- **Variant values** are checked against `@mitena-ui/core` contracts, the same ones the styles and adapters use.
 
 ## CLI
 
@@ -43,7 +43,7 @@ npx mitena-registry validate
 npx mitena-registry validate ./mitena.registry.json --root .
 
 # Resolve a recorded Figma frame (from the official Figma MCP server) for a framework
-npx mitena-registry resolve node_modules/@mitena/registry/fixtures/order-summary.ready.figma.json --framework react
+npx mitena-registry resolve node_modules/@mitena-ui/registry/fixtures/order-summary.ready.figma.json --framework react
 npx mitena-registry resolve checkout.figma.json --framework react --registry ./mitena.registry.json
 
 # Generate Code Connect templates (*.figma.ts) from the registry
@@ -84,10 +84,10 @@ npx mitena-registry codeconnect --out figma --links ./figma-links.json
 ## API
 
 ```ts
-import { registry, validateRegistry, resolveFigma, generateCodeConnect } from "@mitena/registry";
+import { registry, validateRegistry, resolveFigma, generateCodeConnect } from "@mitena-ui/registry";
 ```
 
-The JSON Schema is published as `@mitena/registry/schema.json` for editor completion.
+The JSON Schema is published as `@mitena-ui/registry/schema.json` for editor completion.
 
 ## License
 

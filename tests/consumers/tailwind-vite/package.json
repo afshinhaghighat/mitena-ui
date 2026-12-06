@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": { "check": "vite build && node check.mjs" },
   "dependencies": {
-    "@mitena/dom": "*",
-    "@mitena/styles": "*"
+    "@mitena-ui/dom": "*",
+    "@mitena-ui/styles": "*"
   },
   "devDependencies": { "vite": "^8.0.0", "tailwindcss": "^4.3.0", "@tailwindcss/vite": "^4.3.0" }
 }

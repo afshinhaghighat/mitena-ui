@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { MiCallout } from "@mitena/angular";
+import { MiCallout } from "@mitena-ui/angular";
 
 @Component({
   selector: "example-callout",

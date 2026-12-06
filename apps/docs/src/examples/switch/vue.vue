@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Switch } from "@mitena/vue";
+import { Switch } from "@mitena-ui/vue";
 
 const system = ref(true);
 const compact = ref(false);

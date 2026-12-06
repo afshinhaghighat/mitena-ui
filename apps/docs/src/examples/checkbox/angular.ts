@@ -1,5 +1,5 @@
 import { Component, signal } from "@angular/core";
-import { MiCheckbox } from "@mitena/angular";
+import { MiCheckbox } from "@mitena-ui/angular";
 
 @Component({
   selector: "example-checkbox",

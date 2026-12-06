@@ -1,4 +1,4 @@
-import { Progress, Stack } from "@mitena/react";
+import { Progress, Stack } from "@mitena-ui/react";
 
 export default function Example() {
   return (

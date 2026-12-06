@@ -1,5 +1,5 @@
 import { defineComponent, h, type PropType } from "vue";
-import { badgeContract, calloutContract, cardContract, resolveVariants } from "@mitena/core";
+import { badgeContract, calloutContract, cardContract, resolveVariants } from "@mitena-ui/core";
 
 export const Badge = defineComponent({
   name: "MiBadge",

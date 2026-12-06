@@ -13,7 +13,7 @@
       "type": "object",
       "required": ["registry", "range"],
       "properties": {
-        "registry": { "type": "string", "examples": ["@mitena/registry"] },
+        "registry": { "type": "string", "examples": ["@mitena-ui/registry"] },
         "range": { "type": "string", "examples": ["^0.1.0"] }
       },
       "additionalProperties": false

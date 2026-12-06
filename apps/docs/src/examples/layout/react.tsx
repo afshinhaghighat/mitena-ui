@@ -1,4 +1,4 @@
-import { Card, Container, Grid, Inline, Stack } from "@mitena/react";
+import { Card, Container, Grid, Inline, Stack } from "@mitena-ui/react";
 
 export default function Example() {
   return (

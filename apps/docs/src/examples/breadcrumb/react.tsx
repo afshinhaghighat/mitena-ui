@@ -1,4 +1,4 @@
-import { Breadcrumb } from "@mitena/react";
+import { Breadcrumb } from "@mitena-ui/react";
 
 export default function Example() {
   return (

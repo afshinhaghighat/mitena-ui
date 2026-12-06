@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { MiBreadcrumb } from "@mitena/angular";
+import { MiBreadcrumb } from "@mitena-ui/angular";
 
 @Component({
   selector: "example-breadcrumb",

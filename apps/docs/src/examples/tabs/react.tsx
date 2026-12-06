@@ -1,4 +1,4 @@
-import { Tabs } from "@mitena/react";
+import { Tabs } from "@mitena-ui/react";
 
 export default function Example() {
   return (

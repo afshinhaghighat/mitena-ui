@@ -1,4 +1,4 @@
-// A clean install of the packed @mitena/angular: the partial-compiled build
+// A clean install of the packed @mitena-ui/angular: the partial-compiled build
 // links with the JIT compiler and renders on the server, with no workspace links.
 import "@angular/compiler";
 import assert from "node:assert/strict";
@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { Component, provideZonelessChangeDetection } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
 import { provideServerRendering, renderApplication } from "@angular/platform-server";
-import { MiButton, MiDialog, MiField, MiInput, MiTabPanel, MiTabs, MiThemeScope, provideMitena } from "@mitena/angular";
+import { MiButton, MiDialog, MiField, MiInput, MiTabPanel, MiTabs, MiThemeScope, provideMitena } from "@mitena-ui/angular";
 
 class App {}
 Component({
@@ -38,5 +38,5 @@ assert.match(html, /Wird geladen/, "German strings from provideMitena");
 assert.match(html, /<dialog[^>]*class="mi-dialog"/, "dialog renders the native element");
 
 const require = createRequire(import.meta.url);
-assert.ok(existsSync(require.resolve("@mitena/styles/mitena.css")), "styles resolve next to the components");
+assert.ok(existsSync(require.resolve("@mitena-ui/styles/mitena.css")), "styles resolve next to the components");
 console.log("angular-ssr: packed package links, renders on the server and localizes");

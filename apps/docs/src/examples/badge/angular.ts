@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { MiBadge } from "@mitena/angular";
+import { MiBadge } from "@mitena-ui/angular";
 
 @Component({
   selector: "example-badge",

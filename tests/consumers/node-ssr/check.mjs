@@ -7,12 +7,12 @@ import { renderToString } from "react-dom/server";
 
 assert.equal(typeof globalThis.window, "undefined");
 for (const name of ["core", "dom", "react", "alpine", "registry", "tokens"]) {
-  const mod = await import(`@mitena/${name}`);
-  assert.ok(Object.keys(mod).length > 0, `@mitena/${name} has exports`);
+  const mod = await import(`@mitena-ui/${name}`);
+  assert.ok(Object.keys(mod).length > 0, `@mitena-ui/${name} has exports`);
 }
 console.log("node-ssr: all packages import without a DOM");
 
-const { Button, Card, Dialog, Tabs, DataTable, MitenaProvider } = await import("@mitena/react");
+const { Button, Card, Dialog, Tabs, DataTable, MitenaProvider } = await import("@mitena-ui/react");
 const html = renderToString(
   h(MitenaProvider, { locale: "fa" },
     h(Card, null, h(Button, { intent: "primary" }, "ذخیره")),

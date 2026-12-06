@@ -1,5 +1,5 @@
 import { computed, defineComponent, h, ref, type PropType } from "vue";
-import { rovingIndex, type Direction } from "@mitena/core";
+import { rovingIndex, type Direction } from "@mitena-ui/core";
 import { useId } from "./id.ts";
 import { useMessages } from "./provider.ts";
 

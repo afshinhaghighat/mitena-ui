@@ -1,14 +1,14 @@
-# @mitena/styles
+# @mitena-ui/styles
 
 Compiled, namespaced component CSS and themes for [Mitena UI](https://github.com/afshinhaghighat/mitena-ui). Works on its own with plain HTML, Astro, React or anything else, and plugs into Tailwind CSS v4 with one import.
 
 ```sh
-npm install @mitena/styles
+npm install @mitena-ui/styles
 ```
 
 ```css
-@import "@mitena/styles";            /* tokens + base + all components */
-@import "@mitena/styles/reset.css";  /* optional global reset */
+@import "@mitena-ui/styles";            /* tokens + base + all components */
+@import "@mitena-ui/styles/reset.css";  /* optional global reset */
 ```
 
 ```html
@@ -21,7 +21,7 @@ npm install @mitena/styles
 
 | Import | Contents |
 |---|---|
-| `@mitena/styles` / `mitena.css` | Everything below except the reset |
+| `@mitena-ui/styles` / `mitena.css` | Everything below except the reset |
 | `tokens.css` | `--mi-*` custom properties for every brand and theme scope |
 | `base.css` | Typography, focus ring and reduced-motion defaults for `.mi-root` |
 | `components/<area>.css` | `button`, `forms`, `overlay`, `navigation`, `display`, `data`, `layout` |
@@ -35,7 +35,7 @@ npm install @mitena/styles
 Everything public is documented and tested:
 
 - **Classes**: `.mi-<component>` root classes.
-- **Variants**: `data-intent`, `data-size`, `data-tone`, `data-variant`, `data-placement`, … The values come from `@mitena/core` contracts, and a test fails if a contract value has no styles.
+- **Variants**: `data-intent`, `data-size`, `data-tone`, `data-variant`, `data-placement`, … The values come from `@mitena-ui/core` contracts, and a test fails if a contract value has no styles.
 - **Parts**: `[data-part="title"]`, `[data-part="footer"]`, …
 - **Custom properties**: semantic roles (`--mi-surface`, `--mi-action`, `--mi-danger`, `--mi-focus-ring`, …) and component aliases (`--mi-button-radius`, `--mi-dialog-width`, …).
 - **Cascade layers**: `mitena.reset, mitena.tokens, mitena.overrides, mitena.base, mitena.components, mitena.utilities`. Your own unlayered CSS always wins.
@@ -46,7 +46,7 @@ Private markup (anything not listed above, and `--_*` locals) can change in any 
 
 ```css
 @import "tailwindcss";
-@import "@mitena/styles/tailwind.css";
+@import "@mitena-ui/styles/tailwind.css";
 ```
 
 Components are imported into Tailwind's `components` layer, so utilities override them. Tokens become theme utilities and the markup contract becomes variants:

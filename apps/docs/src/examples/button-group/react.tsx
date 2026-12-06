@@ -1,4 +1,4 @@
-import { Button, ButtonGroup } from "@mitena/react";
+import { Button, ButtonGroup } from "@mitena-ui/react";
 
 export default function Example() {
   return (

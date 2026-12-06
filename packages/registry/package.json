@@ -1,5 +1,5 @@
 {
-  "name": "@mitena/registry",
+  "name": "@mitena-ui/registry",
   "version": "0.1.0",
   "description": "Versioned Mitena component registry: stable IDs, imports, Figma mappings, examples and adapter support, with offline validation, Figma fixture resolution and Code Connect generation.",
   "type": "module",
@@ -40,8 +40,8 @@
     "validate": "node src/cli.ts validate"
   },
   "dependencies": {
-    "@mitena/core": "workspace:^",
-    "@mitena/tokens": "workspace:^"
+    "@mitena-ui/core": "workspace:^",
+    "@mitena-ui/tokens": "workspace:^"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

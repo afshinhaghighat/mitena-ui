@@ -1,4 +1,4 @@
-import { rovingIndex } from "@mitena/core";
+import { rovingIndex } from "@mitena-ui/core";
 import { bindings, type Bindings, type Magics } from "./types.ts";
 
 export interface TabsOptions {

@@ -1,5 +1,5 @@
 import { booleanAttribute, Component, computed, Directive, input, numberAttribute } from "@angular/core";
-import { badgeContract, calloutContract, cardContract, resolveVariants } from "@mitena/core";
+import { badgeContract, calloutContract, cardContract, resolveVariants } from "@mitena-ui/core";
 
 /** Short status label: `<mi-badge tone="success" dot>Paid</mi-badge>`. */
 @Component({

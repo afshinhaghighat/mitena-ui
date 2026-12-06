@@ -1,4 +1,4 @@
-import { AppShell, Heading, NavList } from "@mitena/react";
+import { AppShell, Heading, NavList } from "@mitena-ui/react";
 
 export default function Example() {
   return (
