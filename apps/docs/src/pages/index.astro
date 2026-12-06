@@ -445,13 +445,12 @@ const snippets = [
     .home-feature-grid h3 { margin: var(--mi-space-3) 0 var(--mi-space-2); font-family: var(--mi-font-heading); font-size: var(--mi-font-size-xl); }
     .home-feature-grid p { margin: 0; color: var(--mi-text-muted); line-height: 1.6; }
     .home-tokens .mi-eyebrow { display: inline-flex; align-items: center; gap: var(--mi-space-2); }
-    .home-token-grid { list-style: none; margin: var(--mi-space-8) 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--mi-space-6); }
+    .home-token-grid { list-style: none; margin: var(--mi-space-8) 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: var(--mi-space-8) var(--mi-space-6); }
     .home-token-grid h3 { margin: var(--mi-space-4) 0 var(--mi-space-1); font-family: var(--mi-font-heading); font-size: var(--mi-font-size-lg); }
     .home-token-grid p { margin: 0; color: var(--mi-text-muted); line-height: 1.6; font-size: var(--mi-font-size-sm); }
-    .home-token-stage { padding: var(--mi-space-5); border-radius: var(--mi-radius-xl); background: var(--mi-surface-sunken); pointer-events: none; }
-    .home-token-stage .mi-card { display: grid; gap: var(--mi-space-3); }
+    .home-token-stage { padding: var(--mi-space-5); border-radius: var(--mi-radius-xl); background: var(--mi-surface-sunken); pointer-events: none; display: grid; align-content: center; min-block-size: 15rem; }
+    .home-token-stage .mi-card { display: grid; gap: var(--mi-space-3); max-inline-size: 26rem; inline-size: 100%; justify-self: center; min-inline-size: 0; }
     .home-token-head { display: flex; align-items: center; justify-content: space-between; gap: var(--mi-space-2); }
-    .home-token-stage .mi-inline { flex-wrap: nowrap; }
     .home-credit-grid { list-style: none; margin: var(--mi-space-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--mi-space-6); }
     .home-credit-grid li { padding: var(--mi-space-6); border-radius: var(--mi-radius-xl); background: var(--mi-surface); border: 1px solid var(--mi-border); }
     .home-credit-grid h3 { margin: var(--mi-space-3) 0 var(--mi-space-2); font-family: var(--mi-font-heading); font-size: var(--mi-font-size-xl); }
