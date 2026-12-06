@@ -17,26 +17,29 @@ const groups = [
 ];
 const example = `{
   "$schema": "https://afshinhaghighat.github.io/mitena-ui/theme-override.schema.json",
-  "mitena": "0.1",
+  "mitena": "0.2",
   "name": "acme",
   "ramps": { "brand": "#0f7c8c", "accent": "#d9534f" },
   "shared": { "radius-control": "12px", "font-heading": "'Inter', system-ui, sans-serif" },
   "light": { "surface": "#fbfdfd" },
   "dark": { "surface": "#0d1517" },
-  "components": { "button.radius": "999px" }
+  "system": { "control.height-md": "44px" },
+  "components": { "button.radius": "999px", "card.shadow": "{shadow.lg}" }
 }`;
 ---
 <Docs title="Theming and tokens" description="How Mitena UI's layered design tokens work, every semantic role in light and dark, and how to ship your own brand with a versioned override.">
   <article class="prose" style="max-inline-size: 64rem">
     <p class="mi-eyebrow page-eyebrow">Foundations</p>
     <h1>Theming and tokens</h1>
-    <p class="lead">Tokens are W3C design-token (DTCG) JSON in four layers. Components only read the top two layers, which is why a rebrand never needs component changes.</p>
+    <p class="lead">Tokens are W3C design-token (DTCG) JSON in tiers. Components only read component tokens, which point at semantic and system roles, which point at primitives. That is why a rebrand never needs component changes.</p>
+    <div class="mi-callout" data-tone="info"><div><p data-part="title">New: theme every detail</p><a href={url("/design-tokens/")}>Design tokens</a> covers the token layer in depth: 208 component tokens for padding, type, radius, borders, shadows and heights, a live playground, the Tailwind CSS bridges and the Figma import.</div></div>
 
     <ol class="layer-steps">
       <li><strong>Primitives</strong><span>Raw scales: color palettes, spacing, radii, type sizes, durations.</span></li>
       <li><strong>Brand ramps</strong><span>Each brand maps <code>brand</code>, <code>accent</code> and <code>neutral</code> to palettes, plus shared roles such as fonts and radii.</span></li>
       <li><strong>Semantic roles</strong><span>Light and dark pick ramp steps for surfaces, text, actions and status colors. They are re-declared on every scope, so nested scopes resolve correctly.</span></li>
-      <li><strong>Component aliases</strong><span>Button radius, input height and so on. Override one to change a single component.</span></li>
+      <li><strong>System roles</strong><span>Theme-independent roles: control heights and paddings, surface insets, border widths, shadows and the focus ring.</span></li>
+      <li><strong>Component tokens</strong><span>Every detail of every component: button padding, input height, card shadow, tab indicator and 204 more. Override one to change a single component.</span></li>
     </ol>
 
     <h2>Scopes</h2>
@@ -94,7 +97,7 @@ const example = `{
     </table>
 
     <h2>Your own brand</h2>
-    <p>A theme override is a small, versioned JSON file. The <a href={url("/theme-editor/")}>theme editor</a> writes it for you. Ramps can be a single hex seed, from which an 11-step OKLCH ramp is generated, or explicit steps. <code>shared</code> holds brand-wide roles, <code>light</code> and <code>dark</code> hold semantic colors, and <code>components</code> holds component aliases. They are kept apart so a reviewer can tell a rebrand from a single-component tweak.</p>
+    <p>A theme override is a small, versioned JSON file. The <a href={url("/theme-editor/")}>theme editor</a> writes it for you. Ramps can be a single hex seed, from which an 11-step OKLCH ramp is generated, or explicit steps. <code>shared</code> holds brand-wide roles, <code>light</code> and <code>dark</code> hold semantic colors, <code>system</code> holds density, border and elevation roles, and <code>components</code> holds component tokens. Format 0.1 files still work. They are kept apart so a reviewer can tell a rebrand from a single-component tweak.</p>
     <Code code={example} lang="json" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
     <p>Turn it into CSS in CI or by hand. The output goes into the <code>mitena.overrides</code> layer:</p>
     <Code code={`npx mitena-tokens override acme.theme.json > acme.css\nnpx mitena-tokens validate   # contrast and reference checks`} lang="sh" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
