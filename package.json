@@ -23,8 +23,8 @@
     "typecheck": "pnpm -r --filter \"./packages/**\" run typecheck",
     "test:browser": "playwright test",
     "changeset": "changeset",
-    "version-packages": "changeset version",
-    "release": "pnpm build && changeset publish",
+    "version-packages": "node scripts/version-packages.ts",
+    "release": "node scripts/release.ts",
     "build:site": "scripts/build-site.sh",
     "registry": "node packages/registry/dist/cli.js",
     "test:consumers": "node scripts/consumer-fixtures.ts"
