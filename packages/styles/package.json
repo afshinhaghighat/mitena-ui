@@ -56,6 +56,10 @@
       "types": "./css.d.ts",
       "default": "./dist/tailwind-theme.css"
     },
+    "./tailwind-base.css": {
+      "types": "./css.d.ts",
+      "default": "./dist/tailwind-base.css"
+    },
     "./variants.css": {
       "types": "./css.d.ts",
       "default": "./dist/variants.css"
