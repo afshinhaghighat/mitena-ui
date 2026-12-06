@@ -1,4 +1,4 @@
-import { Marquee, Stack } from "@mitena/react";
+import { Marquee, Stack } from "@mitena-ui/react";
 
 const logos = ["Northwind", "Lumen", "Helio", "Quanta", "Brightline", "Orbital", "Vela", "Kestrel"];
 const logo = { fontWeight: 700, fontSize: "1.25rem", color: "var(--mi-text-subtle)", whiteSpace: "nowrap" } as const;

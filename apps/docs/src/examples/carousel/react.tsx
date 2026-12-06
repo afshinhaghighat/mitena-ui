@@ -1,4 +1,4 @@
-import { Carousel, Stack } from "@mitena/react";
+import { Carousel, Stack } from "@mitena-ui/react";
 import type { CSSProperties } from "react";
 
 const slide: CSSProperties = { aspectRatio: "16 / 10", display: "grid", alignContent: "end", gap: 4, padding: 20, color: "#fff", fontSize: "0.95rem" };

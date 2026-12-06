@@ -1,7 +1,7 @@
 ---
 /**
  * Registry: mitena/carousel. Put each slide in a <div data-part="slide">.
- * Behavior comes from the @mitena/dom carousel controller (no Alpine needed).
+ * Behavior comes from the @mitena-ui/dom carousel controller (no Alpine needed).
  */
 interface Props { label: string; perView?: number; dots?: boolean; arrows?: boolean; previousLabel?: string; nextLabel?: string; class?: string }
 const { label, perView = 1, dots = true, arrows = true, previousLabel = "Previous slide", nextLabel = "Next slide", class: className } = Astro.props;

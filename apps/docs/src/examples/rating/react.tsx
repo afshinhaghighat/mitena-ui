@@ -1,4 +1,4 @@
-import { Inline, Rating, Stack } from "@mitena/react";
+import { Inline, Rating, Stack } from "@mitena-ui/react";
 
 export default function Example() {
   return (

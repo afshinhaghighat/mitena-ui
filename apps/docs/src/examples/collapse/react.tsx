@@ -1,4 +1,4 @@
-import { Collapse } from "@mitena/react";
+import { Collapse } from "@mitena-ui/react";
 
 export default function Example() {
   return (

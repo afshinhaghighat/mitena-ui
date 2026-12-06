@@ -1,4 +1,4 @@
-import { Tree, TreeBranch, TreeLeaf } from "@mitena/react";
+import { Tree, TreeBranch, TreeLeaf } from "@mitena-ui/react";
 
 const Folder = () => (
   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M2.5 5.5a1.5 1.5 0 0 1 1.5-1.5h3.5l2 2H16a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 16 16H4a1.5 1.5 0 0 1-1.5-1.5v-9Z" strokeLinejoin="round"/></svg>

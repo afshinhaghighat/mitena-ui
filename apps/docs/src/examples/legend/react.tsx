@@ -1,4 +1,4 @@
-import { Legend, Stack } from "@mitena/react";
+import { Legend, Stack } from "@mitena-ui/react";
 
 export default function Example() {
   return (

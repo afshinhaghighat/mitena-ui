@@ -13,7 +13,7 @@ import {
   type LiHTMLAttributes,
   type ReactNode,
 } from "react";
-import { addMonths, calendarKey, cx, isWithin, monthMatrix, parseISODate, todayISO, type ISODate } from "@mitena/core";
+import { addMonths, calendarKey, cx, isWithin, monthMatrix, parseISODate, todayISO, type ISODate } from "@mitena-ui/core";
 import { Avatar, Progress } from "./display.tsx";
 
 type Tone = "action" | "accent" | "success" | "warning" | "danger" | "info" | "neutral";

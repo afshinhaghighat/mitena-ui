@@ -1,4 +1,4 @@
-import { addMonths, calendarKey, isWithin, monthMatrix, parseISODate, todayISO, type ISODate } from "@mitena/core";
+import { addMonths, calendarKey, isWithin, monthMatrix, parseISODate, todayISO, type ISODate } from "@mitena-ui/core";
 import { bindOnce } from "./registry.ts";
 
 type Teardown = () => void;

@@ -1,4 +1,4 @@
-import { IconButton, UploadItem, UploadList } from "@mitena/react";
+import { IconButton, UploadItem, UploadList } from "@mitena-ui/react";
 
 const X = () => (
   <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">

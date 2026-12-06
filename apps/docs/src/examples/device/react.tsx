@@ -1,4 +1,4 @@
-import { Device, Grid } from "@mitena/react";
+import { Device, Grid } from "@mitena-ui/react";
 
 function Screen() {
   return (

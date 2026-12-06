@@ -1,4 +1,4 @@
-import { AvatarGroup, Stack } from "@mitena/react";
+import { AvatarGroup, Stack } from "@mitena-ui/react";
 
 const team = [
   { name: "Leila Ahmadi" },

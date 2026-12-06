@@ -1,4 +1,4 @@
-import { Blockquote, Grid } from "@mitena/react";
+import { Blockquote, Grid } from "@mitena-ui/react";
 
 export default function Example() {
   return (

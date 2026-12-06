@@ -1,4 +1,4 @@
-import { Badge, Grid, ListGroup, ListGroupItem } from "@mitena/react";
+import { Badge, Grid, ListGroup, ListGroupItem } from "@mitena-ui/react";
 
 export default function Example() {
   return (

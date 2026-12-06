@@ -1,4 +1,4 @@
-import { DatePicker, Field, Inline } from "@mitena/react";
+import { DatePicker, Field, Inline } from "@mitena-ui/react";
 
 export default function Example() {
   return (

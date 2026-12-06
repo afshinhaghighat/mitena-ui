@@ -1,9 +1,9 @@
 /**
  * Client layer for the Carousel, Calendar and DatePicker Astro components:
- * the framework-free @mitena/dom controllers, bound on load and again after
+ * the framework-free @mitena-ui/dom controllers, bound on load and again after
  * HTMX swaps new markup in. Loaded once per page from a hoisted <script>.
  */
-import { initCalendars, initCarousels, initDatePickers } from "@mitena/dom";
+import { initCalendars, initCarousels, initDatePickers } from "@mitena-ui/dom";
 
 const run = (root: ParentNode = document) => {
   initCarousels(root);

@@ -1,4 +1,4 @@
-import { Calendar, Inline } from "@mitena/react";
+import { Calendar, Inline } from "@mitena-ui/react";
 import { useState } from "react";
 
 export default function Example() {

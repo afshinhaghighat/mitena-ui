@@ -1,4 +1,4 @@
-import { Chat, ChatMessage } from "@mitena/react";
+import { Chat, ChatMessage } from "@mitena-ui/react";
 
 export default function Example() {
   return (
