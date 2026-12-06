@@ -1,0 +1,91 @@
+{
+  "name": "@mitena-ui/motion",
+  "version": "0.1.0",
+  "description": "Animated text effects for Mitena UI, built with Motion: blur, circular, dynamic, focus, glitch, gradient, shimmer, split, typewriter and wavy text. Reduced-motion safe, for React, Astro and plain HTML.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Afshin Haghighatnia",
+    "email": "afshin.hagigat@gmail.com",
+    "url": "https://afshin.dev"
+  },
+  "homepage": "https://afshinhaghighat.github.io/mitena-ui/components/text-effects/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afshinhaghighat/mitena-ui.git",
+    "directory": "packages/motion"
+  },
+  "bugs": "https://github.com/afshinhaghighat/mitena-ui/issues",
+  "keywords": [
+    "design-system",
+    "motion",
+    "text-animation",
+    "typewriter",
+    "react",
+    "astro",
+    "accessibility",
+    "mitena"
+  ],
+  "sideEffects": [
+    "*.css",
+    "./dist/auto.js",
+    "./astro/*.astro"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./auto": {
+      "types": "./dist/auto.d.ts",
+      "import": "./dist/auto.js"
+    },
+    "./astro/*": "./astro/*",
+    "./text-effects.css": "./src/text-effects.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "astro",
+    "src/text-effects.css",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@mitena-ui/core": "workspace:^",
+    "motion": "^15.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "astro": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "astro": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.3",
+    "jsdom": "^27.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
