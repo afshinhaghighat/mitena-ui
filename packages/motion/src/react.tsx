@@ -223,6 +223,12 @@ export interface TypewriterProps extends Omit<BaseProps, "children"> {
 export function Typewriter({ words: list, speed = 55, pause = 1400, loop = true, ...rest }: TypewriterProps) {
   const reduce = useReducedMotion();
   const [state, setState] = useState({ word: 0, length: 0, deleting: false });
+  const listKey = list.join("\u0000");
+  // Under reduced motion show the first word whole, after hydration so server and client agree.
+  useEffect(() => {
+    if (reduce) setState({ word: 0, length: graphemes(list[0] ?? "").length, deleting: false });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduce, listKey]);
   useEffect(() => {
     if (reduce || list.length === 0) return;
     const chars = graphemes(list[state.word]!);
@@ -240,8 +246,9 @@ export function Typewriter({ words: list, speed = 55, pause = 1400, loop = true,
     }
     const t = setTimeout(() => setState(next), delay);
     return () => clearTimeout(t);
-  }, [state, reduce, list, speed, pause, loop]);
-  const shown = reduce ? (list[0] ?? "") : graphemes(list[state.word] ?? "").slice(0, state.length).join("");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state, reduce, listKey, speed, pause, loop]);
+  const shown = graphemes(list[state.word] ?? "").slice(0, state.length).join("");
   return (
     <Shell effect="typewriter" text={list.join(", ")} {...rest}>
       <span data-part="typed" aria-hidden="true">{shown}</span>

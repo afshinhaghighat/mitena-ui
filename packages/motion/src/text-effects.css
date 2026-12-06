@@ -12,7 +12,7 @@
 
   /* Gradient: a brand gradient that drifts across the letters. */
   .mi-text-effect[data-mi-text-effect="gradient"] {
-    background: linear-gradient(100deg, var(--mi-brand-600), var(--mi-accent-500), var(--mi-brand-400), var(--mi-brand-600));
+    background: linear-gradient(100deg, var(--mi-brand-700), var(--mi-brand-500), var(--mi-brand-300), var(--mi-brand-500), var(--mi-brand-700));
     background-size: 300% 100%;
     background-clip: text;
     -webkit-background-clip: text;
@@ -43,7 +43,7 @@
     pointer-events: none;
     opacity: 0;
   }
-  .mi-text-effect[data-mi-text-effect="glitch"]::before { color: var(--mi-accent-500); }
+  .mi-text-effect[data-mi-text-effect="glitch"]::before { color: var(--mi-color-pomegranate-500, #e11d48); }
   .mi-text-effect[data-mi-text-effect="glitch"]::after { color: var(--mi-brand-400); }
   .mi-text-effect[data-mi-text-effect="glitch"]:is(:hover, [data-trigger="always"])::before { opacity: 0.85; animation: mi-glitch-a 1.6s steps(1) infinite; }
   .mi-text-effect[data-mi-text-effect="glitch"]:is(:hover, [data-trigger="always"])::after { opacity: 0.85; animation: mi-glitch-b 1.3s steps(1) infinite; }
