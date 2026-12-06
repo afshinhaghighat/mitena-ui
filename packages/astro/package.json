@@ -31,7 +31,8 @@
     "*.astro",
     "./src/client.ts",
     "./src/content-client.ts",
-    "./src/form-client.ts"
+    "./src/form-client.ts",
+    "./src/floating-client.ts"
   ],
   "exports": {
     ".": "./index.ts",
