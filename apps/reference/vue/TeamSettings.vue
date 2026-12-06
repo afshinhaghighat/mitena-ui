@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { Badge, Breadcrumb, Button, Callout, Card, Checkbox, Dialog, Field, Input, Select, Switch, Tabs, Textarea, ThemeScope } from "@mitena/vue";
+import { Badge, Breadcrumb, Button, Callout, Card, Checkbox, Dialog, Field, Input, Select, Switch, Tabs, Textarea, ThemeScope } from "@mitena-ui/vue";
 
 const dark = ref(false);
 const tab = ref("profile");
@@ -107,7 +107,7 @@ function invite() {
           </template>
         </Tabs>
       </Card>
-      <p class="ref-foot">Built with <code>@mitena/vue</code>. The <a href="../angular/">Angular version</a> is the same screen. · <a href="https://afshin.dev">Afshin Haghighatnia</a></p>
+      <p class="ref-foot">Built with <code>@mitena-ui/vue</code>. The <a href="../angular/">Angular version</a> is the same screen. · <a href="https://afshin.dev">Afshin Haghighatnia</a></p>
     </main>
   </ThemeScope>
 </template>

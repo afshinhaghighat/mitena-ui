@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Checkbox } from "@mitena/vue";
+import { Checkbox } from "@mitena-ui/vue";
 
 const releases = ref(true);
 const usage = ref(false);

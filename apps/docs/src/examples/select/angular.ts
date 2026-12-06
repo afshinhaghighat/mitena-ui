@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { MiField, MiSelect } from "@mitena/angular";
+import { MiField, MiSelect } from "@mitena-ui/angular";
 
 @Component({
   selector: "example-select",

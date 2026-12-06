@@ -1,4 +1,4 @@
-import { Callout, Stack } from "@mitena/react";
+import { Callout, Stack } from "@mitena-ui/react";
 
 export default function Example() {
   return (

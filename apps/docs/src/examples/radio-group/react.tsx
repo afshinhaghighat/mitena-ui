@@ -1,4 +1,4 @@
-import { RadioGroup } from "@mitena/react";
+import { RadioGroup } from "@mitena-ui/react";
 
 export default function Example() {
   return (

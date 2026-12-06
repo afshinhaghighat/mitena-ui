@@ -1,4 +1,4 @@
-import { Spinner } from "@mitena/react";
+import { Spinner } from "@mitena-ui/react";
 
 export default function Example() {
   return (

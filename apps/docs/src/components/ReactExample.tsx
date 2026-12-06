@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { MitenaProvider } from "@mitena/react";
+import { MitenaProvider } from "@mitena-ui/react";
 
 const modules = import.meta.glob<{ default: ComponentType }>("../examples/*/react.tsx", { eager: true });
 

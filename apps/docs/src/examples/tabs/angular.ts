@@ -1,5 +1,5 @@
 import { Component, signal } from "@angular/core";
-import { MiTabs, MiTabPanel } from "@mitena/angular";
+import { MiTabs, MiTabPanel } from "@mitena-ui/angular";
 
 @Component({
   selector: "example-tabs",

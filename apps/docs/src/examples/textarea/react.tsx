@@ -1,4 +1,4 @@
-import { Field, Textarea } from "@mitena/react";
+import { Field, Textarea } from "@mitena-ui/react";
 
 export default function Example() {
   return (

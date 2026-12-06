@@ -1,4 +1,4 @@
-import "@mitena/styles";
+import "@mitena-ui/styles";
 import "../shared/screen.css";
 import { createApp } from "vue";
 import TeamSettings from "./TeamSettings.vue";

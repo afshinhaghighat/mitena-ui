@@ -1,4 +1,4 @@
-import { Button } from "@mitena/react";
+import { Button } from "@mitena-ui/react";
 
 export default function Example() {
   return (

@@ -10,8 +10,8 @@ Mitena supports two ways to grow it. Both use the same registry format and both 
 | | Add-on package | Fork of the monorepo |
 | --- | --- | --- |
 | Best for | Product-specific compositions | Deep changes to tokens, styles or behavior |
-| You publish | One package under your scope, e.g. `@acme/mitena-extension` | Your own copies of the `@mitena/*` packages under your scope |
-| Upgrading | Bump `@mitena/*` within your declared range | Merge upstream releases into your fork |
+| You publish | One package under your scope, e.g. `@acme/mitena-extension` | Your own copies of the `@mitena-ui/*` packages under your scope |
+| Upgrading | Bump `@mitena-ui/*` within your declared range | Merge upstream releases into your fork |
 | Registry | A fork registry that `extends` the upstream one | The upstream registry plus your entries |
 
 Start with an add-on. Move to a fork only when you need to change something an override cannot reach.
@@ -32,7 +32,7 @@ Give it an ID in your own namespace and declare what it builds on:
 {
   "name": "@acme/mitena-extension",
   "version": "0.1.0",
-  "extends": { "registry": "@mitena/registry", "range": "^0.1.0" },
+  "extends": { "registry": "@mitena-ui/registry", "range": "^0.1.0" },
   "components": [
     {
       "id": "acme/order-summary",
@@ -83,7 +83,7 @@ Registries are searched in order: your registry first, upstream last. An overrid
 Compose existing components and add only what is new. `OrderSummary` takes the purchase, a `status`, a `locale` and an `onRetry` callback:
 
 ```tsx
-import { Badge, Button, Card, Skeleton } from "@mitena/react";
+import { Badge, Button, Card, Skeleton } from "@mitena-ui/react";
 
 export function OrderSummary({ order, status, locale, onRetry }: OrderSummaryProps) {
   if (status === "loading") return <Card aria-busy="true">…<Skeleton shape="text" /></Card>;
@@ -104,11 +104,11 @@ pnpm --filter @acme/mitena-extension build
 pnpm --filter @acme/mitena-extension publish --access public
 ```
 
-Your app now depends on `@mitena/react` and `@acme/mitena-extension` separately, so either can update on its own.
+Your app now depends on `@mitena-ui/react` and `@acme/mitena-extension` separately, so either can update on its own.
 
 ### 5. Upgrade and contribute
 
-Keep `@mitena/*` as **peer dependencies** with the same range as `extends.range`. CI installs the packed extension into a clean consumer app, runs its tests, then upgrades upstream to the newest version in range and runs them again.
+Keep `@mitena-ui/*` as **peer dependencies** with the same range as `extends.range`. CI installs the packed extension into a clean consumer app, runs its tests, then upgrades upstream to the newest version in range and runs them again.
 
 If you build something every product needs, such as a new primitive, open a pull request upstream. Keep client-specific compositions in your extension.
 

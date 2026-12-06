@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { AlertDialog, Button, Callout, Card, ErrorSummary, Field, Heading, Input, RadioGroup, Select, Stack, Switch, Tabs, Textarea, useToast } from "@mitena/react";
+import { AlertDialog, Button, Callout, Card, ErrorSummary, Field, Heading, Input, RadioGroup, Select, Stack, Switch, Tabs, Textarea, useToast } from "@mitena-ui/react";
 import type { AppLocale, Strings } from "../i18n.ts";
 
 export function Settings({ t }: { t: Strings; locale: AppLocale }) {

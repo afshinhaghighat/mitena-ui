@@ -1,5 +1,5 @@
 import { Component, signal } from "@angular/core";
-import { MiSwitch } from "@mitena/angular";
+import { MiSwitch } from "@mitena-ui/angular";
 
 @Component({
   selector: "example-switch",

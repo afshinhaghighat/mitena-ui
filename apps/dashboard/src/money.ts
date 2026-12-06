@@ -1,4 +1,4 @@
-import { formatCurrency } from "@mitena/core";
+import { formatCurrency } from "@mitena-ui/core";
 import { currencyFor, rateFor, type AppLocale } from "./i18n.ts";
 
 export function money(usd: number, locale: AppLocale): string {

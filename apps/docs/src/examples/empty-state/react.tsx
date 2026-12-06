@@ -1,4 +1,4 @@
-import { Button, EmptyState } from "@mitena/react";
+import { Button, EmptyState } from "@mitena-ui/react";
 
 export default function Example() {
   return (

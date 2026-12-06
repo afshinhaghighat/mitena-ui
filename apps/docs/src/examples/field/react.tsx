@@ -1,4 +1,4 @@
-import { Field, Input, Stack } from "@mitena/react";
+import { Field, Input, Stack } from "@mitena-ui/react";
 
 export default function Example() {
   return (

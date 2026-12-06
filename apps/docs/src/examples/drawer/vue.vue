@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Drawer } from "@mitena/vue";
+import { Button, Drawer } from "@mitena-ui/vue";
 </script>
 
 <template>

@@ -5,44 +5,44 @@ description: Install the package for your stack, load one stylesheet and render 
 eyebrow: Start
 ---
 
-Mitena is a set of small packages. Every setup uses **`@mitena/styles`**, which holds the tokens and component CSS. You then add the adapter for your framework, or none at all for plain HTML.
+Mitena is a set of small packages. Every setup uses **`@mitena-ui/styles`**, which holds the tokens and component CSS. You then add the adapter for your framework, or none at all for plain HTML.
 
 | Package | What it is |
 | --- | --- |
-| `@mitena/styles` | Tokens and component CSS in cascade layers, plus a one-line Tailwind CSS v4 entry with utilities and variants |
-| `@mitena/react` | Typed React components with controlled and uncontrolled modes |
-| `@mitena/vue` | Vue 3 components for forms, navigation and overlays, with `v-model` |
-| `@mitena/angular` | Standalone, signal-based Angular components for forms, navigation and overlays |
-| `@mitena/astro` | Native `.astro` components: zero JavaScript for static ones, Alpine.js and HTMX for interactive ones |
-| `@mitena/alpine` | The Alpine.js plugin behind interactive Astro components (dialog, tabs, disclosure, menu); also usable on its own |
-| `@mitena/dom` | Framework-free controllers for plain HTML (also a script-tag build) |
-| `@mitena/tokens` | DTCG token sources, contrast checks and the theme override builder |
-| `@mitena/core` | Variant contracts, keyboard helpers, i18n and table utilities |
-| `@mitena/registry` | Component registry, Figma mapping validation and Code Connect templates |
+| `@mitena-ui/styles` | Tokens and component CSS in cascade layers, plus a one-line Tailwind CSS v4 entry with utilities and variants |
+| `@mitena-ui/react` | Typed React components with controlled and uncontrolled modes |
+| `@mitena-ui/vue` | Vue 3 components for forms, navigation and overlays, with `v-model` |
+| `@mitena-ui/angular` | Standalone, signal-based Angular components for forms, navigation and overlays |
+| `@mitena-ui/astro` | Native `.astro` components: zero JavaScript for static ones, Alpine.js and HTMX for interactive ones |
+| `@mitena-ui/alpine` | The Alpine.js plugin behind interactive Astro components (dialog, tabs, disclosure, menu); also usable on its own |
+| `@mitena-ui/dom` | Framework-free controllers for plain HTML (also a script-tag build) |
+| `@mitena-ui/tokens` | DTCG token sources, contrast checks and the theme override builder |
+| `@mitena-ui/core` | Variant contracts, keyboard helpers, i18n and table utilities |
+| `@mitena-ui/registry` | Component registry, Figma mapping validation and Code Connect templates |
 
 ## 1. Install
 
 ```sh
 # React
-pnpm add @mitena/react @mitena/styles
+pnpm add @mitena-ui/react @mitena-ui/styles
 
 # Vue
-pnpm add @mitena/vue @mitena/styles
+pnpm add @mitena-ui/vue @mitena-ui/styles
 
 # Angular
-pnpm add @mitena/angular @mitena/styles
+pnpm add @mitena-ui/angular @mitena-ui/styles
 
 # Astro (Alpine.js and HTMX come with it)
-pnpm add @mitena/astro @mitena/styles
+pnpm add @mitena-ui/astro @mitena-ui/styles
 
 # Plain HTML
-pnpm add @mitena/styles @mitena/dom
+pnpm add @mitena-ui/styles @mitena-ui/dom
 ```
 
 ## 2. Load the styles once
 
 ```ts
-import "@mitena/styles";
+import "@mitena-ui/styles";
 ```
 
 The CSS declares its layers up front, `mitena.reset, tokens, overrides, base, components, utilities`. Your own unlayered CSS always wins over it, with no specificity fights.
@@ -51,7 +51,7 @@ Using Tailwind CSS v4? Import the Tailwind entry instead, right after Tailwind. 
 
 ```css
 @import "tailwindcss";
-@import "@mitena/styles/tailwind.css";
+@import "@mitena-ui/styles/tailwind.css";
 ```
 
 ## 3. Pick a theme and brand
@@ -70,7 +70,7 @@ Any element can carry a theme and a brand, and they nest:
 ## 4. Render a component
 
 ```tsx
-import { Button, Dialog } from "@mitena/react";
+import { Button, Dialog } from "@mitena-ui/react";
 
 export function Invite() {
   return (

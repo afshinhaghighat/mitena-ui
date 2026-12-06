@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { MiBadge, MiButton, MiCard, MiCardFooter } from "@mitena/angular";
+import { MiBadge, MiButton, MiCard, MiCardFooter } from "@mitena-ui/angular";
 
 @Component({
   selector: "example-card",

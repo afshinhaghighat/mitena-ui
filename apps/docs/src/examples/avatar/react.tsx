@@ -1,4 +1,4 @@
-import { Avatar } from "@mitena/react";
+import { Avatar } from "@mitena-ui/react";
 
 export default function Example() {
   return (

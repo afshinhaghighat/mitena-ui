@@ -1,4 +1,4 @@
-import { Grid, Stat } from "@mitena/react";
+import { Grid, Stat } from "@mitena-ui/react";
 
 export default function Example() {
   return (

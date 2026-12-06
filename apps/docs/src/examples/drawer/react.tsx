@@ -1,4 +1,4 @@
-import { Button, Drawer, NavList } from "@mitena/react";
+import { Button, Drawer, NavList } from "@mitena-ui/react";
 
 export default function Example() {
   return (

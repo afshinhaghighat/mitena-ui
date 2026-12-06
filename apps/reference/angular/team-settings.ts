@@ -1,6 +1,6 @@
 import { Component, computed, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { MiBadge, MiBreadcrumb, MiButton, MiCallout, MiCard, MiCheckbox, MiDialog, MiDialogFooter, MiField, MiInput, MiSelect, MiSwitch, MiTabPanel, MiTabs, MiTextarea, MiThemeScope } from "@mitena/angular";
+import { MiBadge, MiBreadcrumb, MiButton, MiCallout, MiCard, MiCheckbox, MiDialog, MiDialogFooter, MiField, MiInput, MiSelect, MiSwitch, MiTabPanel, MiTabs, MiTextarea, MiThemeScope } from "@mitena-ui/angular";
 
 interface Member {
   name: string;

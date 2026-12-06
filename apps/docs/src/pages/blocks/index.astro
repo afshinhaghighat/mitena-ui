@@ -13,7 +13,7 @@ import { url } from "../../lib/site.ts";
       <div class="blocks-setup">
         <span>Setup:</span>
         <code>@import "tailwindcss";</code>
-        <code>@import "@mitena/styles/tailwind.css";</code>
+        <code>@import "@mitena-ui/styles/tailwind.css";</code>
         <a class="mi-link" href={url("/tailwind/")}>Tailwind guide</a>
       </div>
       <nav class="blocks-cats" aria-label="Block categories">
@@ -43,7 +43,7 @@ import { url } from "../../lib/site.ts";
                 <h3><a href={`#${block.id}`}>{block.title}</a></h3>
                 <p>{block.description}</p>
                 <div class="block-tags">
-                  {block.interactive && <span class="mi-badge" data-tone="accent">Uses @mitena/dom</span>}
+                  {block.interactive && <span class="mi-badge" data-tone="accent">Uses @mitena-ui/dom</span>}
                   {block.components.map((c) => <a class="mi-badge" data-tone="neutral" href={url(`/components/${c}/`)}>{c}</a>)}
                 </div>
               </div>

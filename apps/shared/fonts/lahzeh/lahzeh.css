@@ -4,7 +4,7 @@
  * The face only covers Persian (Arabic-block) code points, so putting "Lahzeh" first
  * in a stack changes Persian glyphs alone: Latin keeps each brand's font.
  * The overrides sit outside the mitena.tokens cascade layer, so they win
- * over the shipped primitives without changing @mitena/tokens itself.
+ * over the shipped primitives without changing @mitena-ui/tokens itself.
  */
 @font-face {
   font-family: "Lahzeh";

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { directionOf, formatNumber } from "@mitena/core";
-import { AppShell, Avatar, IconButton, Menu, MitenaProvider, NavList, SearchInput, Select, ToastProvider } from "@mitena/react";
+import { directionOf, formatNumber } from "@mitena-ui/core";
+import { AppShell, Avatar, IconButton, Menu, MitenaProvider, NavList, SearchInput, Select, ToastProvider } from "@mitena-ui/react";
 import { strings, type AppLocale } from "./i18n.ts";
 import { makeOrders, type Order } from "./data.ts";
 import { IconBox, IconCog, IconHome, IconMoon, IconSun, Logo } from "./icons.tsx";

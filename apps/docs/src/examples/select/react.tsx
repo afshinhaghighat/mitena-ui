@@ -1,4 +1,4 @@
-import { Field, Select } from "@mitena/react";
+import { Field, Select } from "@mitena-ui/react";
 
 export default function Example() {
   return (

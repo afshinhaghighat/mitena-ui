@@ -12,11 +12,11 @@ Mitena works with or without Tailwind. With Tailwind CSS v4 it becomes a free, o
 You need a working Tailwind CSS v4 project and Node 22 or newer.
 
 ```sh
-npm i @mitena/styles
+npm i @mitena-ui/styles
 # Optional: behavior for dialogs, tabs, menus and disclosures in plain HTML or Astro
-npm i @mitena/dom
+npm i @mitena-ui/dom
 # Or the adapter for your framework
-npm i @mitena/react    # or @mitena/vue, @mitena/angular, @mitena/astro
+npm i @mitena-ui/react    # or @mitena-ui/vue, @mitena-ui/angular, @mitena-ui/astro
 ```
 
 ## 2. Add the Mitena entry to your CSS
@@ -27,16 +27,16 @@ Import it once, right after Tailwind:
 @import "tailwindcss";
 
 /* Mitena UI */
-@import "@mitena/styles/tailwind.css";
+@import "@mitena-ui/styles/tailwind.css";
 ```
 
 That single line brings in three files:
 
 | File | What it adds |
 | --- | --- |
-| `@mitena/styles/mitena.css` | Every component, imported into Tailwind's `components` layer, so a utility such as `rounded-full` on an `.mi-button` always wins |
-| `@mitena/styles/tailwind-theme.css` | An `@theme` block that turns the tokens into utilities: `bg-mi-action`, `text-mi-text-muted`, `border-mi-border`, `bg-mi-brand-600`, `rounded-mi-surface`, `font-mi-heading` |
-| `@mitena/styles/variants.css` | Custom variants that follow the markup contract: `mi-dark:`, `mi-open:`, `mi-selected:`, `mi-rtl:` and more |
+| `@mitena-ui/styles/mitena.css` | Every component, imported into Tailwind's `components` layer, so a utility such as `rounded-full` on an `.mi-button` always wins |
+| `@mitena-ui/styles/tailwind-theme.css` | An `@theme` block that turns the tokens into utilities: `bg-mi-action`, `text-mi-text-muted`, `border-mi-border`, `bg-mi-brand-600`, `rounded-mi-surface`, `font-mi-heading` |
+| `@mitena-ui/styles/variants.css` | Custom variants that follow the markup contract: `mi-dark:`, `mi-open:`, `mi-selected:`, `mi-rtl:` and more |
 
 You can import the pieces one by one if you only want the theme or only the variants.
 
@@ -90,10 +90,10 @@ The default brand uses a bright blue (`mi-brand-600` is `#155dfc`). Change it wi
 
 ## Behavior without a framework
 
-Interactive pieces in plain HTML get their behavior from `@mitena/dom`. Load it once and it wires up every `data-mi-*` hook on the page:
+Interactive pieces in plain HTML get their behavior from `@mitena-ui/dom`. Load it once and it wires up every `data-mi-*` hook on the page:
 
 ```js
-import { init } from "@mitena/dom";
+import { init } from "@mitena-ui/dom";
 init();
 ```
 
@@ -113,4 +113,4 @@ Its controllers only set attributes such as `aria-expanded`, `aria-selected` and
 
 ## Without Tailwind
 
-Everything above is optional. Import `@mitena/styles` and use the components with their own classes. See [Getting started](../getting-started/).
+Everything above is optional. Import `@mitena-ui/styles` and use the components with their own classes. See [Getting started](../getting-started/).

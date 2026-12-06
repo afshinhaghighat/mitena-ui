@@ -1,6 +1,6 @@
 ---
 import { Code } from "astro:components";
-import type { ComponentEntry } from "@mitena/registry";
+import type { ComponentEntry } from "@mitena-ui/registry";
 import ReactExample from "./ReactExample.tsx";
 import VueExample from "./VueExample.vue";
 import AngularExample from "./AngularExample.astro";
@@ -59,7 +59,7 @@ const uid = `example-${slug}-${framework}`;
   <section class="example unavailable" aria-label={`${entry.name} in ${label}`}>
     <p class="mi-eyebrow">Not available in {label}</p>
     <p>{adapter && "note" in adapter && adapter.note ? adapter.note : `${entry.name} has no ${label} adapter yet.`}</p>
-    <p class="mi-text-muted">Every component still works as plain HTML with <code>@mitena/styles</code>{entry.adapters.html?.status === "supported" ? "; switch to the HTML tab for the markup." : "."}</p>
+    <p class="mi-text-muted">Every component still works as plain HTML with <code>@mitena-ui/styles</code>{entry.adapters.html?.status === "supported" ? "; switch to the HTML tab for the markup." : "."}</p>
   </section>
 )}
 

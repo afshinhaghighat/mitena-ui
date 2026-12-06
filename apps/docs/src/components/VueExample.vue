@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Component } from "vue";
-import { MitenaProvider } from "@mitena/vue";
+import { MitenaProvider } from "@mitena-ui/vue";
 
 const props = defineProps<{ slug: string }>();
 const modules = import.meta.glob<{ default: Component }>("../examples/*/vue.vue", { eager: true });

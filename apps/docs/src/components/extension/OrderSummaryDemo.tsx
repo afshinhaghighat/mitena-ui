@@ -1,4 +1,4 @@
-import { MitenaProvider } from "@mitena/react";
+import { MitenaProvider } from "@mitena-ui/react";
 import Example from "../../../../../examples/acme-extension/examples/order-summary/react.tsx";
 
 /** The extension's own documented example, rendered as an island. */

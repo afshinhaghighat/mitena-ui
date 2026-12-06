@@ -1,4 +1,4 @@
-import { Button, Card, ThemeScope } from "@mitena/react";
+import { Button, Card, ThemeScope } from "@mitena-ui/react";
 
 export default function Example() {
   return (

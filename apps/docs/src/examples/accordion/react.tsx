@@ -1,4 +1,4 @@
-import { Accordion } from "@mitena/react";
+import { Accordion } from "@mitena-ui/react";
 
 export default function Example() {
   return (

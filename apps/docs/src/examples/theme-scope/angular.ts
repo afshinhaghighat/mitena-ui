@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { MiButton, MiCard, MiThemeScope } from "@mitena/angular";
+import { MiButton, MiCard, MiThemeScope } from "@mitena-ui/angular";
 
 @Component({
   selector: "example-theme-scope",

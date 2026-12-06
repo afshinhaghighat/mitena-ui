@@ -1,4 +1,4 @@
-import { Badge } from "@mitena/react";
+import { Badge } from "@mitena-ui/react";
 
 export default function Example() {
   return (

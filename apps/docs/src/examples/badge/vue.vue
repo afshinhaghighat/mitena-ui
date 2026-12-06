@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Badge } from "@mitena/vue";
+import { Badge } from "@mitena-ui/vue";
 </script>
 
 <template>

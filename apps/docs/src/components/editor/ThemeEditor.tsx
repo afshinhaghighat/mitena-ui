@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { buildOverrideCss, contrastRatio, CONTRAST_PAIRS, OVERRIDE_FORMAT_VERSION, type ThemeOverride } from "@mitena/tokens";
-import { Badge, Button, Callout, Card, CardBody, CardFooter, CardHeader, CardTitle, Checkbox, Dialog, Field, Input, MitenaProvider, SegmentedControl, Select, Stack, Switch, Tabs, ThemeScope, useToast, ToastProvider } from "@mitena/react";
+import { buildOverrideCss, contrastRatio, CONTRAST_PAIRS, OVERRIDE_FORMAT_VERSION, type ThemeOverride } from "@mitena-ui/tokens";
+import { Badge, Button, Callout, Card, CardBody, CardFooter, CardHeader, CardTitle, Checkbox, Dialog, Field, Input, MitenaProvider, SegmentedControl, Select, Stack, Switch, Tabs, ThemeScope, useToast, ToastProvider } from "@mitena-ui/react";
 
 const FONTS = ["DM Sans", "Inter", "Roboto", "Open Sans", "Lato", "Poppins", "Montserrat"];
 const fontValue = (f: string) => `'${f}', system-ui, sans-serif`;
@@ -263,7 +263,7 @@ function Editor() {
 
   const exportPanel = (
     <Stack gap={4}>
-      <p className="mi-text-muted">Load the CSS after <code>@mitena/styles</code> and set <code>data-mi-brand="{s.name}"</code> on any element. Keep the JSON in your repo to edit it later, or run <code>mitena-tokens override theme.json</code> in CI.</p>
+      <p className="mi-text-muted">Load the CSS after <code>@mitena-ui/styles</code> and set <code>data-mi-brand="{s.name}"</code> on any element. Keep the JSON in your repo to edit it later, or run <code>mitena-tokens override theme.json</code> in CI.</p>
       <div className="te-export">
         <div className="mi-inline" data-justify="between"><strong>CSS</strong><span className="mi-inline" data-gap="2"><Button size="sm" intent="secondary" onClick={() => copy(css, "CSS")}>Copy</Button><Button size="sm" intent="ghost" onClick={() => download(`${s.name}.css`, css, "text/css")}>Download</Button></span></div>
         <pre tabIndex={0} aria-label="Override CSS"><code>{css}</code></pre>

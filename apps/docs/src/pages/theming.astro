@@ -1,8 +1,8 @@
 ---
 import { Code } from "astro:components";
 import Docs from "../layouts/Docs.astro";
-import tokens from "@mitena/tokens/tokens.json";
-import { CONTRAST_PAIRS, contrastRatio } from "@mitena/tokens";
+import tokens from "@mitena-ui/tokens/tokens.json";
+import { CONTRAST_PAIRS, contrastRatio } from "@mitena-ui/tokens";
 import { url } from "../lib/site.ts";
 
 type Theme = Record<string, string>;
@@ -98,10 +98,10 @@ const example = `{
     <Code code={example} lang="json" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
     <p>Turn it into CSS in CI or by hand. The output goes into the <code>mitena.overrides</code> layer:</p>
     <Code code={`npx mitena-tokens override acme.theme.json > acme.css\nnpx mitena-tokens validate   # contrast and reference checks`} lang="sh" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
-    <p>Then load <code>acme.css</code> after <code>@mitena/styles</code> and set <code>data-mi-brand="acme"</code>. Pass <code>selector: ":root"</code> to <code>buildOverrideCss()</code> to rebrand a whole page without an attribute.</p>
+    <p>Then load <code>acme.css</code> after <code>@mitena-ui/styles</code> and set <code>data-mi-brand="acme"</code>. Pass <code>selector: ":root"</code> to <code>buildOverrideCss()</code> to rebrand a whole page without an attribute.</p>
 
     <h2>Tailwind CSS 4</h2>
-    <p>Add <code>@import "@mitena/styles/tailwind.css";</code> after <code>@import "tailwindcss";</code>. Tokens become utilities such as <code>bg-mi-surface</code>, <code>bg-mi-brand-600</code> and <code>text-mi-action</code> that follow themes and brands, components land in Tailwind's components layer, and variants such as <code>mi-dark:</code>, <code>mi-open:</code> and <code>mi-rtl:</code> are ready to use. See the <a href={url("/tailwind/")}>Tailwind CSS guide</a>.</p>
+    <p>Add <code>@import "@mitena-ui/styles/tailwind.css";</code> after <code>@import "tailwindcss";</code>. Tokens become utilities such as <code>bg-mi-surface</code>, <code>bg-mi-brand-600</code> and <code>text-mi-action</code> that follow themes and brands, components land in Tailwind's components layer, and variants such as <code>mi-dark:</code>, <code>mi-open:</code> and <code>mi-rtl:</code> are ready to use. See the <a href={url("/tailwind/")}>Tailwind CSS guide</a>.</p>
   </article>
 </Docs>
 

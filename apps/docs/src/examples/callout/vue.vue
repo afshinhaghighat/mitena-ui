@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Callout } from "@mitena/vue";
+import { Callout } from "@mitena-ui/vue";
 </script>
 
 <template>

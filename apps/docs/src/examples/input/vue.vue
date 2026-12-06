@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Field, Input } from "@mitena/vue";
+import { Field, Input } from "@mitena-ui/vue";
 
 const email = ref("");
 const password = ref("");

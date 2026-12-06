@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { MiField, MiTextarea } from "@mitena/angular";
+import { MiField, MiTextarea } from "@mitena-ui/angular";
 
 @Component({
   selector: "example-textarea",

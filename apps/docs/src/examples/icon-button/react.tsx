@@ -1,4 +1,4 @@
-import { IconButton } from "@mitena/react";
+import { IconButton } from "@mitena-ui/react";
 
 export default function Example() {
   return (

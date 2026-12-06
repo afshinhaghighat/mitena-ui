@@ -1,4 +1,4 @@
-import { Stack, Switch } from "@mitena/react";
+import { Stack, Switch } from "@mitena-ui/react";
 
 export default function Example() {
   return (

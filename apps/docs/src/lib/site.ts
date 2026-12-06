@@ -1,4 +1,4 @@
-import { registry, type ComponentEntry } from "@mitena/registry";
+import { registry, type ComponentEntry } from "@mitena-ui/registry";
 
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 /** Prefixes an internal path with the deploy base. */
