@@ -78,7 +78,6 @@
   .docs-toc-edit { display: inline-flex; align-items: center; gap: var(--mi-space-2); margin-block-start: var(--mi-space-2); padding-block-start: var(--mi-space-4); border-block-start: 1px solid var(--mi-border); color: var(--mi-text-muted); font-size: var(--mi-font-size-sm); text-decoration: none; }
   .docs-toc-edit:hover { color: var(--mi-link); }
   .docs-toc-list:empty + .docs-toc-edit { margin-block-start: 0; padding-block-start: 0; border: 0; }
-  :is(.docs-main h2, .docs-main h3)[id] { scroll-margin-block-start: 88px; }
   @media (max-width: 80em) {
     .docs-body:has(> .docs-toc) { grid-template-columns: 16.5rem minmax(0, 1fr); }
     .docs-toc { display: none; }
