@@ -1,7 +1,7 @@
-import { flatten, referenceOf } from "./flatten.ts";
+import { flatten, referenceOf, referencesIn, replaceReferences } from "./flatten.ts";
 import type { FlatToken, ThemeName, TokenSources } from "./types.ts";
 
-export type Layer = "primitive" | "ramp" | "shared" | "semantic" | "component";
+export type Layer = "primitive" | "ramp" | "shared" | "semantic" | "system" | "component";
 
 export interface LayeredToken extends FlatToken {
   layer: Layer;
@@ -9,7 +9,7 @@ export interface LayeredToken extends FlatToken {
 
 /**
  * Builds the lookup used for one brand + theme combination. Lookup order
- * mirrors the CSS cascade: semantic → shared → ramp → primitive → component.
+ * mirrors the CSS cascade: semantic → shared → ramp → primitive → system → component.
  */
 export function layeredTokens(sources: TokenSources, brand: string, theme: ThemeName): LayeredToken[] {
   const brandSource = sources.brands[brand];
@@ -20,6 +20,7 @@ export function layeredTokens(sources: TokenSources, brand: string, theme: Theme
     ...flatten(brandSource.shared).map(tag("shared")),
     ...flatten({ brand: brandSource.ramps.brand, accent: brandSource.ramps.accent, neutral: brandSource.ramps.neutral, $type: "color" }).map(tag("ramp")),
     ...flatten(sources.primitives).map(tag("primitive")),
+    ...flatten(sources.system).map(tag("system")),
     ...flatten(sources.components).map(tag("component")),
   ];
 }
@@ -54,7 +55,10 @@ export function resolveTokens(sources: TokenSources, brand: string, theme: Theme
       throw new TokenResolutionError(`"${from}" references unknown token "{${path}}".`, from, chain);
     }
     const ref = referenceOf(token.value);
-    const value = ref ? visit(ref, [...chain, path]) : token.value;
+    let value: string | number;
+    if (ref) value = visit(ref, [...chain, path]);
+    else if (referencesIn(token.value).length) value = replaceReferences(String(token.value), (inner) => String(visit(inner, [...chain, path])));
+    else value = token.value;
     resolved.set(path, { ...token, value });
     return value;
   };
@@ -63,11 +67,11 @@ export function resolveTokens(sources: TokenSources, brand: string, theme: Theme
   return resolved;
 }
 
-/** Plain `{ path: value }` object of resolved semantic + component tokens. */
+/** Plain `{ path: value }` object of resolved semantic, system and component tokens. */
 export function resolvedTheme(sources: TokenSources, brand: string, theme: ThemeName): Record<string, string | number> {
   const out: Record<string, string | number> = {};
   for (const [path, token] of resolveTokens(sources, brand, theme)) {
-    if (token.layer === "semantic" || token.layer === "shared" || token.layer === "component") out[path] = token.value;
+    if (token.layer === "semantic" || token.layer === "shared" || token.layer === "system" || token.layer === "component") out[path] = token.value;
   }
   return out;
 }

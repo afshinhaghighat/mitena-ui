@@ -1,4 +1,4 @@
-import { cssVar, flatten, referenceOf } from "./flatten.ts";
+import { cssVar, flatten, referenceOf, replaceReferences } from "./flatten.ts";
 import { generateRamp, RAMP_STEPS } from "./color.ts";
 import type { FlatToken, TokenSources } from "./types.ts";
 
@@ -11,9 +11,11 @@ export const LAYER_ORDER =
 
 export const DEFAULT_BRAND = "mitena";
 
-function cssValue(value: string | number): string {
+/** `{radius.sm}` → `var(--mi-radius-sm)`; embedded references are replaced in place. */
+export function cssValue(value: string | number): string {
   const ref = referenceOf(value);
-  return ref ? `var(${cssVar(ref)})` : String(value);
+  if (ref) return `var(${cssVar(ref)})`;
+  return typeof value === "string" ? replaceReferences(value, (path) => `var(${cssVar(path)})`) : String(value);
 }
 
 function declarations(tokens: FlatToken[], indent = "    ", prefix = ""): string {
@@ -41,7 +43,11 @@ const AUTO_DARK_SCOPE = [
 /**
  * Builds `tokens.css`: primitives on :root, one block per brand (ramps and
  * shared roles), light/dark semantic roles that are re-declared on every scope
- * element so nested themes and brands resolve correctly, and component aliases.
+ * element so nested themes and brands resolve correctly, then system roles and
+ * component tokens. System and component tokens are re-declared on every scope
+ * element too: a `var()` inside a custom property is computed where it is
+ * declared, so `--mi-button-radius: var(--mi-radius-control)` must be declared
+ * again wherever `--mi-radius-control` can change.
  */
 export function buildCss(sources: TokenSources): string {
   const parts: string[] = [];
@@ -70,7 +76,9 @@ export function buildCss(sources: TokenSources): string {
     `  @media (prefers-color-scheme: dark) {\n${block(AUTO_DARK_SCOPE, `      color-scheme: dark;\n${declarations(dark, "      ")}`, "    ")}\n  }`,
   );
 
-  parts.push(block([":root", "[data-mi-theme]", "[data-mi-brand]"], declarations(flatten(sources.components))));
+  const scoped = [":root", "[data-mi-theme]", "[data-mi-brand]"];
+  parts.push(block(scoped, `    /* System roles: control sizing, borders, shadows, focus. */\n${declarations(flatten(sources.system))}`));
+  parts.push(block(scoped, `    /* Component tokens. */\n${declarations(flatten(sources.components))}`));
   parts.push("}");
   return parts.join("\n\n") + "\n";
 }

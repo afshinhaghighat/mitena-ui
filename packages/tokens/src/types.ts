@@ -12,7 +12,8 @@ export type TokenType =
   | "fontWeight"
   | "duration"
   | "cubicBezier"
-  | "number";
+  | "number"
+  | "shadow";
 
 export interface TokenGroup {
   $type?: TokenType;
@@ -32,9 +33,15 @@ export interface BrandSource {
 }
 
 export interface TokenSources {
+  /** Tier 1: raw scales (palette, spacing, radii, type, borders, motion). */
   primitives: TokenGroup;
+  /** Brand ramps and brand-wide shared roles (fonts, control and surface radius). */
   brands: Record<string, BrandSource>;
+  /** Tier 2: semantic color roles, one set per color theme. */
   themes: Record<"light" | "dark", TokenGroup>;
+  /** Tier 2: theme-independent system roles (control sizing, borders, shadows, focus). */
+  system: TokenGroup;
+  /** Tier 3: component tokens such as `button.padding-x-md` or `card.shadow`. */
   components: TokenGroup;
 }
 

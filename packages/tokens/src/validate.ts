@@ -43,14 +43,18 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
 
 const DIMENSION = /^(-?\d*\.?\d+(px|rem|em|%|vw|vh|dvh)|0)$/;
 const FUNCTION = /^(min|max|clamp|calc)\(.+\)$/;
+/** Non-hex colors allowed outside the contrast-tested semantic roles. */
+const CSS_COLOR = /^(transparent|currentColor|(color-mix|rgba?|hsla?|oklch|oklab|color)\(.+\))$/;
 const DURATION = /^\d*\.?\d+(ms|s)$/;
 
 function typeError(type: TokenType | undefined, value: string | number): string | null {
   if (referenceOf(value)) return null;
-  const v = String(value).trim();
+  // Expressions with embedded references, e.g. calc({menu.radius} - 2px), are
+  // checked once resolved; here only the shape is checked.
+  const v = String(value).trim().replace(/\{[^{}\s]+\}/g, "0px");
   switch (type) {
     case "color":
-      return isHexColor(v) ? null : `expected a hex color, got "${v}"`;
+      return isHexColor(v) || CSS_COLOR.test(v) ? null : `expected a hex color, got "${v}"`;
     case "dimension":
       return DIMENSION.test(v) || FUNCTION.test(v) ? null : `expected a dimension such as 8px or 1rem, got "${v}"`;
     case "fontWeight":
@@ -59,6 +63,10 @@ function typeError(type: TokenType | undefined, value: string | number): string 
       return DURATION.test(v) ? null : `expected a duration such as 120ms, got "${v}"`;
     case "fontFamily":
       return v.length > 0 ? null : "font family is empty";
+    case "number":
+      return Number.isFinite(Number(v)) ? null : `expected a number, got "${v}"`;
+    case "shadow":
+      return v === "none" || /\d/.test(v) ? null : `expected a CSS box-shadow such as 0 1px 2px {shadow-color}, got "${v}"`;
     default:
       return null;
   }
@@ -85,6 +93,7 @@ export function validateTokens(sources: TokenSources): TokenDiagnostic[] {
 
   const layers = {
     primitives: flatten(sources.primitives),
+    system: flatten(sources.system),
     components: flatten(sources.components),
     light: flatten(sources.themes.light),
     dark: flatten(sources.themes.dark),
