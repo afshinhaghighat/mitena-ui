@@ -6,3 +6,4 @@ export * from "./css.ts";
 export * from "./validate.ts";
 export { sources } from "./sources.ts";
 export * from "./tailwind.ts";
+export * from "./figma.ts";
