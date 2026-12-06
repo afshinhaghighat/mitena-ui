@@ -1,4 +1,4 @@
-import { contracts, type VariantContract } from "@motifspan/core";
+import { contracts, type VariantContract } from "@mitena/core";
 import type { AdapterName, ComponentEntry, Diagnostic, Registry } from "./types.ts";
 
 /**
@@ -30,7 +30,7 @@ export interface ResolvedInstance {
   nodeId: string;
   nodeName: string;
   id: string;
-  via: "msid" | "override" | "component-name";
+  via: "miid" | "override" | "component-name";
   registry: string;
   importStatement: string | null;
   exportName: string | null;
@@ -51,12 +51,12 @@ export interface ResolveOptions {
   framework: AdapterName;
   /** Fork/extension registries first; their overrides win. Upstream last. */
   registries: Registry[];
-  /** Known semantic token names (without `--ms-`), to check bound variables. */
+  /** Known semantic token names (without `--mi-`), to check bound variables. */
   tokenNames?: Iterable<string>;
   contracts?: Record<string, VariantContract>;
 }
 
-const MSID = /msid:([a-z0-9-]+\/[a-z0-9-]+)/;
+const MIID = /miid:([a-z0-9-]+\/[a-z0-9-]+)/;
 
 function importFor(entry: ComponentEntry, framework: AdapterName): { statement: string | null; name: string | null } {
   const adapter = entry.adapters[framework];
@@ -99,9 +99,9 @@ export function resolveFigma(fixture: FigmaFixture, options: ResolveOptions): Re
     for (const variable of Object.values(node.boundVariables ?? {})) {
       const token = variable.replace(/^ms\//, "").replace(/\//g, "-");
       const isKnown = tokenSet.size === 0 || tokenSet.has(token);
-      if (!tokens.some((t) => t.variable === variable)) tokens.push({ variable, token: `--ms-${token}`, known: isKnown });
+      if (!tokens.some((t) => t.variable === variable)) tokens.push({ variable, token: `--mi-${token}`, known: isKnown });
       if (!isKnown) {
-        diagnostics.push({ level: "warning", code: "MSR105", at: node.id, message: `Variable "${variable}" on "${node.name}" has no matching Motifspan token.`, hint: "Map it to an existing semantic token, or propose a new token in the token sources before using it." });
+        diagnostics.push({ level: "warning", code: "MIR105", at: node.id, message: `Variable "${variable}" on "${node.name}" has no matching Mitena token.`, hint: "Map it to an existing semantic token, or propose a new token in the token sources before using it." });
       }
     }
   };
@@ -111,26 +111,26 @@ export function resolveFigma(fixture: FigmaFixture, options: ResolveOptions): Re
     if (node.type !== "INSTANCE") return (node.children ?? []).flatMap(visit);
 
     const setName = node.mainComponent?.componentSetName ?? node.mainComponent?.name ?? node.name;
-    const msid = MSID.exec(node.mainComponent?.description ?? "")?.[1];
+    const miid = MIID.exec(node.mainComponent?.description ?? "")?.[1];
     let match: { entry: ComponentEntry; registry: string } | undefined;
     let via: ResolvedInstance["via"] = "component-name";
     const overrideId = overrides.get(setName);
     if (overrideId) {
       match = byId.get(overrideId);
       via = "override";
-    } else if (msid) {
-      match = byId.get(msid);
-      via = "msid";
+    } else if (miid) {
+      match = byId.get(miid);
+      via = "miid";
       if (!match) {
-        diagnostics.push({ level: "error", code: "MSR101", at: node.id, message: `"${node.name}" carries msid:${msid}, which no active registry defines.`, hint: "Install the registry that owns this ID, or regenerate the kit's node mappings if the file was copied from another library." });
+        diagnostics.push({ level: "error", code: "MIR101", at: node.id, message: `"${node.name}" carries miid:${miid}, which no active registry defines.`, hint: "Install the registry that owns this ID, or regenerate the kit's node mappings if the file was copied from another library." });
       }
     } else {
       match = byFigma.get(setName);
     }
 
     if (!match) {
-      if (!msid) {
-        diagnostics.push({ level: "error", code: "MSR101", at: node.id, message: `Instance "${node.name}" (component "${setName}") is not mapped to any registry component.`, hint: `Add a registry entry with figma.component "${setName}", add an override in your fork registry, or treat it as a new component and define its behavior first.` });
+      if (!miid) {
+        diagnostics.push({ level: "error", code: "MIR101", at: node.id, message: `Instance "${node.name}" (component "${setName}") is not mapped to any registry component.`, hint: `Add a registry entry with figma.component "${setName}", add an override in your fork registry, or treat it as a new component and define its behavior first.` });
       }
       return (node.children ?? []).flatMap(visit);
     }
@@ -142,14 +142,14 @@ export function resolveFigma(fixture: FigmaFixture, options: ResolveOptions): Re
       const propName = figmaProp.split("#")[0]!;
       const mapping = entry.figma?.properties?.[propName];
       if (!mapping) {
-        diagnostics.push({ level: "warning", code: "MSR104", at: node.id, message: `Figma property "${propName}" on "${node.name}" has no code mapping in ${entry.id}.`, hint: "Map it in the registry entry or remove it from the Figma component." });
+        diagnostics.push({ level: "warning", code: "MIR104", at: node.id, message: `Figma property "${propName}" on "${node.name}" has no code mapping in ${entry.id}.`, hint: "Map it in the registry entry or remove it from the Figma component." });
         continue;
       }
       if (mapping.type === "variant") {
         const codeValue = mapping.values?.[String(raw.value)];
         const allowed = contract?.variants[mapping.prop] as readonly string[] | undefined;
         if (!codeValue || (allowed && !allowed.includes(codeValue))) {
-          diagnostics.push({ level: "error", code: "MSR102", at: node.id, message: `${entry.id}: ${propName}=${String(raw.value)} has no valid "${mapping.prop}" value.`, hint: `Use one of: ${Object.keys(mapping.values ?? {}).join(", ")}. If this is a new variant, add it to the contract and styles first.` });
+          diagnostics.push({ level: "error", code: "MIR102", at: node.id, message: `${entry.id}: ${propName}=${String(raw.value)} has no valid "${mapping.prop}" value.`, hint: `Use one of: ${Object.keys(mapping.values ?? {}).join(", ")}. If this is a new variant, add it to the contract and styles first.` });
           continue;
         }
         if (codeValue !== (contract?.defaults as Record<string, string> | undefined)?.[mapping.prop]) props[mapping.prop] = codeValue;
@@ -163,7 +163,7 @@ export function resolveFigma(fixture: FigmaFixture, options: ResolveOptions): Re
     const { statement, name } = importFor(entry, options.framework);
     if (!statement && !name) {
       const status = entry.adapters[options.framework]?.status ?? "unavailable";
-      diagnostics.push({ level: "error", code: "MSR103", at: node.id, message: `${entry.id} has no ${options.framework} adapter (${status}).`, hint: `Choose a supported framework (${Object.entries(entry.adapters).filter(([, a]) => a && a.status !== "unavailable").map(([k]) => k).join(", ") || "none"}), or implement the adapter.` });
+      diagnostics.push({ level: "error", code: "MIR103", at: node.id, message: `${entry.id} has no ${options.framework} adapter (${status}).`, hint: `Choose a supported framework (${Object.entries(entry.adapters).filter(([, a]) => a && a.status !== "unavailable").map(([k]) => k).join(", ") || "none"}), or implement the adapter.` });
     }
 
     const children = (node.children ?? []).flatMap(visit);

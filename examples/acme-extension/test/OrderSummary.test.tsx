@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
-import { MotifspanProvider, ThemeScope } from "@motifspan/react";
+import { MitenaProvider, ThemeScope } from "@mitena/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { OrderSummary, orderTotals, labelsFor } from "../src/index.ts";
 import { sampleOrder } from "../examples/order-summary/data.ts";
@@ -19,7 +19,7 @@ describe("OrderSummary · ready", () => {
     expect(screen.getByText("−€20.00")).toBeTruthy();
     expect(screen.getByText("€268.00")).toBeTruthy();
     expect(screen.getByText("€248.00")).toBeTruthy();
-    expect(screen.getByText("Paid").closest(".ms-badge")?.getAttribute("data-tone")).toBe("success");
+    expect(screen.getByText("Paid").closest(".mi-badge")?.getAttribute("data-tone")).toBe("success");
   });
 
   it("computes totals with shipping, discount and tax", () => {
@@ -29,9 +29,9 @@ describe("OrderSummary · ready", () => {
 
   it("follows the provider locale for labels and number formats", () => {
     render(
-      <MotifspanProvider locale="de-DE">
+      <MitenaProvider locale="de-DE">
         <OrderSummary status="ready" order={sampleOrder} />
-      </MotifspanProvider>,
+      </MitenaProvider>,
     );
     expect(screen.getByRole("region", { name: "Bestellung #10482" })).toBeTruthy();
     expect(screen.getByText("248,00 €")).toBeTruthy();
@@ -62,7 +62,7 @@ describe("OrderSummary · loading", () => {
     const region = screen.getByRole("region", { name: "Order summary" });
     expect(region.getAttribute("aria-busy")).toBe("true");
     expect(screen.getByRole("status").textContent).toBe("Loading your order");
-    expect(region.querySelectorAll(".ms-skeleton").length).toBeGreaterThan(0);
+    expect(region.querySelectorAll(".mi-skeleton").length).toBeGreaterThan(0);
     expect(region.textContent).not.toContain("€");
   });
 
@@ -105,16 +105,16 @@ describe("OrderSummary · error", () => {
 });
 
 describe("OrderSummary · theming and SSR", () => {
-  it("uses only Motifspan parts and data hooks, so themes apply through tokens", () => {
+  it("uses only Mitena parts and data hooks, so themes apply through tokens", () => {
     render(
       <ThemeScope theme="dark" brand="pomegranate">
         <OrderSummary status="ready" order={sampleOrder} />
       </ThemeScope>,
     );
     const region = screen.getByRole("region");
-    expect(region.classList.contains("ms-card")).toBe(true);
+    expect(region.classList.contains("mi-card")).toBe(true);
     expect(region.dataset.variant).toBe("outlined");
-    expect(region.closest("[data-ms-theme='dark'][data-ms-brand='pomegranate']")).toBeTruthy();
+    expect(region.closest("[data-mi-theme='dark'][data-mi-brand='pomegranate']")).toBeTruthy();
     expect(region.getAttribute("style")).toBeNull();
   });
 

@@ -1,8 +1,8 @@
 {
   "$schema": "../../packages/registry/schema/registry.schema.json",
-  "name": "@acme/motifspan-extension",
+  "name": "@acme/mitena-extension",
   "version": "0.1.0",
-  "extends": { "registry": "@motifspan/registry", "range": "^0.1.0" },
+  "extends": { "registry": "@mitena/registry", "range": "^0.1.0" },
   "components": [
     {
       "id": "acme/order-summary",
@@ -21,10 +21,10 @@
           "Ready formats every amount with Intl.NumberFormat in the order's currency and the active locale."
         ]
       },
-      "dependencies": ["motifspan/card", "motifspan/badge", "motifspan/button", "motifspan/skeleton", "motifspan/callout"],
+      "dependencies": ["mitena/card", "mitena/badge", "mitena/button", "mitena/skeleton", "mitena/callout"],
       "states": ["ready", "loading", "error"],
       "adapters": {
-        "react": { "status": "supported", "package": "@acme/motifspan-extension", "export": "OrderSummary", "example": "examples/order-summary/react.tsx" },
+        "react": { "status": "supported", "package": "@acme/mitena-extension", "export": "OrderSummary", "example": "examples/order-summary/react.tsx" },
         "astro": { "status": "unavailable", "note": "Embed the React component as an island with client:visible. A native Astro version can be added under its own adapter entry." },
         "alpine": { "status": "unavailable", "note": "Not planned for this extension." },
         "html": { "status": "unavailable", "note": "Not planned for this extension." },

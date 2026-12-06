@@ -14,7 +14,7 @@
         "mainComponent": {
           "name": "Variant=Outlined, Padding=Medium",
           "componentSetName": "Card",
-          "description": "msid:motifspan/card"
+          "description": "miid:mitena/card"
         },
         "componentProperties": {
           "Variant": {
@@ -34,7 +34,7 @@
             "mainComponent": {
               "name": "Shape=Text",
               "componentSetName": "Skeleton",
-              "description": "msid:motifspan/skeleton"
+              "description": "miid:mitena/skeleton"
             },
             "componentProperties": {
               "Shape": {
@@ -50,7 +50,7 @@
             "mainComponent": {
               "name": "Shape=Rect",
               "componentSetName": "Skeleton",
-              "description": "msid:motifspan/skeleton"
+              "description": "miid:mitena/skeleton"
             },
             "componentProperties": {
               "Shape": {

@@ -17,7 +17,7 @@
         "mainComponent": {
           "name": "State=Ready",
           "componentSetName": "Order Summary",
-          "description": "msid:acme/order-summary"
+          "description": "miid:acme/order-summary"
         },
         "componentProperties": {
           "State": {
@@ -33,7 +33,7 @@
         "mainComponent": {
           "name": "Intent=Secondary, Size=Large",
           "componentSetName": "Button",
-          "description": "msid:motifspan/button"
+          "description": "miid:mitena/button"
         },
         "componentProperties": {
           "Intent": {

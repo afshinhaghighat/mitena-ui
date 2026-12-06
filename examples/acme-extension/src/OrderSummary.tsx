@@ -1,5 +1,5 @@
 import { useId, type HTMLAttributes, type ReactNode } from "react";
-import { Badge, Button, Callout, Card, CardBody, CardFooter, CardHeader, CardTitle, Skeleton, useMotifspan, type BadgeProps } from "@motifspan/react";
+import { Badge, Button, Callout, Card, CardBody, CardFooter, CardHeader, CardTitle, Skeleton, useMitena, type BadgeProps } from "@mitena/react";
 import { labelsFor, type OrderSummaryLabels } from "./labels.ts";
 
 export interface OrderLine {
@@ -30,7 +30,7 @@ export interface OrderSummaryProps extends Omit<HTMLAttributes<HTMLElement>, "ch
   /** Required when `status` is "ready". */
   order?: Order;
   status: OrderSummaryStatus;
-  /** BCP 47 locale for labels and currency. Defaults to the nearest MotifspanProvider. */
+  /** BCP 47 locale for labels and currency. Defaults to the nearest MitenaProvider. */
   locale?: string;
   /** Called by the retry button in the error state. */
   onRetry?: () => void;
@@ -53,11 +53,11 @@ export function orderTotals(order: Order) {
 
 /**
  * A fork-owned composition (`acme/order-summary`) built only from public
- * Motifspan exports: Card, Badge, Button, Callout and Skeleton. All visual
- * decisions come from Motifspan tokens, so any theme override applies.
+ * Mitena exports: Card, Badge, Button, Callout and Skeleton. All visual
+ * decisions come from Mitena tokens, so any theme override applies.
  */
 export function OrderSummary({ order, status, locale, onRetry, retrying = false, actions, labels: overrides, headingLevel = 2, className, ...rest }: OrderSummaryProps) {
-  const context = useMotifspan();
+  const context = useMitena();
   const lang = locale ?? context.locale;
   const t = labelsFor(lang, overrides);
   const headingId = useId();
@@ -71,7 +71,7 @@ export function OrderSummary({ order, status, locale, onRetry, retrying = false,
           <CardTitle as={Heading} id={headingId}>{t.heading}</CardTitle>
         </CardHeader>
         <CardBody>
-          <p className="ms-visually-hidden" role="status">{t.loading}</p>
+          <p className="mi-visually-hidden" role="status">{t.loading}</p>
           <div className="acme-order-summary__skeleton" aria-hidden="true">
             <Skeleton width="45%" />
             <Skeleton width="80%" />

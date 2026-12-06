@@ -211,19 +211,19 @@ const componentsPage = (figma) => figma.root.children.find((p) => p.name === "Co
 test("imports the variables and builds Button and Dialog from the registry", async () => {
   const fake = fakeFigma();
   const message = await run(fake);
-  assert.match(message, /^Motifspan: \d+ variables in 4 collections, 12 Button and 9 Dialog variants are up to date\.$/, message);
+  assert.match(message, /^Mitena: \d+ variables in 4 collections, 12 Button and 9 Dialog variants are up to date\.$/, message);
 
   const page = componentsPage(fake.figma);
   const sets = page.children.filter((n) => n.type === "COMPONENT_SET");
   assert.deepEqual(sets.map((s) => s.name), ["Button", "Dialog"]);
   const [button, dialog] = sets;
-  assert.equal(button.description, "msid:motifspan/button");
-  assert.equal(dialog.description, "msid:motifspan/dialog");
+  assert.equal(button.description, "miid:mitena/button");
+  assert.equal(dialog.description, "miid:mitena/dialog");
 
   // Variant names match the registry's Figma property options exactly.
   const figmaProps = (id) => registry.components.find((c) => c.id === id).figma.properties;
-  const intents = Object.keys(figmaProps("motifspan/button").Intent.values);
-  const sizes = Object.keys(figmaProps("motifspan/button").Size.values);
+  const intents = Object.keys(figmaProps("mitena/button").Intent.values);
+  const sizes = Object.keys(figmaProps("mitena/button").Size.values);
   assert.deepEqual(new Set(button.children.map((c) => c.name)), new Set(intents.flatMap((i) => sizes.map((s) => `Intent=${i}, Size=${s}`))));
   assert.deepEqual(Object.values(button.definitions).map((d) => d.type).sort(), ["BOOLEAN", "BOOLEAN", "TEXT"]);
   assert.deepEqual(Object.keys(button.definitions).map((k) => k.split("#")[0]).sort(), ["Disabled", "Label", "Loading"]);

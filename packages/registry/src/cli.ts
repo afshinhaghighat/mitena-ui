@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * motifspan-registry — offline registry tooling.
+ * mitena-registry — offline registry tooling.
  *
- *   motifspan-registry validate [registry.json] [--root <dir>]
- *   motifspan-registry resolve <figma-fixture.json> --framework react [--registry fork.json]... [--json]
- *   motifspan-registry codeconnect --out <dir> [--links figma-links.json]
- *   motifspan-registry info <id> [--framework react]
+ *   mitena-registry validate [registry.json] [--root <dir>]
+ *   mitena-registry resolve <figma-fixture.json> --framework react [--registry fork.json]... [--json]
+ *   mitena-registry codeconnect --out <dir> [--links figma-links.json]
+ *   mitena-registry info <id> [--framework react]
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { flatten, sources } from "@motifspan/tokens";
+import { flatten, sources } from "@mitena/tokens";
 import { registry as upstream, figmaLinks } from "./data.ts";
 import { generateCodeConnect } from "./codeconnect.ts";
 import { formatReport, resolveFigma, type FigmaFixture } from "./resolve.ts";
@@ -41,7 +41,7 @@ if (command === "validate") {
   console.log(`\n${target.name}@${target.version}: ${target.components.length} components, ${errors} error(s), ${diagnostics.length - errors} warning(s).`);
   process.exit(errors ? 1 : 0);
 } else if (command === "resolve") {
-  const file = positional[0] ?? fail("Usage: motifspan-registry resolve <fixture.json> --framework <react|astro|alpine|html|vue|angular>");
+  const file = positional[0] ?? fail("Usage: mitena-registry resolve <fixture.json> --framework <react|astro|alpine|html|vue|angular>");
   const framework = (value("--framework") ?? "react") as AdapterName;
   if (!(ADAPTERS as readonly string[]).includes(framework)) fail(`Unknown framework "${framework}". Use one of: ${ADAPTERS.join(", ")}.`);
   const forks = values("--registry").map((p) => readJson<Registry>(p));
@@ -58,7 +58,7 @@ if (command === "validate") {
   console.log(args.includes("--json") ? JSON.stringify(report, null, 2) : formatReport(report));
   process.exit(hasErrors(report.diagnostics) && !args.includes("--allow-unmapped") ? 1 : 0);
 } else if (command === "codeconnect") {
-  const out = value("--out") ?? fail("Usage: motifspan-registry codeconnect --out <dir> [--links figma-links.json] [--registry r.json]");
+  const out = value("--out") ?? fail("Usage: mitena-registry codeconnect --out <dir> [--links figma-links.json] [--registry r.json]");
   const links = value("--links") ? readJson<FigmaLinks>(value("--links")!) : figmaLinks;
   const target = value("--registry") ? readJson<Registry>(value("--registry")!) : upstream;
   const files = generateCodeConnect(target, links);
@@ -70,13 +70,13 @@ if (command === "validate") {
   const unresolved = files.filter((f) => f.contents.includes("UNRESOLVED")).length;
   console.log(`Wrote ${files.length} files to ${out}${unresolved ? ` (${unresolved} with unresolved Figma links)` : ""}.`);
 } else if (command === "info") {
-  const id = positional[0] ?? fail("Usage: motifspan-registry info <id>");
-  const entry = upstream.components.find((c) => c.id === id || c.id === `motifspan/${id}`) ?? fail(`No component "${id}".`, 1);
+  const id = positional[0] ?? fail("Usage: mitena-registry info <id>");
+  const entry = upstream.components.find((c) => c.id === id || c.id === `mitena/${id}`) ?? fail(`No component "${id}".`, 1);
   console.log(`${entry.name} (${entry.id}) — ${entry.status}\n${entry.description}\n`);
   for (const [name, a] of Object.entries(entry.adapters)) {
     console.log(`  ${name.padEnd(8)} ${a?.status.padEnd(12)} ${a?.status === "unavailable" ? (a.note ?? "") : `${a?.export} from ${a?.importPath ?? a?.package}`}`);
   }
 } else {
-  console.log("motifspan-registry <validate | resolve | codeconnect | info>\nSee https://afshinhaghighat.github.io/motifspan-ui/figma/");
+  console.log("mitena-registry <validate | resolve | codeconnect | info>\nSee https://afshinhaghighat.github.io/mitena-ui/figma/");
   process.exit(command ? 2 : 0);
 }

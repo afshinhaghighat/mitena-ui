@@ -1,5 +1,5 @@
 {
-  "$comment": "Deliberately broken: an unmapped component, a variant value outside the contract, a copied-library msid and an unknown variable. Used by tests and the diagnostics docs.",
+  "$comment": "Deliberately broken: an unmapped component, a variant value outside the contract, a copied-library miid and an unknown variable. Used by tests and the diagnostics docs.",
   "source": "hand-written fixture",
   "node": {
     "id": "60:1",
@@ -31,7 +31,7 @@
         "mainComponent": {
           "name": "Intent=Tertiary, Size=Medium",
           "componentSetName": "Button",
-          "description": "msid:motifspan/button"
+          "description": "miid:mitena/button"
         },
         "componentProperties": {
           "Intent": {
@@ -55,7 +55,7 @@
         "mainComponent": {
           "name": "Price Tag",
           "componentSetName": "Price Tag",
-          "description": "msid:oldkit/price-tag"
+          "description": "miid:oldkit/price-tag"
         },
         "componentProperties": {}
       }

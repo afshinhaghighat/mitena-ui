@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Button, SegmentedControl, Stack } from "@motifspan/react";
-import { OrderSummary, type OrderSummaryStatus } from "@acme/motifspan-extension";
-import "@acme/motifspan-extension/styles.css";
+import { Button, SegmentedControl, Stack } from "@mitena/react";
+import { OrderSummary, type OrderSummaryStatus } from "@acme/mitena-extension";
+import "@acme/mitena-extension/styles.css";
 import { sampleOrder } from "./data.ts";
 
 /** Switch between the three declared states, and retry from the error state. */
