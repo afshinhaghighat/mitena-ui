@@ -1,0 +1,19 @@
+---
+/**
+ * Registry: mitena/repeater. Repeats a group of fields ("copy markup"). Put one
+ * row's fields in the default slot, using __index__ in ids and names; the
+ * @mitena-ui/dom repeater controller clones it for each new row.
+ */
+interface Props { count?: number; min?: number; max?: number; addLabel?: string; removeLabel?: string; class?: string }
+const { count = 1, min = 1, max, addLabel = "Add another", removeLabel = "Remove row", class: className } = Astro.props;
+const row = await Astro.slots.render("default");
+const remove = `<button type="button" class="mi-icon-button" data-part="remove" aria-label="${removeLabel}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>`;
+const item = (i: number | string) => `<div data-part="item">${row.replaceAll("__index__", String(i))}${remove}</div>`;
+---
+<div class:list={["mi-repeater", className]} data-mi-repeater data-min={min} data-max={max}>
+  <div data-part="items" set:html={Array.from({ length: count }, (_, i) => item(i)).join("")} />
+  <template data-part="template" set:html={item("__index__")} />
+  <button type="button" class="mi-button" data-intent="secondary" data-size="sm" data-part="add"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg> {addLabel}</button>
+  <p data-part="status" class="mi-visually-hidden" aria-live="polite"></p>
+</div>
+<script>import "./form-client.ts";</script>

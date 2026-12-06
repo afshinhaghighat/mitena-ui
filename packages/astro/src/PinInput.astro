@@ -1,0 +1,16 @@
+---
+/** Registry: mitena/pin-input. One box per character for codes and PINs (@mitena-ui/dom PIN input controller). */
+interface Props { length?: number; label: string; name?: string; type?: "numeric" | "alphanumeric"; mask?: boolean; size?: "sm" | "md"; separatorAfter?: number; value?: string; disabled?: boolean; digitLabel?: string; class?: string }
+const { length = 6, label, name, type = "numeric", mask, size = "md", separatorAfter, value = "", disabled, digitLabel = "Character {i} of {n}", class: className } = Astro.props;
+const boxes = Array.from({ length }, (_, i) => i);
+---
+<div class:list={["mi-pin-input", className]} role="group" aria-label={label} data-mi-pin-input data-type={type === "alphanumeric" ? "alphanumeric" : undefined} data-mask={mask ? "" : undefined} data-size={size === "sm" ? "sm" : undefined}>
+  {boxes.map((i) => (
+    <Fragment>
+      <input class="mi-input" value={value[i] ?? ""} inputmode={type === "numeric" ? "numeric" : "text"} autocomplete={i === 0 ? "one-time-code" : "off"} autocapitalize={type === "alphanumeric" ? "characters" : undefined} aria-label={digitLabel.replace("{i}", String(i + 1)).replace("{n}", String(length))} disabled={disabled} />
+      {separatorAfter && i === separatorAfter - 1 && i < length - 1 && <span data-part="separator" aria-hidden="true">–</span>}
+    </Fragment>
+  ))}
+  {name && <input type="hidden" name={name} value={value} />}
+</div>
+<script>import "./form-client.ts";</script>

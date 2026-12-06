@@ -1,0 +1,13 @@
+---
+/** Registry: mitena/input-group. Addons, selects and buttons joined to an input. Put a .mi-input (and optional .mi-select or .mi-button) in the default slot. */
+import type { HTMLAttributes } from "astro/types";
+type Props = HTMLAttributes<"div"> & { prefix?: string; suffix?: string; variant?: "plain" | "filled" };
+const { prefix, suffix, variant = "plain", class: className, ...rest } = Astro.props;
+const hasPrefixSlot = Astro.slots.has("prefix");
+const hasSuffixSlot = Astro.slots.has("suffix");
+---
+<div class:list={["mi-input-group", className]} data-variant={variant === "filled" ? "filled" : undefined} {...rest}>
+  {hasPrefixSlot ? <span data-part="addon"><slot name="prefix" /></span> : prefix && <span data-part="addon">{prefix}</span>}
+  <slot />
+  {hasSuffixSlot ? <span data-part="addon"><slot name="suffix" /></span> : suffix && <span data-part="addon">{suffix}</span>}
+</div>

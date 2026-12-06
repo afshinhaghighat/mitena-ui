@@ -1,0 +1,10 @@
+---
+/** Registry: mitena/time-picker. Combobox of time slots that also accepts typed times; value is HH:MM. */
+import Combobox from "./Combobox.astro";
+import type { FieldProps } from "./field.ts";
+import { formatTime, timeSlots } from "@mitena-ui/core";
+type Props = FieldProps & { value?: string; step?: number; min?: string; max?: string; locale?: string; hour12?: boolean; name?: string; placeholder?: string; disabled?: boolean; id?: string; ariaLabel?: string; class?: string };
+const { step = 30, min = "00:00", max = "23:59", locale = "en", hour12, ...rest } = Astro.props;
+const options = timeSlots({ step, start: min, end: max }).map((t) => ({ value: t, label: formatTime(t, locale, { hour12 }), keywords: t }));
+---
+<Combobox {...rest} options={options} time />

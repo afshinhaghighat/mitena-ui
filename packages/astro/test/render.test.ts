@@ -263,3 +263,99 @@ describe("wayfinding components", async () => {
     expect(menu).toContain('href="#p"');
   });
 });
+
+describe("form controls", async () => {
+  const [
+    { default: InputGroup },
+    { default: FileInput },
+    { default: RangeSlider },
+    { default: ColorPicker },
+    { default: NumberInput },
+    { default: StrongPassword },
+    { default: CharacterCount },
+    { default: PinInput },
+    { default: Repeater },
+    { default: SearchBox },
+    { default: Combobox },
+    { default: TimePicker },
+  ] = await Promise.all([
+    import("../src/InputGroup.astro"),
+    import("../src/FileInput.astro"),
+    import("../src/RangeSlider.astro"),
+    import("../src/ColorPicker.astro"),
+    import("../src/NumberInput.astro"),
+    import("../src/StrongPassword.astro"),
+    import("../src/CharacterCount.astro"),
+    import("../src/PinInput.astro"),
+    import("../src/Repeater.astro"),
+    import("../src/SearchBox.astro"),
+    import("../src/Combobox.astro"),
+    import("../src/TimePicker.astro"),
+  ]);
+
+  it("renders input group addons", async () => {
+    const html = await render(InputGroup, { prefix: "https://", variant: "filled" }, { default: '<input class="mi-input">' });
+    expect(html).toContain('data-variant="filled"');
+    expect(html).toContain('<span data-part="addon">https://</span>');
+  });
+
+  it("renders file input, range and color picker markup for their controllers", async () => {
+    const file = await render(FileInput, { multiple: true, accept: ".pdf", maxSize: 1000, hint: "PDF only" });
+    expect(file).toContain("data-mi-file-input");
+    expect(file).toContain('data-max-size="1000"');
+    expect(file).toContain('accept=".pdf"');
+    const range = await render(RangeSlider, { label: "Volume", value: 25, suffix: "%" });
+    expect(range).toContain("--_fill:25%");
+    expect(range).toContain('for="mi-volume"');
+    expect(range).toMatch(/<output[^>]*>25%<\/output>/);
+    const color = await render(ColorPicker, { value: "#0f766e", swatches: [{ value: "#0f766e", label: "Jade" }] });
+    expect(color).toContain('type="color"');
+    expect(color).toContain('aria-pressed="true"');
+  });
+
+  it("renders number input, strong password and character count inside a Field", async () => {
+    const num = await render(NumberInput, { label: "Guests", min: 1, max: 8, value: 2 });
+    expect(num).toContain("data-mi-number-input");
+    expect(num).toContain('for="mi-guests"');
+    expect(num).toContain('aria-label="Increase"');
+    const pw = await render(StrongPassword, { label: "New password", rules: ["min:12", "number"] });
+    expect(pw).toContain("data-mi-strong-password");
+    expect(pw).toContain('data-rule="min:12"');
+    expect(pw).toContain("At least 12 characters");
+    expect(pw).toContain('aria-describedby="mi-new-password-rules"');
+    const count = await render(CharacterCount, { label: "Bio", max: 100, value: "Hello" });
+    expect(count).toContain('data-max="100"');
+    expect(count).toContain("5 / 100");
+  });
+
+  it("renders PIN boxes, repeater rows and a search box", async () => {
+    const pin = await render(PinInput, { label: "Code", length: 4, separatorAfter: 2, name: "code" });
+    expect(pin.match(/aria-label="Character \d of 4"/g)).toHaveLength(4);
+    expect(pin).toContain('data-part="separator"');
+    expect(pin).toContain('name="code"');
+    const rep = await render(Repeater, { count: 2, max: 4 }, { default: '<input id="n-__index__" class="mi-input">' });
+    expect(rep).toContain('id="n-0"');
+    expect(rep).toContain('id="n-1"');
+    expect(rep).toContain('id="n-__index__"');
+    expect(rep).toContain('data-max="4"');
+    const search = await render(SearchBox, { shortcut: "/", "aria-label": "Search" });
+    expect(search).toContain('data-shortcut="/"');
+    expect(search).toContain('aria-keyshortcuts="/"');
+  });
+
+  it("renders combobox, advanced select and time picker", async () => {
+    const options = [{ value: "ada", label: "Ada Lovelace" }, { value: "grace", label: "Grace Hopper" }];
+    const single = await render(Combobox, { label: "Assignee", options, value: "grace", name: "who" });
+    expect(single).toContain('role="combobox"');
+    expect(single).toContain('value="Grace Hopper"');
+    expect(single).toContain('data-value="grace" aria-selected="true"');
+    const multi = await render(Combobox, { ariaLabel: "Topics", options, value: ["ada", "grace"], multiple: true });
+    expect(multi).toContain("data-multiple");
+    expect(multi).toContain('aria-multiselectable="true"');
+    expect(multi).toContain('data-value="ada,grace"');
+    const time = await render(TimePicker, { label: "Starts", min: "09:00", max: "10:00", value: "09:30" });
+    expect(time).toContain("data-time");
+    expect((time.match(/role="option"/g) ?? []).length).toBe(3);
+    expect(time).toMatch(/data-value="09:30"[^>]*aria-selected="true"/);
+  });
+});
