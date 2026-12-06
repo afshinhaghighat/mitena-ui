@@ -5957,7 +5957,7 @@
       "modeId": "mode:components:value",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:border-strong"
+        "id": "var:border"
       }
     },
     {
