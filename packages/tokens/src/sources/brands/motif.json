@@ -132,7 +132,7 @@
     },
     "font-heading": {
       "$type": "fontFamily",
-      "$value": "{font.family.playfair}"
+      "$value": "{font.family.montserrat}"
     },
     "font-mono": {
       "$type": "fontFamily",
