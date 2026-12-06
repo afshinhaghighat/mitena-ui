@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { cx, nextSort, selectionState, sortRows, type SortState } from "@motifspan/core";
+import { cx, nextSort, selectionState, sortRows, type SortState } from "@mitena/core";
 import { Checkbox } from "./forms.tsx";
 import { Skeleton } from "./display.tsx";
-import { useMessages, useMotifspan } from "./provider.tsx";
+import { useMessages, useMitena } from "./provider.tsx";
 
 export interface Column<T> {
   key: string;
@@ -63,7 +63,7 @@ export function DataTable<T>({
   className,
 }: DataTableProps<T>) {
   const messages = useMessages();
-  const { locale } = useMotifspan();
+  const { locale } = useMitena();
   const [innerSort, setInnerSort] = useState<SortState | null>(defaultSort);
   const [innerSelected, setInnerSelected] = useState<string[]>(defaultSelected);
   const [announcement, setAnnouncement] = useState("");
@@ -98,22 +98,22 @@ export function DataTable<T>({
 
   const colCount = columns.length + (selectable ? 1 : 0);
   return (
-    <div className="ms-stack" data-gap="3">
+    <div className="mi-stack" data-gap="3">
       {selectable && bulkActions && selected.length > 0 && (
-        <div className="ms-bulk-bar" role="region" aria-label={messages.selectedCount(selected.length)}>
+        <div className="mi-bulk-bar" role="region" aria-label={messages.selectedCount(selected.length)}>
           <strong>{messages.selectedCount(selected.length)}</strong>
           {bulkActions(selected)}
         </div>
       )}
-      <div className="ms-table-wrap" tabIndex={0} role="region" aria-label={typeof caption === "string" ? caption : undefined}>
-        <table className={cx("ms-table", className)} aria-busy={loading || undefined}>
-          <caption className={captionHidden ? "ms-visually-hidden" : undefined}>{caption}</caption>
+      <div className="mi-table-wrap" tabIndex={0} role="region" aria-label={typeof caption === "string" ? caption : undefined}>
+        <table className={cx("mi-table", className)} aria-busy={loading || undefined}>
+          <caption className={captionHidden ? "mi-visually-hidden" : undefined}>{caption}</caption>
           <thead>
             <tr>
               {selectable && (
                 <th data-part="select" scope="col">
                   <Checkbox
-                    label={<span className="ms-visually-hidden">{messages.selectAll}</span>}
+                    label={<span className="mi-visually-hidden">{messages.selectAll}</span>}
                     checked={state === "all"}
                     indeterminate={state === "some"}
                     disabled={!ids.length}
@@ -161,7 +161,7 @@ export function DataTable<T>({
                     {selectable && (
                       <td data-part="select">
                         <Checkbox
-                          label={<span className="ms-visually-hidden">{messages.selectRow} {id}</span>}
+                          label={<span className="mi-visually-hidden">{messages.selectRow} {id}</span>}
                           checked={isSelected}
                           onChange={() => setSelected(isSelected ? selected.filter((s) => s !== id) : [...selected, id])}
                         />
@@ -181,7 +181,7 @@ export function DataTable<T>({
           </tbody>
         </table>
       </div>
-      <div className="ms-visually-hidden" role="status" aria-live="polite">{announcement}</div>
+      <div className="mi-visually-hidden" role="status" aria-live="polite">{announcement}</div>
     </div>
   );
 }

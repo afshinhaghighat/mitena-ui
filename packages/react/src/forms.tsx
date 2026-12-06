@@ -14,7 +14,7 @@ import {
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from "react";
-import { cx } from "@motifspan/core";
+import { cx } from "@mitena/core";
 import { useMessages } from "./provider.tsx";
 
 interface FieldContextValue {
@@ -64,7 +64,7 @@ export function Field({ label, hint, error, required = false, optional = false, 
   const errorId = error ? `${controlId}-error` : undefined;
   return (
     <FieldContext.Provider value={{ id: controlId, describedBy: [errorId, hintId].filter(Boolean).join(" ") || undefined, invalid: Boolean(error), required, disabled }}>
-      <div className={cx("ms-field", className)} data-invalid={error ? "" : undefined}>
+      <div className={cx("mi-field", className)} data-invalid={error ? "" : undefined}>
         <label htmlFor={controlId} data-part="label">
           {label}
           {required && <span data-part="required" aria-hidden="true">*</span>}
@@ -79,11 +79,11 @@ export function Field({ label, hint, error, required = false, optional = false, 
 }
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...props }, ref) {
-  return <input ref={ref} className={cx("ms-input", className)} {...useFieldControl(props)} />;
+  return <input ref={ref} className={cx("mi-input", className)} {...useFieldControl(props)} />;
 });
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea({ className, ...props }, ref) {
-  return <textarea ref={ref} className={cx("ms-textarea", className)} {...useFieldControl(props)} />;
+  return <textarea ref={ref} className={cx("mi-textarea", className)} {...useFieldControl(props)} />;
 });
 
 export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
@@ -93,7 +93,7 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select({ className, options, placeholder, children, ...props }, ref) {
   return (
-    <select ref={ref} className={cx("ms-select", className)} {...useFieldControl(props)}>
+    <select ref={ref} className={cx("mi-select", className)} {...useFieldControl(props)}>
       {placeholder && <option value="">{placeholder}</option>}
       {options?.map((o) => (
         <option key={o.value} value={o.value} disabled={o.disabled}>
@@ -107,7 +107,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
 
 export const SearchInput = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function SearchInput({ className, ...props }, ref) {
   return (
-    <div className={cx("ms-search", className)}>
+    <div className={cx("mi-search", className)}>
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6" /><path d="M14 14l4 4" strokeLinecap="round" /></svg>
       <Input ref={ref} type="search" {...props} />
     </div>
@@ -119,9 +119,9 @@ export const PasswordInput = forwardRef<HTMLInputElement, Omit<InputHTMLAttribut
   const [visible, setVisible] = useState(false);
   const controlProps = useFieldControl(props);
   return (
-    <div className={cx("ms-input-group", className)}>
-      <input ref={ref} className="ms-input" type={visible ? "text" : "password"} autoComplete="current-password" {...controlProps} />
-      <button type="button" className="ms-icon-button" aria-label={visible ? messages.hidePassword : messages.showPassword} aria-pressed={visible} aria-controls={controlProps.id} onClick={() => setVisible((v) => !v)} disabled={controlProps.disabled}>
+    <div className={cx("mi-input-group", className)}>
+      <input ref={ref} className="mi-input" type={visible ? "text" : "password"} autoComplete="current-password" {...controlProps} />
+      <button type="button" className="mi-icon-button" aria-label={visible ? messages.hidePassword : messages.showPassword} aria-pressed={visible} aria-controls={controlProps.id} onClick={() => setVisible((v) => !v)} disabled={controlProps.disabled}>
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
           <path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" />
           <circle cx="10" cy="10" r="2.5" />
@@ -144,7 +144,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
     if (inner.current) inner.current.indeterminate = indeterminate;
   }, [indeterminate]);
   return (
-    <label className={cx("ms-choice", className)}>
+    <label className={cx("mi-choice", className)}>
       <input
         ref={(el) => {
           inner.current = el;
@@ -152,7 +152,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
           else if (forwarded) forwarded.current = el;
         }}
         type="checkbox"
-        className="ms-checkbox"
+        className="mi-checkbox"
         aria-checked={indeterminate ? "mixed" : undefined}
         {...props}
       />
@@ -171,8 +171,8 @@ export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
 
 export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch({ label, description, className, ...props }, ref) {
   return (
-    <label className={cx("ms-choice", className)} style={{ alignItems: "center" }}>
-      <input ref={ref} type="checkbox" role="switch" className="ms-switch" {...props} />
+    <label className={cx("mi-choice", className)} style={{ alignItems: "center" }}>
+      <input ref={ref} type="checkbox" role="switch" className="mi-switch" {...props} />
       <span>
         {label}
         {description && <span data-part="description">{description}</span>}
@@ -204,16 +204,16 @@ export interface RadioGroupProps extends Omit<FieldsetHTMLAttributes<HTMLFieldSe
 export function RadioGroup({ legend, name, options, value, defaultValue, onValueChange, orientation = "vertical", error, required, className, ...rest }: RadioGroupProps) {
   const errorId = useId();
   return (
-    <fieldset className={cx("ms-radio-group", className)} data-orientation={orientation} aria-describedby={error ? errorId : undefined} aria-invalid={error ? true : undefined} {...rest}>
+    <fieldset className={cx("mi-radio-group", className)} data-orientation={orientation} aria-describedby={error ? errorId : undefined} aria-invalid={error ? true : undefined} {...rest}>
       <legend>
         {legend}
-        {required && <span style={{ color: "var(--ms-danger)" }} aria-hidden="true"> *</span>}
+        {required && <span style={{ color: "var(--mi-danger)" }} aria-hidden="true"> *</span>}
       </legend>
       {options.map((o) => (
-        <label key={o.value} className="ms-choice">
+        <label key={o.value} className="mi-choice">
           <input
             type="radio"
-            className="ms-radio"
+            className="mi-radio"
             name={name}
             value={o.value}
             disabled={o.disabled}
@@ -229,7 +229,7 @@ export function RadioGroup({ legend, name, options, value, defaultValue, onValue
         </label>
       ))}
       {error && (
-        <p id={errorId} className="ms-field" style={{ margin: 0 }}>
+        <p id={errorId} className="mi-field" style={{ margin: 0 }}>
           <span data-part="error">{error}</span>
         </p>
       )}
@@ -250,7 +250,7 @@ export interface SegmentedControlProps {
 /** Single choice among a few options, built on native radios. */
 export function SegmentedControl({ label, name, options, value, defaultValue, onValueChange, className }: SegmentedControlProps) {
   return (
-    <div role="radiogroup" aria-label={label} className={cx("ms-segmented", className)}>
+    <div role="radiogroup" aria-label={label} className={cx("mi-segmented", className)}>
       {options.map((o) => (
         <label key={o.value}>
           <input
@@ -287,7 +287,7 @@ export function ErrorSummary({ errors, title, className }: ErrorSummaryProps) {
   }, [errors.length]);
   if (!errors.length) return null;
   return (
-    <div ref={ref} tabIndex={-1} role="alert" aria-labelledby={titleId} className={cx("ms-error-summary", className)}>
+    <div ref={ref} tabIndex={-1} role="alert" aria-labelledby={titleId} className={cx("mi-error-summary", className)}>
       <h2 id={titleId} data-part="title">{title ?? messages.errorSummaryTitle(errors.length)}</h2>
       <ul>
         {errors.map((e) => (

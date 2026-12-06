@@ -42,7 +42,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     return id;
   }, []);
   const region = (
-    <div className="ms-toast-region" role="status" aria-live="polite" aria-relevant="additions">
+    <div className="mi-toast-region" role="status" aria-live="polite" aria-relevant="additions">
       {toasts.map((t) => (
         <Toast key={t.id} item={t} onDismiss={() => dismiss(t.id)} />
       ))}
@@ -66,7 +66,7 @@ function Toast({ item, onDismiss }: { item: ToastItem; onDismiss: () => void }) 
     return () => clearTimeout(timer);
   }, [item.duration, paused, onDismiss]);
   return (
-    <div className="ms-toast" data-tone={item.tone ?? "info"} onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+    <div className="mi-toast" data-tone={item.tone ?? "info"} onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       <div data-part="body">
         <div data-part="title">{item.title}</div>
         {item.description && <div>{item.description}</div>}

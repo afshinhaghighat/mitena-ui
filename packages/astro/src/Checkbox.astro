@@ -3,7 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 type Props = Omit<HTMLAttributes<"input">, "type"> & { label: string; description?: string; switch?: boolean };
 const { label, description, switch: isSwitch = false, class: className, ...rest } = Astro.props;
 ---
-<label class:list={["ms-choice", className]} style={isSwitch ? "align-items: center" : undefined}>
-  <input type="checkbox" class={isSwitch ? "ms-switch" : "ms-checkbox"} role={isSwitch ? "switch" : undefined} {...rest} />
+<label class:list={["mi-choice", className]} style={isSwitch ? "align-items: center" : undefined}>
+  <input type="checkbox" class={isSwitch ? "mi-switch" : "mi-checkbox"} role={isSwitch ? "switch" : undefined} {...rest} />
   <span>{label}{description && <span data-part="description">{description}</span>}</span>
 </label>

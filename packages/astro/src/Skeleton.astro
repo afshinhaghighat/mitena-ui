@@ -1,8 +1,8 @@
 ---
-/** Decorative placeholder; mark the loading region aria-busy. Registry: motifspan/skeleton */
-import { skeletonContract, resolveVariants } from "@motifspan/core";
+/** Decorative placeholder; mark the loading region aria-busy. Registry: mitena/skeleton */
+import { skeletonContract, resolveVariants } from "@mitena/core";
 interface Props { shape?: (typeof skeletonContract.variants.shape)[number]; width?: string; height?: string; class?: string }
 const { shape, width, height, class: className } = Astro.props;
 const v = resolveVariants(skeletonContract, { shape });
 ---
-<span aria-hidden="true" class:list={["ms-skeleton", className]} data-shape={v.shape} style={{ inlineSize: width, blockSize: height }}></span>
+<span aria-hidden="true" class:list={["mi-skeleton", className]} data-shape={v.shape} style={{ inlineSize: width, blockSize: height }}></span>

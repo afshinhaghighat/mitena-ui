@@ -13,13 +13,13 @@ type Props = HTMLAttributes<"fieldset"> & {
 const { legend, name, options, value, orientation = "vertical", required, error, class: className, ...rest } = Astro.props;
 const errorId = error ? `${name}-error` : undefined;
 ---
-<fieldset class:list={["ms-radio-group", className]} data-orientation={orientation} aria-describedby={errorId} {...rest}>
-  <legend>{legend}{required && <span style="color: var(--ms-danger)" aria-hidden="true"> *</span>}</legend>
+<fieldset class:list={["mi-radio-group", className]} data-orientation={orientation} aria-describedby={errorId} {...rest}>
+  <legend>{legend}{required && <span style="color: var(--mi-danger)" aria-hidden="true"> *</span>}</legend>
   {options.map((o) => (
-    <label class="ms-choice">
-      <input type="radio" class="ms-radio" name={name} value={o.value} checked={o.value === value} disabled={o.disabled} required={required} aria-invalid={error ? "true" : undefined} />
+    <label class="mi-choice">
+      <input type="radio" class="mi-radio" name={name} value={o.value} checked={o.value === value} disabled={o.disabled} required={required} aria-invalid={error ? "true" : undefined} />
       <span>{o.label}{o.description && <span data-part="description">{o.description}</span>}</span>
     </label>
   ))}
-  {error && <p id={errorId} class="ms-field" style="margin: 0"><span data-part="error">{error}</span></p>}
+  {error && <p id={errorId} class="mi-field" style="margin: 0"><span data-part="error">{error}</span></p>}
 </fieldset>

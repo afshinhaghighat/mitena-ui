@@ -1,4 +1,4 @@
-export { MotifspanProvider, ThemeScope, useMessages, useMotifspan, usePortalContainer, type MotifspanProviderProps, type ThemeScopeProps } from "./provider.tsx";
+export { MitenaProvider, ThemeScope, useMessages, useMitena, usePortalContainer, type MitenaProviderProps, type ThemeScopeProps } from "./provider.tsx";
 export { Button, IconButton, ButtonGroup, type ButtonProps, type IconButtonProps, type ButtonGroupProps, type ButtonIntent, type ButtonSize } from "./Button.tsx";
 export { Dialog, AlertDialog, Drawer, type DialogProps, type AlertDialogProps, type DrawerProps } from "./Dialog.tsx";
 export * from "./display.tsx";

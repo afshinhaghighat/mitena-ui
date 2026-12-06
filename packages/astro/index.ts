@@ -1,10 +1,10 @@
 /**
- * @motifspan/astro: native Astro components. Import from the root or deep-import
- * a single component (`@motifspan/astro/Button.astro`).
+ * @mitena/astro: native Astro components. Import from the root or deep-import
+ * a single component (`@mitena/astro/Button.astro`).
  *
  * Static components render HTML only. Dialog, Tabs, Menu and Header (drawer)
  * carry Alpine directives and load the shared Alpine + HTMX client layer
- * (`@motifspan/astro/client`) from one hoisted script.
+ * (`@mitena/astro/client`) from one hoisted script.
  */
 export { default as Accordion } from "./src/Accordion.astro";
 export { default as Avatar } from "./src/Avatar.astro";

@@ -1,10 +1,10 @@
 ---
 /**
  * Native Astro button. Renders <a> when `href` is set. No client JavaScript.
- * Registry: motifspan/button
+ * Registry: mitena/button
  */
 import type { HTMLAttributes } from "astro/types";
-import { buttonContract, resolveVariants } from "@motifspan/core";
+import { buttonContract, resolveVariants } from "@mitena/core";
 
 type Props = (HTMLAttributes<"button"> | HTMLAttributes<"a">) & {
   intent?: (typeof buttonContract.variants.intent)[number];
@@ -19,7 +19,7 @@ const v = resolveVariants(buttonContract, { intent, size });
 const Tag = href ? "a" : "button";
 ---
 <Tag
-  class:list={["ms-button", className]}
+  class:list={["mi-button", className]}
   href={href}
   type={href ? undefined : (type as "button" | "submit" | "reset")}
   data-intent={v.intent}
@@ -30,7 +30,7 @@ const Tag = href ? "a" : "button";
   aria-disabled={loading ? "true" : undefined}
   {...rest}
 >
-  {loading && <span class="ms-spinner" data-part="spinner" aria-hidden="true"></span>}
+  {loading && <span class="mi-spinner" data-part="spinner" aria-hidden="true"></span>}
   {Astro.slots.has("icon") && !loading && <span data-part="icon" aria-hidden="true"><slot name="icon" /></span>}
   <span data-part="label"><slot /></span>
 </Tag>

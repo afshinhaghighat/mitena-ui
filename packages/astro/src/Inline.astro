@@ -3,4 +3,4 @@ import type { HTMLAttributes } from "astro/types";
 type Props = HTMLAttributes<"div"> & { gap?: 1 | 2 | 3 | 4 | 6 | 8; justify?: "start" | "between" | "end"; nowrap?: boolean; as?: "div" | "ul" | "nav" };
 const { gap, justify, nowrap, as: Tag = "div", class: className, ...rest } = Astro.props;
 ---
-<Tag class:list={["ms-inline", className]} data-gap={gap} data-justify={justify} data-nowrap={nowrap ? "" : undefined} {...rest}><slot /></Tag>
+<Tag class:list={["mi-inline", className]} data-gap={gap} data-justify={justify} data-nowrap={nowrap ? "" : undefined} {...rest}><slot /></Tag>

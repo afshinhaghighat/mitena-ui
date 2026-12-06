@@ -1,9 +1,9 @@
 ---
-/** Registry: motifspan/badge */
+/** Registry: mitena/badge */
 import type { HTMLAttributes } from "astro/types";
-import { badgeContract, resolveVariants } from "@motifspan/core";
+import { badgeContract, resolveVariants } from "@mitena/core";
 type Props = HTMLAttributes<"span"> & { tone?: (typeof badgeContract.variants.tone)[number]; dot?: boolean };
 const { tone, dot, class: className, ...rest } = Astro.props;
 const v = resolveVariants(badgeContract, { tone });
 ---
-<span class:list={["ms-badge", className]} data-tone={v.tone} {...rest}>{dot && <span data-part="dot" aria-hidden="true"></span>}<slot /></span>
+<span class:list={["mi-badge", className]} data-tone={v.tone} {...rest}>{dot && <span data-part="dot" aria-hidden="true"></span>}<slot /></span>

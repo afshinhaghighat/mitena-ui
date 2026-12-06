@@ -4,7 +4,7 @@ import { useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup } from "@testing-library/react";
-import { Button, Checkbox, DataTable, Dialog, ErrorSummary, Field, Input, MotifspanProvider, Pagination, Tabs, ThemeScope, paginationRange } from "../src/index.ts";
+import { Button, Checkbox, DataTable, Dialog, ErrorSummary, Field, Input, MitenaProvider, Pagination, Tabs, ThemeScope, paginationRange } from "../src/index.ts";
 
 afterEach(cleanup);
 
@@ -21,9 +21,9 @@ describe("Button", () => {
   it("stays focusable but inert while loading and announces it in the locale", async () => {
     const onClick = vi.fn();
     render(
-      <MotifspanProvider locale="de">
+      <MitenaProvider locale="de">
         <Button loading onClick={onClick}>Save</Button>
-      </MotifspanProvider>,
+      </MitenaProvider>,
     );
     const button = screen.getByRole("button");
     expect(button.getAttribute("aria-busy")).toBe("true");
@@ -75,7 +75,7 @@ describe("Dialog", () => {
       </ThemeScope>,
     );
     const dialog = document.querySelector("dialog")!;
-    expect(dialog.closest("[data-ms-theme]")?.getAttribute("data-ms-theme")).toBe("dark");
+    expect(dialog.closest("[data-mi-theme]")?.getAttribute("data-mi-theme")).toBe("dark");
     expect(dialog.closest("[dir]")?.getAttribute("dir")).toBe("rtl");
     expect(screen.getByRole("button", { name: "بستن", hidden: true })).toBeTruthy();
   });
@@ -179,7 +179,7 @@ describe("SSR", () => {
         <DataTable caption="Orders" columns={[{ key: "id", header: "ID" }]} rows={[{ id: "1" }]} getRowId={(r) => r.id} />
       </ThemeScope>,
     );
-    expect(html).toContain('class="ms-dialog"');
+    expect(html).toContain('class="mi-dialog"');
     expect(html).toContain('role="tablist"');
   });
 });

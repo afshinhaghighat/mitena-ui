@@ -3,4 +3,4 @@ import type { HTMLAttributes } from "astro/types";
 type Props = HTMLAttributes<"div"> & { gap?: 1 | 2 | 3 | 4 | 6 | 8; as?: "div" | "ul" | "ol" | "section" | "form" };
 const { gap, as: Tag = "div", class: className, ...rest } = Astro.props;
 ---
-<Tag class:list={["ms-stack", className]} data-gap={gap} {...rest}><slot /></Tag>
+<Tag class:list={["mi-stack", className]} data-gap={gap} {...rest}><slot /></Tag>

@@ -6,7 +6,7 @@ const meta = {
   title: "Overlays/Dialog",
   component: Dialog,
   args: { title: "Invite a teammate", description: "They get an email with a sign-in link.", size: "md", placement: "center" },
-  parameters: { docs: { description: { component: "Registry ID `motifspan/dialog`. Native `<dialog>`: focus moves in on open and returns to the trigger; Escape and backdrop close." } } },
+  parameters: { docs: { description: { component: "Registry ID `mitena/dialog`. Native `<dialog>`: focus moves in on open and returns to the trigger; Escape and backdrop close." } } },
 } satisfies Meta<typeof Dialog>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -18,12 +18,12 @@ export const WithForm: Story = {
       trigger={<Button>Invite</Button>}
       footer={
         <>
-          <Button intent="ghost" data-ms-close>Cancel</Button>
+          <Button intent="ghost" data-mi-close>Cancel</Button>
           <Button type="submit" form="invite-form">Send invite</Button>
         </>
       }
     >
-      <form id="invite-form" className="ms-stack" onSubmit={(e) => e.preventDefault()}>
+      <form id="invite-form" className="mi-stack" onSubmit={(e) => e.preventDefault()}>
         <Field label="Email" required><Input type="email" autoComplete="email" /></Field>
         <Field label="Role"><Select options={[{ value: "editor", label: "Editor" }, { value: "viewer", label: "Viewer" }]} /></Field>
       </form>
@@ -49,7 +49,7 @@ export const Controlled: Story = {
 export const NestedThemeAndRtl: Story = {
   name: "Inherits nested theme and direction",
   render: (args) => (
-    <ThemeScope theme="dark" brand="pomegranate" locale="fa" style={{ padding: 24, borderRadius: 16, background: "var(--ms-surface)" }}>
+    <ThemeScope theme="dark" brand="pomegranate" locale="fa" style={{ padding: 24, borderRadius: 16, background: "var(--mi-surface)" }}>
       <Dialog {...args} title="دعوت از هم‌تیمی" description="یک ایمیل با لینک ورود دریافت می‌کنند." trigger={<Button>باز کردن</Button>}>
         <Field label="ایمیل"><Input type="email" dir="ltr" /></Field>
       </Dialog>

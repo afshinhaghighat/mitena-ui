@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { buttonContract } from "@motifspan/core";
+import { buttonContract } from "@mitena/core";
 import { Button, Inline } from "../src/index.ts";
 
 const meta = {
@@ -10,7 +10,7 @@ const meta = {
     intent: { control: "inline-radio", options: [...buttonContract.variants.intent] },
     size: { control: "inline-radio", options: [...buttonContract.variants.size] },
   },
-  parameters: { docs: { description: { component: "Registry ID `motifspan/button`. Figma: Button (Intent, Size, Label, Loading, Disabled)." } } },
+  parameters: { docs: { description: { component: "Registry ID `mitena/button`. Figma: Button (Intent, Size, Label, Loading, Disabled)." } } },
 } satisfies Meta<typeof Button>;
 export default meta;
 type Story = StoryObj<typeof meta>;

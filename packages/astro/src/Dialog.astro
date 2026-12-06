@@ -1,9 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { dialogContract, getMessages, resolveVariants } from "@motifspan/core";
+import { dialogContract, getMessages, resolveVariants } from "@mitena/core";
 
 type Props = Omit<HTMLAttributes<"dialog">, "role"> & {
-  /** Required: trigger buttons point at it with `data-ms-open="<id>"`. */
+  /** Required: trigger buttons point at it with `data-mi-open="<id>"`. */
   id: string;
   title: string;
   description?: string;
@@ -25,12 +25,12 @@ const {
 } = Astro.props;
 const v = resolveVariants(dialogContract, { size, placement });
 const hasFooter = Astro.slots.has("footer");
-// Alpine state for the dialog; @motifspan/alpine's msDialog does focus, scroll lock and dismissal.
-const alpine = `msDialog(${JSON.stringify({ closeOnEscape, closeOnOutsideClick })})`;
+// Alpine state for the dialog; @mitena/alpine's miDialog does focus, scroll lock and dismissal.
+const alpine = `miDialog(${JSON.stringify({ closeOnEscape, closeOnOutsideClick })})`;
 ---
 <dialog
   id={id}
-  class:list={["ms-dialog", className]}
+  class:list={["mi-dialog", className]}
   x-data={alpine}
   data-size={v.size}
   data-placement={v.placement}
@@ -45,7 +45,7 @@ const alpine = `msDialog(${JSON.stringify({ closeOnEscape, closeOnOutsideClick }
       {description && <p data-part="description" id={`${id}-description`}>{description}</p>}
     </div>
     {!hideCloseButton && (
-      <button type="button" class="ms-icon-button" data-part="close" data-intent="ghost" data-size="md" aria-label={closeLabel} data-ms-close>
+      <button type="button" class="mi-icon-button" data-part="close" data-intent="ghost" data-size="md" aria-label={closeLabel} data-mi-close>
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
       </button>
     )}

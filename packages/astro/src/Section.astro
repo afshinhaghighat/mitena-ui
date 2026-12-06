@@ -3,6 +3,6 @@ import type { HTMLAttributes } from "astro/types";
 type Props = HTMLAttributes<"section"> & { surface?: "sunken" | "brand"; contained?: boolean };
 const { surface, contained = true, class: className, ...rest } = Astro.props;
 ---
-<section class:list={["ms-section", className]} data-surface={surface} {...rest}>
-  {contained ? <div class="ms-container"><slot /></div> : <slot />}
+<section class:list={["mi-section", className]} data-surface={surface} {...rest}>
+  {contained ? <div class="mi-container"><slot /></div> : <slot />}
 </section>

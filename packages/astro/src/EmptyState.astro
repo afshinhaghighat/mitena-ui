@@ -1,11 +1,11 @@
 ---
-/** Slots: default (description), action, art. Registry: motifspan/empty-state */
+/** Slots: default (description), action, art. Registry: mitena/empty-state */
 interface Props { title: string; tone?: "neutral" | "danger"; headingLevel?: 2 | 3 | 4; class?: string }
 const { title, tone = "neutral", headingLevel = 3, class: className } = Astro.props;
 const H = `h${headingLevel}`;
 ---
-<div class:list={["ms-empty-state", className]} data-tone={tone === "danger" ? "danger" : undefined} role={tone === "danger" ? "alert" : undefined}>
-  {Astro.slots.has("art") ? <slot name="art" /> : <span data-part="art" class="ms-motif" aria-hidden="true"></span>}
+<div class:list={["mi-empty-state", className]} data-tone={tone === "danger" ? "danger" : undefined} role={tone === "danger" ? "alert" : undefined}>
+  {Astro.slots.has("art") ? <slot name="art" /> : <span data-part="art" class="mi-motif" aria-hidden="true"></span>}
   <H data-part="title">{title}</H>
   {Astro.slots.has("default") && <p data-part="description"><slot /></p>}
   <slot name="action" />
