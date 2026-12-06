@@ -1,6 +1,6 @@
 {
   "name": "@mitena-ui/integrations",
-  "version": "0.1.0",
+  "version": "0.7.0",
   "description": "Mitena UI themes and accessible wrappers for Chart.js, Leaflet, SortableJS, Tiptap and canvas-confetti, for React and plain HTML.",
   "type": "module",
   "license": "MIT",

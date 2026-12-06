@@ -1,6 +1,6 @@
 {
   "name": "@mitena-ui/motion",
-  "version": "0.1.0",
+  "version": "0.7.0",
   "description": "Animated text effects for Mitena UI, built with Motion: blur, circular, dynamic, focus, glitch, gradient, shimmer, split, typewriter and wavy text. Reduced-motion safe, for React, Astro and plain HTML.",
   "type": "module",
   "license": "MIT",

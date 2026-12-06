@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/registry.schema.json",
   "name": "@mitena-ui/registry",
-  "version": "0.1.0",
+  "version": "0.7.0",
   "components": [
     {
       "id": "mitena/button",
