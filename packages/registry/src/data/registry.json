@@ -3624,6 +3624,92 @@
       },
       "docs": "apps/docs/src/content/components/time-picker.mdx",
       "since": "0.2.0"
+    },
+    {
+      "id": "mitena/context-menu",
+      "name": "Context menu",
+      "status": "beta",
+      "category": "Overlays",
+      "description": "Right-click menu for an area, with icons, shortcuts, checkable items and groups.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "ContextMenu",
+          "example": "apps/docs/src/examples/context-menu/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "ContextMenu",
+          "importPath": "@mitena-ui/astro/ContextMenu.astro",
+          "example": "apps/docs/src/examples/context-menu/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": "[data-mi-context-menu]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/context-menu/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/context-menu.mdx",
+      "since": "0.2.0"
+    },
+    {
+      "id": "mitena/popover",
+      "name": "Popover",
+      "status": "beta",
+      "category": "Overlays",
+      "description": "Non-modal dialog anchored to a trigger, for quick settings, details and small forms.",
+      "adapters": {
+        "react": {
+          "status": "supported",
+          "package": "@mitena-ui/react",
+          "export": "Popover",
+          "example": "apps/docs/src/examples/popover/react.tsx"
+        },
+        "astro": {
+          "status": "supported",
+          "package": "@mitena-ui/astro",
+          "export": "Popover",
+          "importPath": "@mitena-ui/astro/Popover.astro",
+          "example": "apps/docs/src/examples/popover/astro.astro"
+        },
+        "alpine": {
+          "status": "unavailable",
+          "note": "Behavior comes from the framework-free @mitena-ui/dom controller, which the Astro component loads for you."
+        },
+        "html": {
+          "status": "supported",
+          "package": "@mitena-ui/dom",
+          "export": ".mi-popover-panel[popover]",
+          "importPath": "@mitena-ui/dom",
+          "example": "apps/docs/src/examples/popover/html.html"
+        },
+        "vue": {
+          "status": "unavailable",
+          "note": "Not in the Vue slice yet. Use the plain HTML markup with @mitena-ui/styles in your Vue template."
+        },
+        "angular": {
+          "status": "unavailable",
+          "note": "Not in the Angular slice yet. Use the plain HTML markup with @mitena-ui/styles in your Angular template."
+        }
+      },
+      "docs": "apps/docs/src/content/components/popover.mdx",
+      "since": "0.2.0"
     }
   ]
 }

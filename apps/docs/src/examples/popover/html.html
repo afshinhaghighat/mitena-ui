@@ -1,0 +1,19 @@
+<div style="display:flex;flex-wrap:wrap;gap:12px;min-height:300px;align-items:flex-start">
+  <button type="button" class="mi-button" popovertarget="share-html" aria-haspopup="dialog" aria-controls="share-html" aria-expanded="false"><svg style="width:16px;height:16px" aria-hidden="true" class="lucide lucide-share-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> Share</button>
+  <div id="share-html" class="mi-popover-panel" popover="auto" role="dialog" tabindex="-1" aria-labelledby="share-html-title" data-placement="bottom-start">
+    <div data-part="header">
+      <h3 id="share-html-title" data-part="title">Share this board</h3>
+      <button type="button" class="mi-icon-button" data-size="sm" data-part="close" popovertarget="share-html" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <div data-part="body">
+      <div class="mi-stack" data-gap="3" style="min-width:280px">
+        <div class="mi-field"><label for="share-email-html" data-part="label">Email</label><input id="share-email-html" type="email" class="mi-input" placeholder="name@company.com"></div>
+        <div class="mi-field"><label for="share-perm-html" data-part="label">Permission</label><select id="share-perm-html" class="mi-select"><option>Can view</option><option>Can edit</option></select></div>
+      </div>
+    </div>
+    <div data-part="footer">
+      <button type="button" class="mi-button" data-intent="secondary" data-size="sm" popovertarget="share-html" popovertargetaction="hide">Cancel</button>
+      <button type="button" class="mi-button" data-size="sm" popovertarget="share-html" popovertargetaction="hide">Send invite</button>
+    </div>
+  </div>
+</div>
