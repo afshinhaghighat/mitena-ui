@@ -1,4 +1,4 @@
-/* Opt-in global reset. Import "@mitena/styles/reset.css" only if you want it. */
+/* Opt-in global reset. Import "@mitena-ui/styles/reset.css" only if you want it. */
 @layer mitena.reset, mitena.tokens, mitena.overrides, mitena.base, mitena.components, mitena.utilities;
 
 @layer mitena.reset {

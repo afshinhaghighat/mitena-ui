@@ -1,4 +1,4 @@
-import { isPointOutside, shouldDismiss, type DismissOptions, type DismissReason } from "@mitena/core";
+import { isPointOutside, shouldDismiss, type DismissOptions, type DismissReason } from "@mitena-ui/core";
 import { captureFocus, initialFocusTarget } from "./focus.ts";
 
 export interface DialogBehaviorOptions extends DismissOptions {

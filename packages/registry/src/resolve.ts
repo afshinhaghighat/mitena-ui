@@ -1,4 +1,4 @@
-import { contracts, type VariantContract } from "@mitena/core";
+import { contracts, type VariantContract } from "@mitena-ui/core";
 import type { AdapterName, ComponentEntry, Diagnostic, Registry } from "./types.ts";
 
 /**

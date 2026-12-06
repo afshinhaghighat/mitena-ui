@@ -1,2 +1,2 @@
-// Lets TypeScript resolve side-effect imports such as `import "@mitena/styles"`.
+// Lets TypeScript resolve side-effect imports such as `import "@mitena-ui/styles"`.
 export {};

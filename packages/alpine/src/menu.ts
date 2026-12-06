@@ -1,4 +1,4 @@
-import { rovingIndex } from "@mitena/core";
+import { rovingIndex } from "@mitena-ui/core";
 import { bindings, type Bindings, type Magics } from "./types.ts";
 
 type MenuThis = Magics & { open: boolean; uid: string; items(): HTMLElement[]; focusItem(which: "first" | "last"): void };

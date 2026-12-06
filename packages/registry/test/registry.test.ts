@@ -9,7 +9,7 @@ const codes = (r: Registry, upstream?: Registry) => validateRegistry(r, upstream
 const extension: Registry = {
   name: "@acme/mitena-extension",
   version: "1.0.0",
-  extends: { registry: "@mitena/registry", range: "^0.1.0" },
+  extends: { registry: "@mitena-ui/registry", range: "^0.1.0" },
   components: [
     {
       id: "acme/order-summary",
@@ -93,7 +93,7 @@ describe("resolveFigma", () => {
     expect(all.map((r) => r.id)).toEqual(["mitena/card", "mitena/badge", "mitena/button", "mitena/button"]);
     expect(all[1]!.snippet).toBe('<Badge tone="success">Paid</Badge>');
     expect(all[3]!.snippet).toBe('<Button intent="ghost">Download invoice</Button>');
-    expect(new Set(all.map((r) => r.importStatement))).toEqual(new Set(['import { Card } from "@mitena/react";', 'import { Badge } from "@mitena/react";', 'import { Button } from "@mitena/react";']));
+    expect(new Set(all.map((r) => r.importStatement))).toEqual(new Set(['import { Card } from "@mitena-ui/react";', 'import { Badge } from "@mitena-ui/react";', 'import { Button } from "@mitena-ui/react";']));
   });
 
   it("needs the fork registry to resolve the fork's own component", () => {
@@ -111,7 +111,7 @@ describe("resolveFigma", () => {
     expect(missing).toHaveLength(1);
     expect(missing[0]).toMatch(/order-summary has no vue adapter/);
     const angular = resolveFigma(fixture("checkout-confirmation"), { framework: "angular", registries: [extension, registry] });
-    expect(angular.resolved.find((r) => r.importStatement?.includes("@mitena/angular"))?.importStatement).toBe('import { MiButton } from "@mitena/angular";');
+    expect(angular.resolved.find((r) => r.importStatement?.includes("@mitena-ui/angular"))?.importStatement).toBe('import { MiButton } from "@mitena-ui/angular";');
   });
 
   it("explicit overrides win over upstream component names", () => {

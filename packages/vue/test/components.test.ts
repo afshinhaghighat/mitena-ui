@@ -3,7 +3,7 @@ import { h, nextTick, ref } from "vue";
 import { mount } from "@vue/test-utils";
 import { renderToString } from "vue/server-renderer";
 import { createSSRApp } from "vue";
-import { buttonContract, badgeContract } from "@mitena/core";
+import { buttonContract, badgeContract } from "@mitena-ui/core";
 import { Badge, Breadcrumb, Button, Callout, Card, Checkbox, Dialog, Field, Input, MitenaProvider, Select, Switch, Tabs, ThemeScope } from "../src/index.ts";
 
 describe("shared markup contract", () => {

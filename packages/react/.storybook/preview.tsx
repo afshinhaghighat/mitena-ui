@@ -1,5 +1,5 @@
 import type { Preview } from "@storybook/react-vite";
-import "@mitena/styles";
+import "@mitena-ui/styles";
 import "./fonts.css";
 import "../../../apps/shared/fonts/lahzeh/lahzeh.css";
 import { ThemeScope } from "../src/index.ts";

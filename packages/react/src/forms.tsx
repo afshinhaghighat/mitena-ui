@@ -14,7 +14,7 @@ import {
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from "react";
-import { cx } from "@mitena/core";
+import { cx } from "@mitena-ui/core";
 import { useMessages } from "./provider.tsx";
 
 interface FieldContextValue {

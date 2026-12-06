@@ -1,7 +1,7 @@
 ---
 /** Registry: mitena/badge */
 import type { HTMLAttributes } from "astro/types";
-import { badgeContract, resolveVariants } from "@mitena/core";
+import { badgeContract, resolveVariants } from "@mitena-ui/core";
 type Props = HTMLAttributes<"span"> & { tone?: (typeof badgeContract.variants.tone)[number]; dot?: boolean };
 const { tone, dot, class: className, ...rest } = Astro.props;
 const v = resolveVariants(badgeContract, { tone });

@@ -1,7 +1,7 @@
 ---
 /** Registry: mitena/callout */
 import type { HTMLAttributes } from "astro/types";
-import { calloutContract, resolveVariants } from "@mitena/core";
+import { calloutContract, resolveVariants } from "@mitena-ui/core";
 type Props = HTMLAttributes<"div"> & { tone?: (typeof calloutContract.variants.tone)[number]; title?: string; live?: boolean };
 const { tone, title, live, class: className, ...rest } = Astro.props;
 const v = resolveVariants(calloutContract, { tone });

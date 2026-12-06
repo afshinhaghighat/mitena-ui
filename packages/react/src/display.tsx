@@ -1,5 +1,5 @@
 import { forwardRef, type AnchorHTMLAttributes, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
-import { badgeContract, calloutContract, cardContract, cx, resolveVariants, skeletonContract } from "@mitena/core";
+import { badgeContract, calloutContract, cardContract, cx, resolveVariants, skeletonContract } from "@mitena-ui/core";
 
 type DivProps = HTMLAttributes<HTMLDivElement>;
 

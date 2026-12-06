@@ -1,6 +1,6 @@
 import { afterNextRender, afterRenderEffect, booleanAttribute, Component, computed, contentChild, DestroyRef, Directive, type ElementRef, inject, input, model, output, viewChild } from "@angular/core";
-import { dialogContract, resolveVariants, type DismissReason } from "@mitena/core";
-import { bindDialogDismiss, closeDialog, openDialog } from "@mitena/dom";
+import { dialogContract, resolveVariants, type DismissReason } from "@mitena-ui/core";
+import { bindDialogDismiss, closeDialog, openDialog } from "@mitena-ui/dom";
 import { MiIconButton } from "./button.ts";
 import { nextId } from "./id.ts";
 import { injectMessages } from "./provider.ts";
@@ -33,7 +33,7 @@ const TEMPLATE = `
 
 /**
  * Modal dialog on the native `<dialog>` element, using the same open, close and
- * dismiss behavior as every Mitena adapter (`@mitena/dom`). Focus moves
+ * dismiss behavior as every Mitena adapter (`@mitena-ui/dom`). Focus moves
  * inside on open and returns to the trigger on close. It renders in place, so it
  * inherits the theme scope and direction of where it is used.
  *

@@ -14,8 +14,8 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { cx, dialogContract, resolveVariants, type DismissReason } from "@mitena/core";
-import { bindDialogDismiss, closeDialog, openDialog } from "@mitena/dom";
+import { cx, dialogContract, resolveVariants, type DismissReason } from "@mitena-ui/core";
+import { bindDialogDismiss, closeDialog, openDialog } from "@mitena-ui/dom";
 import { Button, IconButton } from "./Button.tsx";
 import { useMessages } from "./provider.tsx";
 

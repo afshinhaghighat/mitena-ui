@@ -7,11 +7,11 @@ export type ComponentStatus = "stable" | "experimental" | "deprecated";
 
 export interface AdapterEntry {
   status: AdapterStatus;
-  /** npm package that exports the component, e.g. `@mitena/react`. */
+  /** npm package that exports the component, e.g. `@mitena-ui/react`. */
   package?: string;
   /** Named export (React/Alpine) or component file (Astro), e.g. `Button`. */
   export?: string;
-  /** Import path when it differs from the package root, e.g. `@mitena/astro/Button.astro`. */
+  /** Import path when it differs from the package root, e.g. `@mitena-ui/astro/Button.astro`. */
   importPath?: string;
   /** Repo-relative path to a runnable example. */
   example?: string;
@@ -48,7 +48,7 @@ export interface ComponentEntry {
   status: ComponentStatus;
   category: string;
   description: string;
-  /** Key of the variant contract in `@mitena/core`, when there is one. */
+  /** Key of the variant contract in `@mitena-ui/core`, when there is one. */
   contract?: string;
   figma?: FigmaMapping;
   adapters: Partial<Record<AdapterName, AdapterEntry>>;
@@ -72,7 +72,7 @@ export interface RegistryOverride {
 
 export interface Registry {
   $schema?: string;
-  /** Package that owns this registry, e.g. `@mitena/registry` or `@acme/mitena-extension`. */
+  /** Package that owns this registry, e.g. `@mitena-ui/registry` or `@acme/mitena-extension`. */
   name: string;
   version: string;
   /** For extensions: the upstream registry package and the supported semver range. */

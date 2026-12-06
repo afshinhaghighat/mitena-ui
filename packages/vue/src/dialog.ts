@@ -1,13 +1,13 @@
 import { computed, defineComponent, h, onBeforeUnmount, onMounted, ref, watch, type PropType } from "vue";
-import { dialogContract, resolveVariants, type DismissReason } from "@mitena/core";
-import { bindDialogDismiss, closeDialog, openDialog } from "@mitena/dom";
+import { dialogContract, resolveVariants, type DismissReason } from "@mitena-ui/core";
+import { bindDialogDismiss, closeDialog, openDialog } from "@mitena-ui/dom";
 import { IconButton } from "./button.ts";
 import { useId } from "./id.ts";
 import { useMessages } from "./provider.ts";
 
 /**
  * Modal dialog on the native `<dialog>` element, using the same open, close and
- * dismiss behavior as every Mitena adapter (`@mitena/dom`). Focus moves inside
+ * dismiss behavior as every Mitena adapter (`@mitena-ui/dom`). Focus moves inside
  * on open and returns to the trigger on close. Rendered in place, so it inherits
  * the theme scope and direction of where it is used.
  *

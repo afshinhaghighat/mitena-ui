@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { dialogContract, getMessages, resolveVariants } from "@mitena/core";
+import { dialogContract, getMessages, resolveVariants } from "@mitena-ui/core";
 
 type Props = Omit<HTMLAttributes<"dialog">, "role"> & {
   /** Required: trigger buttons point at it with `data-mi-open="<id>"`. */
@@ -25,7 +25,7 @@ const {
 } = Astro.props;
 const v = resolveVariants(dialogContract, { size, placement });
 const hasFooter = Astro.slots.has("footer");
-// Alpine state for the dialog; @mitena/alpine's miDialog does focus, scroll lock and dismissal.
+// Alpine state for the dialog; @mitena-ui/alpine's miDialog does focus, scroll lock and dismissal.
 const alpine = `miDialog(${JSON.stringify({ closeOnEscape, closeOnOutsideClick })})`;
 ---
 <dialog

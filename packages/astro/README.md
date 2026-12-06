@@ -1,4 +1,4 @@
-# @mitena/astro
+# @mitena-ui/astro
 
 Native Astro components for [Mitena UI](https://github.com/afshinhaghighat/mitena-ui).
 
@@ -7,14 +7,14 @@ Static components (buttons, cards, badges, layout, forms, accordion, breadcrumb)
 ## Install
 
 ```sh
-pnpm add @mitena/astro @mitena/styles
+pnpm add @mitena-ui/astro @mitena-ui/styles
 ```
 
 Import the stylesheet once, for example in your base layout:
 
 ```astro
 ---
-import "@mitena/styles";
+import "@mitena-ui/styles";
 ---
 ```
 
@@ -22,7 +22,7 @@ import "@mitena/styles";
 
 ```astro
 ---
-import { Button, Card, Dialog, Input, Stack, ThemeScope } from "@mitena/astro";
+import { Button, Card, Dialog, Input, Stack, ThemeScope } from "@mitena-ui/astro";
 ---
 <ThemeScope theme="auto" brand="motif" root>
   <Card title="Invite your team">
@@ -44,17 +44,17 @@ import { Button, Card, Dialog, Input, Stack, ThemeScope } from "@mitena/astro";
 
 Any element with `data-mi-open="<dialog id>"` opens the dialog; any element with `data-mi-close` inside it closes it. Focus moves into the dialog, returns to the trigger on close, and Escape or a backdrop click dismisses (both configurable). The dialog renders in place on the native top layer, so it inherits the surrounding theme, brand and text direction.
 
-Deep imports keep bundles minimal: `import Button from "@mitena/astro/Button.astro"`.
+Deep imports keep bundles minimal: `import Button from "@mitena-ui/astro/Button.astro"`.
 
 ## Alpine and HTMX
 
-`Dialog`, `Tabs`, `Menu` and `Header` import `@mitena/astro/client`, which starts Alpine with the [`@mitena/alpine`](../alpine) plugin (focus, keyboard and dismissal behavior) and exposes HTMX as `window.htmx`. Both are dependencies of this package, so there is nothing else to install.
+`Dialog`, `Tabs`, `Menu` and `Header` import `@mitena-ui/astro/client`, which starts Alpine with the [`@mitena-ui/alpine`](../alpine) plugin (focus, keyboard and dismissal behavior) and exposes HTMX as `window.htmx`. Both are dependencies of this package, so there is nothing else to install.
 
 Extra attributes go to each component's root element, so HTMX and Alpine attributes work on them directly:
 
 ```astro
 ---
-import { Menu, Tabs } from "@mitena/astro";
+import { Menu, Tabs } from "@mitena-ui/astro";
 ---
 <!-- HTMX loads a panel the first time it is shown -->
 <Tabs label="Project" items={[{ value: "overview", label: "Overview" }, { value: "activity", label: "Activity" }]}>
@@ -82,7 +82,7 @@ Alpine watches the document for new elements, so components keep working after H
 | Component | JS | Notes |
 | --- | --- | --- |
 | `Button`, `IconButton` | none | `href` renders a link. `intent`, `size`, `loading`, `fullWidth`. |
-| `Card`, `Badge`, `Callout`, `Avatar`, `Skeleton`, `EmptyState` | none | Variants come from `@mitena/core` contracts. |
+| `Card`, `Badge`, `Callout`, `Avatar`, `Skeleton`, `EmptyState` | none | Variants come from `@mitena-ui/core` contracts. |
 | `Stack`, `Inline`, `Grid`, `Container`, `Section`, `Heading` | none | Layout primitives with token-based gaps. |
 | `Field`, `Input`, `Textarea`, `Select`, `Checkbox`, `RadioGroup` | none | Pass `label`, `hint`, `error` and the control is wired with `for`, `aria-describedby` and `aria-invalid`. `Checkbox switch` renders a switch. |
 | `Accordion` | none | Native `<details>`; `exclusive` uses `<details name>`. |
@@ -103,7 +103,7 @@ Tabs and accordion panels use named slots matching each item's `value`:
 
 ## Mixing with islands
 
-Use these components for the static shell and drop React islands (`@mitena/react` with `client:*`) only where you need app state. Both read the same tokens and class names, so they look identical side by side.
+Use these components for the static shell and drop React islands (`@mitena-ui/react` with `client:*`) only where you need app state. Both read the same tokens and class names, so they look identical side by side.
 
 ## License
 

@@ -1,4 +1,4 @@
-import { rovingIndex, type Direction } from "@mitena/core";
+import { rovingIndex, type Direction } from "@mitena-ui/core";
 import { bindDialogDismiss, closeDialog, openDialog } from "./dialog.ts";
 import { getFocusable } from "./focus.ts";
 import { bindOnce } from "./registry.ts";

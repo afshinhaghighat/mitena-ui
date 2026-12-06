@@ -1,5 +1,5 @@
 import { computed, defineComponent, h, inject, provide, type ComputedRef, type InjectionKey, type PropType } from "vue";
-import { directionOf, getMessages, type Messages } from "@mitena/core";
+import { directionOf, getMessages, type Messages } from "@mitena-ui/core";
 
 const MessagesKey: InjectionKey<ComputedRef<Messages>> = Symbol("mitena-messages");
 

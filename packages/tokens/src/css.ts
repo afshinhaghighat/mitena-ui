@@ -45,7 +45,7 @@ const AUTO_DARK_SCOPE = [
  */
 export function buildCss(sources: TokenSources): string {
   const parts: string[] = [];
-  parts.push("/* Mitena tokens. Generated from @mitena/tokens sources; do not edit by hand. */");
+  parts.push("/* Mitena tokens. Generated from @mitena-ui/tokens sources; do not edit by hand. */");
   parts.push(LAYER_ORDER);
   parts.push("@layer mitena.tokens {");
 

@@ -1,5 +1,5 @@
 import { afterNextRender, booleanAttribute, Component, computed, DestroyRef, Directive, ElementRef, inject, input } from "@angular/core";
-import { buttonContract, iconButtonContract, resolveVariants } from "@mitena/core";
+import { buttonContract, iconButtonContract, resolveVariants } from "@mitena-ui/core";
 import { injectMessages } from "./provider.ts";
 
 export type ButtonIntent = (typeof buttonContract.variants.intent)[number];

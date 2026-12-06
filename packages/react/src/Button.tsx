@@ -1,6 +1,6 @@
 "use client";
 import { forwardRef, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from "react";
-import { buttonContract, cx, iconButtonContract, resolveVariants } from "@mitena/core";
+import { buttonContract, cx, iconButtonContract, resolveVariants } from "@mitena-ui/core";
 import { useMessages } from "./provider.tsx";
 
 export type ButtonIntent = (typeof buttonContract.variants.intent)[number];

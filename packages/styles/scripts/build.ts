@@ -1,5 +1,5 @@
 /**
- * Builds @mitena/styles:
+ * Builds @mitena-ui/styles:
  *   dist/mitena.css        tokens + base + every component (most apps want this)
  *   dist/tokens.css           tokens only
  *   dist/base.css             opt-in typography/focus defaults for .mi-root
@@ -12,7 +12,7 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildCss, LAYER_ORDER, sources, flatten } from "@mitena/tokens";
+import { buildCss, LAYER_ORDER, sources, flatten } from "@mitena-ui/tokens";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = join(root, "src");

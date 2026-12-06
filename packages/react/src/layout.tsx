@@ -1,6 +1,6 @@
 "use client";
 import { useState, type CSSProperties, type ElementType, type HTMLAttributes, type ReactNode } from "react";
-import { cx } from "@mitena/core";
+import { cx } from "@mitena-ui/core";
 import { Drawer } from "./Dialog.tsx";
 import { IconButton } from "./Button.tsx";
 

@@ -1,6 +1,6 @@
 /**
  * The client layer for interactive Mitena Astro components: Alpine.js with
- * the @mitena/alpine plugin for behavior, and HTMX for server-driven HTML.
+ * the @mitena-ui/alpine plugin for behavior, and HTMX for server-driven HTML.
  *
  * Dialog, Tabs, Menu and Header import this from a hoisted <script>, so a
  * page loads it once, and only when it uses one of them. Pages built only
@@ -13,7 +13,7 @@
  */
 import Alpine from "alpinejs";
 import htmx from "htmx.org";
-import mitena from "@mitena/alpine";
+import mitena from "@mitena-ui/alpine";
 
 type MitenaWindow = Window & { Alpine?: typeof Alpine; htmx?: typeof htmx; __mitenaClient?: boolean };
 const w = window as MitenaWindow;

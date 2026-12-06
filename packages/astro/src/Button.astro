@@ -4,7 +4,7 @@
  * Registry: mitena/button
  */
 import type { HTMLAttributes } from "astro/types";
-import { buttonContract, resolveVariants } from "@mitena/core";
+import { buttonContract, resolveVariants } from "@mitena-ui/core";
 
 type Props = (HTMLAttributes<"button"> | HTMLAttributes<"a">) & {
   intent?: (typeof buttonContract.variants.intent)[number];

@@ -5,7 +5,7 @@
  * Registry: mitena/card
  */
 import type { HTMLAttributes } from "astro/types";
-import { cardContract, resolveVariants } from "@mitena/core";
+import { cardContract, resolveVariants } from "@mitena-ui/core";
 
 type Props = HTMLAttributes<"div"> & {
   variant?: (typeof cardContract.variants.variant)[number];

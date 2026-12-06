@@ -1,5 +1,5 @@
 import { defineComponent, h, type PropType } from "vue";
-import { buttonContract, iconButtonContract, resolveVariants } from "@mitena/core";
+import { buttonContract, iconButtonContract, resolveVariants } from "@mitena-ui/core";
 import { useMessages } from "./provider.ts";
 
 export type ButtonIntent = (typeof buttonContract.variants.intent)[number];
