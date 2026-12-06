@@ -20,7 +20,7 @@ import { mergeChanges, parseSection, prependRelease, renderRelease, sectionFor }
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const GITHUB_REPO = "afshinhaghighat/mitena-ui";
 const readJson = (path: string) => JSON.parse(readFileSync(join(repo, path), "utf8"));
-const writeJson = (path: string, data: unknown) => writeFileSync(join(repo, path), JSON.stringify(data, null, 2) + "\n");
+
 const version = () => readJson("packages/core/package.json").version as string;
 
 const before = version();
@@ -31,13 +31,15 @@ if (after === before) {
   process.exit(0);
 }
 
-const registry = readJson("packages/registry/src/data/registry.json");
-registry.version = after;
-writeJson("packages/registry/src/data/registry.json", registry);
-
-const extension = readJson("examples/acme-extension/registry.json");
-extension.extends.range = `^${after}`;
-writeJson("examples/acme-extension/registry.json", extension);
+// Edited as text so the files keep their hand-written formatting.
+function replaceOnce(path: string, pattern: RegExp, value: string) {
+  const file = join(repo, path);
+  const text = readFileSync(file, "utf8");
+  if (!pattern.test(text)) throw new Error(`${path}: ${pattern} not found`);
+  writeFileSync(file, text.replace(pattern, value));
+}
+replaceOnce("packages/registry/src/data/registry.json", /"version": "[^"]+"/, `"version": "${after}"`);
+replaceOnce("examples/acme-extension/registry.json", /("registry": "@mitena-ui\/registry", "range": )"[^"]+"/, `$1"^${after}"`);
 
 const dirs = [...readdirSync(join(repo, "packages")).map((name) => `packages/${name}`), "apps/docs"];
 const lists = dirs
