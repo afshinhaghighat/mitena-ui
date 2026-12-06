@@ -1,0 +1,7 @@
+---
+import { ScrollArea } from "@mitena-ui/astro";
+const runs = Array.from({ length: 14 }, (_, i) => `09:${String(i * 4).padStart(2, "0")}  deploy #${1200 + i}  ${i % 4 ? "passed" : "queued"}`);
+---
+<ScrollArea label="Deploy log" maxHeight="180px" style="border:1px solid var(--mi-border);border-radius:12px;max-width:320px">
+  {runs.map((r) => <p style="margin:0;padding:6px 12px;font-family:var(--mi-font-mono);font-size:13px">{r}</p>)}
+</ScrollArea>

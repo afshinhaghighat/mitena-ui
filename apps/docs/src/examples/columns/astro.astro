@@ -1,0 +1,14 @@
+---
+import { Columns } from "@mitena-ui/astro";
+---
+<div class="mi-stack" data-gap="6">
+  <Columns cols={3}>
+    <div class="mi-card" data-variant="outlined"><div data-part="body">One third</div></div>
+    <div class="mi-card" data-variant="outlined"><div data-part="body">One third</div></div>
+    <div class="mi-card" data-variant="outlined"><div data-part="body">One third</div></div>
+  </Columns>
+  <Columns split="1-2" divided>
+    <div><strong>Sidebar</strong></div>
+    <div><strong>Main content</strong>, twice as wide</div>
+  </Columns>
+</div>
