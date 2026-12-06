@@ -117,6 +117,9 @@ importers:
       '@mitena-ui/integrations':
         specifier: workspace:^
         version: link:../../packages/integrations
+      '@mitena-ui/motion':
+        specifier: workspace:^
+        version: link:../../packages/motion
       '@mitena-ui/react':
         specifier: workspace:^
         version: link:../../packages/react
