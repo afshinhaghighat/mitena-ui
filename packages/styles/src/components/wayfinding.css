@@ -31,7 +31,7 @@
   }
 
   /* Scrollspy navigation: an "On this page" list that follows the reader. */
-  .mi-scrollspy { display: grid; gap: var(--mi-space-2); font-size: var(--mi-font-size-sm); }
+  .mi-scrollspy { display: grid; align-content: start; gap: var(--mi-space-2); font-size: var(--mi-font-size-sm); }
   .mi-scrollspy [data-part="title"] { margin: 0; font-size: var(--mi-font-size-xs); font-weight: var(--mi-font-weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mi-text-subtle); }
   .mi-scrollspy ul { list-style: none; margin: 0; padding: 0; border-inline-start: 1px solid var(--mi-border); }
   .mi-scrollspy li { margin: 0; }
