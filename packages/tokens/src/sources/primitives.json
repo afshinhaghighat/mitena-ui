@@ -393,6 +393,63 @@
       }
     }
   },
+  "space": {
+    "$type": "dimension",
+    "0": {
+      "$value": "0px"
+    },
+    "0-5": {
+      "$value": "2px"
+    },
+    "1": {
+      "$value": "4px"
+    },
+    "1-5": {
+      "$value": "6px"
+    },
+    "2": {
+      "$value": "8px"
+    },
+    "2-5": {
+      "$value": "10px"
+    },
+    "3": {
+      "$value": "12px"
+    },
+    "4": {
+      "$value": "16px"
+    },
+    "5": {
+      "$value": "20px"
+    },
+    "6": {
+      "$value": "24px"
+    },
+    "7": {
+      "$value": "28px"
+    },
+    "8": {
+      "$value": "32px"
+    },
+    "9": {
+      "$value": "36px"
+    },
+    "10": {
+      "$value": "40px"
+    },
+    "11": {
+      "$value": "44px"
+    },
+    "12": {
+      "$value": "48px"
+    },
+    "14": {
+      "$value": "56px"
+    },
+    "16": {
+      "$value": "64px"
+    }
+  },
   "radius": {
     "$type": "dimension",
     "none": {
@@ -417,40 +474,26 @@
       "$value": "999px"
     }
   },
-  "space": {
+  "border-width": {
     "$type": "dimension",
+    "$description": "Border and stroke widths.",
     "0": {
       "$value": "0px"
     },
     "1": {
-      "$value": "4px"
+      "$value": "1px"
+    },
+    "1-5": {
+      "$value": "1.5px"
     },
     "2": {
-      "$value": "8px"
+      "$value": "2px"
     },
     "3": {
-      "$value": "12px"
+      "$value": "3px"
     },
     "4": {
-      "$value": "16px"
-    },
-    "5": {
-      "$value": "20px"
-    },
-    "6": {
-      "$value": "24px"
-    },
-    "8": {
-      "$value": "32px"
-    },
-    "10": {
-      "$value": "40px"
-    },
-    "12": {
-      "$value": "48px"
-    },
-    "16": {
-      "$value": "64px"
+      "$value": "4px"
     }
   },
   "font": {
@@ -510,6 +553,41 @@
       "bold": {
         "$value": 700
       }
+    }
+  },
+  "leading": {
+    "$type": "number",
+    "$description": "Line heights (unitless).",
+    "none": {
+      "$value": 1
+    },
+    "tight": {
+      "$value": 1.2
+    },
+    "snug": {
+      "$value": 1.35
+    },
+    "normal": {
+      "$value": 1.5
+    },
+    "relaxed": {
+      "$value": 1.65
+    }
+  },
+  "tracking": {
+    "$type": "dimension",
+    "$description": "Letter spacing.",
+    "tight": {
+      "$value": "-0.01em"
+    },
+    "normal": {
+      "$value": "0em"
+    },
+    "wide": {
+      "$value": "0.02em"
+    },
+    "wider": {
+      "$value": "0.04em"
     }
   },
   "duration": {
