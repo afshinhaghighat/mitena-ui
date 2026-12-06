@@ -1,6 +1,6 @@
 # @mitena-ui/core
 
-SSR-safe TypeScript contracts and behavior shared by every Mitena adapter (React, Astro, Alpine, plain HTML). It has no dependencies and never touches `window` or `document`; it is compiled without the DOM library, so a DOM access fails the build.
+SSR-safe TypeScript contracts and behavior shared by every Mitena UI adapter (React, Astro, Alpine, plain HTML). It has no dependencies and never touches `window` or `document`; it is compiled without the DOM library, so a DOM access fails the build.
 
 ```sh
 npm install @mitena-ui/core
