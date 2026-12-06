@@ -29,3 +29,9 @@
   --ms-font-family-poppins: "Lahzeh", Poppins, ui-sans-serif, system-ui, sans-serif;
   --ms-font-family-montserrat: "Lahzeh", Montserrat, ui-sans-serif, system-ui, sans-serif;
 }
+
+/* Persian ascenders and descenders need more room than the Latin display sizes allow. */
+:lang(fa) :is(h1, h2, h3) {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
