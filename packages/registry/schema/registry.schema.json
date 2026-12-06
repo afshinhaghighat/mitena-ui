@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://afshinhaghighat.github.io/mitena-ui/schemas/registry.schema.json",
-  "title": "Mitena component registry",
+  "title": "Mitena UI component registry",
   "description": "Upstream or extension registry: stable component IDs, package imports, Figma mappings, examples and adapter availability.",
   "type": "object",
   "required": ["name", "version", "components"],

@@ -25,7 +25,7 @@ const snippets = [
       <div class="home-hero-copy">
         <p class="home-pill"><span>Free and MIT</span> An open-source alternative to Tailwind Plus</p>
         <h1>One design system.<br /><em>Every</em> framework.</h1>
-        <p class="lead">Mitena is an open-source component library and design system for Tailwind CSS and beyond. React, Vue and Angular apps, Astro sites (hydrated with Alpine.js and HTMX) and plain HTML get the same accessible components, copy-paste UI blocks and templates, all driven by one set of design tokens.</p>
+        <p class="lead">Mitena UI is an open-source component library and design system for Tailwind CSS and beyond. React, Vue and Angular apps, Astro sites (hydrated with Alpine.js and HTMX) and plain HTML get the same accessible components, copy-paste UI blocks and templates, all driven by one set of design tokens.</p>
         <div class="home-built" aria-label="Works with">
           <span class="home-built-label">Works with</span>
           <span>Tailwind v4</span><span>React</span><span>Vue</span><span>Angular</span><span>Astro</span><span>Alpine + HTMX</span><span>HTML</span>
@@ -90,7 +90,7 @@ const snippets = [
       <div class="home-blocks-head">
         <div>
           <h2>UI blocks, ready to paste</h2>
-          <p class="lead">Every block is plain HTML with Tailwind utilities and Mitena components, so it follows your brand, dark mode and right-to-left layouts.</p>
+          <p class="lead">Every block is plain HTML with Tailwind utilities and Mitena UI components, so it follows your brand, dark mode and right-to-left layouts.</p>
         </div>
         <a class="mi-button" data-intent="primary" data-size="md" href={url("/blocks/")}>See all {blocks.length} blocks</a>
       </div>
@@ -142,7 +142,7 @@ const snippets = [
   <section class="home-section">
     <div class="home-section-inner">
       <h2>Templates you can start from</h2>
-      <p class="lead">Two complete reference apps built only with Mitena. Both pick up overrides from the theme editor live.</p>
+      <p class="lead">Two complete reference apps built only with Mitena UI. Both pick up overrides from the theme editor live.</p>
       <div class="home-demos">
         <a class="home-demo" href={url("/apps/dashboard/")}>
           <img src={url("/shots/dashboard-light.webp")} alt="Saffron Row operations dashboard with revenue stats and recent orders" width="1440" height="900" loading="lazy" />
@@ -180,7 +180,7 @@ const snippets = [
     const frame = thumb.querySelector("iframe")!;
     const sync = () => {
       const root = document.documentElement;
-      frame.contentWindow?.postMessage({ type: "mi-block-scope", theme: root.dataset.miTheme === "dark" ? "dark" : "light", brand: root.dataset.miBrand || "motif" }, location.origin);
+      frame.contentWindow?.postMessage({ type: "mi-block-scope", theme: root.dataset.miTheme === "dark" ? "dark" : "light", brand: root.dataset.miBrand || "mitena" }, location.origin);
     };
     frame.addEventListener("load", sync);
     new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["data-mi-theme", "data-mi-brand"] });

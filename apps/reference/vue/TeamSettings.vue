@@ -42,7 +42,7 @@ function invite() {
 </script>
 
 <template>
-  <ThemeScope :theme="dark ? 'dark' : 'light'" brand="motif" root class="ref-shell">
+  <ThemeScope :theme="dark ? 'dark' : 'light'" brand="mitena" root class="ref-shell">
     <header class="ref-top">
       <a class="ref-brand" href="#"><span class="ref-mark" aria-hidden="true">K</span>Kite <span class="ref-framework">Vue</span></a>
       <Switch v-model="dark" label="Dark theme" />

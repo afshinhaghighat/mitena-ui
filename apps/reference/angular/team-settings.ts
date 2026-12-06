@@ -15,7 +15,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   selector: "mi-reference-app",
   imports: [FormsModule, MiBadge, MiBreadcrumb, MiButton, MiCallout, MiCard, MiCheckbox, MiDialog, MiDialogFooter, MiField, MiInput, MiSelect, MiSwitch, MiTabPanel, MiTabs, MiTextarea, MiThemeScope],
   template: `
-    <div miThemeScope [theme]="dark() ? 'dark' : 'light'" brand="motif" root class="ref-shell">
+    <div miThemeScope [theme]="dark() ? 'dark' : 'light'" brand="mitena" root class="ref-shell">
       <header class="ref-top">
         <a class="ref-brand" href="#"><span class="ref-mark" aria-hidden="true">K</span>Kite <span class="ref-framework">Angular</span></a>
         <mi-switch label="Dark theme" [(checked)]="dark" />

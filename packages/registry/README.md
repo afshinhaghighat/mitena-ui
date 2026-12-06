@@ -79,7 +79,7 @@ npx mitena-registry codeconnect --out figma --links ./figma-links.json
 | MIR102 | Instance uses an invalid variant value |
 | MIR103 | Component has no adapter for the chosen framework |
 | MIR104 | Figma property without a code mapping (warning) |
-| MIR105 | Bound variable with no Mitena token (warning) |
+| MIR105 | Bound variable with no Mitena UI token (warning) |
 
 ## API
 

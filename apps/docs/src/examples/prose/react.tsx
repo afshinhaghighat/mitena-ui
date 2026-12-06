@@ -5,7 +5,7 @@ export default function Example() {
     <Prose as="article">
       <h2>Designing with tokens</h2>
       <p className="lead">A theme is a set of decisions, written down once and reused everywhere.</p>
-      <p>Mitena keeps those decisions in <strong>design tokens</strong>: colours, type, spacing and radii as CSS custom properties. Change <code>--mi-action</code> and every button, link and focus ring follows. Read more in the <a href="#theming">theming guide</a>.</p>
+      <p>Mitena UI keeps those decisions in <strong>design tokens</strong>: colours, type, spacing and radii as CSS custom properties. Change <code>--mi-action</code> and every button, link and focus ring follows. Read more in the <a href="#theming">theming guide</a>.</p>
       <h3>Why it works</h3>
       <ul>
       <li>One source of truth for design and code</li>
