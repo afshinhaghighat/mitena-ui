@@ -1,0 +1,10 @@
+---
+id: mitena/repeater
+use: 'Team invites, line items, links, phone numbers, ingredients: any list of the same fields.'
+---
+
+## How it works
+
+- "Add another" clones the row with fresh ids and names (`__index__` in the template), moves focus to its first field and announces the new count.
+- Removing a row moves focus to the previous row so keyboard users are never dropped at the top of the page; remove buttons disable at `min` and "Add" disables at `max`.
+- In React you render each row with a function, so fields stay controlled and keyed by a stable `key`.

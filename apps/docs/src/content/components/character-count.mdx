@@ -1,0 +1,10 @@
+---
+id: mitena/character-count
+use: 'Bios, tweets and posts, SMS, meta descriptions and other text with a length limit.'
+---
+
+## How it works
+
+- The visible "used / max" count updates on every keystroke and is linked to the field with `aria-describedby`.
+- Screen readers hear a polite update only when few characters are left (`warn`, default 20) or the text is over, so typing is not interrupted on every key.
+- Going over the limit marks the field invalid instead of cutting text off, so pasted text is never silently lost.

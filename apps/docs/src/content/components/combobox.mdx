@@ -1,0 +1,10 @@
+---
+id: mitena/combobox
+use: 'Picking one item from a long list: assignees, countries, timezones, products. Use a native select for short lists.'
+---
+
+## How it works
+
+- Focus stays in the text field: typing filters (accents and word order ignored), arrow keys move the active option via `aria-activedescendant`, Enter picks, Escape closes and then clears.
+- Options can carry a description and media (avatar, flag, icon). With no matches the list says so instead of disappearing.
+- `name` adds a hidden input with the value for forms. For server search pass `onQueryChange` and `manualFilter` and feed the results back in as `options`.
