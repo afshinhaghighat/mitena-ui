@@ -1,6 +1,6 @@
 # Releasing
 
-Motifspan uses [Changesets](https://github.com/changesets/changesets). All `@motifspan/*` packages share one version.
+Mitena uses [Changesets](https://github.com/changesets/changesets). All `@mitena/*` packages share one version.
 
 ## Day to day
 
@@ -10,7 +10,7 @@ Motifspan uses [Changesets](https://github.com/changesets/changesets). All `@mot
 
 ## First-time setup (maintainer)
 
-1. Create the npm organization `motifspan` (https://www.npmjs.com/org/create) so the `@motifspan` scope exists.
+1. Create the npm organization `mitena` (https://www.npmjs.com/org/create) so the `@mitena` scope exists.
 2. Create an npm **automation** token with publish access and add it as the repository secret `NPM_TOKEN`.
 3. Set the repository variable `NPM_PUBLISH` to `true` (Settings → Secrets and variables → Actions → Variables).
 
