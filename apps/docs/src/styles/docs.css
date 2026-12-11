@@ -287,3 +287,13 @@
   /* Phones get the version in the navigation drawer instead. */
   @media (max-width: 40em) { .version-menu { display: none; } }
 }
+
+/* Phones: keep the header on one line. The brand switch stays in the theme editor. */
+@layer mitena.utilities {
+  @media (max-width: 40em) {
+    .docs-header-inner { gap: var(--mi-space-3); padding-inline: var(--mi-space-3); }
+    .docs-brand { white-space: nowrap; }
+    .docs-header-actions { gap: var(--mi-space-1); }
+    .theme-controls .mi-select { display: none; }
+  }
+}
