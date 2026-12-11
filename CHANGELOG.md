@@ -6,6 +6,15 @@ Versions follow [Semantic Versioning](https://semver.org). While Mitena UI is in
 
 Releases up to 0.7.0 were recorded after the fact from the merged pull requests and tagged on the commits where they landed. The project was called Motifspan UI until 0.5.0.
 
+## [0.7.1](https://github.com/afshinhaghighat/mitena-ui/releases/tag/v0.7.1) - 2026-12-11
+
+### Fixes and improvements
+
+- The docs site has a changelog page built from `CHANGELOG.md`, with a release timeline and a Next release section for merged changesets; a search dialog with page-type filters (All, Docs, Components, Blocks, Templates), result icons, breadcrumbs and descriptions that now also finds UI blocks, templates and release notes; and a version menu in the header that shows the current release and links to earlier release notes. The phone header no longer overflows. ([#45](https://github.com/afshinhaghighat/mitena-ui/pull/45)) (`docs site`)
+- Docs pages get an "On this page" table of contents beside the content, which highlights the section you are reading and links to "Edit this page" on GitHub. ([#41](https://github.com/afshinhaghighat/mitena-ui/pull/41)) (`docs site`)
+- The docs table of contents now highlights the section you jump to: clicked entries become active right away, and headings no longer stop twice the header height below the top. ([#42](https://github.com/afshinhaghighat/mitena-ui/pull/42)) (`docs site`)
+- The README and docs now match the library: 95 components (38 stable, 57 beta) instead of 38, a component catalog by category, a framework coverage table, the motion and integrations packages in the package lists and install steps, and new screenshots of the component index and the chart integration. ([#44](https://github.com/afshinhaghighat/mitena-ui/pull/44)) (`docs site`)
+
 ## [0.7.0](https://github.com/afshinhaghighat/mitena-ui/releases/tag/v0.7.0) - 2026-12-06
 
 ### Features

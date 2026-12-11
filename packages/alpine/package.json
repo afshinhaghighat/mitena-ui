@@ -1,6 +1,6 @@
 {
   "name": "@mitena-ui/alpine",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Alpine.js plugin for Mitena UI and the hydration layer of its Astro components: accessible dialog, tabs, disclosure and menu that share Mitena UI's DOM behavior and styles.",
   "type": "module",
   "license": "MIT",

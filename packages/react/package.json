@@ -1,6 +1,6 @@
 {
   "name": "@mitena-ui/react",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Typed React components for Mitena UI: accessible buttons, dialogs, forms, navigation and data tables with controlled and uncontrolled modes.",
   "type": "module",
   "license": "MIT",

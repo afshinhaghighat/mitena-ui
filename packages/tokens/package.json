@@ -1,6 +1,6 @@
 {
   "name": "@mitena-ui/tokens",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Validated design tokens for Mitena UI: primitives, semantic roles, component aliases and brand overrides, with generated CSS and JSON.",
   "type": "module",
   "license": "MIT",

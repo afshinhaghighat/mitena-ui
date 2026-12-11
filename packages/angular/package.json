@@ -1,6 +1,6 @@
 {
   "name": "@mitena-ui/angular",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Angular components for Mitena UI: standalone, signal-based forms, navigation and overlays with the same markup, variants and keyboard behavior as every other Mitena UI adapter.",
   "type": "module",
   "license": "MIT",
