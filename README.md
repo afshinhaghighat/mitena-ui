@@ -15,6 +15,7 @@
   <a href="https://github.com/afshinhaghighat/mitena-ui/actions/workflows/ci.yml"><img src="https://github.com/afshinhaghighat/mitena-ui/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/afshinhaghighat/mitena-ui/actions/workflows/pages.yml"><img src="https://github.com/afshinhaghighat/mitena-ui/actions/workflows/pages.yml/badge.svg" alt="Pages" /></a>
   <a href="https://github.com/afshinhaghighat/mitena-ui/releases"><img src="https://img.shields.io/github/v/release/afshinhaghighat/mitena-ui" alt="Latest release" /></a>
+  <a href="https://www.npmjs.com/package/@mitena-ui/react"><img src="https://img.shields.io/npm/v/@mitena-ui/react?label=npm" alt="npm version" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/afshinhaghighat/mitena-ui" alt="MIT license" /></a>
 </p>
 
@@ -150,7 +151,7 @@ pnpm add @mitena-ui/motion
 pnpm add @mitena-ui/integrations chart.js leaflet sortablejs canvas-confetti
 ```
 
-> The packages are prepared for npm under the `@mitena-ui` scope; until they are published, install from a clone with `pnpm build` and `pnpm pack`. See [Releasing](RELEASING.md).
+> Every package is published on npm under the [`@mitena-ui`](https://www.npmjs.com/org/mitena-ui) scope with provenance, and all of them share one version. See [Releasing](RELEASING.md).
 
 ## Usage
 
