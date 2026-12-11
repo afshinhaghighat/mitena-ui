@@ -75,7 +75,8 @@ export const nav = [
     title: "Project",
     items: [
       { label: "Contributing", href: "/contributing/" },
-      { label: "Releases", href: "/releases/" },
+      { label: "Changelog", href: "/changelog/" },
+      { label: "Releases and versions", href: "/releases/" },
     ],
   },
 ];
