@@ -1,6 +1,15 @@
 ---
-import { Search as SearchIcon } from "@lucide/astro";
+import { Blocks, BookOpen, Component, CornerDownLeft, LayoutTemplate, Search as SearchIcon, SearchX } from "@lucide/astro";
 import { url } from "../lib/site.ts";
+
+/** Page-type filters, in chip order. "all" shows every type. */
+const types = [
+  { id: "all", label: "All" },
+  { id: "docs", label: "Docs" },
+  { id: "components", label: "Components" },
+  { id: "blocks", label: "Blocks" },
+  { id: "templates", label: "Templates" },
+] as const;
 ---
 <button type="button" class="search-trigger" data-mi-open="site-search" aria-keyshortcuts="Control+K Meta+K">
   <SearchIcon size={16} aria-hidden="true" />
@@ -8,72 +17,221 @@ import { url } from "../lib/site.ts";
   <kbd>⌘K</kbd>
 </button>
 <dialog id="site-search" class="mi-dialog search-dialog" data-mi-dialog aria-label="Search the docs" data-index={url("/search.json")}>
-  <div data-part="body">
-    <div class="mi-search">
-      <SearchIcon size={18} aria-hidden="true" />
-      <input class="mi-input" type="search" placeholder="Search components, guides and tokens" aria-label="Search" aria-controls="search-results" autocomplete="off" />
-    </div>
-    <ul id="search-results" class="search-results" role="listbox" aria-label="Results"></ul>
-    <p class="search-empty mi-text-muted" hidden>No results. Try “dialog”, “tokens” or “rtl”.</p>
+  <div class="search-field">
+    <SearchIcon size={20} aria-hidden="true" />
+    <input
+      type="search"
+      placeholder="Search docs, components, blocks or templates"
+      aria-label="Search"
+      role="combobox"
+      aria-expanded="true"
+      aria-autocomplete="list"
+      aria-controls="search-results"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <button type="button" class="search-esc" data-mi-close aria-label="Close search"><kbd>Esc</kbd></button>
   </div>
+  <div class="search-filters">
+    <p class="search-filters-label" id="search-filters-label">Explore by page type</p>
+    <div class="search-chips" role="group" aria-labelledby="search-filters-label">
+      {types.map((t, i) => (
+        <button type="button" class="search-chip" data-type={t.id} aria-pressed={i === 0 ? "true" : "false"}>
+          {t.id === "docs" && <BookOpen size={16} aria-hidden="true" />}
+          {t.id === "components" && <Component size={16} aria-hidden="true" />}
+          {t.id === "blocks" && <Blocks size={16} aria-hidden="true" />}
+          {t.id === "templates" && <LayoutTemplate size={16} aria-hidden="true" />}
+          <span>{t.label}</span>
+          <span class="search-chip-count" data-count={t.id}></span>
+        </button>
+      ))}
+    </div>
+  </div>
+  <ul id="search-results" class="search-results" role="listbox" aria-label="Results"></ul>
+  <div class="search-empty" hidden>
+    <SearchX size={28} aria-hidden="true" />
+    <p><strong>No results for “<span data-empty-query></span>”</strong></p>
+    <p class="mi-text-muted">Try another page type, or a word such as “dialog”, “tokens”, “pricing” or “rtl”.</p>
+  </div>
+  <div class="search-footer" aria-hidden="true">
+    <span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span>
+    <span><kbd><CornerDownLeft size={12} /></kbd> to open</span>
+    <span><kbd>Esc</kbd> to close</span>
+    <span class="search-total" data-total></span>
+  </div>
+  <p class="mi-visually-hidden" aria-live="polite" data-announce></p>
+
+  <!-- Result icons, cloned per row. -->
+  <template data-icon="docs"><BookOpen size={20} aria-hidden="true" /></template>
+  <template data-icon="components"><Component size={20} aria-hidden="true" /></template>
+  <template data-icon="blocks"><Blocks size={20} aria-hidden="true" /></template>
+  <template data-icon="templates"><LayoutTemplate size={20} aria-hidden="true" /></template>
 </dialog>
 
 <script>
-  import { openDialog } from "@mitena-ui/dom";
+  import { closeDialog, openDialog } from "@mitena-ui/dom";
 
-  interface Entry { title: string; url: string; section: string; text: string }
+  type SearchType = "docs" | "components" | "blocks" | "templates";
+  interface Entry { type: SearchType; title: string; url: string; crumb: string[]; description: string; keywords: string; badge?: string }
+  type Filter = SearchType | "all";
+
   const dialog = document.getElementById("site-search") as HTMLDialogElement;
-  const input = dialog.querySelector("input")!;
+  const input = dialog.querySelector<HTMLInputElement>(".search-field input")!;
   const list = dialog.querySelector<HTMLUListElement>("#search-results")!;
   const empty = dialog.querySelector<HTMLElement>(".search-empty")!;
+  const chips = [...dialog.querySelectorAll<HTMLButtonElement>(".search-chip")];
+  const total = dialog.querySelector<HTMLElement>("[data-total]")!;
+  const announce = dialog.querySelector<HTMLElement>("[data-announce]")!;
   let index: Entry[] | null = null;
+  let filter: Filter = "all";
+  let results: Entry[] = [];
   let active = 0;
 
   async function load() {
     index ??= await fetch(dialog.dataset.index!).then((r) => r.json());
     return index!;
   }
-  function score(e: Entry, q: string) {
-    const t = e.title.toLowerCase();
-    if (t === q) return 100;
-    if (t.startsWith(q)) return 60;
-    if (t.includes(q)) return 40;
-    return e.text.toLowerCase().includes(q) ? 10 : 0;
+
+  /** Every word of the query has to match; titles count most, then descriptions, then keywords. */
+  function score(e: Entry, words: string[]) {
+    const title = e.title.toLowerCase();
+    const desc = e.description.toLowerCase();
+    const rest = `${e.crumb.join(" ")} ${e.keywords}`.toLowerCase();
+    let sum = 0;
+    for (const w of words) {
+      // Outside titles a word has to start a word, so "date" doesn't match "update".
+      const start = new RegExp(`(^|[^\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "u");
+      let s = 0;
+      if (title === w) s = 100;
+      else if (title.startsWith(w)) s = 70;
+      else if (start.test(title)) s = 55;
+      else if (title.includes(w)) s = 40;
+      else if (start.test(desc)) s = 15;
+      else if (start.test(rest)) s = 8;
+      if (!s) return 0;
+      sum += s;
+    }
+    if (words.join(" ") === title) sum += 50;
+    return sum;
   }
-  function render(results: Entry[]) {
-    list.replaceChildren(
-      ...results.map((r, i) => {
-        const li = document.createElement("li");
-        li.setAttribute("role", "option");
-        li.setAttribute("aria-selected", String(i === active));
-        li.innerHTML = `<a href="${r.url}"><strong></strong><span></span></a>`;
-        li.querySelector("strong")!.textContent = r.title;
-        li.querySelector("span")!.textContent = r.section;
-        return li;
-      }),
-    );
-    empty.hidden = results.length > 0 || !input.value.trim();
+
+  /** Puts the matched part of the title in <mark>, using text nodes only. */
+  function highlight(target: HTMLElement, text: string, query: string) {
+    const at = query ? text.toLowerCase().indexOf(query) : -1;
+    if (at < 0) return void (target.textContent = text);
+    const mark = document.createElement("mark");
+    mark.textContent = text.slice(at, at + query.length);
+    target.append(text.slice(0, at), mark, text.slice(at + query.length));
   }
+
+  function row(e: Entry, i: number, query: string) {
+    const li = document.createElement("li");
+    li.id = `search-option-${i}`;
+    li.setAttribute("role", "option");
+    li.setAttribute("aria-selected", String(i === active));
+    const a = document.createElement("a");
+    a.href = e.url;
+    a.tabIndex = -1;
+    const icon = document.createElement("span");
+    icon.className = "search-result-icon";
+    icon.append(dialog.querySelector<HTMLTemplateElement>(`template[data-icon="${e.type}"]`)!.content.cloneNode(true));
+    const body = document.createElement("span");
+    body.className = "search-result-body";
+    const title = document.createElement("span");
+    title.className = "search-result-title";
+    highlight(title, e.title, query);
+    if (e.badge) {
+      const badge = document.createElement("span");
+      badge.className = "mi-badge";
+      badge.dataset.tone = "warning";
+      badge.textContent = e.badge;
+      title.append(badge);
+    }
+    const crumb = document.createElement("span");
+    crumb.className = "search-result-crumb";
+    crumb.textContent = e.crumb.join(" • ");
+    body.append(title, crumb);
+    if (e.description) {
+      const desc = document.createElement("span");
+      desc.className = "search-result-desc";
+      desc.textContent = e.description;
+      body.append(desc);
+    }
+    const enter = document.createElement("span");
+    enter.className = "search-result-enter";
+    enter.setAttribute("aria-hidden", "true");
+    enter.textContent = "↵";
+    a.append(icon, body, enter);
+    li.append(a);
+    li.addEventListener("pointermove", () => setActive(i, false));
+    return li;
+  }
+
+  function setActive(i: number, scroll = true) {
+    const items = list.querySelectorAll<HTMLLIElement>("li");
+    if (!items.length) return input.removeAttribute("aria-activedescendant");
+    active = (i + items.length) % items.length;
+    items.forEach((li, n) => li.setAttribute("aria-selected", String(n === active)));
+    input.setAttribute("aria-activedescendant", items[active]!.id);
+    if (scroll) items[active]!.scrollIntoView({ block: "nearest" });
+  }
+
   async function update() {
-    const q = input.value.trim().toLowerCase();
     const all = await load();
+    const query = input.value.trim().toLowerCase();
+    const words = query.split(/\s+/).filter(Boolean);
+    const matches = words.length
+      ? all.map((e) => [e, score(e, words)] as const).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).map(([e]) => e)
+      : all;
+    for (const chip of chips) {
+      const type = chip.dataset.type as Filter;
+      const n = type === "all" ? matches.length : matches.filter((e) => e.type === type).length;
+      chip.querySelector("[data-count]")!.textContent = String(n);
+    }
+    results = filter === "all" ? matches : matches.filter((e) => e.type === filter);
     active = 0;
-    render(q ? all.map((e) => [e, score(e, q)] as const).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([e]) => e) : all.filter((e) => e.section === "Guide").slice(0, 6));
+    list.replaceChildren(...results.map((e, i) => row(e, i, words.length === 1 ? words[0]! : query)));
+    list.scrollTop = 0;
+    setActive(0, false);
+    empty.hidden = results.length > 0;
+    empty.querySelector("[data-empty-query]")!.textContent = input.value.trim();
+    const label = `${results.length} ${results.length === 1 ? "result" : "results"}`;
+    total.textContent = label;
+    announce.textContent = query ? label : "";
+  }
+
+  function setFilter(next: Filter) {
+    filter = next;
+    chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.type === next)));
+    update();
+  }
+
+  for (const chip of chips) {
+    chip.addEventListener("click", () => {
+      setFilter(chip.dataset.type as Filter);
+      input.focus();
+    });
   }
   input.addEventListener("input", update);
   input.addEventListener("keydown", (e) => {
-    const items = list.querySelectorAll("li");
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      active = (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % Math.max(items.length, 1);
-      items.forEach((li, i) => li.setAttribute("aria-selected", String(i === active)));
+      setActive(active + (e.key === "ArrowDown" ? 1 : -1));
     } else if (e.key === "Enter") {
-      items[active]?.querySelector("a")?.click();
+      const link = list.querySelectorAll("li")[active]?.querySelector("a");
+      if (link) {
+        e.preventDefault();
+        link.click();
+      }
     }
+  });
+  // Following a link to a section of the current page leaves the dialog open otherwise.
+  list.addEventListener("click", (e) => {
+    if ((e.target as Element).closest("a")) closeDialog(dialog);
   });
   dialog.addEventListener("mi:open", () => {
     input.value = "";
-    update();
+    setFilter("all");
     input.focus();
   });
   document.addEventListener("keydown", (e) => {
