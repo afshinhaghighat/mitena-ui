@@ -39,6 +39,10 @@ The next merged **Version packages** pull request then builds every package and 
 
 npm plans to stop direct publishing with bypass-2FA tokens (target: January 2027). Once the packages exist on npm, add a trusted publisher to each one (package → Settings → Trusted publishing: GitHub Actions, repository `afshinhaghighat/mitena-ui`, workflow `release.yml`). The workflow already has `id-token: write`. Then delete `NPM_TOKEN`: with npm CLI 11.5.1 or newer, publishing uses OIDC with no token.
 
+## Repository setting
+
+The Release workflow opens pull requests, so Settings → Actions → General → Workflow permissions must have **Allow GitHub Actions to create and approve pull requests** ticked. Without it the workflow fails with "GitHub Actions is not permitted to create or approve pull requests".
+
 ## Publishing by hand
 
 ```sh
