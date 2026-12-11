@@ -262,3 +262,28 @@
     .search-result-desc { -webkit-line-clamp: 1; }
   }
 }
+
+/* Version menu in the header. */
+@layer mitena.utilities {
+  .version-trigger { display: inline-flex; align-items: center; gap: 6px; block-size: 36px; padding-inline: var(--mi-space-3); border: 1px solid var(--mi-border); border-radius: var(--mi-radius-control); background: var(--mi-surface); color: var(--mi-text); font: inherit; font-size: var(--mi-font-size-sm); font-weight: var(--mi-font-weight-medium); font-variant-numeric: tabular-nums; cursor: pointer; }
+  .version-trigger:hover { border-color: var(--mi-border-strong); background: var(--mi-surface-hover); }
+  .version-trigger:focus-visible { outline: 2px solid var(--mi-focus-ring); outline-offset: 2px; }
+  .version-trigger svg { color: var(--mi-text-muted); transition: transform var(--mi-duration-fast); }
+  .version-menu[data-open] .version-trigger svg { transform: rotate(180deg); }
+  .version-menu [role="menu"] { min-inline-size: 16rem; }
+  .version-menu [role="menuitem"] { text-decoration: none; }
+  .version-menu [role="menuitem"] > svg { flex: none; color: var(--mi-text-muted); }
+  .version-menu [role="menuitem"][aria-current="true"] { background: var(--mi-action-subtle); color: var(--mi-action-subtle-text); }
+  .version-menu [role="menuitem"][aria-current="true"] svg { color: currentColor; }
+  .version-menu-label { margin: var(--mi-space-1) var(--mi-space-3) 2px; color: var(--mi-text-subtle); font-size: 11px; font-weight: var(--mi-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.06em; }
+  .version-menu-text { display: grid; flex: 1; line-height: 1.3; }
+  .version-menu-text strong { font-weight: var(--mi-font-weight-semibold); font-variant-numeric: tabular-nums; }
+  .version-menu-text span { color: var(--mi-text-muted); font-size: var(--mi-font-size-xs); }
+  [aria-current="true"] .version-menu-text span { color: inherit; opacity: 0.8; }
+  .version-menu-check { margin-inline-start: auto; }
+  .version-menu-external { margin-inline-start: auto; }
+  .docs-drawer-version { margin-inline-start: var(--mi-space-2); font-family: var(--mi-font-body); font-size: var(--mi-font-size-sm); font-weight: var(--mi-font-weight-medium); color: var(--mi-text-muted); text-decoration: none; }
+  .docs-drawer-version:hover { color: var(--mi-action); }
+  /* Phones get the version in the navigation drawer instead. */
+  @media (max-width: 40em) { .version-menu { display: none; } }
+}
