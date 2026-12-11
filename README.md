@@ -45,6 +45,11 @@ Mitena UI is a free, open-source Tailwind CSS component library and design syste
 
 ## Components
 
+| | |
+| --- | --- |
+| ![Component index: 95 components grouped by category, each card listing its supported frameworks](.github/assets/components-index.webp) | ![Chart integration in dark mode: Chart.js line, bar and doughnut charts themed by Mitena UI tokens](.github/assets/integrations-chart-dark.webp) |
+| The component index: every card shows which frameworks support it | Integrations such as Chart.js pick up the theme, here in dark mode |
+
 | Category | Components |
 | --- | --- |
 | **Actions and forms** (28) | Button, Icon button, Button group, Form field, Input, Textarea, Native select, Checkbox, Radio group, Switch, Segmented control, Error summary, Rating<sup>β</sup>, Calendar<sup>β</sup>, Datepicker<sup>β</sup>, Input group<sup>β</sup>, File input<sup>β</sup>, Range slider<sup>β</sup>, Color picker<sup>β</sup>, Number input<sup>β</sup>, Strong password<sup>β</sup>, Character count<sup>β</sup>, PIN input<sup>β</sup>, Repeater<sup>β</sup>, Search box<sup>β</sup>, Combobox<sup>β</sup>, Advanced select<sup>β</sup>, Time picker<sup>β</sup> |
