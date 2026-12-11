@@ -5,7 +5,7 @@ description: How Mitena UI packages are versioned, what counts as breaking, and 
 eyebrow: Project
 ---
 
-All `@mitena-ui/*` packages and this docs site are versioned together with [Changesets](https://github.com/changesets/changesets) and follow semantic versioning. Every merged change is logged in the [changelog](https://github.com/afshinhaghighat/mitena-ui/blob/main/CHANGELOG.md), and every version gets a tag and a [GitHub release](https://github.com/afshinhaghighat/mitena-ui/releases).
+All `@mitena-ui/*` packages and this docs site are versioned together with [Changesets](https://github.com/changesets/changesets) and follow semantic versioning. Every merged change is logged in the [changelog](../changelog/), and every version gets a tag and a [GitHub release](https://github.com/afshinhaghighat/mitena-ui/releases).
 
 ## Which number changes
 
@@ -40,7 +40,8 @@ The registry records the version in which each component appeared (`since`). Ext
 ## How a release happens
 
 1. Each pull request that changes a package or the docs site includes a changeset (`pnpm changeset`) with the bump and a one-line summary. CI checks that it is there.
-2. On `main`, the release workflow keeps a "Version packages" pull request up to date: it bumps every package to the next version and writes the package changelogs and `CHANGELOG.md`.
-3. Merging it tags `v<version>` and publishes a GitHub release with the changelog entry. Once npm publishing is switched on, the same step publishes the packages with provenance.
+2. Merged changesets show up right away under **Next release** at the top of the [changelog](../changelog/) and in the version menu.
+3. On `main`, the release workflow keeps a "Version packages" pull request up to date: it bumps every package to the next version and writes the package changelogs and `CHANGELOG.md`.
+4. Merging it tags `v<version>` and publishes a GitHub release with the changelog entry. Once npm publishing is switched on, the same step publishes the packages with provenance.
 
-See [RELEASING.md](https://github.com/afshinhaghighat/mitena-ui/blob/main/RELEASING.md) for the maintainer checklist and [CHANGELOG.md](https://github.com/afshinhaghighat/mitena-ui/blob/main/CHANGELOG.md) for what changed in each version.
+See [RELEASING.md](https://github.com/afshinhaghighat/mitena-ui/blob/main/RELEASING.md) for the maintainer checklist and the [changelog](../changelog/) for what changed in each version. The version menu in the header shows the release these docs describe.
