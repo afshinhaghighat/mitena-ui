@@ -1,0 +1,47 @@
+---
+import { ArrowUpRight, Check, ChevronDown, GitBranch, History, Tag } from "@lucide/astro";
+import { latest, pending, releases } from "../lib/changelog.ts";
+import { REPO, url } from "../lib/site.ts";
+
+/**
+ * Version switch in the header, like Preline's. The site documents the latest
+ * release; older versions open their release notes on the changelog page.
+ */
+const current = latest?.version ?? "0.0.0";
+const older = releases.slice(1, 6);
+---
+<div class="mi-menu version-menu" data-mi-menu data-align="end">
+  <button type="button" class="version-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="version-menu-list" aria-label={`Version ${current}, choose a version`}>
+    <span>v{current}</span>
+    <ChevronDown size={14} aria-hidden="true" />
+  </button>
+  <div role="menu" id="version-menu-list" aria-label="Versions" hidden>
+    <p class="version-menu-label" role="presentation">Current</p>
+    <a role="menuitem" href={url("/")} aria-current="true">
+      <Tag size={16} aria-hidden="true" />
+      <span class="version-menu-text"><strong>v{current}</strong><span>Latest release</span></span>
+      <Check size={16} aria-hidden="true" class="version-menu-check" />
+    </a>
+    {pending.length > 0 && (
+      <a role="menuitem" href={url("/changelog/#next-release")}>
+        <GitBranch size={16} aria-hidden="true" />
+        <span class="version-menu-text"><strong>Next</strong><span>{pending.length} merged {pending.length === 1 ? "change" : "changes"}, unreleased</span></span>
+      </a>
+    )}
+    {older.length > 0 && (
+      <>
+        <div role="separator"></div>
+        <p class="version-menu-label" role="presentation">Earlier releases</p>
+        {older.map((r) => (
+          <a role="menuitem" href={url(`/changelog/#${r.id}`)}>
+            <History size={16} aria-hidden="true" />
+            <span class="version-menu-text"><strong>v{r.version}</strong><span>Release notes</span></span>
+          </a>
+        ))}
+      </>
+    )}
+    <div role="separator"></div>
+    <a role="menuitem" href={url("/changelog/")}>Changelog</a>
+    <a role="menuitem" href={`${REPO}/releases`}>GitHub releases <ArrowUpRight size={14} aria-hidden="true" class="version-menu-external" /></a>
+  </div>
+</div>

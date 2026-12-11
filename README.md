@@ -25,7 +25,8 @@
   <a href="https://afshinhaghighat.github.io/mitena-ui/theme-editor/">Theme editor</a> ·
   <a href="https://afshinhaghighat.github.io/mitena-ui/apps/dashboard/">Dashboard demo</a> ·
   <a href="https://afshinhaghighat.github.io/mitena-ui/apps/storefront/">Storefront demo</a> ·
-  <a href="https://afshinhaghighat.github.io/mitena-ui/storybook/">Storybook</a>
+  <a href="https://afshinhaghighat.github.io/mitena-ui/storybook/">Storybook</a> ·
+  <a href="https://afshinhaghighat.github.io/mitena-ui/changelog/">Changelog</a>
 </p>
 
 ![Mitena UI docs: live React components next to an RTL, dark, pomegranate-branded preview](.github/assets/docs-home-bold.webp)
@@ -37,12 +38,46 @@ Mitena UI is a free, open-source Tailwind CSS component library and design syste
 - **Tailwind CSS v4 in one line.** `@import "@mitena-ui/styles/tailwind.css"` adds every component in Tailwind's `components` layer (utilities always win), theme utilities such as `bg-mi-action` and `bg-mi-brand-600`, and variants such as `mi-dark:`, `mi-open:`, `mi-selected:` and `mi-rtl:`.
 - **14 UI blocks** to copy and paste: heroes, pricing, testimonials, FAQ, footers, dashboards, tables, settings, sign-in, dialogs and shop sections. Each one follows your brand, dark mode and RTL.
 - **Templates and plugins**: a React operations dashboard and an Astro storefront to start from, the Alpine.js plugin behind interactive Astro components, and tiny DOM controllers for plain HTML.
-- **38 components** for forms, navigation, overlays, data display and layout, with the same names, variants and behavior in every adapter.
+- **95 components** (38 stable, 57 beta) for forms, overlays, navigation, data display, content, layout and charts, maps and editors, plus 10 animated text effects. Names, variants and behavior are the same in every adapter that supports a component.
 - **Theme every detail with tokens.** W3C design-token JSON in five tiers: primitives, brand ramps, semantic roles, system roles and over 200 component tokens. Padding, text size, radius, border width, shadow and height of every component are tokens you can import from Figma or Tokens Studio, and Tailwind utilities follow them. Light, dark and per-brand themes nest anywhere on the page.
 - **Accessible by default.** Native elements, managed focus, shared keyboard models, RTL support and a token build that fails on low contrast. Tested with axe in Chromium, Firefox and WebKit.
 - **Zero JavaScript where possible.** Static Astro pages ship no client code. Interactive Astro components hydrate with Alpine.js and HTMX, loaded once and only where they are used.
 - **Design to code.** A versioned registry gives every component a stable ID. It maps Figma components to real imports, generates Code Connect files, and lets agents using the Figma MCP server build screens without guessing.
 - **Built to be extended.** Teams add their own components in a separate package with their own registry and releases. A full example ships in [`examples/acme-extension`](examples/acme-extension).
+
+## Components
+
+| | |
+| --- | --- |
+| ![Component index: 95 components grouped by category, each card listing its supported frameworks](.github/assets/components-index.webp) | ![Chart integration in dark mode: Chart.js line, bar and doughnut charts themed by Mitena UI tokens](.github/assets/integrations-chart-dark.webp) |
+| The component index: every card shows which frameworks support it | Integrations such as Chart.js pick up the theme, here in dark mode |
+
+| Category | Components |
+| --- | --- |
+| **Actions and forms** (28) | Button, Icon button, Button group, Form field, Input, Textarea, Native select, Checkbox, Radio group, Switch, Segmented control, Error summary, Rating<sup>β</sup>, Calendar<sup>β</sup>, Datepicker<sup>β</sup>, Input group<sup>β</sup>, File input<sup>β</sup>, Range slider<sup>β</sup>, Color picker<sup>β</sup>, Number input<sup>β</sup>, Strong password<sup>β</sup>, Character count<sup>β</sup>, PIN input<sup>β</sup>, Repeater<sup>β</sup>, Search box<sup>β</sup>, Combobox<sup>β</sup>, Advanced select<sup>β</sup>, Time picker<sup>β</sup> |
+| **Overlays** (7) | Dialog, Alert dialog, Drawer, Tooltip, Toast region, Context menu<sup>β</sup>, Popover<sup>β</sup> |
+| **Navigation** (13) | Menu, Tabs, Accordion, Breadcrumb, Pagination, Header, Footer, Navigation list, List group<sup>β</sup>, Links<sup>β</sup>, Stepper<sup>β</sup>, Scrollspy<sup>β</sup>, Mega menu<sup>β</sup> |
+| **Feedback and display** (11) | Card, Badge, Callout, Skeleton, Spinner, Progress, Avatar, Empty state, Stat, Legend indicator<sup>β</sup>, File upload progress<sup>β</sup> |
+| **Content and media** (12) | Avatar group<sup>β</sup>, Blockquote<sup>β</sup>, Chat bubbles<sup>β</sup>, Carousel<sup>β</sup>, Collapse<sup>β</sup>, Styled icons<sup>β</sup>, Timeline<sup>β</sup>, Marquee<sup>β</sup>, Devices<sup>β</sup>, Typography<sup>β</sup>, Images<sup>β</sup>, Kbd<sup>β</sup> |
+| **Data and rich interactions** (2) | Data table, Tree view<sup>β</sup> |
+| **Integrations** (5) | Chart<sup>β</sup>, Map<sup>β</sup>, Sortable list<sup>β</sup>, Rich text editor<sup>β</sup>, Confetti<sup>β</sup> |
+| **Text effects** (10) | Blur text<sup>β</sup>, Circular text<sup>β</sup>, Dynamic text<sup>β</sup>, Focus text<sup>β</sup>, Glitch text<sup>β</sup>, Gradient text<sup>β</sup>, Shimmer text<sup>β</sup>, Split text<sup>β</sup>, Typewriter<sup>β</sup>, Wavy text<sup>β</sup> |
+| **Foundations and layout** (7) | App shell, Layout primitives, Theme scope, Columns<sup>β</sup>, Layout splitter<sup>β</sup>, Divider<sup>β</sup>, Custom scrollbar<sup>β</sup> |
+
+<sup>β</sup> Beta: the API may still change in a minor release. Every component has a docs page with live examples and source: browse them all in the [component index](https://afshinhaghighat.github.io/mitena-ui/components/).
+
+### Framework coverage
+
+| Adapter | Components | Notes |
+| --- | --- | --- |
+| React | 93 | Everything except Header and Footer, which are plain HTML and Astro layouts |
+| Plain HTML (`@mitena-ui/dom`) | 93 | Everything except Alert dialog and Toast region, which need app state |
+| Astro | 77 | Static components ship no JavaScript; interactive ones hydrate with Alpine.js and HTMX |
+| Vue 3 | 16 | Button, Icon button, Dialog, Drawer, Card, Badge, Callout, Form field, Input, Textarea, Native select, Checkbox, Switch, Tabs, Breadcrumb, Theme scope |
+| Angular | 16 | The same slice as Vue |
+| Alpine.js plugin | 5 | Dialog, Menu, Tabs, Accordion, Collapse |
+
+Where an adapter has no component, the same markup works with the HTML classes and `@mitena-ui/dom`. Text effects come from [`@mitena-ui/motion`](packages/motion) and the chart, map, sortable list, rich text editor and confetti wrappers from [`@mitena-ui/integrations`](packages/integrations).
 
 ## How it works
 
@@ -104,6 +139,16 @@ pnpm add @mitena-ui/astro @mitena-ui/styles
 
 # Plain HTML with a bundler
 pnpm add @mitena-ui/dom @mitena-ui/styles
+```
+
+Optional add-ons work with React, Astro and plain HTML:
+
+```sh
+# Animated text effects (typewriter, glitch, shimmer, …)
+pnpm add @mitena-ui/motion
+
+# Chart, map, sortable list, rich text editor and confetti; add only the libraries you use
+pnpm add @mitena-ui/integrations chart.js leaflet sortablejs canvas-confetti
 ```
 
 > The packages are prepared for npm under the `@mitena-ui` scope; until they are published, install from a clone with `pnpm build` and `pnpm pack`. See [Releasing](RELEASING.md).
@@ -213,7 +258,7 @@ Dialog, Tabs, Menu and the header drawer carry Alpine directives and import one 
 </dialog>
 ```
 
-The [guides](https://afshinhaghighat.github.io/mitena-ui/getting-started/) cover each framework in depth, and every component page has a framework switch with live examples and source.
+The [guides](https://afshinhaghighat.github.io/mitena-ui/getting-started/) cover each framework in depth, and every component page has a framework switch with live examples and source. Press <kbd>⌘K</kbd> (or <kbd>Ctrl K</kbd>) anywhere on the docs site to search guides, components, UI blocks and templates, and filter the results by page type.
 
 ## Design tokens
 
@@ -264,6 +309,13 @@ npx mitena-tokens override theme.json --out theme.css
 
 The [blocks gallery](https://afshinhaghighat.github.io/mitena-ui/blocks/) previews every block at desktop, tablet and mobile widths, in light or dark, either brand and either text direction. Copy the HTML and paste it into any Tailwind CSS v4 project that imports the Mitena UI entry.
 
+## Docs site
+
+| | |
+| --- | --- |
+| ![Search dialog filtering guides, components, blocks and templates, with icons, breadcrumbs and descriptions](.github/assets/docs-search.webp) | ![Changelog page with a release timeline and the version menu open in the header](.github/assets/docs-changelog.webp) |
+| **Search** (<kbd>⌘K</kbd>): one index for guides, components, UI blocks, templates and release notes, filtered by page type | **Changelog and versions**: every release on a timeline, merged changes under Next release, and a version menu in the header |
+
 ## Design to code
 
 The registry is the contract between the Figma kit and the code. Each component has an ID such as `mitena/button`, stored in the Figma component's description, so it survives file copies.
@@ -298,13 +350,15 @@ The resolver never guesses: unmapped components, invalid variants and unknown va
 | [`@mitena-ui/angular`](packages/angular) | Standalone, signal-based Angular components for forms, navigation and overlays |
 | [`@mitena-ui/astro`](packages/astro) | Native Astro components |
 | [`@mitena-ui/alpine`](packages/alpine) | The Alpine.js plugin behind interactive Astro components: `miDialog`, `miTabs`, `miMenu` and `miDisclosure`; also works in any server-rendered stack |
+| [`@mitena-ui/motion`](packages/motion) | Animated text effects built with Motion: blur, circular, dynamic, focus, glitch, gradient, shimmer, split, typewriter and wavy text. Reduced-motion safe, for React, Astro and plain HTML |
+| [`@mitena-ui/integrations`](packages/integrations) | Mitena UI themes and accessible wrappers for Chart.js, Leaflet, SortableJS, Tiptap and canvas-confetti, for React and plain HTML |
 | [`@mitena-ui/registry`](packages/registry) | Component registry, validation, Figma resolution and Code Connect generation |
 
 ## Repository
 
 ```
 packages/          the libraries above
-apps/docs          documentation site, UI blocks and theme editor (Astro)
+apps/docs          documentation site, UI blocks, theme editor and changelog (Astro)
 apps/dashboard     React reference app
 apps/storefront    Astro reference app
 apps/reference     the same screen built natively in Vue and Angular
@@ -327,7 +381,7 @@ CI runs all of this on Node 22 and 24, plus the extension's clean-install and up
 
 ## Changelog and versions
 
-Every merged change is logged in [CHANGELOG.md](CHANGELOG.md), and each version is tagged with a [GitHub release](https://github.com/afshinhaghighat/mitena-ui/releases). All packages share one version. Fixes are patch releases, new features are minor releases, and while Mitena UI is 0.x a breaking change is a minor release marked **Breaking:** in the changelog. A pull request that changes a package or the docs site adds a changeset (`pnpm changeset`); see [Releasing](RELEASING.md).
+Every merged change is logged in [CHANGELOG.md](CHANGELOG.md), which the docs site shows as a [changelog page](https://afshinhaghighat.github.io/mitena-ui/changelog/) with a **Next release** section for changes merged since the last version. The version menu in the docs header shows the current release and links to earlier release notes. Each version is tagged with a [GitHub release](https://github.com/afshinhaghighat/mitena-ui/releases). All packages share one version. Fixes are patch releases, new features are minor releases, and while Mitena UI is 0.x a breaking change is a minor release marked **Breaking:** in the changelog. A pull request that changes a package or the docs site adds a changeset (`pnpm changeset`); see [Releasing](RELEASING.md).
 
 ## Logo
 
