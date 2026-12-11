@@ -39,7 +39,7 @@
       "modes": [
         "Value"
       ],
-      "variables": 160
+      "variables": 178
     },
     {
       "name": "Mitena UI · Brand",
@@ -58,11 +58,18 @@
       "variables": 39
     },
     {
+      "name": "Mitena UI · System",
+      "modes": [
+        "Value"
+      ],
+      "variables": 25
+    },
+    {
       "name": "Mitena UI · Components",
       "modes": [
         "Value"
       ],
-      "variables": 16
+      "variables": 188
     }
   ],
   "textStyles": [

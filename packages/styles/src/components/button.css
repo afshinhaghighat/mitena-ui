@@ -1,27 +1,30 @@
 @layer mitena.components {
   .mi-button {
-    --_bg: var(--mi-action);
-    --_bg-hover: var(--mi-action-hover);
-    --_bg-active: var(--mi-action-active);
-    --_fg: var(--mi-action-text);
+    --_bg: var(--mi-button-primary-bg);
+    --_bg-hover: var(--mi-button-primary-bg-hover);
+    --_bg-active: var(--mi-button-primary-bg-active);
+    --_fg: var(--mi-button-primary-text);
     --_border: transparent;
     --_height: var(--mi-button-height-md);
-    --_pad: var(--mi-space-4);
+    --_pad: var(--mi-button-padding-x-md);
+    --_font-size: var(--mi-button-font-size-md);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--mi-space-2);
+    gap: var(--mi-button-gap);
     min-block-size: var(--_height);
     padding-inline: var(--_pad);
-    border: 1px solid var(--_border);
+    border: var(--mi-button-border-width) solid var(--_border);
     border-radius: var(--mi-button-radius);
     background: var(--_bg);
     color: var(--_fg);
+    box-shadow: var(--mi-button-shadow);
     font: inherit;
     font-family: var(--mi-font-body);
-    font-size: var(--mi-font-size-sm);
+    font-size: var(--_font-size);
     font-weight: var(--mi-button-font-weight);
-    line-height: 1.2;
+    line-height: var(--mi-button-line-height);
+    letter-spacing: var(--mi-button-letter-spacing);
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
@@ -30,35 +33,35 @@
   }
   .mi-button:hover { background: var(--_bg-hover); }
   .mi-button:active { background: var(--_bg-active); transform: translateY(1px); }
-  .mi-button:focus-visible { outline: 2px solid var(--mi-focus-ring); outline-offset: 2px; }
+  .mi-button:focus-visible { outline: var(--mi-focus-width) solid var(--mi-focus-ring); outline-offset: var(--mi-focus-offset); }
 
   .mi-button[data-intent="secondary"] {
-    --_bg: var(--mi-action-subtle);
-    --_bg-hover: var(--mi-action-subtle-hover);
-    --_bg-active: var(--mi-action-subtle-hover);
-    --_fg: var(--mi-action-subtle-text);
-    --_border: color-mix(in oklab, var(--mi-action) 22%, transparent);
+    --_bg: var(--mi-button-secondary-bg);
+    --_bg-hover: var(--mi-button-secondary-bg-hover);
+    --_bg-active: var(--mi-button-secondary-bg-hover);
+    --_fg: var(--mi-button-secondary-text);
+    --_border: var(--mi-button-secondary-border);
   }
   .mi-button[data-intent="ghost"] {
     --_bg: transparent;
-    --_bg-hover: var(--mi-surface-hover);
-    --_bg-active: var(--mi-surface-hover);
-    --_fg: var(--mi-text);
+    --_bg-hover: var(--mi-button-ghost-bg-hover);
+    --_bg-active: var(--mi-button-ghost-bg-hover);
+    --_fg: var(--mi-button-ghost-text);
   }
   .mi-button[data-intent="danger"] {
-    --_bg: var(--mi-danger);
-    --_bg-hover: var(--mi-danger-hover);
-    --_bg-active: var(--mi-danger-hover);
-    --_fg: var(--mi-danger-text);
+    --_bg: var(--mi-button-danger-bg);
+    --_bg-hover: var(--mi-button-danger-bg-hover);
+    --_bg-active: var(--mi-button-danger-bg-hover);
+    --_fg: var(--mi-button-danger-text);
   }
-  .mi-button[data-size="sm"] { --_height: var(--mi-button-height-sm); --_pad: var(--mi-space-3); }
-  .mi-button[data-size="lg"] { --_height: var(--mi-button-height-lg); --_pad: var(--mi-space-6); font-size: var(--mi-font-size-md); }
+  .mi-button[data-size="sm"] { --_height: var(--mi-button-height-sm); --_pad: var(--mi-button-padding-x-sm); --_font-size: var(--mi-button-font-size-sm); }
+  .mi-button[data-size="lg"] { --_height: var(--mi-button-height-lg); --_pad: var(--mi-button-padding-x-lg); --_font-size: var(--mi-button-font-size-lg); }
   .mi-button[data-full-width] { inline-size: 100%; }
 
   .mi-button:disabled,
   .mi-button[aria-disabled="true"] {
     cursor: not-allowed;
-    opacity: 0.55;
+    opacity: var(--mi-button-disabled-opacity);
     transform: none;
   }
   .mi-button:disabled:hover,
@@ -67,31 +70,31 @@
   .mi-button[data-loading] { cursor: progress; }
   .mi-button[data-loading] [data-part="label"] { opacity: 0.7; }
 
-  .mi-button [data-part="icon"] { inline-size: 1.15em; block-size: 1.15em; flex: none; }
+  .mi-button [data-part="icon"] { inline-size: var(--mi-button-icon-size); block-size: var(--mi-button-icon-size); flex: none; }
 
   .mi-icon-button {
-    --_size: var(--mi-button-height-md);
+    --_size: var(--mi-icon-button-size-md);
     display: inline-grid;
     place-items: center;
     inline-size: var(--_size);
     block-size: var(--_size);
     padding: 0;
     border: 1px solid transparent;
-    border-radius: var(--mi-button-radius);
+    border-radius: var(--mi-icon-button-radius);
     background: transparent;
-    color: var(--mi-text-muted);
+    color: var(--mi-icon-button-text);
     cursor: pointer;
     transition: background-color var(--mi-duration-fast), color var(--mi-duration-fast);
   }
-  .mi-icon-button:hover { background: var(--mi-surface-hover); color: var(--mi-text); }
-  .mi-icon-button:focus-visible { outline: 2px solid var(--mi-focus-ring); outline-offset: 2px; }
-  .mi-icon-button[data-intent="primary"] { background: var(--mi-action); color: var(--mi-action-text); }
-  .mi-icon-button[data-intent="secondary"] { background: var(--mi-action-subtle); color: var(--mi-action-subtle-text); }
+  .mi-icon-button:hover { background: var(--mi-icon-button-bg-hover); color: var(--mi-text); }
+  .mi-icon-button:focus-visible { outline: var(--mi-focus-width) solid var(--mi-focus-ring); outline-offset: var(--mi-focus-offset); }
+  .mi-icon-button[data-intent="primary"] { background: var(--mi-button-primary-bg); color: var(--mi-button-primary-text); }
+  .mi-icon-button[data-intent="secondary"] { background: var(--mi-button-secondary-bg); color: var(--mi-button-secondary-text); }
   .mi-icon-button[data-intent="danger"] { color: var(--mi-danger); }
-  .mi-icon-button[data-size="sm"] { --_size: var(--mi-button-height-sm); }
-  .mi-icon-button[data-size="lg"] { --_size: var(--mi-button-height-lg); }
-  .mi-icon-button:disabled { opacity: 0.5; cursor: not-allowed; }
-  .mi-icon-button svg { inline-size: 1.25rem; block-size: 1.25rem; }
+  .mi-icon-button[data-size="sm"] { --_size: var(--mi-icon-button-size-sm); }
+  .mi-icon-button[data-size="lg"] { --_size: var(--mi-icon-button-size-lg); }
+  .mi-icon-button:disabled { opacity: var(--mi-button-disabled-opacity); cursor: not-allowed; }
+  .mi-icon-button svg { inline-size: var(--mi-icon-button-icon-size); block-size: var(--mi-icon-button-icon-size); }
 
   .mi-button-group { display: inline-flex; isolation: isolate; }
   .mi-button-group > :is(.mi-button, .mi-icon-button) { border-radius: 0; }

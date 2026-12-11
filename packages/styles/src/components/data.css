@@ -1,19 +1,19 @@
 @layer mitena.components {
-  .mi-table-wrap { inline-size: 100%; overflow-x: auto; border: 1px solid var(--mi-border); border-radius: var(--mi-radius-surface); background: var(--mi-surface-raised); }
+  .mi-table-wrap { inline-size: 100%; overflow-x: auto; border: var(--mi-border-width-surface) solid var(--mi-border); border-radius: var(--mi-table-radius); background: var(--mi-surface-raised); }
   .mi-table-wrap:focus-visible { outline: 2px solid var(--mi-focus-ring); outline-offset: 2px; }
-  .mi-table { inline-size: 100%; border-collapse: collapse; font-size: var(--mi-font-size-sm); font-variant-numeric: tabular-nums; }
+  .mi-table { inline-size: 100%; border-collapse: collapse; font-size: var(--mi-table-font-size); font-variant-numeric: tabular-nums; }
   .mi-table caption { padding: var(--mi-space-3) var(--mi-space-4); text-align: start; font-weight: var(--mi-font-weight-semibold); }
-  .mi-table th, .mi-table td { padding: 0 var(--mi-space-4); block-size: var(--mi-table-row-height); text-align: start; border-block-end: 1px solid var(--mi-border); white-space: nowrap; }
-  .mi-table thead th { background: var(--mi-table-header-surface); color: var(--mi-text-muted); font-size: var(--mi-font-size-xs); font-weight: var(--mi-font-weight-semibold); letter-spacing: 0.04em; text-transform: uppercase; }
+  .mi-table th, .mi-table td { padding: 0 var(--mi-table-cell-padding-x); block-size: var(--mi-table-row-height); text-align: start; border-block-end: var(--mi-table-border-width) solid var(--mi-border); white-space: nowrap; }
+  .mi-table thead th { background: var(--mi-table-header-surface); color: var(--mi-table-header-text); font-size: var(--mi-table-header-font-size); font-weight: var(--mi-table-header-font-weight); letter-spacing: var(--mi-table-header-letter-spacing); text-transform: uppercase; }
   .mi-table tbody tr:last-child > * { border-block-end: 0; }
-  .mi-table tbody tr:hover { background: var(--mi-surface-hover); }
+  .mi-table tbody tr:hover { background: var(--mi-table-row-hover); }
   .mi-table tbody tr[aria-selected="true"], .mi-table tbody tr[data-selected] { background: var(--mi-action-subtle); }
   .mi-table [data-align="end"] { text-align: end; }
   .mi-table [data-part="select"] { inline-size: 44px; padding-inline-end: 0; }
   .mi-table th[aria-sort] { padding: 0; }
   .mi-table [data-part="sort"] {
     display: inline-flex; align-items: center; gap: 6px; inline-size: 100%; block-size: var(--mi-table-row-height);
-    padding: 0 var(--mi-space-4); border: 0; background: none; color: inherit;
+    padding: 0 var(--mi-table-cell-padding-x); border: 0; background: none; color: inherit;
     font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer;
   }
   .mi-table [data-align="end"] [data-part="sort"] { justify-content: flex-end; }

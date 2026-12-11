@@ -6,13 +6,14 @@
  *   dist/components/*.css     one file per area for selective imports
  *   dist/reset.css            opt-in global reset
  *   dist/tailwind.css         Tailwind CSS v4 entry: components in layer(components), theme and variants
- *   dist/tailwind-theme.css   Tailwind CSS v4 @theme mapped to Mitena tokens
+ *   dist/tailwind-theme.css   Tailwind CSS v4 @theme mapped to Mitena tokens (scales, roles, component tokens)
+ *   dist/tailwind-base.css    opt-in reverse bridge: Tailwind's theme drives Mitena's primitives
  *   dist/variants.css         Tailwind CSS v4 custom variants (mi-dark, mi-open, mi-selected, …)
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildCss, LAYER_ORDER, sources, flatten } from "@mitena-ui/tokens";
+import { buildCss, buildTailwindBaseCss, buildTailwindThemeCss, LAYER_ORDER, sources } from "@mitena-ui/tokens";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = join(root, "src");
@@ -35,28 +36,12 @@ writeFileSync(join(dist, "reset.css"), readFileSync(join(src, "reset.css"), "utf
 const all = [header("full bundle"), strip(tokens.replace(/^\/\*.*\*\/\n+/, "")), base, ...components.map((c) => c.css)].join("\n");
 writeFileSync(join(dist, "mitena.css"), all);
 
-// Tailwind v4: expose semantic roles and brand ramps as theme variables that
-// point at the Mitena custom properties, so utilities follow every theme
-// and brand scope on the page.
-const roles = flatten(sources.themes.light).map((t) => t.path).filter((p) => !p.startsWith("shadow") && p !== "backdrop");
-const steps = (ramp: string) => Object.keys((sources.brands.mitena as { ramps: Record<string, Record<string, unknown>> }).ramps[ramp] ?? {}).filter((k) => /^\d+$/.test(k));
-const ramp = (name: string) => steps(name).map((step) => `  --color-mi-${name}-${step}: var(--mi-${name}-${step});`);
-const theme = [
-  "/* Mitena UI · Tailwind CSS v4 theme. Utilities such as bg-mi-action, text-mi-text-muted,",
-  "   bg-mi-brand-600, rounded-mi-surface and font-mi-heading read the live --mi-* variables. */",
-  "@theme inline {",
-  ...roles.map((r) => `  --color-mi-${r}: var(--mi-${r});`),
-  ...ramp("brand"),
-  ...ramp("accent"),
-  ...ramp("neutral"),
-  ...["none", "xs", "sm", "md", "lg", "xl", "full", "control", "surface"].map((r) => `  --radius-mi-${r}: var(--mi-radius-${r});`),
-  "  --font-mi-body: var(--mi-font-body);",
-  "  --font-mi-heading: var(--mi-font-heading);",
-  "  --font-mi-mono: var(--mi-font-mono);",
-  "}",
-  "",
-];
-writeFileSync(join(dist, "tailwind-theme.css"), theme.join("\n"));
+// Tailwind v4: expose semantic roles, ramps, scales, system roles and every
+// component token as theme variables that point at the Mitena custom
+// properties, so utilities follow every theme and brand scope on the page.
+writeFileSync(join(dist, "tailwind-theme.css"), buildTailwindThemeCss(sources));
+// Opt-in reverse bridge: the project's Tailwind theme becomes Mitena's base.
+writeFileSync(join(dist, "tailwind-base.css"), buildTailwindBaseCss(sources));
 
 // Custom variants that follow Mitena's markup contract and controllers.
 const variants: [string, string][] = [

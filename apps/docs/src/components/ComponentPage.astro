@@ -4,7 +4,10 @@ import { contracts } from "@mitena-ui/core";
 import type { ComponentEntry } from "@mitena-ui/registry";
 import Docs from "../layouts/Docs.astro";
 import Example from "./Example.astro";
+import TokenTable from "./tokens/TokenTable.astro";
 import { FRAMEWORKS, components, slugOf, url, type FrameworkId } from "../lib/site.ts";
+import { TOKEN_GROUPS_BY_SLUG, tokenRows } from "../lib/tokens.ts";
+import "../styles/tokens.css";
 
 interface Props { entry: ComponentEntry; framework: FrameworkId }
 const { entry, framework } = Astro.props;
@@ -50,6 +53,8 @@ const importLine = adapter && adapter.status !== "unavailable"
   : framework === "astro" ? `import { ${adapter.export} } from "@mitena-ui/astro";`
   : `import "@mitena-ui/styles"; // ${adapter.export}`
   : null;
+const tokenGroups = TOKEN_GROUPS_BY_SLUG[slug] ?? [];
+const sampleToken = tokenGroups[0] ? (tokenRows(tokenGroups[0]).find((r) => /radius/.test(r.path)) ?? tokenRows(tokenGroups[0])[0]) : undefined;
 const deps = (entry.dependencies ?? []).map((id) => components.find((c) => c.id === id)).filter(Boolean) as ComponentEntry[];
 ---
 <Docs title={`${entry.name}${framework !== "react" ? ` (${FRAMEWORKS.find((f) => f.id === framework)!.label})` : ""}`} description={entry.description}>
@@ -89,6 +94,14 @@ const deps = (entry.dependencies ?? []).map((id) => components.find((c) => c.id 
           </tbody>
         </table>
         {contract.parts?.length ? <p>Parts (styling hooks): {contract.parts.map((p) => <code>[data-part="{p}"]</code>).reduce((a: any, b: any) => [a, " ", b])}</p> : null}
+      </>
+    )}
+
+    {tokenGroups.length > 0 && (
+      <>
+        <h2 id="design-tokens">Design tokens</h2>
+        <p>Every visual detail of this component reads a component token. Override one in CSS (<code>{`${sampleToken?.variable}: …`}</code>), in a theme override, or from Figma, and only this component changes. See <a href={url("/design-tokens/")}>Design tokens</a> for the tiers, the Tailwind utilities and the Figma import.</p>
+        {tokenGroups.map((g) => <TokenTable group={g} heading={tokenGroups.length > 1 ? "h3" : undefined} />)}
       </>
     )}
 
