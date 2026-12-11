@@ -24,7 +24,8 @@
   <a href="https://afshinhaghighat.github.io/mitena-ui/theme-editor/">Theme editor</a> ·
   <a href="https://afshinhaghighat.github.io/mitena-ui/apps/dashboard/">Dashboard demo</a> ·
   <a href="https://afshinhaghighat.github.io/mitena-ui/apps/storefront/">Storefront demo</a> ·
-  <a href="https://afshinhaghighat.github.io/mitena-ui/storybook/">Storybook</a>
+  <a href="https://afshinhaghighat.github.io/mitena-ui/storybook/">Storybook</a> ·
+  <a href="https://afshinhaghighat.github.io/mitena-ui/changelog/">Changelog</a>
 </p>
 
 ![Mitena UI docs: live React components next to an RTL, dark, pomegranate-branded preview](.github/assets/docs-home-bold.webp)
@@ -256,7 +257,7 @@ Dialog, Tabs, Menu and the header drawer carry Alpine directives and import one 
 </dialog>
 ```
 
-The [guides](https://afshinhaghighat.github.io/mitena-ui/getting-started/) cover each framework in depth, and every component page has a framework switch with live examples and source.
+The [guides](https://afshinhaghighat.github.io/mitena-ui/getting-started/) cover each framework in depth, and every component page has a framework switch with live examples and source. Press <kbd>⌘K</kbd> (or <kbd>Ctrl K</kbd>) anywhere on the docs site to search guides, components, UI blocks and templates, and filter the results by page type.
 
 ## Theming
 
@@ -282,6 +283,13 @@ npx mitena-tokens override theme.json --out theme.css
 ![UI blocks gallery with responsive previews, a code tab and theme, brand and direction switches](.github/assets/blocks-bold.webp)
 
 The [blocks gallery](https://afshinhaghighat.github.io/mitena-ui/blocks/) previews every block at desktop, tablet and mobile widths, in light or dark, either brand and either text direction. Copy the HTML and paste it into any Tailwind CSS v4 project that imports the Mitena UI entry.
+
+## Docs site
+
+| | |
+| --- | --- |
+| ![Search dialog filtering guides, components, blocks and templates, with icons, breadcrumbs and descriptions](.github/assets/docs-search.webp) | ![Changelog page with a release timeline and the version menu open in the header](.github/assets/docs-changelog.webp) |
+| **Search** (<kbd>⌘K</kbd>): one index for guides, components, UI blocks, templates and release notes, filtered by page type | **Changelog and versions**: every release on a timeline, merged changes under Next release, and a version menu in the header |
 
 ## Design to code
 
@@ -325,7 +333,7 @@ The resolver never guesses: unmapped components, invalid variants and unknown va
 
 ```
 packages/          the libraries above
-apps/docs          documentation site, UI blocks and theme editor (Astro)
+apps/docs          documentation site, UI blocks, theme editor and changelog (Astro)
 apps/dashboard     React reference app
 apps/storefront    Astro reference app
 apps/reference     the same screen built natively in Vue and Angular
@@ -348,7 +356,7 @@ CI runs all of this on Node 22 and 24, plus the extension's clean-install and up
 
 ## Changelog and versions
 
-Every merged change is logged in [CHANGELOG.md](CHANGELOG.md), and each version is tagged with a [GitHub release](https://github.com/afshinhaghighat/mitena-ui/releases). All packages share one version. Fixes are patch releases, new features are minor releases, and while Mitena UI is 0.x a breaking change is a minor release marked **Breaking:** in the changelog. A pull request that changes a package or the docs site adds a changeset (`pnpm changeset`); see [Releasing](RELEASING.md).
+Every merged change is logged in [CHANGELOG.md](CHANGELOG.md), which the docs site shows as a [changelog page](https://afshinhaghighat.github.io/mitena-ui/changelog/) with a **Next release** section for changes merged since the last version. The version menu in the docs header shows the current release and links to earlier release notes. Each version is tagged with a [GitHub release](https://github.com/afshinhaghighat/mitena-ui/releases). All packages share one version. Fixes are patch releases, new features are minor releases, and while Mitena UI is 0.x a breaking change is a minor release marked **Breaking:** in the changelog. A pull request that changes a package or the docs site adds a changeset (`pnpm changeset`); see [Releasing](RELEASING.md).
 
 ## Logo
 

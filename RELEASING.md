@@ -1,6 +1,6 @@
 # Releasing
 
-Mitena UI uses [Changesets](https://github.com/changesets/changesets). All `@mitena-ui/*` packages and the docs site share one version, and every merged change ends up in [CHANGELOG.md](CHANGELOG.md).
+Mitena UI uses [Changesets](https://github.com/changesets/changesets). All `@mitena-ui/*` packages and the docs site share one version, and every merged change ends up in [CHANGELOG.md](CHANGELOG.md), which the docs site renders as its [changelog page](https://afshinhaghighat.github.io/mitena-ui/changelog/). Pending changesets are listed there under **Next release** until they ship, and the header version menu reads the latest version from the same file.
 
 ## Choosing the bump
 
