@@ -182,3 +182,42 @@
 .layer-steps span { color: var(--mi-text-muted); }
 .prose .layer-steps li { margin: 0; }
 .table-wrap { overflow-x: auto; }
+
+/* Changelog page: a release timeline with sticky version labels. */
+@layer mitena.utilities {
+  .changelog { max-inline-size: 64rem; }
+  .changelog-actions { display: flex; flex-wrap: wrap; gap: var(--mi-space-2); }
+  .changelog-actions .mi-button { text-decoration: none; }
+  .changelog-release { position: relative; display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--mi-space-6); margin-block-start: var(--mi-space-8); }
+  .changelog-release + .changelog-release { margin-block-start: var(--mi-space-6); }
+  /* The timeline rail runs between the version labels and the cards. */
+  .changelog-release::before { content: ""; position: absolute; inset-block: 0 calc(-1 * var(--mi-space-6)); inset-inline-start: calc(11rem + var(--mi-space-3) - 1px); inline-size: 2px; background: var(--mi-border); }
+  .changelog-release:last-child::before { inset-block-end: 0; }
+  .changelog-release::after { content: ""; position: absolute; inset-block-start: 1.6rem; inset-inline-start: calc(11rem + var(--mi-space-3) - 6px); inline-size: 12px; block-size: 12px; border-radius: 50%; background: var(--mi-surface); border: 2px solid var(--mi-action); }
+  .changelog-next::after { border-color: var(--mi-warning); }
+  .changelog-meta { position: sticky; inset-block-start: 96px; align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: var(--mi-space-1); padding-block-start: var(--mi-space-5); }
+  .changelog-meta > * { margin: 0 !important; }
+  .changelog-meta p, .changelog-meta time { color: var(--mi-text-muted); font-size: var(--mi-font-size-sm); }
+  .changelog-version { font-family: var(--mi-font-heading); font-weight: var(--mi-heading-weight); font-size: var(--mi-font-size-xl); color: var(--mi-text); text-decoration: none; letter-spacing: -0.01em; }
+  .changelog-version:hover { color: var(--mi-action); }
+  .changelog-meta .mi-badge { margin-block-start: var(--mi-space-1) !important; gap: 4px; }
+  .changelog-card { margin: 0 !important; padding: var(--mi-space-5) var(--mi-space-6) var(--mi-space-6); border: 1px solid var(--mi-border); border-radius: var(--mi-radius-xl); background: var(--mi-surface-raised); }
+  .changelog-next .changelog-card { border-style: dashed; background: color-mix(in oklab, var(--mi-warning-subtle) 35%, var(--mi-surface)); }
+  .changelog-card > * + * { margin-block-start: var(--mi-space-3); }
+  .changelog .changelog-card h2 { margin: 0; font-size: var(--mi-font-size-xl); scroll-margin-block-start: 96px; }
+  .changelog-card h2 a { color: inherit; text-decoration: none; }
+  .changelog-card h2 a:hover { color: var(--mi-action); }
+  .changelog-count, .changelog-note { margin-block-start: 2px !important; color: var(--mi-text-subtle); font-size: var(--mi-font-size-sm); }
+  .changelog .changelog-card h3 { margin-block-start: var(--mi-space-5); font-size: var(--mi-font-size-sm); }
+  .changelog-items { margin-block-start: var(--mi-space-2) !important; }
+  .changelog-items li { line-height: 1.65; }
+  .changelog-items li::marker { color: var(--mi-text-subtle); }
+  .changelog-bump { display: inline-block; font-size: 11px; font-weight: var(--mi-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.05em; padding: 0 6px; border-radius: var(--mi-radius-xs); background: var(--mi-surface-sunken); color: var(--mi-text-muted); }
+  .changelog-bump[data-bump="minor"] { background: var(--mi-action-subtle); color: var(--mi-action-subtle-text); }
+  .changelog-bump[data-bump="major"] { background: var(--mi-danger-subtle); color: var(--mi-danger-subtle-text); }
+  @media (max-width: 48em) {
+    .changelog-release { grid-template-columns: minmax(0, 1fr); gap: var(--mi-space-3); }
+    .changelog-release::before, .changelog-release::after { display: none; }
+    .changelog-meta { position: static; flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--mi-space-3); padding: 0; }
+  }
+}
