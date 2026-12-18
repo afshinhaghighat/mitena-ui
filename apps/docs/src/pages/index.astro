@@ -5,6 +5,8 @@ import Docs from "../layouts/Docs.astro";
 import ReactExample from "../components/ReactExample.tsx";
 import { components, url, REPO } from "../lib/site.ts";
 import { sources } from "../lib/examples.ts";
+import { cssValue } from "@mitena-ui/tokens";
+import { PRESETS } from "../components/tokens/presets.ts";
 import { blocks } from "../lib/blocks.ts";
 
 const featuredBlocks = ["hero-split", "pricing", "stats-cards", "sign-in", "testimonials", "product-grid"].map((id) => blocks.find((b) => b.id === id)!);
@@ -12,6 +14,14 @@ const tailwindSetup = `@import "tailwindcss";\n\n/* Mitena UI */\n@import "@mite
 const tailwindMarkup = `<button\n  class="mi-button rounded-full mi-open:ring-2"\n  data-intent="primary">\n  Track order\n</button>\n<p class="text-mi-text-muted mi-dark:opacity-80">\n  Ships tomorrow\n</p>`;
 
 const adaptersCount = 5;
+const tokenPresets = ["Default", "Compact", "Pill", "Brutalist"].map((name) => ({
+  name,
+  description: PRESETS[name]!.description,
+  count: Object.keys(PRESETS[name]!.tokens).length,
+  style: Object.entries(PRESETS[name]!.tokens)
+    .map(([key, value]) => `--mi-${key.split(":")[1]!.replaceAll(".", "-")}: ${cssValue(value)}`)
+    .join("; "),
+}));
 const snippets = [
   { id: "react", label: "React", lang: "tsx", code: sources["button/react"]!.split("\n").slice(0, 12).join("\n") },
   { id: "vue", label: "Vue", lang: "vue", code: sources["switch/vue"]! },
@@ -260,11 +270,38 @@ const snippets = [
     </div>
   </section>
 
+  <section class="home-section home-tokens" aria-labelledby="tokens-title">
+    <div class="home-section-inner">
+      <p class="mi-eyebrow">Design tokens <span class="mi-badge" data-tone="brand">New</span></p>
+      <h2 id="tokens-title">Theme every detail, not just colors</h2>
+      <p class="lead">Padding, text size, radius, border width, shadow and height of every component come from tokens, so the same markup can look like four different products. Bring them from Figma, keep them in a JSON file, or let your Tailwind theme drive them.</p>
+      <ul class="home-token-grid">
+        {tokenPresets.map((preset) => (
+          <li>
+            <div class="home-token-stage" data-mi-tokens style={preset.style}>
+              <div class="mi-card">
+                <div class="home-token-head"><strong>Invite your team</strong><span class="mi-badge" data-tone="brand">Pro</span></div>
+                <input class="mi-input" type="email" placeholder="sara@studio.io" aria-label={`Work email (${preset.name} preset)`} tabindex="-1" />
+                <div class="mi-inline" data-gap="2"><span class="mi-button" data-intent="primary">Send invite</span><span class="mi-button" data-intent="secondary">Cancel</span></div>
+              </div>
+            </div>
+            <h3>{preset.name}</h3>
+            <p>{preset.count ? `${preset.count} token overrides. ` : "No overrides. "}{preset.description}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="mi-inline" data-gap="3">
+        <a class="mi-button" data-intent="primary" href={url("/design-tokens/")}>Explore design tokens <ArrowRight size={16} aria-hidden="true" /></a>
+        <a class="mi-button" data-intent="secondary" href={url("/theme-editor/")}>Open the theme editor</a>
+      </div>
+    </div>
+  </section>
+
   <section class="home-section home-features">
     <div class="home-section-inner">
       <h2>Built for teams that ship to more than one place</h2>
       <ul class="home-feature-grid">
-        <li><span class="home-icon" aria-hidden="true"><Layers size={20} /></span><h3>Layered tokens</h3><p>Primitives, brand ramps, semantic light and dark roles, then component aliases. Change a brand without touching a single component.</p></li>
+        <li><span class="home-icon" aria-hidden="true"><Layers size={20} /></span><h3>Layered tokens</h3><p>Primitives, brand ramps, semantic roles, system roles, then over 200 component tokens. Import them from Figma or Tokens Studio and Tailwind utilities follow.</p></li>
         <li><span class="home-icon" aria-hidden="true"><ArrowLeftRight size={20} /></span><h3>RTL and locales</h3><p>Logical properties everywhere, direction-aware keyboard handling and built-in strings for English, German and Persian.</p></li>
         <li><span class="home-icon" aria-hidden="true"><Wind size={20} /></span><h3>Tailwind CSS v4 ready</h3><p>Components sit in Tailwind's components layer, so utilities always win. Tokens become utilities and states become variants.</p></li>
         <li><span class="home-icon" aria-hidden="true"><CircleCheck size={20} /></span><h3>Tested for real</h3><p>Unit tests per package, plus Playwright and axe runs in Chromium, Firefox and WebKit on every pull request.</p></li>
@@ -407,6 +444,13 @@ const snippets = [
     .home-feature-grid li { padding: var(--mi-space-6); border-radius: var(--mi-radius-xl); background: var(--mi-surface); border: 1px solid var(--mi-border); }
     .home-feature-grid h3 { margin: var(--mi-space-3) 0 var(--mi-space-2); font-family: var(--mi-font-heading); font-size: var(--mi-font-size-xl); }
     .home-feature-grid p { margin: 0; color: var(--mi-text-muted); line-height: 1.6; }
+    .home-tokens .mi-eyebrow { display: inline-flex; align-items: center; gap: var(--mi-space-2); }
+    .home-token-grid { list-style: none; margin: var(--mi-space-8) 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: var(--mi-space-8) var(--mi-space-6); }
+    .home-token-grid h3 { margin: var(--mi-space-4) 0 var(--mi-space-1); font-family: var(--mi-font-heading); font-size: var(--mi-font-size-lg); }
+    .home-token-grid p { margin: 0; color: var(--mi-text-muted); line-height: 1.6; font-size: var(--mi-font-size-sm); }
+    .home-token-stage { padding: var(--mi-space-5); border-radius: var(--mi-radius-xl); background: var(--mi-surface-sunken); pointer-events: none; display: grid; align-content: center; min-block-size: 15rem; }
+    .home-token-stage .mi-card { display: grid; gap: var(--mi-space-3); max-inline-size: 26rem; inline-size: 100%; justify-self: center; min-inline-size: 0; }
+    .home-token-head { display: flex; align-items: center; justify-content: space-between; gap: var(--mi-space-2); }
     .home-credit-grid { list-style: none; margin: var(--mi-space-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--mi-space-6); }
     .home-credit-grid li { padding: var(--mi-space-6); border-radius: var(--mi-radius-xl); background: var(--mi-surface); border: 1px solid var(--mi-border); }
     .home-credit-grid h3 { margin: var(--mi-space-3) 0 var(--mi-space-2); font-family: var(--mi-font-heading); font-size: var(--mi-font-size-xl); }

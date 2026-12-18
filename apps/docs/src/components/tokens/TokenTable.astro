@@ -1,0 +1,37 @@
+---
+import { groupDescription, showValue, tokenRows } from "../../lib/tokens.ts";
+
+interface Props {
+  group: string;
+  /** Heading level for the group title; omit to hide the title. */
+  heading?: "h2" | "h3" | "h4";
+  id?: string;
+}
+const { group, heading, id } = Astro.props;
+const rows = tokenRows(group);
+const Heading = heading;
+const isColor = (v: string) => /^#|^rgb|^oklch|^color-mix/.test(v);
+---
+<section class="token-group" id={id}>
+  {Heading && <Heading class="token-group-title"><code>{group}</code> <span>{rows.length} tokens</span></Heading>}
+  {Heading && <p class="token-group-desc">{groupDescription(group)}</p>}
+  <div class="token-table-wrap" tabindex="0" role="region" aria-label={`${group} tokens`}>
+    <table class="token-ref">
+      <thead><tr><th>Token</th><th>Default</th><th>Light</th><th>Tailwind</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td><code class="token-var">{r.variable}</code>{r.description && <span class="token-note">{r.description}</span>}</td>
+            <td><code class="token-ref-value">{showValue(r.value)}</code></td>
+            <td class="token-resolved">
+              {isColor(r.light) && <span class="token-swatch" style={`background:${r.light}`} aria-hidden="true"></span>}
+              {r.type === "shadow" && r.light !== "none" && <span class="token-shadow" style={`box-shadow:${r.light.replace(/#([0-9a-f]{6})\b/gi, "#$1")}`} aria-hidden="true"></span>}
+              <code>{r.light.length > 34 ? `${r.light.slice(0, 32)}…` : r.light}</code>
+            </td>
+            <td>{r.utility ? <code class="token-utility">{r.utility}</code> : <span class="mi-text-subtle">–</span>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

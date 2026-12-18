@@ -1,0 +1,258 @@
+---
+import { Code } from "astro:components";
+import { ArrowDown, ArrowRight, Blend, Boxes, Layers, Paintbrush, PenTool, SlidersHorizontal, Wind } from "@lucide/astro";
+import Docs from "../layouts/Docs.astro";
+import TokenTable from "../components/tokens/TokenTable.astro";
+import TokenPlayground from "../components/tokens/TokenPlayground.tsx";
+import TokenImporter from "../components/tokens/TokenImporter.tsx";
+import { chainOf, componentGroups, componentTokenCount, showValue, systemRows, tierCounts, tierLabel } from "../lib/tokens.ts";
+import { url } from "../lib/site.ts";
+import "../styles/tokens.css";
+
+const examples = ["button.padding-x-md", "card.shadow", "input.border-focus", "menu.item-radius", "tabs.indicator-height", "badge.font-size"];
+const chains = examples.map((path) => ({ path, steps: chainOf(path) }));
+const shiki = { themes: { light: "github-light", dark: "github-dark" }, defaultColor: false } as const;
+
+const cssOverride = `/* Change one component everywhere */
+:root { --mi-button-radius: 999px; }
+
+/* Or only inside a section: <section class="checkout" data-mi-tokens> */
+[data-mi-tokens].checkout {
+  --mi-control-height-md: 48px;   /* system role: every control */
+  --mi-card-shadow: var(--mi-shadow-lg);
+  --mi-input-border-width: 2px;   /* component token: inputs only */
+}`;
+const jsonOverride = `{
+  "$schema": "https://afshinhaghighat.github.io/mitena-ui/theme-override.schema.json",
+  "mitena": "0.2",
+  "name": "acme",
+  "ramps": { "brand": "#0d7d82" },
+  "shared": { "radius-control": "999px" },
+  "system": { "control.height-md": "44px", "border-width.surface": "0px" },
+  "components": {
+    "button.font-weight": "700",
+    "card.padding": "28px",
+    "card.shadow": "{shadow.overlay}"
+  }
+}`;
+const twForward = `@import "tailwindcss";
+@import "@mitena-ui/styles/tailwind.css";`;
+const twMarkup = `<!-- Your own components, built with the same tokens -->
+<a class="inline-flex items-center gap-mi-button-gap
+          h-mi-button-height-md px-mi-button-padding-x-md
+          rounded-mi-button font-mi-button text-mi-button-md
+          bg-mi-button-primary-bg text-mi-button-primary-text
+          shadow-mi-button">
+  Checkout
+</a>
+<article class="rounded-mi-card p-mi-card-padding shadow-mi-card bg-mi-card-bg">…</article>`;
+const twBase = `@import "tailwindcss";
+@import "@mitena-ui/styles/tailwind.css";
+@import "@mitena-ui/styles/tailwind-base.css"; /* Tailwind drives Mitena UI */
+
+@theme {
+  --spacing: 0.27rem;          /* every Mitena padding, gap and height scales */
+  --radius-md: 0.125rem;       /* control radius */
+  --font-sans: "Inter", sans-serif;
+  --color-blue-600: #0d7d82;   /* the brand ramp reads Tailwind's blue */
+}`;
+const cli = `# Figma: Variables → Export (DTCG), one file per mode
+npx mitena-tokens import Light.tokens.json Dark.tokens.json --name acme \\
+  --out acme.theme.json --css acme.css
+
+# Tokens Studio: export as a single file
+npx mitena-tokens import tokens.json --name acme --css acme.css
+
+# Start a Figma file or a Tokens Studio project from Mitena's tokens
+npx mitena-tokens export --format dtcg --theme light > mitena.light.tokens.json
+npx mitena-tokens export --format tokens-studio > mitena.tokens-studio.json
+
+# Use other Tailwind color families as Mitena's base
+npx mitena-tokens tailwind-base --brand indigo --accent rose --neutral zinc > tailwind-base.css`;
+const api = `import { importTokens, exportTokens, buildOverrideCss, sources } from "@mitena-ui/tokens";
+
+const { override, report } = importTokens(figmaJson, sources, { name: "acme" });
+console.table(report.mapped);          // what went where
+report.unmapped;                       // names that matched nothing, with suggestions
+const css = buildOverrideCss(override); // drop it after @mitena-ui/styles`;
+const nameExamples = [
+  ["Components / Button / paddingXMd", "Figma variable path"],
+  ["components.button.padding-x-md", "Tokens Studio set + path"],
+  ["button-padding-x-md", "flat name"],
+  ["--mi-button-padding-x-md", "CSS variable"],
+];
+---
+<Docs title="Design tokens" description="Theme every detail of Mitena UI with tiered design tokens: primitives, semantic and system roles, and 208 component tokens for padding, type, radius, borders, shadows and heights. Import them from Figma or Tokens Studio and use them as Tailwind CSS v4 utilities.">
+  <article class="prose dt-page">
+    <header class="dt-hero">
+      <p class="dt-flag"><span>New</span> Flagship feature</p>
+      <h1>Design tokens</h1>
+      <p class="lead">Theme every detail, not just colors. A token layer sits between Tailwind's base and the components, so padding, text size, radius, border width, shadows, heights and gaps of every component come from tokens you can override in CSS, in a JSON file, or straight from Figma.</p>
+      <dl class="dt-stats">
+        <div><dt>Primitives</dt><dd>{tierCounts.primitives}</dd></div>
+        <div><dt>Semantic and system roles</dt><dd>{tierCounts.semantic + tierCounts.system}</dd></div>
+        <div><dt>Component tokens</dt><dd>{componentTokenCount}</dd></div>
+        <div><dt>Components covered</dt><dd>{componentGroups.length}</dd></div>
+      </dl>
+      <div class="dt-actions">
+        <a class="mi-button" data-intent="primary" href="#playground"><SlidersHorizontal size={18} aria-hidden="true" /> Try the playground</a>
+        <a class="mi-button" data-intent="secondary" href="#figma"><PenTool size={18} aria-hidden="true" /> Import from Figma</a>
+        <a class="mi-button" data-intent="ghost" href={url("/theme-editor/")}>Theme editor <ArrowRight size={16} aria-hidden="true" /></a>
+      </div>
+    </header>
+
+    <h2 id="tiers">Three tiers, one direction</h2>
+    <p>Every token points down a tier, never up. Components only read tier 3, so you can change anything from the spacing scale to the padding of a single button by overriding one token, and nothing else moves.</p>
+    <ol class="dt-tiers">
+      <li class="dt-tier" data-tier="1">
+        <span class="dt-tier-icon" aria-hidden="true"><Boxes size={20} /></span>
+        <p class="dt-tier-num">Tier 1</p>
+        <h3>Primitives</h3>
+        <p>Raw scales with no meaning yet: palettes, spacing, radii, type sizes and weights, line heights, letter spacing, border widths, durations.</p>
+        <p class="dt-tier-eg"><code>--mi-space-4</code><code>--mi-radius-sm</code><code>--mi-border-width-1</code></p>
+      </li>
+      <li class="dt-tier" data-tier="2">
+        <span class="dt-tier-icon" aria-hidden="true"><Blend size={20} /></span>
+        <p class="dt-tier-num">Tier 2</p>
+        <h3>Semantic and system roles</h3>
+        <p>What a value is for. Colors per theme (<code>action</code>, <code>surface</code>), brand roles (fonts, radii) and system roles for density, borders, elevation and focus.</p>
+        <p class="dt-tier-eg"><code>--mi-action</code><code>--mi-control-height-md</code><code>--mi-shadow-lg</code></p>
+      </li>
+      <li class="dt-tier" data-tier="3">
+        <span class="dt-tier-icon" aria-hidden="true"><Layers size={20} /></span>
+        <p class="dt-tier-num">Tier 3</p>
+        <h3>Component tokens</h3>
+        <p>Every visual detail of every component: {componentTokenCount} tokens across {componentGroups.length} components, from button padding to the tab indicator.</p>
+        <p class="dt-tier-eg"><code>--mi-button-padding-x-md</code><code>--mi-card-shadow</code><code>--mi-input-border-focus</code></p>
+      </li>
+    </ol>
+
+    <div class="dt-chains" data-dt-chains>
+      <p class="dt-chains-label">Follow a token down the tiers</p>
+      <div class="dt-chain-picker" role="tablist" aria-label="Example tokens">
+        {chains.map((c, i) => <button type="button" role="tab" id={`chain-tab-${i}`} aria-controls={`chain-${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{c.path}</button>)}
+      </div>
+      {chains.map((c, i) => (
+        <ol class="dt-chain" id={`chain-${i}`} role="tabpanel" aria-labelledby={`chain-tab-${i}`} hidden={i !== 0}>
+          {c.steps.map((s, j) => (
+            <li data-layer={s.layer}>
+              <span class="dt-chain-tier">{tierLabel(s.layer)}</span>
+              <code class="dt-chain-var">{s.variable}</code>
+              <span class="dt-chain-value">{j === c.steps.length - 1 ? <strong>{s.value}</strong> : showValue(s.value)}</span>
+            </li>
+          ))}
+        </ol>
+      ))}
+    </div>
+
+    <h2 id="playground">Playground</h2>
+    <p>Real components, real tokens. Pick a preset or drag a slider: density and shape are system and brand roles, the rest are component tokens. The JSON is a theme override you can keep in your repo, and the CSS is what it compiles to.</p>
+  </article>
+  <div class="dt-wide">
+    <TokenPlayground client:only="react" />
+  </div>
+  <article class="prose dt-page">
+    <h2 id="override">Override any token</h2>
+    <p>Tokens are plain CSS custom properties. Set them globally, on a section, or on one element. They follow <code>data-mi-theme</code> and <code>data-mi-brand</code> scopes, so a token set on a dark section stays dark.</p>
+    <div class="dt-two">
+      <div><p class="dt-file">CSS</p><Code code={cssOverride} lang="css" {...shiki} /></div>
+      <div><p class="dt-file">acme.theme.json</p><Code code={jsonOverride} lang="json" {...shiki} /></div>
+    </div>
+    <p>A theme override keeps brand roles, system roles and component tokens in separate sections, so a reviewer can tell a rebrand from a density change or a one-component tweak. Compile it with <code>npx mitena-tokens override acme.theme.json</code>; the output lands in the <code>mitena.overrides</code> cascade layer and wins without specificity tricks.</p>
+    <p>Component tokens can be set on any element. System roles such as <code>--mi-control-height-md</code> feed many component tokens, so when you change one on a section, add the <code>data-mi-tokens</code> attribute to that element: it re-resolves the dependent tokens there, just like <code>data-mi-theme</code> and <code>data-mi-brand</code> do.</p>
+
+    <h2 id="tailwind">Between Tailwind and your components</h2>
+    <p>The token layer is the seam between Tailwind CSS v4 and Mitena UI, and it works in both directions.</p>
+    <div class="dt-bridge" aria-label="How the layers stack">
+      <span class="dt-bridge-step" data-kind="tw"><Wind size={16} aria-hidden="true" /> Tailwind <code>@theme</code></span>
+      <ArrowRight size={16} class="dt-bridge-arrow" aria-hidden="true" />
+      <span class="dt-bridge-step"><code>tailwind-base.css</code> (opt-in)</span>
+      <ArrowRight size={16} class="dt-bridge-arrow" aria-hidden="true" />
+      <span class="dt-bridge-step">Primitives</span>
+      <ArrowRight size={16} class="dt-bridge-arrow" aria-hidden="true" />
+      <span class="dt-bridge-step">Semantic + system</span>
+      <ArrowRight size={16} class="dt-bridge-arrow" aria-hidden="true" />
+      <span class="dt-bridge-step" data-kind="mi">Component tokens</span>
+      <ArrowRight size={16} class="dt-bridge-arrow" aria-hidden="true" />
+      <span class="dt-bridge-step" data-kind="tw"><Paintbrush size={16} aria-hidden="true" /> Utilities</span>
+    </div>
+    <h3>Tokens become utilities</h3>
+    <p><code>tailwind.css</code> registers every scale, role and component token as a Tailwind theme variable. Your own components get the exact padding, radius and shadow of Mitena's, and they follow themes and overrides because each utility reads the live <code>--mi-*</code> variable.</p>
+    <div class="dt-two">
+      <div><p class="dt-file">main.css</p><Code code={twForward} lang="css" {...shiki} /></div>
+      <div><p class="dt-file">index.html</p><Code code={twMarkup} lang="html" {...shiki} /></div>
+    </div>
+    <h3>Your Tailwind theme becomes the base</h3>
+    <p>Import <code>tailwind-base.css</code> too, and Mitena's primitives read Tailwind's own theme variables: <code>--spacing</code> for the spacing scale, <code>--radius-*</code>, <code>--text-*</code>, <code>--font-weight-*</code>, <code>--leading-*</code>, <code>--tracking-*</code>, <code>--font-sans</code> and the <code>blue</code>, <code>amber</code> and <code>gray</code> color families. Change your <code>@theme</code> and every component follows, with semantic, system and component tokens still on top.</p>
+    <Code code={twBase} lang="css" {...shiki} />
+
+    <h2 id="figma">From Figma</h2>
+    <p>Design in Figma, ship from tokens. The importer reads Figma's native variables export (W3C DTCG, one file per mode), Tokens Studio JSON (single or multi-set, with references and math) and any DTCG 2025.10 file. Names match whatever the separators, case or tier groups, and references to tokens that also match stay live, so a component token that aliases a semantic role keeps following the theme.</p>
+    <table class="dt-names">
+      <thead><tr><th>In your file</th><th>Kind</th><th>Lands on</th></tr></thead>
+      <tbody>{nameExamples.map(([n, k]) => <tr><td><code>{n}</code></td><td>{k}</td><td><code>button.padding-x-md</code></td></tr>)}</tbody>
+    </table>
+    <ol class="dt-steps">
+      <li><strong>Name variables after tokens.</strong> Use the token reference below (or start from the <a href={url("/figma/")}>Mitena UI Figma kit</a>, whose variables already match). Group them however you like: collection and tier names are ignored.</li>
+      <li><strong>Export.</strong> In Figma, open the variables panel and export each mode as JSON. In Tokens Studio, export the project as a single file.</li>
+      <li><strong>Import.</strong> Drop the files below to preview them, or run <code>npx mitena-tokens import</code> in CI so the theme updates whenever design does.</li>
+    </ol>
+  </article>
+  <div class="dt-wide">
+    <TokenImporter client:only="react" />
+  </div>
+  <article class="prose dt-page">
+    <h3>CLI and API</h3>
+    <Code code={cli} lang="sh" {...shiki} />
+    <Code code={api} lang="ts" {...shiki} />
+
+    <h2 id="system">System roles</h2>
+    <p>Theme-independent roles that many components share. Change <code>--mi-control-height-md</code> and buttons, inputs and selects all grow together; change <code>--mi-shadow-lg</code> and every menu and toast follows.</p>
+    <div class="token-table-wrap" tabindex="0" role="region" aria-label="System roles">
+      <table class="token-ref">
+        <thead><tr><th>Token</th><th>Default</th><th>Value</th><th>Tailwind</th></tr></thead>
+        <tbody>
+          {systemRows.map((r) => (
+            <tr>
+              <td><code class="token-var">{r.variable}</code>{r.description && <span class="token-note">{r.description}</span>}</td>
+              <td><code class="token-ref-value">{showValue(r.value)}</code></td>
+              <td class="token-resolved">{r.path.startsWith("shadow.") && r.light !== "none" && <span class="token-shadow" style={`box-shadow:${r.light}`} aria-hidden="true"></span>}<code>{r.light.length > 34 ? `${r.light.slice(0, 32)}…` : r.light}</code></td>
+              <td>{r.utility ? <code class="token-utility">{r.utility}</code> : <span class="mi-text-subtle">–</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="reference">Component token reference</h2>
+    <p>Every component token, its default reference, the value it resolves to in the light theme, and its Tailwind utility. Component pages show the same table for their own tokens. <a href="#tiers">Back to the tiers <ArrowDown size={14} style="rotate:180deg" aria-hidden="true" /></a></p>
+    {componentGroups.map((g) => <TokenTable group={g} heading="h3" id={`tokens-${g}`} />)}
+  </article>
+</Docs>
+
+<script>
+  // Token chain picker: roving tabs, arrow keys move between examples.
+  for (const root of document.querySelectorAll<HTMLElement>("[data-dt-chains]")) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (tab: HTMLButtonElement) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute("aria-controls")!);
+        if (panel) panel.hidden = !on;
+      }
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (e) => {
+        const rtl = getComputedStyle(root).direction === "rtl";
+        const step = e.key === "ArrowRight" ? (rtl ? -1 : 1) : e.key === "ArrowLeft" ? (rtl ? 1 : -1) : 0;
+        if (!step) return;
+        const next = tabs[(i + step + tabs.length) % tabs.length]!;
+        next.focus();
+        select(next);
+      });
+    });
+  }
+</script>

@@ -48,6 +48,7 @@ export const nav = [
   {
     title: "Foundations",
     items: [
+      { label: "Design tokens", href: "/design-tokens/", badge: "New" },
       { label: "Theming and tokens", href: "/theming/" },
       { label: "Theme editor", href: "/theme-editor/" },
       { label: "Accessibility", href: "/accessibility/" },

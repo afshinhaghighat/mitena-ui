@@ -31,6 +31,23 @@ export function referenceOf(value: string | number): string | null {
   return match ? match[1]! : null;
 }
 
+const EMBEDDED = /\{([^{}\s]+)\}/g;
+
+/**
+ * Every `{path}` reference inside a value, including references embedded in a
+ * longer expression such as `calc({menu.radius} - 2px)` or
+ * `0 1px 2px {shadow-color}`.
+ */
+export function referencesIn(value: string | number): string[] {
+  if (typeof value !== "string") return [];
+  return [...value.matchAll(EMBEDDED)].map((m) => m[1]!);
+}
+
+/** Replaces every `{path}` reference in a value. */
+export function replaceReferences(value: string, replace: (path: string) => string): string {
+  return value.replace(EMBEDDED, (_, path: string) => replace(path));
+}
+
 /** `color.ink.600` → `--mi-color-ink-600` */
 export function cssVar(path: string): string {
   return `--mi-${path.replace(/\./g, "-")}`;

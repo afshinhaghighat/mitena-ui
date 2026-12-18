@@ -1,7 +1,7 @@
 {
   "name": "@mitena-ui/tokens",
   "version": "0.7.0",
-  "description": "Validated design tokens for Mitena UI: primitives, semantic roles, component aliases and brand overrides, with generated CSS and JSON.",
+  "description": "Tiered design tokens for Mitena UI: primitives, semantic and system roles, 208 component tokens and brand overrides, with CSS, Tailwind CSS v4 and Figma / Tokens Studio import and export.",
   "type": "module",
   "license": "MIT",
   "author": {
@@ -21,7 +21,11 @@
     "design-system",
     "css-variables",
     "theming",
-    "mitena"
+    "mitena",
+    "figma",
+    "tokens-studio",
+    "dtcg",
+    "tailwindcss"
   ],
   "sideEffects": [
     "*.css"

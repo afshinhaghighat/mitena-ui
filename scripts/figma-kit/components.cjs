@@ -71,15 +71,15 @@ async function buildComponents(figma, KIT, variablesByName) {
   // ------------------------------------------------------------ Button
   const button = KIT.button;
   const INTENT = {
-    Primary: { bg: "ms/action", fg: "ms/action-text" },
-    Secondary: { bg: "ms/action-subtle", fg: "ms/action-subtle-text", stroke: "ms/action" },
-    Ghost: { bg: null, fg: "ms/text" },
-    Danger: { bg: "ms/danger", fg: "ms/danger-text" },
+    Primary: { bg: "ms/button/primary-bg", fg: "ms/button/primary-text" },
+    Secondary: { bg: "ms/button/secondary-bg", fg: "ms/button/secondary-text", stroke: "ms/action" },
+    Ghost: { bg: null, fg: "ms/button/ghost-text" },
+    Danger: { bg: "ms/button/danger-bg", fg: "ms/button/danger-text" },
   };
   const SIZE = {
-    Small: { height: "ms/button/height-sm", pad: "ms/space/3", text: "ms/font/size/sm" },
-    Medium: { height: "ms/button/height-md", pad: "ms/space/4", text: "ms/font/size/sm" },
-    Large: { height: "ms/button/height-lg", pad: "ms/space/6", text: "ms/font/size/md" },
+    Small: { height: "ms/button/height-sm", pad: "ms/button/padding-x-sm", text: "ms/button/font-size-sm" },
+    Medium: { height: "ms/button/height-md", pad: "ms/button/padding-x-md", text: "ms/button/font-size-md" },
+    Large: { height: "ms/button/height-lg", pad: "ms/button/padding-x-lg", text: "ms/button/font-size-lg" },
   };
   const buttonVariants = [];
   for (const intent of button.variants.Intent.options) {
@@ -97,7 +97,7 @@ async function buildComponents(figma, KIT, variablesByName) {
       c.resize(120, 40);
       bind(c, "height", dims.height);
       bindPadding(c, dims.pad, null);
-      bind(c, "itemSpacing", "ms/space/2");
+      bind(c, "itemSpacing", "ms/button/gap");
       bindRadius(c, "ms/button/radius");
       c.fills = look.bg ? solid(look.bg) : [];
       if (look.stroke) {

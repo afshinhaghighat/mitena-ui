@@ -30,6 +30,7 @@ const docs: Record<string, { description: string; keywords: string }> = {
   "/tailwind/": { description: "One-line Tailwind CSS v4 setup with theme utilities and variants such as mi-dark: and mi-rtl:.", keywords: "tailwind v4 utilities variants theme layer components" },
   "/blocks/": { description: "Copy-paste UI blocks for marketing, application and ecommerce pages.", keywords: "blocks sections gallery copy paste" },
   "/theming/": { description: "Layered design tokens, every semantic role in light and dark, and versioned brand overrides.", keywords: "tokens css variables brand dark mode light override layers contrast" },
+  "/design-tokens/": { description: "Theme every detail: system roles and component tokens, a live playground with presets and a Figma importer.", keywords: "design tokens component tokens system roles figma tokens studio import export playground density padding radius tailwind base" },
   "/theme-editor/": { description: "Design a theme in the browser, check contrast and export CSS or JSON.", keywords: "theme editor preview export css json brand colors fonts radius" },
   "/accessibility/": { description: "Keyboard models, focus management, RTL support and the contrast gate.", keywords: "wcag a11y keyboard focus screen reader contrast rtl axe" },
   "/figma/": { description: "Map Figma components to code through the registry, the Figma MCP server and Code Connect.", keywords: "figma kit mcp code connect registry resolve variables design handoff" },

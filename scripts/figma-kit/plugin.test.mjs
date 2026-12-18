@@ -211,7 +211,7 @@ const componentsPage = (figma) => figma.root.children.find((p) => p.name === "Co
 test("imports the variables and builds Button and Dialog from the registry", async () => {
   const fake = fakeFigma();
   const message = await run(fake);
-  assert.match(message, /^Mitena UI: \d+ variables in 4 collections, 12 Button and 9 Dialog variants are up to date\.$/, message);
+  assert.match(message, /^Mitena UI: \d+ variables in 5 collections, 12 Button and 9 Dialog variants are up to date\.$/, message);
 
   const page = componentsPage(fake.figma);
   const sets = page.children.filter((n) => n.type === "COMPONENT_SET");
@@ -230,11 +230,11 @@ test("imports the variables and builds Button and Dialog from the registry", asy
 
   // Styling is bound to ms/* variables, not hard-coded.
   const primary = button.children.find((c) => c.name === "Intent=Primary, Size=Medium");
-  assert.equal(primary.fills[0].boundVariables.color.name, "ms/action");
+  assert.equal(primary.fills[0].boundVariables.color.name, "ms/button/primary-bg");
   assert.equal(primary.bound.height, "ms/button/height-md");
   assert.equal(primary.bound.topLeftRadius, "ms/button/radius");
-  assert.equal(primary.bound.paddingLeft, "ms/space/4");
-  assert.equal(primary.findOne((n) => n.name === "Label").fills[0].boundVariables.color.name, "ms/action-text");
+  assert.equal(primary.bound.paddingLeft, "ms/button/padding-x-md");
+  assert.equal(primary.findOne((n) => n.name === "Label").fills[0].boundVariables.color.name, "ms/button/primary-text");
   assert.ok(primary.findOne((n) => n.name === "Label").componentPropertyReferences.characters.startsWith("Label#"));
   assert.ok(primary.findOne((n) => n.name === "Loading indicator").componentPropertyReferences.visible.startsWith("Loading#"));
   assert.equal(button.children.find((c) => c.name === "Intent=Ghost, Size=Small").fills.length, 0);

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://afshinhaghighat.github.io/mitena-ui/theme-override.schema.json",
+  "title": "Mitena UI theme override",
+  "description": "A versioned theme override for Mitena UI. Compile it with `npx mitena-tokens override <file>` or buildOverrideCss() from @mitena-ui/tokens.",
+  "type": "object",
+  "required": [
+    "mitena",
+    "name"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "tokenMap": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Token path \u2192 value. Values may reference other tokens, e.g. {radius.sm} or calc({space.4} * 2)."
+    },
+    "ramp": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "A seed color; an 11-step OKLCH ramp is generated."
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Explicit steps 50\u2013950."
+        }
+      ]
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "mitena": {
+      "enum": [
+        "0.1",
+        "0.2"
+      ],
+      "description": "Override format version."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Becomes the data-mi-brand value."
+    },
+    "description": {
+      "type": "string"
+    },
+    "ramps": {
+      "type": "object",
+      "properties": {
+        "brand": {
+          "$ref": "#/$defs/ramp"
+        },
+        "accent": {
+          "$ref": "#/$defs/ramp"
+        },
+        "neutral": {
+          "$ref": "#/$defs/ramp"
+        }
+      },
+      "additionalProperties": false
+    },
+    "shared": {
+      "$ref": "#/$defs/tokenMap",
+      "description": "Brand-wide roles such as radius-control, font-body, font-heading."
+    },
+    "light": {
+      "$ref": "#/$defs/tokenMap",
+      "description": "Semantic colors for the light theme."
+    },
+    "dark": {
+      "$ref": "#/$defs/tokenMap",
+      "description": "Semantic colors for the dark theme."
+    },
+    "primitives": {
+      "$ref": "#/$defs/tokenMap",
+      "description": "Raw scale values such as space.4 or radius.md (format 0.2)."
+    },
+    "system": {
+      "$ref": "#/$defs/tokenMap",
+      "description": "System roles such as control.height-md, border-width.surface or shadow.lg (format 0.2)."
+    },
+    "components": {
+      "$ref": "#/$defs/tokenMap",
+      "description": "Component tokens such as button.padding-x-md or card.shadow."
+    }
+  }
+}

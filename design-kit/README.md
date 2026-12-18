@@ -20,16 +20,17 @@ node --test scripts/figma-kit/plugin.test.mjs  # runs the plugin against a fake 
 
 ## Variables
 
-Four collections mirror the token layers, so a Figma file themes exactly like the code:
+Five collections mirror the token tiers, so a Figma file themes exactly like the code:
 
 | Collection | Modes | Contents |
 | --- | --- | --- |
 | Mitena UI · Primitives | Value | Raw palette (hidden from pickers), spacing, radii, type sizes and weights |
 | Mitena UI · Brand | Mitena, Pomegranate | Brand, accent and neutral ramps (hidden) plus shared roles such as fonts and control radius |
 | Mitena UI · Theme | Light, Dark | Semantic roles: surfaces, text, borders, actions, status colors |
-| Mitena UI · Components | Value | Component aliases such as `ms/button/radius` |
+| Mitena UI · System | Value | System roles: control heights and paddings, insets, border widths, focus ring |
+| Mitena UI · Components | Value | Component tokens such as `ms/button/radius`, `ms/button/padding-x-md` or `ms/card/padding` |
 
-Variable names follow the CSS variables: `ms/surface-raised` is `--mi-surface-raised`, and Dev Mode shows `var(--mi-surface-raised)`. Switching a frame's Brand or Theme mode is the same as setting `data-mi-brand` or `data-mi-theme` in code. Easing curves and the fluid dialog width have no Figma variable type; they are listed under `skipped` in the payload.
+Variable names follow the CSS variables: `ms/surface-raised` is `--mi-surface-raised`, and Dev Mode shows `var(--mi-surface-raised)`. Switching a frame's Brand or Theme mode is the same as setting `data-mi-brand` or `data-mi-theme` in code. Easing curves, shadows, `calc()`/`color-mix()` expressions and the fluid dialog widths have no Figma variable type; they are listed under `skipped` in the payload. To bring Figma changes back into code, export the variables as DTCG and run `mitena-tokens import` (see the Design tokens page).
 
 ### Import with the plugin (any plan)
 

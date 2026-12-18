@@ -22,6 +22,12 @@
     },
     {
       "action": "CREATE",
+      "id": "col:system",
+      "name": "Mitena UI · System",
+      "initialModeId": "mode:system:value"
+    },
+    {
+      "action": "CREATE",
       "id": "col:components",
       "name": "Mitena UI · Components",
       "initialModeId": "mode:components:value"
@@ -57,6 +63,12 @@
       "id": "mode:theme:dark",
       "name": "Dark",
       "variableCollectionId": "col:theme"
+    },
+    {
+      "action": "UPDATE",
+      "id": "mode:system:value",
+      "name": "Value",
+      "variableCollectionId": "col:system"
     },
     {
       "action": "UPDATE",
@@ -1410,97 +1422,6 @@
     },
     {
       "action": "CREATE",
-      "id": "var:radius.none",
-      "name": "ms/radius/none",
-      "variableCollectionId": "col:primitives",
-      "resolvedType": "FLOAT",
-      "scopes": [
-        "CORNER_RADIUS"
-      ],
-      "codeSyntax": {
-        "WEB": "var(--mi-radius-none)"
-      }
-    },
-    {
-      "action": "CREATE",
-      "id": "var:radius.xs",
-      "name": "ms/radius/xs",
-      "variableCollectionId": "col:primitives",
-      "resolvedType": "FLOAT",
-      "scopes": [
-        "CORNER_RADIUS"
-      ],
-      "codeSyntax": {
-        "WEB": "var(--mi-radius-xs)"
-      }
-    },
-    {
-      "action": "CREATE",
-      "id": "var:radius.sm",
-      "name": "ms/radius/sm",
-      "variableCollectionId": "col:primitives",
-      "resolvedType": "FLOAT",
-      "scopes": [
-        "CORNER_RADIUS"
-      ],
-      "codeSyntax": {
-        "WEB": "var(--mi-radius-sm)"
-      }
-    },
-    {
-      "action": "CREATE",
-      "id": "var:radius.md",
-      "name": "ms/radius/md",
-      "variableCollectionId": "col:primitives",
-      "resolvedType": "FLOAT",
-      "scopes": [
-        "CORNER_RADIUS"
-      ],
-      "codeSyntax": {
-        "WEB": "var(--mi-radius-md)"
-      }
-    },
-    {
-      "action": "CREATE",
-      "id": "var:radius.lg",
-      "name": "ms/radius/lg",
-      "variableCollectionId": "col:primitives",
-      "resolvedType": "FLOAT",
-      "scopes": [
-        "CORNER_RADIUS"
-      ],
-      "codeSyntax": {
-        "WEB": "var(--mi-radius-lg)"
-      }
-    },
-    {
-      "action": "CREATE",
-      "id": "var:radius.xl",
-      "name": "ms/radius/xl",
-      "variableCollectionId": "col:primitives",
-      "resolvedType": "FLOAT",
-      "scopes": [
-        "CORNER_RADIUS"
-      ],
-      "codeSyntax": {
-        "WEB": "var(--mi-radius-xl)"
-      }
-    },
-    {
-      "action": "CREATE",
-      "id": "var:radius.full",
-      "name": "ms/radius/full",
-      "variableCollectionId": "col:primitives",
-      "resolvedType": "FLOAT",
-      "scopes": [
-        "CORNER_RADIUS"
-      ],
-      "codeSyntax": {
-        "WEB": "var(--mi-radius-full)"
-      }
-    },
-    {
-      "action": "CREATE",
       "id": "var:space.0",
       "name": "ms/space/0",
       "variableCollectionId": "col:primitives",
@@ -1599,6 +1520,20 @@
     },
     {
       "action": "CREATE",
+      "id": "var:space.7",
+      "name": "ms/space/7",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-space-7)"
+      }
+    },
+    {
+      "action": "CREATE",
       "id": "var:space.8",
       "name": "ms/space/8",
       "variableCollectionId": "col:primitives",
@@ -1609,6 +1544,20 @@
       ],
       "codeSyntax": {
         "WEB": "var(--mi-space-8)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:space.9",
+      "name": "ms/space/9",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-space-9)"
       }
     },
     {
@@ -1627,6 +1576,20 @@
     },
     {
       "action": "CREATE",
+      "id": "var:space.11",
+      "name": "ms/space/11",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-space-11)"
+      }
+    },
+    {
+      "action": "CREATE",
       "id": "var:space.12",
       "name": "ms/space/12",
       "variableCollectionId": "col:primitives",
@@ -1641,6 +1604,20 @@
     },
     {
       "action": "CREATE",
+      "id": "var:space.14",
+      "name": "ms/space/14",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-space-14)"
+      }
+    },
+    {
+      "action": "CREATE",
       "id": "var:space.16",
       "name": "ms/space/16",
       "variableCollectionId": "col:primitives",
@@ -1651,6 +1628,217 @@
       ],
       "codeSyntax": {
         "WEB": "var(--mi-space-16)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:space.0-5",
+      "name": "ms/space/0-5",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-space-0-5)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:space.1-5",
+      "name": "ms/space/1-5",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-space-1-5)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:space.2-5",
+      "name": "ms/space/2-5",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-space-2-5)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:radius.none",
+      "name": "ms/radius/none",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-radius-none)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:radius.xs",
+      "name": "ms/radius/xs",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-radius-xs)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:radius.sm",
+      "name": "ms/radius/sm",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-radius-sm)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:radius.md",
+      "name": "ms/radius/md",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-radius-md)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:radius.lg",
+      "name": "ms/radius/lg",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-radius-lg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:radius.xl",
+      "name": "ms/radius/xl",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-radius-xl)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:radius.full",
+      "name": "ms/radius/full",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-radius-full)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:border-width.0",
+      "name": "ms/border-width/0",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-border-width-0)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:border-width.1",
+      "name": "ms/border-width/1",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-border-width-1)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:border-width.2",
+      "name": "ms/border-width/2",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-border-width-2)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:border-width.3",
+      "name": "ms/border-width/3",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-border-width-3)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:border-width.4",
+      "name": "ms/border-width/4",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-border-width-4)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:border-width.1-5",
+      "name": "ms/border-width/1-5",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-border-width-1-5)"
       }
     },
     {
@@ -1859,6 +2047,71 @@
       ],
       "codeSyntax": {
         "WEB": "var(--mi-font-weight-bold)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:leading.none",
+      "name": "ms/leading/none",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-leading-none)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:leading.tight",
+      "name": "ms/leading/tight",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-leading-tight)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:leading.snug",
+      "name": "ms/leading/snug",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-leading-snug)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:leading.normal",
+      "name": "ms/leading/normal",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-leading-normal)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:leading.relaxed",
+      "name": "ms/leading/relaxed",
+      "variableCollectionId": "col:primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-leading-relaxed)"
       }
     },
     {
@@ -2981,16 +3234,342 @@
     },
     {
       "action": "CREATE",
-      "id": "var:button.radius",
-      "name": "ms/button/radius",
-      "variableCollectionId": "col:components",
+      "id": "var:control.height-sm",
+      "name": "ms/control/height-sm",
+      "variableCollectionId": "col:system",
       "resolvedType": "FLOAT",
       "scopes": [
-        "CORNER_RADIUS"
+        "WIDTH_HEIGHT"
       ],
       "codeSyntax": {
-        "WEB": "var(--mi-button-radius)"
+        "WEB": "var(--mi-control-height-sm)"
+      },
+      "description": "Small control height"
+    },
+    {
+      "action": "CREATE",
+      "id": "var:control.height-md",
+      "name": "ms/control/height-md",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-control-height-md)"
+      },
+      "description": "Default control height"
+    },
+    {
+      "action": "CREATE",
+      "id": "var:control.height-lg",
+      "name": "ms/control/height-lg",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-control-height-lg)"
+      },
+      "description": "Large control height"
+    },
+    {
+      "action": "CREATE",
+      "id": "var:control.padding-x-sm",
+      "name": "ms/control/padding-x-sm",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-control-padding-x-sm)"
       }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:control.padding-x-md",
+      "name": "ms/control/padding-x-md",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-control-padding-x-md)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:control.padding-x-lg",
+      "name": "ms/control/padding-x-lg",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-control-padding-x-lg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:control.font-size-sm",
+      "name": "ms/control/font-size-sm",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-control-font-size-sm)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:control.font-size-md",
+      "name": "ms/control/font-size-md",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-control-font-size-md)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:control.font-size-lg",
+      "name": "ms/control/font-size-lg",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-control-font-size-lg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:control.gap",
+      "name": "ms/control/gap",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-control-gap)"
+      },
+      "description": "Space between an icon and a label"
+    },
+    {
+      "action": "CREATE",
+      "id": "var:control.line-height",
+      "name": "ms/control/line-height",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-control-line-height)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:inset.xs",
+      "name": "ms/inset/xs",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-inset-xs)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:inset.sm",
+      "name": "ms/inset/sm",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-inset-sm)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:inset.md",
+      "name": "ms/inset/md",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-inset-md)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:inset.lg",
+      "name": "ms/inset/lg",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-inset-lg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:inset.xl",
+      "name": "ms/inset/xl",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-inset-xl)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:border-width.control",
+      "name": "ms/border-width/control",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-border-width-control)"
+      },
+      "description": "Inputs, selects, outlined buttons"
+    },
+    {
+      "action": "CREATE",
+      "id": "var:border-width.surface",
+      "name": "ms/border-width/surface",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-border-width-surface)"
+      },
+      "description": "Cards, dialogs, popovers, tables"
+    },
+    {
+      "action": "CREATE",
+      "id": "var:border-width.divider",
+      "name": "ms/border-width/divider",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-border-width-divider)"
+      },
+      "description": "Separators, tab lists, table rows"
+    },
+    {
+      "action": "CREATE",
+      "id": "var:border-width.emphasis",
+      "name": "ms/border-width/emphasis",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-border-width-emphasis)"
+      },
+      "description": "Error summaries and selected outlines"
+    },
+    {
+      "action": "CREATE",
+      "id": "var:border-width.accent",
+      "name": "ms/border-width/accent",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-border-width-accent)"
+      },
+      "description": "The colored edge of callouts and toasts"
+    },
+    {
+      "action": "CREATE",
+      "id": "var:focus.width",
+      "name": "ms/focus/width",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-focus-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:focus.offset",
+      "name": "ms/focus/offset",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-focus-offset)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:focus.field-ring",
+      "name": "ms/focus/field-ring",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-focus-field-ring)"
+      },
+      "description": "Extra ring drawn around a focused text field"
+    },
+    {
+      "action": "CREATE",
+      "id": "var:opacity.disabled",
+      "name": "ms/opacity/disabled",
+      "variableCollectionId": "col:system",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-opacity-disabled)"
+      },
+      "description": "Disabled controls"
     },
     {
       "action": "CREATE",
@@ -3033,6 +3612,87 @@
     },
     {
       "action": "CREATE",
+      "id": "var:button.padding-x-sm",
+      "name": "ms/button/padding-x-sm",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-padding-x-sm)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.padding-x-md",
+      "name": "ms/button/padding-x-md",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-padding-x-md)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.padding-x-lg",
+      "name": "ms/button/padding-x-lg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-padding-x-lg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.font-size-sm",
+      "name": "ms/button/font-size-sm",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-font-size-sm)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.font-size-md",
+      "name": "ms/button/font-size-md",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-font-size-md)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.font-size-lg",
+      "name": "ms/button/font-size-lg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-font-size-lg)"
+      }
+    },
+    {
+      "action": "CREATE",
       "id": "var:button.font-weight",
       "name": "ms/button/font-weight",
       "variableCollectionId": "col:components",
@@ -3046,15 +3706,357 @@
     },
     {
       "action": "CREATE",
-      "id": "var:input.radius",
-      "name": "ms/input/radius",
+      "id": "var:button.line-height",
+      "name": "ms/button/line-height",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-line-height)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.gap",
+      "name": "ms/button/gap",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-gap)"
+      },
+      "description": "Space between icon and label"
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.radius",
+      "name": "ms/button/radius",
       "variableCollectionId": "col:components",
       "resolvedType": "FLOAT",
       "scopes": [
         "CORNER_RADIUS"
       ],
       "codeSyntax": {
-        "WEB": "var(--mi-input-radius)"
+        "WEB": "var(--mi-button-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.border-width",
+      "name": "ms/button/border-width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-border-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.primary-bg",
+      "name": "ms/button/primary-bg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-primary-bg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.primary-bg-hover",
+      "name": "ms/button/primary-bg-hover",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-primary-bg-hover)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.primary-bg-active",
+      "name": "ms/button/primary-bg-active",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-primary-bg-active)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.primary-text",
+      "name": "ms/button/primary-text",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-primary-text)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.secondary-bg",
+      "name": "ms/button/secondary-bg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-secondary-bg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.secondary-bg-hover",
+      "name": "ms/button/secondary-bg-hover",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-secondary-bg-hover)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.secondary-text",
+      "name": "ms/button/secondary-text",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-secondary-text)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.ghost-bg-hover",
+      "name": "ms/button/ghost-bg-hover",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-ghost-bg-hover)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.ghost-text",
+      "name": "ms/button/ghost-text",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-ghost-text)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.danger-bg",
+      "name": "ms/button/danger-bg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-danger-bg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.danger-bg-hover",
+      "name": "ms/button/danger-bg-hover",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-danger-bg-hover)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.danger-text",
+      "name": "ms/button/danger-text",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-danger-text)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:button.disabled-opacity",
+      "name": "ms/button/disabled-opacity",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-button-disabled-opacity)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:icon-button.size-sm",
+      "name": "ms/icon-button/size-sm",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-icon-button-size-sm)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:icon-button.size-md",
+      "name": "ms/icon-button/size-md",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-icon-button-size-md)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:icon-button.size-lg",
+      "name": "ms/icon-button/size-lg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-icon-button-size-lg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:icon-button.icon-size",
+      "name": "ms/icon-button/icon-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-icon-button-icon-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:icon-button.radius",
+      "name": "ms/icon-button/radius",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-icon-button-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:icon-button.text",
+      "name": "ms/icon-button/text",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-icon-button-text)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:icon-button.bg-hover",
+      "name": "ms/icon-button/bg-hover",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-icon-button-bg-hover)"
       }
     },
     {
@@ -3072,6 +4074,122 @@
     },
     {
       "action": "CREATE",
+      "id": "var:input.padding-x",
+      "name": "ms/input/padding-x",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-input-padding-x)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:input.padding-y",
+      "name": "ms/input/padding-y",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-input-padding-y)"
+      },
+      "description": "Vertical padding of textareas"
+    },
+    {
+      "action": "CREATE",
+      "id": "var:input.font-size",
+      "name": "ms/input/font-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-input-font-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:input.radius",
+      "name": "ms/input/radius",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-input-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:input.border-width",
+      "name": "ms/input/border-width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-input-border-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:input.bg",
+      "name": "ms/input/bg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-input-bg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:input.text",
+      "name": "ms/input/text",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-input-text)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:input.placeholder",
+      "name": "ms/input/placeholder",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-input-placeholder)"
+      }
+    },
+    {
+      "action": "CREATE",
       "id": "var:input.border",
       "name": "ms/input/border",
       "variableCollectionId": "col:components",
@@ -3085,15 +4203,469 @@
     },
     {
       "action": "CREATE",
-      "id": "var:card.radius",
-      "name": "ms/card/radius",
+      "id": "var:input.border-focus",
+      "name": "ms/input/border-focus",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-input-border-focus)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:input.focus-ring-width",
+      "name": "ms/input/focus-ring-width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-input-focus-ring-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:input.disabled-bg",
+      "name": "ms/input/disabled-bg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-input-disabled-bg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:input.textarea-min-height",
+      "name": "ms/input/textarea-min-height",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-input-textarea-min-height)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:input.addon-text",
+      "name": "ms/input/addon-text",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-input-addon-text)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:field.gap",
+      "name": "ms/field/gap",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-field-gap)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:field.label-font-size",
+      "name": "ms/field/label-font-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-field-label-font-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:field.label-font-weight",
+      "name": "ms/field/label-font-weight",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-field-label-font-weight)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:field.hint-font-size",
+      "name": "ms/field/hint-font-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-field-hint-font-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:field.hint-text",
+      "name": "ms/field/hint-text",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-field-hint-text)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:field.error-text",
+      "name": "ms/field/error-text",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-field-error-text)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:checkbox.size",
+      "name": "ms/checkbox/size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-checkbox-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:checkbox.radius",
+      "name": "ms/checkbox/radius",
       "variableCollectionId": "col:components",
       "resolvedType": "FLOAT",
       "scopes": [
         "CORNER_RADIUS"
       ],
       "codeSyntax": {
-        "WEB": "var(--mi-card-radius)"
+        "WEB": "var(--mi-checkbox-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:checkbox.border-width",
+      "name": "ms/checkbox/border-width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-checkbox-border-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:checkbox.bg",
+      "name": "ms/checkbox/bg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-checkbox-bg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:checkbox.checked-bg",
+      "name": "ms/checkbox/checked-bg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-checkbox-checked-bg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:checkbox.mark",
+      "name": "ms/checkbox/mark",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-checkbox-mark)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:checkbox.label-gap",
+      "name": "ms/checkbox/label-gap",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-checkbox-label-gap)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:switch.width",
+      "name": "ms/switch/width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-switch-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:switch.height",
+      "name": "ms/switch/height",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-switch-height)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:switch.thumb-size",
+      "name": "ms/switch/thumb-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-switch-thumb-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:switch.track",
+      "name": "ms/switch/track",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-switch-track)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:switch.track-checked",
+      "name": "ms/switch/track-checked",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-switch-track-checked)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:switch.thumb",
+      "name": "ms/switch/thumb",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-switch-thumb)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:segmented.height",
+      "name": "ms/segmented/height",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-segmented-height)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:segmented.padding",
+      "name": "ms/segmented/padding",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-segmented-padding)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:segmented.gap",
+      "name": "ms/segmented/gap",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-segmented-gap)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:segmented.padding-x",
+      "name": "ms/segmented/padding-x",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-segmented-padding-x)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:segmented.radius",
+      "name": "ms/segmented/radius",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-segmented-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:segmented.font-size",
+      "name": "ms/segmented/font-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-segmented-font-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:segmented.font-weight",
+      "name": "ms/segmented/font-weight",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-segmented-font-weight)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:segmented.bg",
+      "name": "ms/segmented/bg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-segmented-bg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:segmented.selected-bg",
+      "name": "ms/segmented/selected-bg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-segmented-selected-bg)"
       }
     },
     {
@@ -3112,15 +4684,112 @@
     },
     {
       "action": "CREATE",
-      "id": "var:dialog.radius",
-      "name": "ms/dialog/radius",
+      "id": "var:card.padding-sm",
+      "name": "ms/card/padding-sm",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-card-padding-sm)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:card.padding-lg",
+      "name": "ms/card/padding-lg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-card-padding-lg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:card.gap",
+      "name": "ms/card/gap",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-card-gap)"
+      },
+      "description": "Gap between footer actions"
+    },
+    {
+      "action": "CREATE",
+      "id": "var:card.radius",
+      "name": "ms/card/radius",
       "variableCollectionId": "col:components",
       "resolvedType": "FLOAT",
       "scopes": [
         "CORNER_RADIUS"
       ],
       "codeSyntax": {
-        "WEB": "var(--mi-dialog-radius)"
+        "WEB": "var(--mi-card-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:card.border-width",
+      "name": "ms/card/border-width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-card-border-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:card.border",
+      "name": "ms/card/border",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-card-border)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:card.bg",
+      "name": "ms/card/bg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-card-bg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:card.title-font-size",
+      "name": "ms/card/title-font-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-card-title-font-size)"
       }
     },
     {
@@ -3139,6 +4808,547 @@
     },
     {
       "action": "CREATE",
+      "id": "var:dialog.gap",
+      "name": "ms/dialog/gap",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-dialog-gap)"
+      },
+      "description": "Gap between footer actions"
+    },
+    {
+      "action": "CREATE",
+      "id": "var:dialog.radius",
+      "name": "ms/dialog/radius",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-dialog-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:dialog.border-width",
+      "name": "ms/dialog/border-width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-dialog-border-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:dialog.bg",
+      "name": "ms/dialog/bg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-dialog-bg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:dialog.title-font-size",
+      "name": "ms/dialog/title-font-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-dialog-title-font-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:dialog.backdrop",
+      "name": "ms/dialog/backdrop",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-dialog-backdrop)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:popover.width",
+      "name": "ms/popover/width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-popover-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:popover.padding",
+      "name": "ms/popover/padding",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-popover-padding)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:popover.radius",
+      "name": "ms/popover/radius",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-popover-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:popover.border-width",
+      "name": "ms/popover/border-width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-popover-border-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:popover.bg",
+      "name": "ms/popover/bg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-popover-bg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:menu.min-width",
+      "name": "ms/menu/min-width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-menu-min-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:menu.padding",
+      "name": "ms/menu/padding",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-menu-padding)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:menu.radius",
+      "name": "ms/menu/radius",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-menu-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:menu.border-width",
+      "name": "ms/menu/border-width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-menu-border-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:menu.bg",
+      "name": "ms/menu/bg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-menu-bg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:menu.item-height",
+      "name": "ms/menu/item-height",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-menu-item-height)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:menu.item-padding-x",
+      "name": "ms/menu/item-padding-x",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-menu-item-padding-x)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:menu.item-gap",
+      "name": "ms/menu/item-gap",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-menu-item-gap)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:menu.item-font-size",
+      "name": "ms/menu/item-font-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-menu-item-font-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:menu.item-bg-hover",
+      "name": "ms/menu/item-bg-hover",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-menu-item-bg-hover)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tooltip.padding-x",
+      "name": "ms/tooltip/padding-x",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tooltip-padding-x)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tooltip.padding-y",
+      "name": "ms/tooltip/padding-y",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tooltip-padding-y)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tooltip.radius",
+      "name": "ms/tooltip/radius",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tooltip-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tooltip.font-size",
+      "name": "ms/tooltip/font-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tooltip-font-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tooltip.offset",
+      "name": "ms/tooltip/offset",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tooltip-offset)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tooltip.bg",
+      "name": "ms/tooltip/bg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tooltip-bg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tooltip.text",
+      "name": "ms/tooltip/text",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tooltip-text)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:toast.padding-x",
+      "name": "ms/toast/padding-x",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-toast-padding-x)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:toast.padding-y",
+      "name": "ms/toast/padding-y",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-toast-padding-y)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:toast.gap",
+      "name": "ms/toast/gap",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-toast-gap)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:toast.radius",
+      "name": "ms/toast/radius",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-toast-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:toast.border-width",
+      "name": "ms/toast/border-width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-toast-border-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:toast.accent-width",
+      "name": "ms/toast/accent-width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-toast-accent-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:toast.bg",
+      "name": "ms/toast/bg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-toast-bg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:toast.font-size",
+      "name": "ms/toast/font-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-toast-font-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:badge.padding-x",
+      "name": "ms/badge/padding-x",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-badge-padding-x)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:badge.padding-y",
+      "name": "ms/badge/padding-y",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-badge-padding-y)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:badge.gap",
+      "name": "ms/badge/gap",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-badge-gap)"
+      }
+    },
+    {
+      "action": "CREATE",
       "id": "var:badge.radius",
       "name": "ms/badge/radius",
       "variableCollectionId": "col:components",
@@ -3152,6 +5362,362 @@
     },
     {
       "action": "CREATE",
+      "id": "var:badge.font-size",
+      "name": "ms/badge/font-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-badge-font-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:badge.font-weight",
+      "name": "ms/badge/font-weight",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-badge-font-weight)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:badge.line-height",
+      "name": "ms/badge/line-height",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-badge-line-height)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:callout.padding",
+      "name": "ms/callout/padding",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-callout-padding)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:callout.gap",
+      "name": "ms/callout/gap",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-callout-gap)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:callout.radius",
+      "name": "ms/callout/radius",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-callout-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:callout.accent-width",
+      "name": "ms/callout/accent-width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-callout-accent-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:callout.font-size",
+      "name": "ms/callout/font-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-callout-font-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:callout.title-font-weight",
+      "name": "ms/callout/title-font-weight",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-callout-title-font-weight)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tabs.gap",
+      "name": "ms/tabs/gap",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tabs-gap)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tabs.padding-x",
+      "name": "ms/tabs/padding-x",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tabs-padding-x)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tabs.padding-y",
+      "name": "ms/tabs/padding-y",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tabs-padding-y)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tabs.font-size",
+      "name": "ms/tabs/font-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tabs-font-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tabs.font-weight",
+      "name": "ms/tabs/font-weight",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tabs-font-weight)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tabs.radius",
+      "name": "ms/tabs/radius",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tabs-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tabs.indicator-height",
+      "name": "ms/tabs/indicator-height",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tabs-indicator-height)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tabs.indicator",
+      "name": "ms/tabs/indicator",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tabs-indicator)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tabs.text",
+      "name": "ms/tabs/text",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tabs-text)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tabs.text-selected",
+      "name": "ms/tabs/text-selected",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tabs-text-selected)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tabs.panel-padding-y",
+      "name": "ms/tabs/panel-padding-y",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tabs-panel-padding-y)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:tabs.border-width",
+      "name": "ms/tabs/border-width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-tabs-border-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:accordion.padding-x",
+      "name": "ms/accordion/padding-x",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-accordion-padding-x)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:accordion.padding-y",
+      "name": "ms/accordion/padding-y",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-accordion-padding-y)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:accordion.font-weight",
+      "name": "ms/accordion/font-weight",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-accordion-font-weight)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:accordion.border-width",
+      "name": "ms/accordion/border-width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-accordion-border-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:accordion.content-text",
+      "name": "ms/accordion/content-text",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-accordion-content-text)"
+      }
+    },
+    {
+      "action": "CREATE",
       "id": "var:table.row-height",
       "name": "ms/table/row-height",
       "variableCollectionId": "col:components",
@@ -3161,6 +5727,59 @@
       ],
       "codeSyntax": {
         "WEB": "var(--mi-table-row-height)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:table.cell-padding-x",
+      "name": "ms/table/cell-padding-x",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-table-cell-padding-x)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:table.font-size",
+      "name": "ms/table/font-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-table-font-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:table.header-font-size",
+      "name": "ms/table/header-font-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-table-header-font-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:table.header-font-weight",
+      "name": "ms/table/header-font-weight",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-table-header-font-weight)"
       }
     },
     {
@@ -3181,15 +5800,411 @@
     },
     {
       "action": "CREATE",
-      "id": "var:toast.radius",
-      "name": "ms/toast/radius",
+      "id": "var:table.header-text",
+      "name": "ms/table/header-text",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-table-header-text)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:table.row-hover",
+      "name": "ms/table/row-hover",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-table-row-hover)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:table.radius",
+      "name": "ms/table/radius",
       "variableCollectionId": "col:components",
       "resolvedType": "FLOAT",
       "scopes": [
         "CORNER_RADIUS"
       ],
       "codeSyntax": {
-        "WEB": "var(--mi-toast-radius)"
+        "WEB": "var(--mi-table-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:table.border-width",
+      "name": "ms/table/border-width",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-table-border-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:avatar.size-sm",
+      "name": "ms/avatar/size-sm",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-avatar-size-sm)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:avatar.size-md",
+      "name": "ms/avatar/size-md",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-avatar-size-md)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:avatar.size-lg",
+      "name": "ms/avatar/size-lg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-avatar-size-lg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:avatar.radius",
+      "name": "ms/avatar/radius",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-avatar-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:avatar.bg",
+      "name": "ms/avatar/bg",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-avatar-bg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:avatar.text",
+      "name": "ms/avatar/text",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-avatar-text)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:progress.height",
+      "name": "ms/progress/height",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-progress-height)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:progress.radius",
+      "name": "ms/progress/radius",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-progress-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:progress.track",
+      "name": "ms/progress/track",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-progress-track)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:progress.bar",
+      "name": "ms/progress/bar",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-progress-bar)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:pagination.item-size",
+      "name": "ms/pagination/item-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-pagination-item-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:pagination.gap",
+      "name": "ms/pagination/gap",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-pagination-gap)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:pagination.radius",
+      "name": "ms/pagination/radius",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-pagination-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:pagination.font-size",
+      "name": "ms/pagination/font-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-pagination-font-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:nav.item-padding-x",
+      "name": "ms/nav/item-padding-x",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-nav-item-padding-x)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:nav.item-padding-y",
+      "name": "ms/nav/item-padding-y",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-nav-item-padding-y)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:nav.item-gap",
+      "name": "ms/nav/item-gap",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-nav-item-gap)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:nav.item-radius",
+      "name": "ms/nav/item-radius",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-nav-item-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:nav.item-font-size",
+      "name": "ms/nav/item-font-size",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-nav-item-font-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:nav.item-font-weight",
+      "name": "ms/nav/item-font-weight",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-nav-item-font-weight)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:nav.item-text",
+      "name": "ms/nav/item-text",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-nav-item-text)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:nav.item-bg-hover",
+      "name": "ms/nav/item-bg-hover",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-nav-item-bg-hover)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:nav.item-bg-current",
+      "name": "ms/nav/item-bg-current",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-nav-item-bg-current)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:nav.item-text-current",
+      "name": "ms/nav/item-text-current",
+      "variableCollectionId": "col:components",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR",
+        "EFFECT_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-nav-item-text-current)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:nav.header-height",
+      "name": "ms/nav/header-height",
+      "variableCollectionId": "col:components",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--mi-nav-header-height)"
       }
     }
   ],
@@ -4415,41 +7430,6 @@
       }
     },
     {
-      "variableId": "var:radius.none",
-      "modeId": "mode:primitives:value",
-      "value": 0
-    },
-    {
-      "variableId": "var:radius.xs",
-      "modeId": "mode:primitives:value",
-      "value": 3
-    },
-    {
-      "variableId": "var:radius.sm",
-      "modeId": "mode:primitives:value",
-      "value": 6
-    },
-    {
-      "variableId": "var:radius.md",
-      "modeId": "mode:primitives:value",
-      "value": 10
-    },
-    {
-      "variableId": "var:radius.lg",
-      "modeId": "mode:primitives:value",
-      "value": 16
-    },
-    {
-      "variableId": "var:radius.xl",
-      "modeId": "mode:primitives:value",
-      "value": 24
-    },
-    {
-      "variableId": "var:radius.full",
-      "modeId": "mode:primitives:value",
-      "value": 999
-    },
-    {
       "variableId": "var:space.0",
       "modeId": "mode:primitives:value",
       "value": 0
@@ -4485,9 +7465,19 @@
       "value": 24
     },
     {
+      "variableId": "var:space.7",
+      "modeId": "mode:primitives:value",
+      "value": 28
+    },
+    {
       "variableId": "var:space.8",
       "modeId": "mode:primitives:value",
       "value": 32
+    },
+    {
+      "variableId": "var:space.9",
+      "modeId": "mode:primitives:value",
+      "value": 36
     },
     {
       "variableId": "var:space.10",
@@ -4495,14 +7485,104 @@
       "value": 40
     },
     {
+      "variableId": "var:space.11",
+      "modeId": "mode:primitives:value",
+      "value": 44
+    },
+    {
       "variableId": "var:space.12",
       "modeId": "mode:primitives:value",
       "value": 48
     },
     {
+      "variableId": "var:space.14",
+      "modeId": "mode:primitives:value",
+      "value": 56
+    },
+    {
       "variableId": "var:space.16",
       "modeId": "mode:primitives:value",
       "value": 64
+    },
+    {
+      "variableId": "var:space.0-5",
+      "modeId": "mode:primitives:value",
+      "value": 2
+    },
+    {
+      "variableId": "var:space.1-5",
+      "modeId": "mode:primitives:value",
+      "value": 6
+    },
+    {
+      "variableId": "var:space.2-5",
+      "modeId": "mode:primitives:value",
+      "value": 10
+    },
+    {
+      "variableId": "var:radius.none",
+      "modeId": "mode:primitives:value",
+      "value": 0
+    },
+    {
+      "variableId": "var:radius.xs",
+      "modeId": "mode:primitives:value",
+      "value": 3
+    },
+    {
+      "variableId": "var:radius.sm",
+      "modeId": "mode:primitives:value",
+      "value": 6
+    },
+    {
+      "variableId": "var:radius.md",
+      "modeId": "mode:primitives:value",
+      "value": 10
+    },
+    {
+      "variableId": "var:radius.lg",
+      "modeId": "mode:primitives:value",
+      "value": 16
+    },
+    {
+      "variableId": "var:radius.xl",
+      "modeId": "mode:primitives:value",
+      "value": 24
+    },
+    {
+      "variableId": "var:radius.full",
+      "modeId": "mode:primitives:value",
+      "value": 999
+    },
+    {
+      "variableId": "var:border-width.0",
+      "modeId": "mode:primitives:value",
+      "value": 0
+    },
+    {
+      "variableId": "var:border-width.1",
+      "modeId": "mode:primitives:value",
+      "value": 1
+    },
+    {
+      "variableId": "var:border-width.2",
+      "modeId": "mode:primitives:value",
+      "value": 2
+    },
+    {
+      "variableId": "var:border-width.3",
+      "modeId": "mode:primitives:value",
+      "value": 3
+    },
+    {
+      "variableId": "var:border-width.4",
+      "modeId": "mode:primitives:value",
+      "value": 4
+    },
+    {
+      "variableId": "var:border-width.1-5",
+      "modeId": "mode:primitives:value",
+      "value": 1.5
     },
     {
       "variableId": "var:font.family.dm-sans",
@@ -4583,6 +7663,31 @@
       "variableId": "var:font.weight.bold",
       "modeId": "mode:primitives:value",
       "value": 700
+    },
+    {
+      "variableId": "var:leading.none",
+      "modeId": "mode:primitives:value",
+      "value": 1
+    },
+    {
+      "variableId": "var:leading.tight",
+      "modeId": "mode:primitives:value",
+      "value": 1.2
+    },
+    {
+      "variableId": "var:leading.snug",
+      "modeId": "mode:primitives:value",
+      "value": 1.35
+    },
+    {
+      "variableId": "var:leading.normal",
+      "modeId": "mode:primitives:value",
+      "value": 1.5
+    },
+    {
+      "variableId": "var:leading.relaxed",
+      "modeId": "mode:primitives:value",
+      "value": 1.65
     },
     {
       "variableId": "var:duration.instant",
@@ -5909,6 +9014,296 @@
       }
     },
     {
+      "variableId": "var:control.height-sm",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.8"
+      }
+    },
+    {
+      "variableId": "var:control.height-md",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.10"
+      }
+    },
+    {
+      "variableId": "var:control.height-lg",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.12"
+      }
+    },
+    {
+      "variableId": "var:control.padding-x-sm",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.3"
+      }
+    },
+    {
+      "variableId": "var:control.padding-x-md",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.4"
+      }
+    },
+    {
+      "variableId": "var:control.padding-x-lg",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.6"
+      }
+    },
+    {
+      "variableId": "var:control.font-size-sm",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.sm"
+      }
+    },
+    {
+      "variableId": "var:control.font-size-md",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.sm"
+      }
+    },
+    {
+      "variableId": "var:control.font-size-lg",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.md"
+      }
+    },
+    {
+      "variableId": "var:control.gap",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.2"
+      }
+    },
+    {
+      "variableId": "var:control.line-height",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:leading.tight"
+      }
+    },
+    {
+      "variableId": "var:inset.xs",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.2"
+      }
+    },
+    {
+      "variableId": "var:inset.sm",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.3"
+      }
+    },
+    {
+      "variableId": "var:inset.md",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.5"
+      }
+    },
+    {
+      "variableId": "var:inset.lg",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.6"
+      }
+    },
+    {
+      "variableId": "var:inset.xl",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.8"
+      }
+    },
+    {
+      "variableId": "var:border-width.control",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.1"
+      }
+    },
+    {
+      "variableId": "var:border-width.surface",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.1"
+      }
+    },
+    {
+      "variableId": "var:border-width.divider",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.1"
+      }
+    },
+    {
+      "variableId": "var:border-width.emphasis",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.2"
+      }
+    },
+    {
+      "variableId": "var:border-width.accent",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.4"
+      }
+    },
+    {
+      "variableId": "var:focus.width",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.2"
+      }
+    },
+    {
+      "variableId": "var:focus.offset",
+      "modeId": "mode:system:value",
+      "value": 2
+    },
+    {
+      "variableId": "var:focus.field-ring",
+      "modeId": "mode:system:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.1"
+      }
+    },
+    {
+      "variableId": "var:opacity.disabled",
+      "modeId": "mode:system:value",
+      "value": 0.55
+    },
+    {
+      "variableId": "var:button.height-sm",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:control.height-sm"
+      }
+    },
+    {
+      "variableId": "var:button.height-md",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:control.height-md"
+      }
+    },
+    {
+      "variableId": "var:button.height-lg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:control.height-lg"
+      }
+    },
+    {
+      "variableId": "var:button.padding-x-sm",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:control.padding-x-sm"
+      }
+    },
+    {
+      "variableId": "var:button.padding-x-md",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:control.padding-x-md"
+      }
+    },
+    {
+      "variableId": "var:button.padding-x-lg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:control.padding-x-lg"
+      }
+    },
+    {
+      "variableId": "var:button.font-size-sm",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:control.font-size-sm"
+      }
+    },
+    {
+      "variableId": "var:button.font-size-md",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:control.font-size-md"
+      }
+    },
+    {
+      "variableId": "var:button.font-size-lg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:control.font-size-lg"
+      }
+    },
+    {
+      "variableId": "var:button.font-weight",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.weight.semibold"
+      }
+    },
+    {
+      "variableId": "var:button.line-height",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:control.line-height"
+      }
+    },
+    {
+      "variableId": "var:button.gap",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:control.gap"
+      }
+    },
+    {
       "variableId": "var:button.radius",
       "modeId": "mode:components:value",
       "value": {
@@ -5917,26 +9312,200 @@
       }
     },
     {
-      "variableId": "var:button.height-sm",
-      "modeId": "mode:components:value",
-      "value": 32
-    },
-    {
-      "variableId": "var:button.height-md",
-      "modeId": "mode:components:value",
-      "value": 40
-    },
-    {
-      "variableId": "var:button.height-lg",
-      "modeId": "mode:components:value",
-      "value": 48
-    },
-    {
-      "variableId": "var:button.font-weight",
+      "variableId": "var:button.border-width",
       "modeId": "mode:components:value",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:font.weight.semibold"
+        "id": "var:border-width.control"
+      }
+    },
+    {
+      "variableId": "var:button.primary-bg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:action"
+      }
+    },
+    {
+      "variableId": "var:button.primary-bg-hover",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:action-hover"
+      }
+    },
+    {
+      "variableId": "var:button.primary-bg-active",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:action-active"
+      }
+    },
+    {
+      "variableId": "var:button.primary-text",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:action-text"
+      }
+    },
+    {
+      "variableId": "var:button.secondary-bg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:action-subtle"
+      }
+    },
+    {
+      "variableId": "var:button.secondary-bg-hover",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:action-subtle-hover"
+      }
+    },
+    {
+      "variableId": "var:button.secondary-text",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:action-subtle-text"
+      }
+    },
+    {
+      "variableId": "var:button.ghost-bg-hover",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:surface-hover"
+      }
+    },
+    {
+      "variableId": "var:button.ghost-text",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:text"
+      }
+    },
+    {
+      "variableId": "var:button.danger-bg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:danger"
+      }
+    },
+    {
+      "variableId": "var:button.danger-bg-hover",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:danger-hover"
+      }
+    },
+    {
+      "variableId": "var:button.danger-text",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:danger-text"
+      }
+    },
+    {
+      "variableId": "var:button.disabled-opacity",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:opacity.disabled"
+      }
+    },
+    {
+      "variableId": "var:icon-button.size-sm",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:button.height-sm"
+      }
+    },
+    {
+      "variableId": "var:icon-button.size-md",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:button.height-md"
+      }
+    },
+    {
+      "variableId": "var:icon-button.size-lg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:button.height-lg"
+      }
+    },
+    {
+      "variableId": "var:icon-button.icon-size",
+      "modeId": "mode:components:value",
+      "value": 20
+    },
+    {
+      "variableId": "var:icon-button.radius",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:button.radius"
+      }
+    },
+    {
+      "variableId": "var:icon-button.text",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:text-muted"
+      }
+    },
+    {
+      "variableId": "var:icon-button.bg-hover",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:surface-hover"
+      }
+    },
+    {
+      "variableId": "var:input.height",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:control.height-md"
+      }
+    },
+    {
+      "variableId": "var:input.padding-x",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.3"
+      }
+    },
+    {
+      "variableId": "var:input.padding-y",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.2"
+      }
+    },
+    {
+      "variableId": "var:input.font-size",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:control.font-size-md"
       }
     },
     {
@@ -5948,9 +9517,36 @@
       }
     },
     {
-      "variableId": "var:input.height",
+      "variableId": "var:input.border-width",
       "modeId": "mode:components:value",
-      "value": 40
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.control"
+      }
+    },
+    {
+      "variableId": "var:input.bg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:surface-raised"
+      }
+    },
+    {
+      "variableId": "var:input.text",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:text"
+      }
+    },
+    {
+      "variableId": "var:input.placeholder",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:text-subtle"
+      }
     },
     {
       "variableId": "var:input.border",
@@ -5958,6 +9554,281 @@
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:border"
+      }
+    },
+    {
+      "variableId": "var:input.border-focus",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:focus-ring"
+      }
+    },
+    {
+      "variableId": "var:input.focus-ring-width",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:focus.field-ring"
+      }
+    },
+    {
+      "variableId": "var:input.disabled-bg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:surface-sunken"
+      }
+    },
+    {
+      "variableId": "var:input.textarea-min-height",
+      "modeId": "mode:components:value",
+      "value": 96
+    },
+    {
+      "variableId": "var:input.addon-text",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:text-muted"
+      }
+    },
+    {
+      "variableId": "var:field.gap",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.1-5"
+      }
+    },
+    {
+      "variableId": "var:field.label-font-size",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.sm"
+      }
+    },
+    {
+      "variableId": "var:field.label-font-weight",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.weight.semibold"
+      }
+    },
+    {
+      "variableId": "var:field.hint-font-size",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.xs"
+      }
+    },
+    {
+      "variableId": "var:field.hint-text",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:text-muted"
+      }
+    },
+    {
+      "variableId": "var:field.error-text",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:danger-subtle-text"
+      }
+    },
+    {
+      "variableId": "var:checkbox.size",
+      "modeId": "mode:components:value",
+      "value": 18
+    },
+    {
+      "variableId": "var:checkbox.radius",
+      "modeId": "mode:components:value",
+      "value": 5
+    },
+    {
+      "variableId": "var:checkbox.border-width",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.1-5"
+      }
+    },
+    {
+      "variableId": "var:checkbox.bg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:surface-raised"
+      }
+    },
+    {
+      "variableId": "var:checkbox.checked-bg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:action"
+      }
+    },
+    {
+      "variableId": "var:checkbox.mark",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:action-text"
+      }
+    },
+    {
+      "variableId": "var:checkbox.label-gap",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.2"
+      }
+    },
+    {
+      "variableId": "var:switch.width",
+      "modeId": "mode:components:value",
+      "value": 40
+    },
+    {
+      "variableId": "var:switch.height",
+      "modeId": "mode:components:value",
+      "value": 24
+    },
+    {
+      "variableId": "var:switch.thumb-size",
+      "modeId": "mode:components:value",
+      "value": 18
+    },
+    {
+      "variableId": "var:switch.track",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-strong"
+      }
+    },
+    {
+      "variableId": "var:switch.track-checked",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:action"
+      }
+    },
+    {
+      "variableId": "var:switch.thumb",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:color.white"
+      }
+    },
+    {
+      "variableId": "var:segmented.height",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.8"
+      }
+    },
+    {
+      "variableId": "var:segmented.padding",
+      "modeId": "mode:components:value",
+      "value": 3
+    },
+    {
+      "variableId": "var:segmented.gap",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.0-5"
+      }
+    },
+    {
+      "variableId": "var:segmented.padding-x",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.3"
+      }
+    },
+    {
+      "variableId": "var:segmented.radius",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius-control"
+      }
+    },
+    {
+      "variableId": "var:segmented.font-size",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.sm"
+      }
+    },
+    {
+      "variableId": "var:segmented.font-weight",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.weight.semibold"
+      }
+    },
+    {
+      "variableId": "var:segmented.bg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:surface-hover"
+      }
+    },
+    {
+      "variableId": "var:segmented.selected-bg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:surface-raised"
+      }
+    },
+    {
+      "variableId": "var:card.padding",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:inset.md"
+      }
+    },
+    {
+      "variableId": "var:card.padding-sm",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:inset.sm"
+      }
+    },
+    {
+      "variableId": "var:card.padding-lg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:inset.xl"
+      }
+    },
+    {
+      "variableId": "var:card.gap",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.3"
       }
     },
     {
@@ -5969,11 +9840,51 @@
       }
     },
     {
-      "variableId": "var:card.padding",
+      "variableId": "var:card.border-width",
       "modeId": "mode:components:value",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:space.5"
+        "id": "var:border-width.surface"
+      }
+    },
+    {
+      "variableId": "var:card.border",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border"
+      }
+    },
+    {
+      "variableId": "var:card.bg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:surface-raised"
+      }
+    },
+    {
+      "variableId": "var:card.title-font-size",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.lg"
+      }
+    },
+    {
+      "variableId": "var:dialog.padding",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:inset.lg"
+      }
+    },
+    {
+      "variableId": "var:dialog.gap",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.3"
       }
     },
     {
@@ -5985,11 +9896,293 @@
       }
     },
     {
-      "variableId": "var:dialog.padding",
+      "variableId": "var:dialog.border-width",
       "modeId": "mode:components:value",
       "value": {
         "type": "VARIABLE_ALIAS",
-        "id": "var:space.6"
+        "id": "var:border-width.surface"
+      }
+    },
+    {
+      "variableId": "var:dialog.bg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:surface-raised"
+      }
+    },
+    {
+      "variableId": "var:dialog.title-font-size",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.xl"
+      }
+    },
+    {
+      "variableId": "var:dialog.backdrop",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:backdrop"
+      }
+    },
+    {
+      "variableId": "var:popover.width",
+      "modeId": "mode:components:value",
+      "value": 352
+    },
+    {
+      "variableId": "var:popover.padding",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:inset.md"
+      }
+    },
+    {
+      "variableId": "var:popover.radius",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius-surface"
+      }
+    },
+    {
+      "variableId": "var:popover.border-width",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.surface"
+      }
+    },
+    {
+      "variableId": "var:popover.bg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:surface-raised"
+      }
+    },
+    {
+      "variableId": "var:menu.min-width",
+      "modeId": "mode:components:value",
+      "value": 192
+    },
+    {
+      "variableId": "var:menu.padding",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.1"
+      }
+    },
+    {
+      "variableId": "var:menu.radius",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius-control"
+      }
+    },
+    {
+      "variableId": "var:menu.border-width",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.surface"
+      }
+    },
+    {
+      "variableId": "var:menu.bg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:surface-raised"
+      }
+    },
+    {
+      "variableId": "var:menu.item-height",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.8"
+      }
+    },
+    {
+      "variableId": "var:menu.item-padding-x",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.3"
+      }
+    },
+    {
+      "variableId": "var:menu.item-gap",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.2"
+      }
+    },
+    {
+      "variableId": "var:menu.item-font-size",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.sm"
+      }
+    },
+    {
+      "variableId": "var:menu.item-bg-hover",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:surface-hover"
+      }
+    },
+    {
+      "variableId": "var:tooltip.padding-x",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.2"
+      }
+    },
+    {
+      "variableId": "var:tooltip.padding-y",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.1"
+      }
+    },
+    {
+      "variableId": "var:tooltip.radius",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius.xs"
+      }
+    },
+    {
+      "variableId": "var:tooltip.font-size",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.xs"
+      }
+    },
+    {
+      "variableId": "var:tooltip.offset",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.2"
+      }
+    },
+    {
+      "variableId": "var:tooltip.bg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:text"
+      }
+    },
+    {
+      "variableId": "var:tooltip.text",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:text-inverse"
+      }
+    },
+    {
+      "variableId": "var:toast.padding-x",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.4"
+      }
+    },
+    {
+      "variableId": "var:toast.padding-y",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.3"
+      }
+    },
+    {
+      "variableId": "var:toast.gap",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.3"
+      }
+    },
+    {
+      "variableId": "var:toast.radius",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius-surface"
+      }
+    },
+    {
+      "variableId": "var:toast.border-width",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.surface"
+      }
+    },
+    {
+      "variableId": "var:toast.accent-width",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.accent"
+      }
+    },
+    {
+      "variableId": "var:toast.bg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:surface-raised"
+      }
+    },
+    {
+      "variableId": "var:toast.font-size",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.sm"
+      }
+    },
+    {
+      "variableId": "var:badge.padding-x",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.2-5"
+      }
+    },
+    {
+      "variableId": "var:badge.padding-y",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.0-5"
+      }
+    },
+    {
+      "variableId": "var:badge.gap",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.1-5"
       }
     },
     {
@@ -6001,9 +10194,252 @@
       }
     },
     {
+      "variableId": "var:badge.font-size",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.xs"
+      }
+    },
+    {
+      "variableId": "var:badge.font-weight",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.weight.semibold"
+      }
+    },
+    {
+      "variableId": "var:badge.line-height",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:leading.normal"
+      }
+    },
+    {
+      "variableId": "var:callout.padding",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:inset.sm"
+      }
+    },
+    {
+      "variableId": "var:callout.gap",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.3"
+      }
+    },
+    {
+      "variableId": "var:callout.radius",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius-control"
+      }
+    },
+    {
+      "variableId": "var:callout.accent-width",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.accent"
+      }
+    },
+    {
+      "variableId": "var:callout.font-size",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.sm"
+      }
+    },
+    {
+      "variableId": "var:callout.title-font-weight",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.weight.semibold"
+      }
+    },
+    {
+      "variableId": "var:tabs.gap",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.1"
+      }
+    },
+    {
+      "variableId": "var:tabs.padding-x",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.4"
+      }
+    },
+    {
+      "variableId": "var:tabs.padding-y",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.3"
+      }
+    },
+    {
+      "variableId": "var:tabs.font-size",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.sm"
+      }
+    },
+    {
+      "variableId": "var:tabs.font-weight",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.weight.semibold"
+      }
+    },
+    {
+      "variableId": "var:tabs.radius",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius-control"
+      }
+    },
+    {
+      "variableId": "var:tabs.indicator-height",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.3"
+      }
+    },
+    {
+      "variableId": "var:tabs.indicator",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:action"
+      }
+    },
+    {
+      "variableId": "var:tabs.text",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:text-muted"
+      }
+    },
+    {
+      "variableId": "var:tabs.text-selected",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:action-subtle-text"
+      }
+    },
+    {
+      "variableId": "var:tabs.panel-padding-y",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:inset.md"
+      }
+    },
+    {
+      "variableId": "var:tabs.border-width",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.divider"
+      }
+    },
+    {
+      "variableId": "var:accordion.padding-x",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.1"
+      }
+    },
+    {
+      "variableId": "var:accordion.padding-y",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.4"
+      }
+    },
+    {
+      "variableId": "var:accordion.font-weight",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.weight.semibold"
+      }
+    },
+    {
+      "variableId": "var:accordion.border-width",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.divider"
+      }
+    },
+    {
+      "variableId": "var:accordion.content-text",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:text-muted"
+      }
+    },
+    {
       "variableId": "var:table.row-height",
       "modeId": "mode:components:value",
-      "value": 48
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.12"
+      }
+    },
+    {
+      "variableId": "var:table.cell-padding-x",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.4"
+      }
+    },
+    {
+      "variableId": "var:table.font-size",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.sm"
+      }
+    },
+    {
+      "variableId": "var:table.header-font-size",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.xs"
+      }
+    },
+    {
+      "variableId": "var:table.header-font-weight",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.weight.semibold"
+      }
     },
     {
       "variableId": "var:table.header-surface",
@@ -6014,15 +10450,240 @@
       }
     },
     {
-      "variableId": "var:toast.radius",
+      "variableId": "var:table.header-text",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:text-muted"
+      }
+    },
+    {
+      "variableId": "var:table.row-hover",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:surface-hover"
+      }
+    },
+    {
+      "variableId": "var:table.radius",
       "modeId": "mode:components:value",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:radius-surface"
       }
+    },
+    {
+      "variableId": "var:table.border-width",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:border-width.divider"
+      }
+    },
+    {
+      "variableId": "var:avatar.size-sm",
+      "modeId": "mode:components:value",
+      "value": 32
+    },
+    {
+      "variableId": "var:avatar.size-md",
+      "modeId": "mode:components:value",
+      "value": 40
+    },
+    {
+      "variableId": "var:avatar.size-lg",
+      "modeId": "mode:components:value",
+      "value": 56
+    },
+    {
+      "variableId": "var:avatar.radius",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius.full"
+      }
+    },
+    {
+      "variableId": "var:avatar.bg",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:accent-subtle"
+      }
+    },
+    {
+      "variableId": "var:avatar.text",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:accent-text"
+      }
+    },
+    {
+      "variableId": "var:progress.height",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.2"
+      }
+    },
+    {
+      "variableId": "var:progress.radius",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius.full"
+      }
+    },
+    {
+      "variableId": "var:progress.track",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:surface-hover"
+      }
+    },
+    {
+      "variableId": "var:progress.bar",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:action"
+      }
+    },
+    {
+      "variableId": "var:pagination.item-size",
+      "modeId": "mode:components:value",
+      "value": 36
+    },
+    {
+      "variableId": "var:pagination.gap",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.1"
+      }
+    },
+    {
+      "variableId": "var:pagination.radius",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius-control"
+      }
+    },
+    {
+      "variableId": "var:pagination.font-size",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.sm"
+      }
+    },
+    {
+      "variableId": "var:nav.item-padding-x",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.3"
+      }
+    },
+    {
+      "variableId": "var:nav.item-padding-y",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.2"
+      }
+    },
+    {
+      "variableId": "var:nav.item-gap",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.3"
+      }
+    },
+    {
+      "variableId": "var:nav.item-radius",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius-control"
+      }
+    },
+    {
+      "variableId": "var:nav.item-font-size",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.size.sm"
+      }
+    },
+    {
+      "variableId": "var:nav.item-font-weight",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:font.weight.medium"
+      }
+    },
+    {
+      "variableId": "var:nav.item-text",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:text-muted"
+      }
+    },
+    {
+      "variableId": "var:nav.item-bg-hover",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:surface-hover"
+      }
+    },
+    {
+      "variableId": "var:nav.item-bg-current",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:action-subtle"
+      }
+    },
+    {
+      "variableId": "var:nav.item-text-current",
+      "modeId": "mode:components:value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:action-subtle-text"
+      }
+    },
+    {
+      "variableId": "var:nav.header-height",
+      "modeId": "mode:components:value",
+      "value": 64
     }
   ],
   "skipped": [
+    {
+      "token": "--mi-tracking-tight",
+      "reason": "value \"-0.01em\" cannot be expressed as a Figma FLOAT"
+    },
+    {
+      "token": "--mi-tracking-normal",
+      "reason": "value \"0em\" cannot be expressed as a Figma FLOAT"
+    },
+    {
+      "token": "--mi-tracking-wide",
+      "reason": "value \"0.02em\" cannot be expressed as a Figma FLOAT"
+    },
+    {
+      "token": "--mi-tracking-wider",
+      "reason": "value \"0.04em\" cannot be expressed as a Figma FLOAT"
+    },
     {
       "token": "--mi-easing-standard",
       "reason": "cubicBezier has no Figma variable type"
@@ -6032,8 +10693,112 @@
       "reason": "cubicBezier has no Figma variable type"
     },
     {
+      "token": "--mi-shadow-none",
+      "reason": "shadow has no Figma variable type"
+    },
+    {
+      "token": "--mi-shadow-xs",
+      "reason": "shadow has no Figma variable type"
+    },
+    {
+      "token": "--mi-shadow-sm",
+      "reason": "shadow has no Figma variable type"
+    },
+    {
+      "token": "--mi-shadow-md",
+      "reason": "shadow has no Figma variable type"
+    },
+    {
+      "token": "--mi-shadow-lg",
+      "reason": "shadow has no Figma variable type"
+    },
+    {
+      "token": "--mi-shadow-overlay",
+      "reason": "shadow has no Figma variable type"
+    },
+    {
+      "token": "--mi-shadow-xl",
+      "reason": "shadow has no Figma variable type"
+    },
+    {
+      "token": "--mi-button-letter-spacing",
+      "reason": "aliases --mi-tracking-normal, which has no Figma variable"
+    },
+    {
+      "token": "--mi-button-icon-size",
+      "reason": "value \"1.15em\" cannot be expressed as a Figma FLOAT"
+    },
+    {
+      "token": "--mi-button-shadow",
+      "reason": "shadow has no Figma variable type"
+    },
+    {
+      "token": "--mi-button-secondary-border",
+      "reason": "value \"color-mix(in oklab, {action} 22%, transparent)\" cannot be expressed as a Figma COLOR"
+    },
+    {
+      "token": "--mi-input-border-hover",
+      "reason": "value \"color-mix(in oklab, {input.border}, {text} 14%)\" cannot be expressed as a Figma COLOR"
+    },
+    {
+      "token": "--mi-checkbox-border",
+      "reason": "value \"color-mix(in oklab, {input.border}, {text} 22%)\" cannot be expressed as a Figma COLOR"
+    },
+    {
+      "token": "--mi-segmented-selected-shadow",
+      "reason": "shadow has no Figma variable type"
+    },
+    {
+      "token": "--mi-card-shadow",
+      "reason": "shadow has no Figma variable type"
+    },
+    {
+      "token": "--mi-card-shadow-hover",
+      "reason": "shadow has no Figma variable type"
+    },
+    {
       "token": "--mi-dialog-width",
       "reason": "value \"min(32rem, calc(100vw - 2rem))\" cannot be expressed as a Figma FLOAT"
+    },
+    {
+      "token": "--mi-dialog-width-sm",
+      "reason": "value \"min(24rem, calc(100vw - 2rem))\" cannot be expressed as a Figma FLOAT"
+    },
+    {
+      "token": "--mi-dialog-width-lg",
+      "reason": "value \"min(48rem, calc(100vw - 2rem))\" cannot be expressed as a Figma FLOAT"
+    },
+    {
+      "token": "--mi-dialog-drawer-width",
+      "reason": "value \"min(26rem, 100vw)\" cannot be expressed as a Figma FLOAT"
+    },
+    {
+      "token": "--mi-dialog-shadow",
+      "reason": "shadow has no Figma variable type"
+    },
+    {
+      "token": "--mi-popover-shadow",
+      "reason": "shadow has no Figma variable type"
+    },
+    {
+      "token": "--mi-menu-shadow",
+      "reason": "shadow has no Figma variable type"
+    },
+    {
+      "token": "--mi-menu-item-radius",
+      "reason": "value \"calc({menu.radius} - 2px)\" cannot be expressed as a Figma FLOAT"
+    },
+    {
+      "token": "--mi-toast-width",
+      "reason": "value \"min(22rem, calc(100vw - 2rem))\" cannot be expressed as a Figma FLOAT"
+    },
+    {
+      "token": "--mi-toast-shadow",
+      "reason": "shadow has no Figma variable type"
+    },
+    {
+      "token": "--mi-table-header-letter-spacing",
+      "reason": "aliases --mi-tracking-wider, which has no Figma variable"
     }
   ]
 }

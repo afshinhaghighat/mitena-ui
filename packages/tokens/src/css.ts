@@ -1,4 +1,4 @@
-import { cssVar, flatten, referenceOf } from "./flatten.ts";
+import { cssVar, flatten, referenceOf, replaceReferences } from "./flatten.ts";
 import { generateRamp, RAMP_STEPS } from "./color.ts";
 import type { FlatToken, TokenSources } from "./types.ts";
 
@@ -11,9 +11,11 @@ export const LAYER_ORDER =
 
 export const DEFAULT_BRAND = "mitena";
 
-function cssValue(value: string | number): string {
+/** `{radius.sm}` → `var(--mi-radius-sm)`; embedded references are replaced in place. */
+export function cssValue(value: string | number): string {
   const ref = referenceOf(value);
-  return ref ? `var(${cssVar(ref)})` : String(value);
+  if (ref) return `var(${cssVar(ref)})`;
+  return typeof value === "string" ? replaceReferences(value, (path) => `var(${cssVar(path)})`) : String(value);
 }
 
 function declarations(tokens: FlatToken[], indent = "    ", prefix = ""): string {
@@ -41,7 +43,11 @@ const AUTO_DARK_SCOPE = [
 /**
  * Builds `tokens.css`: primitives on :root, one block per brand (ramps and
  * shared roles), light/dark semantic roles that are re-declared on every scope
- * element so nested themes and brands resolve correctly, and component aliases.
+ * element so nested themes and brands resolve correctly, then system roles and
+ * component tokens. System and component tokens are re-declared on every scope
+ * element too: a `var()` inside a custom property is computed where it is
+ * declared, so `--mi-button-radius: var(--mi-radius-control)` must be declared
+ * again wherever `--mi-radius-control` can change.
  */
 export function buildCss(sources: TokenSources): string {
   const parts: string[] = [];
@@ -70,24 +76,36 @@ export function buildCss(sources: TokenSources): string {
     `  @media (prefers-color-scheme: dark) {\n${block(AUTO_DARK_SCOPE, `      color-scheme: dark;\n${declarations(dark, "      ")}`, "    ")}\n  }`,
   );
 
-  parts.push(block([":root", "[data-mi-theme]", "[data-mi-brand]"], declarations(flatten(sources.components))));
+  // [data-mi-tokens] lets any element re-resolve system roles and component
+  // tokens, so primitives or system roles set on it reach its components.
+  const scoped = [":root", "[data-mi-theme]", "[data-mi-brand]", "[data-mi-tokens]"];
+  parts.push(block(scoped, `    /* System roles: control sizing, borders, shadows, focus. */\n${declarations(flatten(sources.system))}`));
+  parts.push(block(scoped, `    /* Component tokens. */\n${declarations(flatten(sources.components))}`));
   parts.push("}");
   return parts.join("\n\n") + "\n";
 }
 
 // --- Theme overrides -------------------------------------------------------
 
-export const OVERRIDE_FORMAT_VERSION = "0.1";
+export const OVERRIDE_FORMAT_VERSION = "0.2";
+/** Formats this version reads. 0.2 adds `primitives` and `system`; 0.1 files work unchanged. */
+export const SUPPORTED_OVERRIDE_FORMATS = ["0.1", "0.2"] as const;
+
+export function isSupportedOverride(value: unknown): value is ThemeOverride {
+  return typeof value === "object" && value !== null && SUPPORTED_OVERRIDE_FORMATS.includes((value as ThemeOverride).mitena);
+}
 
 /**
  * Versioned override exported by the theme editor. `shared` holds brand-wide
- * roles (radius, fonts), `light`/`dark` hold semantic colors per theme and
- * `components` holds component-specific aliases, kept apart on purpose so
- * consumers can tell a brand-wide change from a single-component change.
+ * roles (radius, fonts), `light`/`dark` hold semantic colors per theme,
+ * `system` holds theme-independent roles (control sizing, borders, shadows),
+ * `primitives` holds raw scale values, and `components` holds component
+ * tokens. They are kept apart on purpose so a reviewer can tell a rebrand
+ * from a density change or a single-component tweak.
  */
 export interface ThemeOverride {
   $schema?: string;
-  mitena: typeof OVERRIDE_FORMAT_VERSION;
+  mitena: (typeof SUPPORTED_OVERRIDE_FORMATS)[number];
   name: string;
   description?: string;
   /** A hex seed (an 11-step ramp is generated) or explicit steps. */
@@ -95,6 +113,10 @@ export interface ThemeOverride {
   shared?: Record<string, string>;
   light?: Record<string, string>;
   dark?: Record<string, string>;
+  /** Raw scale values such as `space.4` or `radius.md` (format 0.2). */
+  primitives?: Record<string, string>;
+  /** System roles such as `control.height-md` or `shadow.lg` (format 0.2). */
+  system?: Record<string, string>;
   components?: Record<string, string>;
 }
 
@@ -127,6 +149,7 @@ export function buildOverrideCss(override: ThemeOverride, options: OverrideCssOp
     const value = override.ramps?.[kind];
     if (value) brandDecls.push(...overrideDecls(rampSteps(value), i, kind));
   }
+  brandDecls.push(...overrideDecls(override.primitives, i));
   brandDecls.push(...overrideDecls(override.shared, i));
   if (brandDecls.length) out.push(block([sel], brandDecls.join("\n")));
 
@@ -142,9 +165,9 @@ export function buildOverrideCss(override: ThemeOverride, options: OverrideCssOp
       : [`${sel}[data-mi-theme="dark"]`, `[data-mi-theme="dark"] ${sel}:not([data-mi-theme])`, `${sel} [data-mi-theme="dark"]`];
     out.push(block(s, dark.join("\n")));
   }
-  const components = overrideDecls(override.components, i);
+  const components = [...overrideDecls(override.system, i), ...overrideDecls(override.components, i)];
   if (components.length) {
-    const s = sel === ":root" ? [":root", "[data-mi-theme]", "[data-mi-brand]"] : [sel, `${sel} [data-mi-theme]`];
+    const s = sel === ":root" ? [":root", "[data-mi-theme]", "[data-mi-brand]", "[data-mi-tokens]"] : [sel, `${sel} :is([data-mi-theme], [data-mi-tokens])`];
     out.push(block(s, components.join("\n")));
   }
   out.push("}");

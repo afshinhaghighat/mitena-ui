@@ -45,6 +45,7 @@ const collections = [
   { id: "col:primitives", name: "Mitena UI · Primitives", modes: ["Value"] },
   { id: "col:brand", name: "Mitena UI · Brand", modes: Object.keys(sources.brands).map((b) => b[0]!.toUpperCase() + b.slice(1)) },
   { id: "col:theme", name: "Mitena UI · Theme", modes: ["Light", "Dark"] },
+  { id: "col:system", name: "Mitena UI · System", modes: ["Value"] },
   { id: "col:components", name: "Mitena UI · Components", modes: ["Value"] },
 ] as const;
 const modeId = (collection: string, mode: string) => `${collection.replace("col:", "mode:")}:${mode.toLowerCase()}`;
@@ -126,7 +127,16 @@ function assign(variableId: string, mode: string, token: FlatToken, type: Resolv
   const ref = referenceOf(token.value);
   if (ref) {
     const target = byRef.get(ref);
-    if (!target) throw new Error(`${variableId} references {${ref}}, which has no variable yet`);
+    if (!target) {
+      // The referenced token has no Figma type (a shadow, an expression): skip this alias too.
+      if (skipped.some((s) => s.token === cssVar(ref))) {
+        skipped.push({ token: cssVar(variableId.replace("var:", "")), reason: `aliases ${cssVar(ref)}, which has no Figma variable` });
+        variables.splice(variables.findIndex((v) => v.id === variableId), 1);
+        byRef.delete(variableId.replace("var:", ""));
+        return;
+      }
+      throw new Error(`${variableId} references {${ref}}, which has no variable yet`);
+    }
     values.push({ variableId, modeId: mode, value: { type: "VARIABLE_ALIAS", id: target } });
     return;
   }
@@ -157,6 +167,7 @@ for (const [brand, source] of Object.entries(sources.brands)) {
 }
 addLayer("col:theme", "semantic", "Light", flatten(sources.themes.light));
 addLayer("col:theme", "semantic", "Dark", flatten(sources.themes.dark));
+addLayer("col:system", "system", "Value", flatten(sources.system));
 addLayer("col:components", "components", "Value", flatten(sources.components));
 
 const payload = {

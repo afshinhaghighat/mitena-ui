@@ -2,12 +2,13 @@
 import Docs from "../layouts/Docs.astro";
 import ThemeEditor from "../components/editor/ThemeEditor.tsx";
 import "../styles/editor.css";
+import "../styles/tokens.css";
 ---
-<Docs title="Theme editor" description="Design a Mitena UI theme in the browser, check contrast in light and dark, preview it on real apps and export CSS or JSON." wide>
+<Docs title="Theme editor" description="Design a Mitena UI theme in the browser: colors, fonts, density and component tokens. Check contrast in light and dark, preview it on real apps, import Figma tokens and export CSS or JSON." wide>
   <div class="te-intro">
     <p class="mi-eyebrow">Theme editor</p>
     <h1>Make it yours</h1>
-    <p class="lead">Pick three seed colors, fonts and radii. Watch the components and both reference apps update live, keep an eye on contrast, then export a versioned override.</p>
+    <p class="lead">Pick three seed colors and fonts, then tune density and any component token, from button padding to the tab indicator. Watch the components and both reference apps update live, keep an eye on contrast, import tokens from Figma, then export a versioned override.</p>
   </div>
   <ThemeEditor client:only="react" />
   <noscript><p class="te-intro">The theme editor needs JavaScript. The override format is documented on the <a href="../theming/">theming page</a>.</p></noscript>

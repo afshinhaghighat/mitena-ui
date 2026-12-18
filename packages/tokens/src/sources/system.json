@@ -1,0 +1,139 @@
+{
+  "$description": "System roles: theme-independent semantic tokens for sizing, density, borders, elevation and focus. Component tokens point here, so one change (for example control.height-md) restyles every control.",
+  "control": {
+    "$type": "dimension",
+    "$description": "Shared sizing for interactive controls: buttons, inputs, selects, pagination, segmented controls.",
+    "height-sm": {
+      "$value": "{space.8}",
+      "$description": "Small control height"
+    },
+    "height-md": {
+      "$value": "{space.10}",
+      "$description": "Default control height"
+    },
+    "height-lg": {
+      "$value": "{space.12}",
+      "$description": "Large control height"
+    },
+    "padding-x-sm": {
+      "$value": "{space.3}"
+    },
+    "padding-x-md": {
+      "$value": "{space.4}"
+    },
+    "padding-x-lg": {
+      "$value": "{space.6}"
+    },
+    "font-size-sm": {
+      "$value": "{font.size.sm}"
+    },
+    "font-size-md": {
+      "$value": "{font.size.sm}"
+    },
+    "font-size-lg": {
+      "$value": "{font.size.md}"
+    },
+    "gap": {
+      "$value": "{space.2}",
+      "$description": "Space between an icon and a label"
+    },
+    "line-height": {
+      "$value": "{leading.tight}",
+      "$type": "number"
+    }
+  },
+  "inset": {
+    "$type": "dimension",
+    "$description": "Padding inside surfaces such as cards, dialogs, popovers and callouts.",
+    "xs": {
+      "$value": "{space.2}"
+    },
+    "sm": {
+      "$value": "{space.3}"
+    },
+    "md": {
+      "$value": "{space.5}"
+    },
+    "lg": {
+      "$value": "{space.6}"
+    },
+    "xl": {
+      "$value": "{space.8}"
+    }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "control": {
+      "$value": "{border-width.1}",
+      "$description": "Inputs, selects, outlined buttons"
+    },
+    "surface": {
+      "$value": "{border-width.1}",
+      "$description": "Cards, dialogs, popovers, tables"
+    },
+    "divider": {
+      "$value": "{border-width.1}",
+      "$description": "Separators, tab lists, table rows"
+    },
+    "emphasis": {
+      "$value": "{border-width.2}",
+      "$description": "Error summaries and selected outlines"
+    },
+    "accent": {
+      "$value": "{border-width.4}",
+      "$description": "The colored edge of callouts and toasts"
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Elevation. Every shadow uses the theme's shadow-color, so it adapts to dark mode.",
+    "none": {
+      "$value": "none"
+    },
+    "xs": {
+      "$value": "0 1px 2px {shadow-color}",
+      "$description": "Resting cards"
+    },
+    "sm": {
+      "$value": "0 1px 3px {shadow-color}",
+      "$description": "Selected segments, small raised parts"
+    },
+    "md": {
+      "$value": "0 12px 28px -12px {shadow-color}",
+      "$description": "Hovered interactive cards"
+    },
+    "lg": {
+      "$value": "0 12px 32px -8px {shadow-color}",
+      "$description": "Menus, toasts"
+    },
+    "overlay": {
+      "$value": "0 20px 48px -12px {shadow-color}, 0 2px 6px {shadow-color}",
+      "$description": "Popovers and context menus"
+    },
+    "xl": {
+      "$value": "0 24px 64px -12px {shadow-color}, 0 2px 6px {shadow-color}",
+      "$description": "Dialogs and drawers"
+    }
+  },
+  "focus": {
+    "$type": "dimension",
+    "$description": "Keyboard focus indicator. Its color is the focus-ring semantic role.",
+    "width": {
+      "$value": "{border-width.2}"
+    },
+    "offset": {
+      "$value": "2px"
+    },
+    "field-ring": {
+      "$value": "{border-width.1}",
+      "$description": "Extra ring drawn around a focused text field"
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "disabled": {
+      "$value": 0.55,
+      "$description": "Disabled controls"
+    }
+  }
+}
