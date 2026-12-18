@@ -1,7 +1,7 @@
 {
   "$comment": "What the Mitena UI Figma kit contains, generated from the registry and tokens. Use it to build or audit a copy of the kit. Do not edit.",
   "kit": "Mitena UI",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "pages": [
     {
       "name": "Cover",

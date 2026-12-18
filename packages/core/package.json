@@ -1,6 +1,6 @@
 {
   "name": "@mitena-ui/core",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "SSR-safe TypeScript contracts and behavior for Mitena UI: variants, controllable state, keyboard rules, sorting, i18n.",
   "type": "module",
   "license": "MIT",
