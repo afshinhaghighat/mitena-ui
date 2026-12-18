@@ -12,11 +12,19 @@ Mitena UI uses [Changesets](https://github.com/changesets/changesets). All `@mit
 
 Changesets combines the changesets of a release: the highest bump wins, so one `minor` and three `patch` changesets make one minor release.
 
+## Branches
+
+- `stage` is the default branch. Every pull request targets it, and versioning happens there.
+- `prod` is what is released. It only receives `stage`, through a promotion pull request (`stage` → `prod`). Each push to `prod` tags, publishes and deploys the docs site to GitHub Pages.
+
+Never commit to `prod` directly, so `stage` never falls behind it.
+
 ## Day to day
 
 1. In each pull request that changes a package or the docs site, run `pnpm changeset`, pick the packages and the bump, and write one line for the changelog. Commit the generated file in `.changeset/`.
-2. Merge the pull request to `main`. The Release workflow opens or updates a **Version packages** pull request with the bumped versions, the package changelogs and the new entry at the top of `CHANGELOG.md`.
-3. Review and merge **Version packages** when you want to cut the release. The workflow then tags `v<version>` and publishes a GitHub Release with the changelog entry as its notes.
+2. Merge the pull request to `stage`. The Release workflow opens or updates a **Version packages** pull request (into `stage`) with the bumped versions, the package changelogs and the new entry at the top of `CHANGELOG.md`.
+3. Review and merge **Version packages** when you want to cut the release.
+4. Open a pull request from `stage` to `prod` and merge it (use a merge commit, not squash, so the branches stay in step). The workflow then tags `v<version>`, publishes a GitHub Release with the changelog entry as its notes, and the Pages workflow deploys the docs site.
 
 Pull requests that touch only CI, scripts or the repository README need no changeset. CI fails a pull request that changes a package or the docs site without one. Add the `skip-changeset` label for the rare exception, such as a release-tooling change that sets versions by hand.
 
@@ -31,7 +39,7 @@ Pull requests that touch only CI, scripts or the repository README need no chang
 2. Create an npm **automation** token with publish access and add it as the repository secret `NPM_TOKEN`.
 3. Set the repository variable `NPM_PUBLISH` to `true` (Settings → Secrets and variables → Actions → Variables).
 
-The next merged **Version packages** pull request then publishes to npm with provenance as well. To publish the current version right away, run the Release workflow by hand (Actions → Release → Run workflow).
+The next promotion of `stage` to `prod` then publishes to npm with provenance as well. To publish the current version right away, run the Release workflow by hand on `prod` (Actions → Release → Run workflow, branch `prod`).
 
 ## Repository setting
 
@@ -43,7 +51,7 @@ The Release workflow opens pull requests, so Settings → Actions → General �
 npm login
 pnpm install --frozen-lockfile
 GITHUB_TOKEN=$(gh auth token) pnpm version-packages   # applies pending changesets
-git commit -am "Version packages" && git push
+git commit -am "Version packages" && git push          # on stage, then promote stage to prod
 NPM_PUBLISH=true pnpm release                          # npm, tag and GitHub Release
 ```
 

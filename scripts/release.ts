@@ -2,7 +2,7 @@
  * Publishes the current version: a v<version> tag and GitHub Release whose
  * notes come from CHANGELOG.md, plus the npm packages when publishing is on.
  *
- * Safe to run on every push to main. It creates a GitHub Release for each
+ * Safe to run on every push to prod. It creates a GitHub Release for each
  * changelog entry that has none yet:
  *   - the current version is tagged at the commit being built (GITHUB_SHA);
  *   - an older version is released only if its v<version> tag already exists.
