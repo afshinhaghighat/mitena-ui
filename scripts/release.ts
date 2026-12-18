@@ -10,7 +10,8 @@
  * Environment:
  *   GH_TOKEN      token for the GitHub CLI (the workflow's GITHUB_TOKEN)
  *   GITHUB_SHA    commit to tag (set by GitHub Actions; defaults to HEAD)
- *   NPM_PUBLISH   "true" to also run `changeset publish` (needs NODE_AUTH_TOKEN)
+ *   NPM_PUBLISH   "true" to also run `changeset publish` (trusted publishing in CI,
+ *                 your `npm login` when run by hand)
  *
  * Usage: node scripts/release.ts [--dry-run]
  */

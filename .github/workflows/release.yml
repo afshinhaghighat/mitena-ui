@@ -7,8 +7,10 @@ name: Release
 #   CHANGELOG.md written. Nothing is published from stage.
 # - On prod (stage promoted), it tags v<version> for every CHANGELOG.md entry
 #   that has no release yet and publishes a GitHub Release with its notes. With
-#   the repository variable NPM_PUBLISH=true and the NPM_TOKEN secret it also
-#   publishes the @mitena-ui/* packages to npm.
+#   the repository variable NPM_PUBLISH=true it also publishes the @mitena-ui/*
+#   packages to npm through trusted publishing (OIDC): no npm token is stored.
+#   Each package trusts this repository and this workflow file (release.yml),
+#   so keep the file name when editing.
 
 on:
   push:
@@ -32,7 +34,6 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-          registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
       - id: changesets
         if: github.ref == 'refs/heads/stage'
@@ -44,10 +45,13 @@ jobs:
         env:
           # Used by the changelog generator to link each change to its pull request.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # pnpm publish hands the upload to the npm CLI, and trusted publishing
+      # needs npm 11.5.1 or later (Node 22 ships npm 10).
+      - if: github.ref == 'refs/heads/prod'
+        run: npm install --global npm@^11.5.1
       - if: github.ref == 'refs/heads/prod'
         run: pnpm release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_PUBLISH: ${{ vars.NPM_PUBLISH }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: "true"
