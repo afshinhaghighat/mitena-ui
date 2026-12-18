@@ -150,7 +150,7 @@ pnpm add @mitena-ui/motion
 pnpm add @mitena-ui/integrations chart.js leaflet sortablejs canvas-confetti
 ```
 
-> The packages are prepared for npm under the `@mitena-ui` scope; until they are published, install from a clone with `pnpm build` and `pnpm pack`. See [Releasing](RELEASING.md).
+> The packages are published on npm under the [`@mitena-ui`](https://www.npmjs.com/org/mitena-ui) scope, with provenance from the release workflow. See [Releasing](RELEASING.md).
 
 ## Usage
 
