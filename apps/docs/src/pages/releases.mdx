@@ -40,8 +40,8 @@ The registry records the version in which each component appeared (`since`). Ext
 ## How a release happens
 
 1. Each pull request that changes a package or the docs site includes a changeset (`pnpm changeset`) with the bump and a one-line summary. CI checks that it is there.
-2. Merged changesets show up right away under **Next release** at the top of the [changelog](../changelog/) and in the version menu.
-3. On `main`, the release workflow keeps a "Version packages" pull request up to date: it bumps every package to the next version and writes the package changelogs and `CHANGELOG.md`.
-4. Merging it tags `v<version>` and publishes a GitHub release with the changelog entry. Once npm publishing is switched on, the same step publishes the packages with provenance.
+2. Pull requests merge into the `stage` branch. There the release workflow keeps a "Version packages" pull request up to date: it bumps every package to the next version and writes the package changelogs and `CHANGELOG.md`.
+3. Merging "Version packages" into `stage` prepares the release; nothing is published yet.
+4. Promoting `stage` to `prod` tags `v<version>`, publishes a GitHub release with the changelog entry and deploys this site. Once npm publishing is switched on, the same step publishes the packages with provenance. Changesets promoted before they are versioned show up under **Next release** at the top of the [changelog](../changelog/).
 
-See [RELEASING.md](https://github.com/afshinhaghighat/mitena-ui/blob/main/RELEASING.md) for the maintainer checklist and the [changelog](../changelog/) for what changed in each version. The version menu in the header shows the release these docs describe.
+See [RELEASING.md](https://github.com/afshinhaghighat/mitena-ui/blob/prod/RELEASING.md) for the maintainer checklist and the [changelog](../changelog/) for what changed in each version. The version menu in the header shows the release these docs describe.

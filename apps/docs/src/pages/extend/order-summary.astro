@@ -11,7 +11,7 @@ const registry = fork as unknown as Registry;
 const entry = registry.components[0]!;
 const diagnostics = validateRegistry(registry, { upstream });
 const byId = new Map(upstream.components.map((c) => [c.id, c]));
-const base = `${REPO}/tree/main/examples/acme-extension`;
+const base = `${REPO}/tree/prod/examples/acme-extension`;
 ---
 <Docs title="Order Summary (extension example)" description="A fork-owned component registered as acme/order-summary and built from public Mitena UI exports. It shows how an extension appears in the docs and the framework switch.">
   <article class="prose" style="max-inline-size: 64rem">

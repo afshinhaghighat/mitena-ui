@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [stage, prod]
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
 
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   changeset:
     name: Changeset present for package and docs changes
-    if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main' && !contains(github.event.pull_request.labels.*.name, 'skip-changeset')
+    if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/stage' && github.head_ref != 'stage' && !contains(github.event.pull_request.labels.*.name, 'skip-changeset')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

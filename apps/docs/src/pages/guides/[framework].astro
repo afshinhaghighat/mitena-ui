@@ -198,14 +198,14 @@ const supported = components.filter((c) => c.adapters[g.adapter]?.status === "su
           <li>Every component passes extra attributes to its root, so <code>hx-get</code>, <code>hx-post</code>, <code>hx-trigger</code> and <code>x-on</code> work on <code>Dialog</code>, <code>Tabs</code> and <code>Menu</code> as on any element.</li>
           <li>Components dispatch Alpine events: <code>mi-open</code> and <code>mi-close</code> from dialogs, <code>mi-change</code> from tabs and <code>mi-select</code> from menus.</li>
           <li>Already using Alpine through <code>@astrojs/alpinejs</code>? Call <code>Alpine.plugin(mitena)</code> from <code>@mitena-ui/alpine</code> in its entrypoint. The client layer then reuses your <code>window.Alpine</code> (and <code>window.htmx</code>) instead of starting a second copy.</li>
-          <li>The plugin also works without Astro in any server-rendered stack: Rails, Laravel, Django or plain HTML. See the <a href={`${REPO}/tree/main/packages/alpine`}>@mitena-ui/alpine README</a>.</li>
+          <li>The plugin also works without Astro in any server-rendered stack: Rails, Laravel, Django or plain HTML. See the <a href={`${REPO}/tree/prod/packages/alpine`}>@mitena-ui/alpine README</a>.</li>
         </ul>
       </>
     )}
     {(framework === "vue" || framework === "angular") && (
       <>
         <h2>Reference screen</h2>
-        <p>The same team settings screen is built natively in <a href={url("/apps/reference/vue/")}>Vue</a> and <a href={url("/apps/reference/angular/")}>Angular</a>: tabs, validated fields, switches and an invite dialog. One shared Playwright spec checks both in Chromium, Firefox and WebKit, including keyboard behavior, focus return and axe. The source is in <a href={`${REPO}/tree/main/apps/reference`}>apps/reference</a>.</p>
+        <p>The same team settings screen is built natively in <a href={url("/apps/reference/vue/")}>Vue</a> and <a href={url("/apps/reference/angular/")}>Angular</a>: tabs, validated fields, switches and an invite dialog. One shared Playwright spec checks both in Chromium, Firefox and WebKit, including keyboard behavior, focus return and axe. The source is in <a href={`${REPO}/tree/prod/apps/reference`}>apps/reference</a>.</p>
       </>
     )}
     <h2>{supported.length} components available</h2>
