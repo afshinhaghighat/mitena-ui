@@ -30,7 +30,7 @@ export function inline(md: string): string {
   s = escape(s)
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text: string, href: string) => {
       const external = /^https?:/.test(href);
-      const target = href.startsWith("RELEASING.md") || href.startsWith("CHANGELOG.md") ? `https://github.com/afshinhaghighat/mitena-ui/blob/main/${href}` : href;
+      const target = href.startsWith("RELEASING.md") || href.startsWith("CHANGELOG.md") ? `https://github.com/afshinhaghighat/mitena-ui/blob/prod/${href}` : href;
       return `<a href="${target}"${external ? ' rel="noopener"' : ""}>${text}</a>`;
     })
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")

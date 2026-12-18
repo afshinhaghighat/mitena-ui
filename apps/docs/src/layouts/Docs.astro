@@ -33,7 +33,7 @@ function sourceOf(r: string): string {
   const found = [`${r}.mdx`, `${r}.astro`, `${r}/index.mdx`, `${r}/index.astro`].find((f) => pageFiles.includes(f.replace(/^\//, "")));
   return `src/pages/${found ?? "index.astro"}`;
 }
-const editUrl = `${REPO}/edit/main/apps/docs/${sourceOf(route)}`;
+const editUrl = `${REPO}/edit/stage/apps/docs/${sourceOf(route)}`;
 const fullTitle = title === "Mitena UI" ? "Mitena UI · Free Tailwind CSS components, UI blocks and design system" : `${title} · Mitena UI`;
 ---
 <!doctype html>

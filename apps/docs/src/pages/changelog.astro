@@ -21,7 +21,7 @@ const bumpLabel = { major: "Major", minor: "Minor", patch: "Patch" } as const;
     <div class="changelog-actions">
       <a class="mi-button" data-intent="secondary" data-size="sm" href={`${REPO}/releases`}><Rss size={16} aria-hidden="true" /> GitHub releases</a>
       <a class="mi-button" data-intent="ghost" data-size="sm" href={url("/releases/")}>How versions work</a>
-      <a class="mi-button" data-intent="ghost" data-size="sm" href={`${REPO}/blob/main/CHANGELOG.md`}>CHANGELOG.md <ArrowUpRight size={14} aria-hidden="true" /></a>
+      <a class="mi-button" data-intent="ghost" data-size="sm" href={`${REPO}/blob/prod/CHANGELOG.md`}>CHANGELOG.md <ArrowUpRight size={14} aria-hidden="true" /></a>
     </div>
 
     {pending.length > 0 && (
@@ -32,7 +32,7 @@ const bumpLabel = { major: "Major", minor: "Minor", patch: "Patch" } as const;
         </div>
         <div class="changelog-card">
           <h2 id="next-release">Next release</h2>
-          <p class="changelog-note">These changes are on the main branch and ship with the next version.</p>
+          <p class="changelog-note">These changes are on the stage branch and ship with the next version.</p>
           <ul class="changelog-items">
             {pending.map((c) => (
               <li><span class="changelog-bump" data-bump={c.bump}>{bumpLabel[c.bump]}</span> <span set:html={c.summary} /></li>

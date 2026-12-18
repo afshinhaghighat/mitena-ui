@@ -17,7 +17,7 @@
   ],
   "linked": [],
   "access": "public",
-  "baseBranch": "main",
+  "baseBranch": "stage",
   "updateInternalDependencies": "patch",
   "ignore": [
     "@mitena-apps/dashboard",
