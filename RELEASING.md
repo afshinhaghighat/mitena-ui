@@ -33,19 +33,23 @@ Pull requests that touch only CI, scripts or the repository README need no chang
 - `pnpm version-packages` (`scripts/version-packages.ts`): runs `changeset version`, keeps the registry's own version and the extension example's supported range in step, and merges the new package changelog sections into one `CHANGELOG.md` entry. It needs `GITHUB_TOKEN` to link each change to its pull request.
 - `pnpm release` (`scripts/release.ts`): creates the `v<version>` tag and GitHub Release for every `CHANGELOG.md` entry that has none yet, and publishes to npm when `NPM_PUBLISH=true`. It is safe to run again. Add `--dry-run` to see what it would do.
 
-## Turning on npm publishing (maintainer, once)
+## npm publishing
 
-1. Create the npm organization `mitena-ui` (https://www.npmjs.com/org/create) so the `@mitena-ui` scope exists.
-2. Create an npm **automation** token with publish access and add it as the repository secret `NPM_TOKEN`.
-3. Set the repository variable `NPM_PUBLISH` to `true` (Settings → Secrets and variables → Actions → Variables).
+The `@mitena-ui/*` packages are published to npm by the Release workflow on `prod` with [trusted publishing](https://docs.npmjs.com/trusted-publishers): GitHub Actions signs in to npm with a short-lived OIDC token, so no npm token is stored in the repository and every version gets a provenance statement. It is on while the repository variable `NPM_PUBLISH` is `true`.
 
-The next promotion of `stage` to `prod` then publishes to npm with provenance as well. To publish the current version right away, run the Release workflow by hand on `prod` (Actions → Release → Run workflow, branch `prod`).
+Each package on npmjs.com (package → Settings → Trusted Publisher) trusts GitHub Actions with organization `afshinhaghighat`, repository `mitena-ui`, workflow `release.yml` and no environment, and may publish directly. Renaming `release.yml` breaks publishing until every package is updated.
+
+A **new package** cannot publish through trusted publishing until it exists on npm. Publish its first version by hand (see below), then add the same trusted publisher to it.
+
+To publish the current version again (for example after a failed run), run the Release workflow by hand on `prod` (Actions → Release → Run workflow, branch `prod`).
 
 ## Repository setting
 
 The Release workflow opens pull requests, so Settings → Actions → General → Workflow permissions must allow GitHub Actions to create pull requests.
 
 ## Publishing by hand
+
+Only needed for the first version of a new package. npm asks for your second factor; with a security key, publish each packed package with `npm publish <file>.tgz --auth-type=web` and confirm in the browser.
 
 ```sh
 npm login

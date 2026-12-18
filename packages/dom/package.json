@@ -1,6 +1,6 @@
 {
   "name": "@mitena-ui/dom",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Opt-in browser controllers for Mitena UI in plain HTML and Astro: dialog, disclosure, tabs and menu, with safe re-initialization and teardown.",
   "type": "module",
   "license": "MIT",
